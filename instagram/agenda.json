@@ -856,11 +856,18 @@
     "id": "destaque-segmentos-v1-2",
     "quando": "2026-11-30T10:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Destaque segmentos, story 2. Depois a Jessica adiciona ao destaque pelo app.",
     "midias": [
       "instagram/midia/destaques/destaque-segmentos-v1-2.jpg"
-    ]
+    ],
+    "ids": [
+      "17936799831414474"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-11-30T13:00:17.899Z",
+    "media_id": "17936799831414474",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "padaria-13-salario-v2",
