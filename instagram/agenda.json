@@ -920,11 +920,18 @@
     "id": "story-google-entregas-dezembro-padaria",
     "quando": "2026-12-01T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Ter 01/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-01-entregas-dezembro-padaria.jpg"
-    ]
+    ],
+    "ids": [
+      "18024467942950461"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-01T20:01:02.661Z",
+    "media_id": "18024467942950461",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "farmacia-escala-5x2-v2",
