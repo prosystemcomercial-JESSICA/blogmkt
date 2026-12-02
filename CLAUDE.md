@@ -42,3 +42,13 @@ Antes de cada commit:
 - Blog em `https://prosystemnet.com/blog/`; posts em `/blog/<slug>/`.
 - Acesso por SSH com WP-CLI (chave local `~/.ssh/hostinger_prosystem`).
 - O visual do blog vem do plugin `prosystem-blog` (opção `psb_visual` = 3 liga o visual atual).
+
+## Orbit (sistema de marketing da Jessica), conta própria da ProSystem
+- Neste projeto o conector `orbit` entra **só** com o login da ProSystem (`%USERPROFILE%\.orbit\prosystem.env`, fora do
+  git). Tudo o que ele lê e grava é da conta da ProSystem no Orbit. **Nunca misturar** com a Dra. Letícia ou a Rafaela
+  Diniz (regra da Jessica, 02/12/2026).
+- Subir a marca: `orbit_ver_marca`, depois `orbit_salvar_marca` com voz, cores, fontes, áreas e regras tirados de
+  `docs/design/caderno-de-marca/project/` (só dado confirmado; mostrar à Jessica antes de gravar). Logotipo:
+  `orbit_enviar_imagem` (`assets/logo prosystem sem fundo.png`) e o endereço em `identidade_visual.marca.logo`.
+- A conta está "em preparação" (robôs e publicação desligados). A publicação antiga (`instagram/publicar.mjs`) continua
+  valendo até a Jessica aprovar o Orbit da ProSystem.
