@@ -984,11 +984,18 @@
     "id": "story-google-sangria-caixa-dezembro",
     "quando": "2026-12-03T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Qui 03/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-03-sangria-caixa-dezembro.jpg"
-    ]
+    ],
+    "ids": [
+      "18084205454770027"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-03T20:00:51.731Z",
+    "media_id": "18084205454770027",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "carrossel-padaria-sangria-v2",
