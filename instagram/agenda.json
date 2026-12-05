@@ -1036,11 +1036,18 @@
     "id": "story-google-recebimento-mercadoria-padaria",
     "quando": "2026-12-05T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Sáb 05/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-05-recebimento-mercadoria-padaria.jpg"
-    ]
+    ],
+    "ids": [
+      "18150424390603069"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-05T20:00:52.688Z",
+    "media_id": "18150424390603069",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "frase-farmacia-estoque-parado-v1",
