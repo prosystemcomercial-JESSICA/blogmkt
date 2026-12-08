@@ -1,7 +1,7 @@
 # Projeto blogmkt — Marketing ProSystem
 
 Repositório: https://github.com/prosystemcomercial-JESSICA/blogmkt (branch `main`)
-Pasta local: `C:\Users\prosy\Documents\mkt reuniao 1`
+Pasta local: `C:\Users\prosy\Desktop\PROJETOS\AUTOMAÇÃO MKT PROSYSTEM`
 
 ## Regra obrigatória: commit e push a cada alteração
 
