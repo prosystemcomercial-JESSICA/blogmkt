@@ -48,7 +48,17 @@ Colocar a ProSystem no Orbit, só na conta da ProSystem (login de `%USERPROFILE%
 - **Resultado:** 172 enviados e 0 erros. O editorial do Orbit mostra **95 publicados e 77 planejados** (67 agendados mais 10 manuais) e nenhum como "pronto", então o Orbit não publica.
 - O `publicar.mjs` continua publicando. Quando ele postar, o Orbit não fica sabendo sozinho: rode o script de novo para atualizar.
 
+## Continuação: sites e LPs no Orbit (mesmo dia)
+- A Jessica pediu "coloque os sites e lps da Prosystem dentro do orbit, encontre todas". As fontes foram o sitemap do site (`page-sitemap.xml`) e as buscas no repositório; cada página foi aberta e respondeu 200, sem noindex.
+- Gravado com `orbit_salvar_marca`:
+  - `ctas`: site, contato, LP de farmácia, LP de padaria, link da bio, ebook e blog;
+  - `canais.site_paginas`: 18 páginas com o título de cada uma;
+  - `canais.base_conhecimento`: universidade.prosystemnet.com.
+- O retorno confirmou que voz, cores e regras continuam como estavam.
+- Ficaram fora 4 páginas de "obrigado" (pós-formulário) e a política de privacidade.
+
 ## Pendente
+- **Jessica dizer se as LPs antigas (`lp-padaria`, `prosystemlpv2`, ERP, dashboard) e `oficina-mecanica` ainda valem**: estão no ar e indexadas.
 - **Jessica aprovar a gravação da marca** (`orbit_salvar_marca`). Proposta:
   - `identidade_visual.marca.logo`: o endereço do "sem fundo";
   - cores `padaria_tinta #2B1408` e `azul_profundo`, já presentes;
