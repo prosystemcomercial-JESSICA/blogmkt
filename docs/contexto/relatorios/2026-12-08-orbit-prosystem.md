@@ -39,13 +39,22 @@ Colocar a ProSystem no Orbit, só na conta da ProSystem (login de `%USERPROFILE%
 - **Site `prosystemnet.com.br` nos carrosséis,** igual aos modelos aprovados. A escolha do endereço continua em aberto no `decisoes.md`.
 - **Fora desta rodada:** V4 de instrução, Depoimento, Meme e Homenagem. Estão aguardando aprovação ou têm pendência no caderno.
 
+## Continuação: agenda importada no Orbit (mesmo dia)
+- A Jessica pediu ("pode publicar, coloque apenas no usuário da ProSystem"). Entendi como **importar**, não ligar a publicação pelo Orbit.
+- O script `instagram/importar-orbit.py` lê o `agenda.json` e chama `/producao/importar` com o login de `prosystem.env`. Ele para se a conta não for "ProSystem Sistemas"; sem `--enviar`, só mostra o que mandaria.
+- Antes de enviar, conferi:
+  - `orbit_ver_marca`: ProSystem, `ativo: false`, sem `publicacao_pelo_orbit`;
+  - um link raw do GitHub respondeu 200.
+- **Resultado:** 172 enviados e 0 erros. O editorial do Orbit mostra **95 publicados e 77 planejados** (67 agendados mais 10 manuais) e nenhum como "pronto", então o Orbit não publica.
+- O `publicar.mjs` continua publicando. Quando ele postar, o Orbit não fica sabendo sozinho: rode o script de novo para atualizar.
+
 ## Pendente
 - **Jessica aprovar a gravação da marca** (`orbit_salvar_marca`). Proposta:
   - `identidade_visual.marca.logo`: o endereço do "sem fundo";
   - cores `padaria_tinta #2B1408` e `azul_profundo`, já presentes;
   - `ctas.whatsapp` = link wa.me do site (`<REMOVIDO>` aqui, está em `site/linknabio`);
   - `canais.instagram` = `@prosystemoficial`.
-- **Jessica decidir quando migrar a agenda.** O plano está na resposta da sessão: importar com a chave desligada e virar tudo no mesmo dia.
+- **Jessica decidir o dia da troca.** Nesse dia: desligar o workflow do Instagram, rodar o importador, ligar `publicacao_pelo_orbit` e ativar a conta, tudo junto.
 
 ## Próxima sessão
 Se a Jessica aprovar a marca: `orbit_ver_marca` e depois `orbit_salvar_marca` com a proposta acima. Para a agenda, escrever um script que leia `agenda.json` e chame `/producao/importar` com o login da ProSystem, com `publicacao_pelo_orbit` ainda desligado. Skills: nenhuma específica; leia o caderno de marca antes de mexer nos modelos.
