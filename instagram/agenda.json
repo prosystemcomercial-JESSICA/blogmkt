@@ -1120,11 +1120,18 @@
     "id": "story-google-controle-de-validade-farmacia",
     "quando": "2026-12-08T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Ter 08/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-08-controle-de-validade-farmacia.jpg"
-    ]
+    ],
+    "ids": [
+      "18137438482741475"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-08T20:00:54.576Z",
+    "media_id": "18137438482741475",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "padaria-dia-da-culinaria-v2",
