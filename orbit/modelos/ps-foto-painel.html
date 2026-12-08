@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ background:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);--painel:rgba(36,86,150,.92);
+ --fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{background:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);--painel:rgba(160,52,10,.93);
+ --fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45;mix-blend-mode:luminosity}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid rgba(255,255,255,.75)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:324px}
+.painel{position:absolute;left:70px;right:70px;top:330px;bottom:250px;background:var(--painel);border-radius:26px;padding:70px 50px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;text-align:center}
+h1{font-size:100px;line-height:1.04;font-weight:800;text-transform:uppercase;letter-spacing:-.015em;text-wrap:balance}
+p{font-size:46px;line-height:1.25;font-weight:300;text-wrap:balance}
+.pl{display:inline-block;padding:16px 40px;border-radius:99px;font-size:30px;font-weight:800;background:#F88818;color:#081330}
+.la .pl{background:#fff;color:#C2410C}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+  {% if foto %}<img class="ph" src="{{ foto }}" alt="" style="object-position:{{ foco }}">{% endif %}
+  <span class="g" style="width:330px;height:330px;top:-150px;left:-130px"></span>
+  <span class="g" style="width:280px;height:280px;top:-130px;right:-90px"></span>
+  <span class="gf" style="width:250px;height:250px;bottom:-130px;left:-90px"></span>
+  <span class="g" style="width:300px;height:300px;bottom:-170px;right:-60px"></span>
+  <img class="lg" src="https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png" alt="ProSystem">
+  <div class="painel">
+    <h1>{{ t.titulo }}</h1>
+    <p>{{ t.complemento|enfase }}</p>
+    <span class="pl">{{ t.pilula or 'Leia a legenda' }}</span>
+  </div>
+</body></html>

@@ -1,0 +1,47 @@
+{
+  "nome": "Foto com painel",
+  "descricao": "Dor do dia a dia: foto em tom da marca no fundo e painel central com título em caixa alta, complemento e pílula (caderno de marca).",
+  "familia": "ProSystem",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": true,
+  "foto_dica": "Foto real ligada ao assunto, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação. A foto fica clara e tingida atrás do painel: vale cena de balcão, prateleira ou produção.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 30,
+      "dica": "A dor, curta, sai em caixa alta. Ex.: Estoque bagunçado",
+      "obrigatorio": true
+    },
+    {
+      "nome": "complemento",
+      "rotulo": "Complemento",
+      "limite": 60,
+      "dica": "Peso fino com *palavra* em extrabold. Ex.: está travando o crescimento da sua *farmácia.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 26,
+      "dica": "Chamada pequena. Ex.: Leia a legenda",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "titulo": "Estoque bagunçado",
+    "complemento": "está travando o crescimento da sua *farmácia.*",
+    "pilula": "Leia a legenda"
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+{% set fotos = [foto] + (extras|list) %}
+{% macro F(n) %}{{ (fotos[n] if fotos|length > n and fotos[n] else foto) or '' }}{% endmacro %}
+{% set LOGO = 'https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png' %}
+{% set LOGO_ESCURO = 'https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png' %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W*N }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--borda:#38C8F8;--tom:rgba(46,109,180,.45);--cobre:rgba(36,86,150,.97)}
+body.la{--forte:#C2410C;--tinta:#2B1408;--borda:#F88818;--tom:rgba(194,65,12,.42);--cobre:rgba(150,48,8,.97)}
+.pg{position:absolute;top:0;width:{{ W }}px;height:{{ H }}px;overflow:hidden;background:#fff}
+.grad{background:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%)}
+.la .grad{background:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%)}
+i{font-style:normal;font-weight:800}
+.ph{position:absolute;object-fit:cover;display:block}
+.card{position:absolute;object-fit:cover;border-radius:30px;border:8px solid #fff;box-shadow:-14px 22px 40px rgba(8,19,48,.4)}
+.lg{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:324px;z-index:3}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid rgba(255,255,255,.75)}
+.g.c2{border-color:var(--borda)}
+.c{position:absolute;left:90px;right:90px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:32px}
+.t{font-weight:300;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+.cor{color:var(--forte)}
+.bar{padding:24px 38px;border-radius:18px;background:var(--forte);color:#fff;font-size:32px;line-height:1.3;font-weight:500;text-wrap:balance}
+.pl{display:inline-block;padding:16px 40px;border-radius:99px;font-size:28px;font-weight:800;background:#F88818;color:#081330}
+.la .pl{background:#fff;color:#C2410C}
+.pl.o,.la .pl.o{background:transparent;border:3px solid #fff;color:#fff;font-weight:700}
+.num{font-size:190px;font-weight:800;line-height:.8;letter-spacing:-.04em}
+.cont{position:absolute;bottom:42px;left:0;right:0;text-align:center;font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--tinta);opacity:.6}
+.cont.br{color:#fff;opacity:.85}
+.provas{display:flex;gap:70px;justify-content:center}
+.provas div{display:flex;flex-direction:column;align-items:center}
+.provas b{font-size:64px;font-weight:800;line-height:1}
+.provas small{font-size:22px;font-weight:500;margin-top:8px}
+.losfoto{position:absolute;left:50%;width:500px;height:500px;margin-left:-250px;transform:rotate(45deg);border-radius:70px;overflow:hidden;border:7px solid var(--borda)}
+.losfoto img{position:absolute;left:50%;top:50%;width:720px;height:720px;margin:-360px 0 0 -360px;object-fit:cover;transform:rotate(-45deg)}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+
+<div class="pg grad" style="left:0">
+  <span class="g" style="width:300px;height:300px;top:-160px;left:-130px"></span>
+  <span class="g" style="width:260px;height:260px;bottom:-150px;right:-90px"></span>
+  <img class="lg" src="{{ LOGO }}" alt="ProSystem">
+  <h1 class="t" style="position:absolute;left:80px;right:80px;top:220px;font-size:116px;line-height:1.02;letter-spacing:-.025em;text-align:center">{{ t.capa_titulo|enfase }}</h1>
+  <img class="card" src="{{ F(0) }}" alt="" style="left:150px;top:720px;width:780px;height:430px;transform:rotate(-4deg);object-position:{{ foco }}">
+  <div class="c" style="bottom:70px;top:auto"><span class="pl o">Arraste para o lado →</span></div>
+</div>
+
+{% for n in [2, 4] %}
+<div class="pg" style="left:{{ W*(n-1) }}px">
+  <img class="ph" src="{{ F(n-1) }}" alt="" style="inset:0;width:100%;height:100%;object-position:{{ foco }}">
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--cobre) 0%,var(--cobre) 30%,var(--tom) 62%,rgba(8,19,48,.35) 100%)"></div>
+  <span class="g" style="width:280px;height:280px;bottom:120px;right:-180px"></span>
+  <img class="lg" src="{{ LOGO }}" alt="ProSystem">
+  <div style="position:absolute;left:80px;right:80px;bottom:130px">
+    <div class="num">{{ n-1 }}</div>
+    <h2 class="t" style="font-size:66px;margin:36px 0 30px">{{ t['p' ~ n ~ '_titulo']|enfase }}</h2>
+    <p style="font-size:32px;font-weight:500;line-height:1.3">{{ t['p' ~ n ~ '_apoio']|enfase }}</p>
+  </div>
+  <div class="cont br">{{ n }} / 6</div>
+</div>
+{% endfor %}
+
+<div class="pg" style="left:{{ W*2 }}px">
+  <span class="g c2" style="width:300px;height:300px;top:-160px;left:-130px"></span>
+  <span class="g c2" style="width:240px;height:240px;bottom:-140px;right:-80px"></span>
+  <img class="lg" src="{{ LOGO_ESCURO }}" alt="ProSystem">
+  <div class="losfoto" style="top:230px"><img src="{{ F(2) }}" alt="" style="object-position:{{ foco }}"></div>
+  <div class="num cor" style="position:absolute;left:90px;top:640px">2</div>
+  <div class="c" style="top:880px;gap:28px">
+    <h2 class="t cor" style="font-size:54px">{{ t.p3_titulo|enfase }}</h2>
+    <p class="bar">{{ t.p3_apoio|enfase }}</p>
+  </div>
+  <div class="cont">3 / 6</div>
+</div>
+
+<div class="pg grad" style="left:{{ W*4 }}px">
+  <span class="g" style="width:280px;height:280px;top:-150px;right:-110px"></span>
+  <img class="lg" src="{{ LOGO }}" alt="ProSystem">
+  <img class="card" src="{{ F(4) }}" alt="" style="left:150px;top:250px;width:780px;height:480px;transform:rotate(-3deg);object-position:{{ foco }}">
+  <div class="c" style="top:850px;gap:28px">
+    <h2 style="font-size:76px;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance">{{ t.solucao_titulo }}</h2>
+    <p style="font-size:34px;font-weight:500;line-height:1.3;text-wrap:balance">{{ t.solucao_apoio }}</p>
+  </div>
+  <div class="cont br">5 / 6</div>
+</div>
+
+<div class="pg grad" style="left:{{ W*5 }}px">
+  <img class="lg" src="{{ LOGO }}" alt="ProSystem">
+  <div class="c" style="top:230px;gap:44px">
+    <h2 class="t" style="font-size:82px">{{ t.chamada_titulo|enfase }}</h2>
+    <div class="provas"><div><b>+600</b><small>clientes</small></div><div><b>+16</b><small>anos de experiência</small></div></div>
+    <span class="pl">Fale com um especialista</span>
+    <p style="font-size:28px;font-weight:700">prosystemnet.com.br</p>
+  </div>
+  <img class="card" src="{{ F(5) }}" alt="" style="left:40px;top:960px;width:520px;height:340px;transform:rotate(-6deg)">
+  <img class="card" src="{{ F(3) }}" alt="" style="left:540px;top:990px;width:520px;height:340px;transform:rotate(5deg)">
+</div>
+
+</body></html>

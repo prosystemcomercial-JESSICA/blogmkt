@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;background:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--l1:#38C8F8;--l2:#417ABC;--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{--forte:#C2410C;--tinta:#2B1408;--l1:#F88818;--l2:#C2410C;--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid var(--l1)}
+.g.b{border-color:var(--l2)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:324px}
+.c{position:absolute;left:110px;right:110px;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;text-align:center}
+h1{font-size:104px;line-height:1.06;font-weight:300;letter-spacing:-.015em;color:var(--forte);text-wrap:balance}
+p{font-size:40px;font-weight:500;line-height:1.3;color:var(--tinta);text-wrap:balance}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+  <span class="g" style="width:310px;height:310px;top:-150px;left:-120px"></span>
+  <span class="gf" style="width:220px;height:220px;top:-90px;right:-70px"></span>
+  <span class="g b" style="width:330px;height:330px;bottom:-180px;right:-100px"></span>
+  <span class="g b" style="width:240px;height:240px;bottom:-130px;left:-70px"></span>
+  <img class="lg" src="https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png" alt="ProSystem">
+  <div class="c">
+    <h1>{{ t.frase|enfase }}</h1>
+    {% if t.apoio %}<p>{{ t.apoio|enfase }}</p>{% endif %}
+  </div>
+</body></html>

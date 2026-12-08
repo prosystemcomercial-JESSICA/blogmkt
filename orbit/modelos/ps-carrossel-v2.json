@@ -1,0 +1,39 @@
+{
+  "nome": "Carrossel V2: foto em destaque",
+  "descricao": "Conteúdo educativo em 6 páginas, foto grande em todas (caderno de marca, modelo escolhido em 30/10/2026). Capa com foto cheia e título no pé; 3 páginas de conteúdo com selo de losango numerado; solução com painel; chamada com provas. Não misture com o V3 na mesma produção.",
+  "familia": "ProSystem",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 6,
+  "tipo_peca": "carrossel",
+  "usa_foto": true,
+  "foto_dica": "Uma foto por página, ligada ao assunto da página (capa = foto 1, miolo = fotos 2 a 6). Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação. Farmácia: balcão, prateleira, conferência de lote. Padaria: massa, farinha, forno, fornada.",
+  "campos": [
+    {"nome": "segmento", "rotulo": "Segmento", "limite": 8, "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul com pílula laranja. Nunca os dois na mesma peça.", "obrigatorio": true},
+    {"nome": "capa_titulo", "rotulo": "Capa: título", "limite": 55, "dica": "Provoca, não explica; fala do dinheiro do dono. *palavra* sai em extrabold. Ex.: Sua prateleira está *perdendo dinheiro.*", "obrigatorio": true},
+    {"nome": "capa_apoio", "rotulo": "Capa: apoio", "limite": 40, "dica": "Uma linha curta. Ex.: 3 sinais para conferir hoje", "obrigatorio": true},
+    {"nome": "p2_titulo", "rotulo": "Página 2: título", "limite": 70, "dica": "Peso fino com *palavra-chave* em extrabold.", "obrigatorio": true},
+    {"nome": "p2_apoio", "rotulo": "Página 2: faixa", "limite": 90, "dica": "Complemento na faixa; *trecho* em extrabold.", "obrigatorio": true},
+    {"nome": "p3_titulo", "rotulo": "Página 3: título", "limite": 70, "dica": "Peso fino com *palavra-chave* em extrabold.", "obrigatorio": true},
+    {"nome": "p3_apoio", "rotulo": "Página 3: faixa", "limite": 90, "dica": "Complemento na faixa.", "obrigatorio": true},
+    {"nome": "p4_titulo", "rotulo": "Página 4: título", "limite": 70, "dica": "Peso fino com *palavra-chave* em extrabold.", "obrigatorio": true},
+    {"nome": "p4_apoio", "rotulo": "Página 4: faixa", "limite": 90, "dica": "Complemento na faixa.", "obrigatorio": true},
+    {"nome": "solucao_titulo", "rotulo": "Página 5: solução", "limite": 45, "dica": "O que o sistema resolve, em extrabold. Só função confirmada. Ex.: Estoque por produto, lote e validade", "obrigatorio": true},
+    {"nome": "solucao_apoio", "rotulo": "Página 5: apoio", "limite": 70, "dica": "Ex.: Menos perdas, rupturas e excesso de mercadoria.", "obrigatorio": true},
+    {"nome": "chamada_titulo", "rotulo": "Página 6: pergunta", "limite": 45, "dica": "Ex.: Quer ver isso na *sua farmácia?* (provas +600 clientes e +16 anos e a pílula já vêm no modelo)", "obrigatorio": true}
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "capa_titulo": "Sua prateleira está *perdendo dinheiro.*",
+    "capa_apoio": "3 sinais para conferir hoje",
+    "p2_titulo": "Você só descobre o *vencido* quando ele já venceu.",
+    "p2_apoio": "Controlar por lote e validade deixa a perda visível *antes* de acontecer.",
+    "p3_titulo": "Falta o que *mais vende* e sobra o que ninguém procura.",
+    "p3_apoio": "Comprar sem olhar o giro deixa *dinheiro parado* na prateleira.",
+    "p4_titulo": "O sistema diz uma coisa e a *prateleira* diz outra.",
+    "p4_apoio": "Divergência sem explicação costuma ser *perda* que ninguém registrou.",
+    "solucao_titulo": "Estoque por produto, lote e validade",
+    "solucao_apoio": "Menos perdas, rupturas e excesso de mercadoria.",
+    "chamada_titulo": "Quer ver isso na *sua farmácia?*"
+  }
+}

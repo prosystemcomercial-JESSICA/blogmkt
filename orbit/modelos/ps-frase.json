@@ -1,0 +1,39 @@
+{
+  "nome": "Frase de impacto",
+  "descricao": "Só tipografia sobre branco, com losangos nos cantos (caderno de marca). Para compartilhamento e marcação.",
+  "familia": "ProSystem",
+  "tema": "claro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "frase",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "frase",
+      "rotulo": "Frase",
+      "limite": 70,
+      "dica": "Frase curta que provoca o dono. Peso fino com o *final* em extrabold. Ex.: Quem não confere o estoque, *confere o prejuízo.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "apoio",
+      "rotulo": "Apoio",
+      "limite": 40,
+      "dica": "Chamada para marcar ou compartilhar. Ex.: Marque quem precisa ler isso.",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "frase": "Quem não confere o estoque, *confere o prejuízo.*",
+    "apoio": "Marque quem precisa ler isso."
+  }
+}
