@@ -36,3 +36,12 @@ Colocar as chaves na conta da ProSystem no Orbit (começando pelo Pexels), ver o
 - Mandar o ID de medição (G-...) da propriedade "Prosystem", para pôr o Analytics no site.
 - Conectar Instagram (e, se quiser, LinkedIn e TikTok) pela tela de integrações, entrando na conta da ProSystem.
 - Decidir sobre Pixabay, NewsData, Google API, Bitly e remove.bg: são chaves gratuitas, criadas por ela nos sites.
+
+## Atualização (09/12, tarde)
+- A Jessica pôs um segundo TXT no DNS (`google-site-verification=z9mg...-9x4`, da conta Google dela) e verificou a
+  propriedade de domínio `prosystemnet.com` no Search Console.
+- O Orbit atualizado já lê `sc-domain:prosystemnet.com`, sem erro de acesso. Os números ainda estão zerados porque a
+  propriedade é nova; o Google costuma preencher em 1 a 2 dias.
+- Erro novo: o Orbit tentou enviar `https://prosystemnet.com.br/sitemap.xml`, porque o site no Perfil do Google é o .com.br.
+  Para corrigir, a Jessica precisa trocar o site do Perfil para `https://prosystemnet.com/`.
+- Os dois registros TXT ficam no DNS: apagar qualquer um deles desfaz a verificação.
