@@ -2,7 +2,7 @@
 /**
  * Plugin Name: ProSystem Blog
  * Description: Visual editorial do blog ProSystem (artigos e página do blog) feito por código, sem depender dos modelos do Elementor. Desative para voltar aos modelos do Elementor.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: ProSystem Sistemas
  * Text Domain: prosystem-blog
  *
@@ -14,16 +14,19 @@
  * - Páginas próprias (link na bio e LPs): a página cujo slug tem pasta em paginas/<slug>/ é desenhada por
  *   templates/pagina-propria.php quando o slug está na opção psb_paginas (lista separada por vírgula),
  *   ou em prévia com ?psb_nova=1. O corpo vem do site/publicar_paginas.py do projeto.
+ * - Artigos: artigos.php grava os campos do visual; o Orbit publica por POST /wp-json/psb/v1/artigos (1.4.0).
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSB_VERSAO', '1.3.0' );
+define( 'PSB_VERSAO', '1.4.0' );
 define( 'PSB_URL', plugin_dir_url( __FILE__ ) );
 define( 'PSB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PSB_WHATS', '5527997521370' );
+
+require_once PSB_DIR . 'artigos.php';
 
 /** Categorias que recebem o visual novo. */
 function psb_categorias() {
