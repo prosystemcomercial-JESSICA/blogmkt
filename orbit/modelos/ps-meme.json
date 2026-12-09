@@ -1,0 +1,39 @@
+{
+  "familia": "ProSystem",
+  "nome": "Meme",
+  "descricao": "Humor do setor: situação em texto, imagem em cartão e desfecho ligando a cena ao sistema (caderno de marca). A origem das imagens ainda está em aberto no caderno: só imagem própria ou com direito de uso.",
+  "tema": "claro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": true,
+  "foto_dica": "Imagem própria ou com direito de uso, nunca cena de série, filme ou marca de terceiros. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "situacao",
+      "rotulo": "Situação",
+      "limite": 110,
+      "dica": "Começa com 'Quando...'. Ex.: Quando o fiscal pede *o XML de março* e você abre a pasta \"Novo (3)\"",
+      "obrigatorio": true
+    },
+    {
+      "nome": "desfecho",
+      "rotulo": "Desfecho",
+      "limite": 70,
+      "dica": "Liga a cena ao sistema. Ex.: Com o fiscal em dia, essa cena não acontece.",
+      "obrigatorio": true
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "situacao": "Quando o fiscal pede *o XML de março* e você abre a pasta \"Novo (3)\"",
+    "desfecho": "Com o fiscal em dia, essa cena não acontece."
+  }
+}

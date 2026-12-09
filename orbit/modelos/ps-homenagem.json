@@ -1,0 +1,47 @@
+{
+  "familia": "ProSystem",
+  "nome": "Homenagem",
+  "descricao": "Data comemorativa de quem é cliente (ex.: Dia do Farmacêutico, Dia do Padeiro): degradê escuro, pessoa em ação dentro de um losango grande, pílula com a data, título, agradecimento e assinatura 'ProSystem Sistemas'. Sem chamada de venda (caderno de marca, aprovado em 03/11/2026).",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": true,
+  "foto_dica": "Uma pessoa do setor em ação, de perto (o losango corta as bordas). Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação. Use foto que ainda não apareceu em outras peças.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "data",
+      "rotulo": "Pílula com a data",
+      "limite": 40,
+      "dica": "Ex.: 20 de janeiro · Dia do Farmacêutico",
+      "obrigatorio": true
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 80,
+      "dica": "Fino com *trecho* em extrabold. Ex.: Por trás de cada receita, *tem alguém cuidando de gente.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "agradecimento",
+      "rotulo": "Agradecimento",
+      "limite": 70,
+      "dica": "Ex.: A todos os farmacêuticos, o nosso obrigado.",
+      "obrigatorio": true
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "data": "20 de janeiro · Dia do Farmacêutico",
+    "titulo": "Por trás de cada receita, *tem alguém cuidando de gente.*",
+    "agradecimento": "A todos os farmacêuticos, o nosso obrigado."
+  }
+}

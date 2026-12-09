@@ -1,0 +1,61 @@
+{
+  "familia": "ProSystem",
+  "nome": "Story de artigo do blog",
+  "descricao": "Divulga artigo novo do blog com a figurinha de link (1080×1920): selo 'Novo artigo no blog', título, apoio e pílula 'Toque no link e leia ↓'. A faixa de 1300 a 1580px fica livre para a figurinha (caderno de marca, 03/11/2026).",
+  "tema": "claro",
+  "formato": "vertical",
+  "paginas": 1,
+  "tipo_peca": "stories",
+  "usa_foto": true,
+  "foto_dica": "Opcional. Com fundo forte, a foto vai num cartão inclinado no alto; com fundo foto, cobre o story inteiro sob a cor do segmento. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "fundo",
+      "rotulo": "Fundo",
+      "limite": 6,
+      "obrigatorio": false,
+      "dica": "branco (só texto), forte (degradê com foto em cartão) ou foto (foto cheia tingida)."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 60,
+      "dica": "Fino com *trecho* em extrabold. Ex.: Pão que sobra também é *prejuízo.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "apoio",
+      "rotulo": "Apoio",
+      "limite": 80,
+      "dica": "Ex.: Veja como registrar as sobras e acertar cada fornada.",
+      "obrigatorio": false
+    },
+    {
+      "nome": "selo",
+      "rotulo": "Selo",
+      "limite": 24,
+      "dica": "Vazio = Novo artigo no blog",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Vazio = Toque no link e leia ↓",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "padaria",
+    "fundo": "branco",
+    "titulo": "Pão que sobra também é *prejuízo.*",
+    "apoio": "Veja como registrar as sobras e acertar cada fornada."
+  }
+}

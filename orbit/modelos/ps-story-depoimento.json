@@ -1,0 +1,61 @@
+{
+  "familia": "ProSystem",
+  "nome": "Story de depoimento do Google",
+  "descricao": "Story do destaque Depoimentos (1080×1920): aspas, trecho real da avaliação do Google, nome, 5 estrelas e 'Avaliação no Google' (caderno de marca). Estrelas nunca amarelas.",
+  "tema": "escuro",
+  "formato": "vertical",
+  "paginas": 1,
+  "tipo_peca": "stories",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "fundo",
+      "rotulo": "Fundo",
+      "limite": 6,
+      "obrigatorio": false,
+      "dica": "forte (degradê) ou branco."
+    },
+    {
+      "nome": "fala",
+      "rotulo": "Trecho da avaliação",
+      "limite": 130,
+      "dica": "Trecho REAL de avaliação do Google, até 20 palavras, sem mudar o sentido (só correção de português). Cliente com uso autorizado. *trecho* em extrabold. Ex.: Sistema *muito fácil* de trabalhar e eles dão *ótima assistência.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "rotulo": "Nome",
+      "limite": 40,
+      "dica": "Nome como está na avaliação.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sobre",
+      "rotulo": "Quem é",
+      "limite": 40,
+      "dica": "Vazio = Cliente ProSystem.",
+      "obrigatorio": false
+    },
+    {
+      "nome": "destaque",
+      "rotulo": "Selo",
+      "limite": 20,
+      "dica": "Vazio = Depoimentos",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "fundo": "forte",
+    "fala": "Sistema *muito fácil* de trabalhar e eles dão *ótima assistência.*",
+    "nome": "Sirleia Moreira"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "familia": "ProSystem",
+  "nome": "Carrossel de depoimento do Google",
+  "descricao": "Antes e depois de um cliente real, contado pela avaliação dele no Google, no desenho do V3 (caderno de marca, carrossel da Tatiana v3). Capa provocativa; Antes; Hoje; Suporte; citação com nome e estrelas; chamada com provas. Não misture com V2 nem V4 na mesma produção.",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 6,
+  "tipo_peca": "carrossel",
+  "usa_foto": true,
+  "foto_dica": "Uma foto por página (capa = 1, miolo = 2 a 6). Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação. Farmácia: balcão, prateleira, conferência. Padaria: massa, forno, fornada. Nunca repetir tela de sistema.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "capa_titulo",
+      "rotulo": "Capa: título",
+      "limite": 55,
+      "dica": "Provoca. Ex.: Seu sistema dá mais *problema* do que solução?",
+      "obrigatorio": true
+    },
+    {
+      "nome": "antes_titulo",
+      "rotulo": "Página 2 (Antes): citação",
+      "limite": 70,
+      "dica": "Trecho real da avaliação, sem aspas (o modelo põe). Ex.: Um sistema que nos gerava *muitos problemas.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "antes_apoio",
+      "rotulo": "Página 2: apoio",
+      "limite": 100,
+      "dica": "Ex.: Dificuldades no controle das mercadorias, problemas com lançamentos de notas.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "hoje_titulo",
+      "rotulo": "Página 3 (Hoje): citação",
+      "limite": 80,
+      "dica": "Trecho real. Ex.: Mais *organização, praticidade e segurança* para nossa rotina.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "hoje_apoio",
+      "rotulo": "Página 3: faixa",
+      "limite": 90,
+      "dica": "Ex.: A Prosystem vem nos auxiliando de forma *extremamente eficiente.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "suporte_titulo",
+      "rotulo": "Página 4 (Suporte): citação",
+      "limite": 70,
+      "dica": "Trecho real. Ex.: Dispostos a ajudar com *atenção, paciência e agilidade.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "suporte_apoio",
+      "rotulo": "Página 4: apoio",
+      "limite": 100,
+      "dica": "Ex.: Humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "citacao",
+      "rotulo": "Página 5: citação final",
+      "limite": 100,
+      "dica": "Trecho real. Ex.: Só tenho a *agradecer* por todo o suporte e comprometimento oferecidos pela equipe.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "rotulo": "Página 5: nome",
+      "limite": 40,
+      "dica": "Nome como está na avaliação, uso autorizado.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "empresa",
+      "rotulo": "Página 5: empresa",
+      "limite": 40,
+      "dica": "Ex.: Farmácia Pharmavida",
+      "obrigatorio": false
+    },
+    {
+      "nome": "chamada_titulo",
+      "rotulo": "Página 6: pergunta",
+      "limite": 45,
+      "dica": "Ex.: Quer esse suporte na *sua farmácia?*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "antes_rotulo",
+      "rotulo": "Rótulo da página 2",
+      "limite": 10,
+      "dica": "Vazio = Antes",
+      "obrigatorio": false
+    },
+    {
+      "nome": "hoje_rotulo",
+      "rotulo": "Rótulo da página 3",
+      "limite": 10,
+      "dica": "Vazio = Hoje",
+      "obrigatorio": false
+    },
+    {
+      "nome": "suporte_rotulo",
+      "rotulo": "Rótulo da página 4",
+      "limite": 10,
+      "dica": "Vazio = Suporte",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "capa_titulo": "Seu sistema dá mais *problema* do que solução?",
+    "antes_titulo": "Um sistema que nos gerava *muitos problemas.*",
+    "antes_apoio": "Dificuldades no controle das mercadorias, problemas com lançamentos de notas.",
+    "hoje_titulo": "Mais *organização, praticidade e segurança* para nossa rotina.",
+    "hoje_apoio": "A Prosystem vem nos auxiliando de forma *extremamente eficiente.*",
+    "suporte_titulo": "Dispostos a ajudar com *atenção, paciência e agilidade.*",
+    "suporte_apoio": "Humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo.",
+    "citacao": "Só tenho a *agradecer* por todo o suporte e comprometimento oferecidos pela equipe.",
+    "nome": "Tatiana Souza",
+    "empresa": "Farmácia Pharmavida",
+    "chamada_titulo": "Quer esse suporte na *sua farmácia?*"
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+{% set branco = ((t.fundo or '')|lower).startswith('bra') %}
+{% set n = (t.fala or '')|length %}
+{# Story do destaque Depoimentos: trecho real de avaliação do Google. Zonas seguras: 250px no alto e 340px embaixo. #}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ background:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);
+ --esc:#2E6DB4;--tin:#081330;--l1:#38C8F8;--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{background:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);
+ --esc:#C2410C;--tin:#2B1408;--l1:#F88818;--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+body.bra{background:#fff}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid rgba(255,255,255,.75)}
+.bra .g{border-color:var(--l1)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:262px;left:50%;transform:translateX(-50%);width:324px;z-index:8}
+.z{position:absolute;left:90px;right:90px;top:400px;bottom:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:44px;z-index:6}
+.selo{display:inline-block;padding:14px 34px;border-radius:99px;font-size:29px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;background:rgba(255,255,255,.14);border:2.5px solid rgba(255,255,255,.75)}
+.bra .selo{background:var(--esc);border-color:var(--esc)}
+.aspas{font-size:300px;line-height:.6;font-weight:800;height:150px;font-family:Georgia,serif;color:rgba(255,255,255,.55)}
+.bra .aspas{color:var(--l1)}
+.fala{font-weight:300;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.bra .fala{color:var(--esc)}
+.quem{font-size:36px;line-height:1.35}
+.quem i{font-size:42px}
+.bra .quem{color:var(--tin)}
+.est{display:flex;gap:12px;justify-content:center}
+.est svg{width:56px;height:56px}
+.pil{display:inline-block;padding:14px 30px;border-radius:16px;background:#fff;color:var(--tin);font-size:31px;font-weight:800}
+.bra .pil{background:var(--esc);color:#fff}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }} {{ 'bra' if branco else '' }}">
+  <span class="g" style="width:340px;height:340px;top:-170px;left:-140px"></span>
+  <span class="gf" style="width:240px;height:240px;top:-100px;right:-80px"></span>
+  <span class="g" style="width:360px;height:360px;bottom:-190px;right:-110px"></span>
+  <span class="g" style="width:260px;height:260px;bottom:-140px;left:-80px"></span>
+  <img class="lg" src="{{ 'https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png' if branco else 'https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png' }}" alt="ProSystem">
+  <div class="z">
+    <span class="selo">{{ t.destaque or 'Depoimentos' }}</span>
+    <div class="aspas">&ldquo;</div>
+    <p class="fala" style="font-size:{{ 80 if n < 70 else (72 if n < 100 else 62) }}px">{{ t.fala|enfase }}</p>
+    <p class="quem"><i>{{ t.nome }}</i><br>{{ t.sobre or 'Cliente ProSystem' }}</p>
+    {# Estrelas brancas (ou na cor da marca no fundo branco), nunca amarelas. #}
+    <div class="est">{% for _ in range(5) %}<svg viewBox="0 0 24 24"><polygon points="12,2.6 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="{{ 'var(--esc)' if branco else '#fff' }}" stroke="{{ 'var(--esc)' if branco else '#fff' }}" stroke-width="1.8" stroke-linejoin="round"/></svg>{% endfor %}</div>
+    <span class="pil">Avaliação no Google</span>
+  </div>
+</body></html>

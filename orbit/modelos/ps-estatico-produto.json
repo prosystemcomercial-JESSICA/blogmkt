@@ -1,0 +1,47 @@
+{
+  "familia": "ProSystem",
+  "nome": "Estático com produto",
+  "descricao": "Notícia e tendência: título à esquerda, faixa com a pergunta para o dono, pílula e o produto em destaque num cartão alto e inclinado à direita (caderno de marca).",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": true,
+  "foto_dica": "Foto vertical do produto ou da gôndola do assunto, sem marca de terceiros aparente. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 60,
+      "dica": "A notícia, fina com *palavras* em extrabold. Ex.: Canetas *emagrecedoras* viraram *alvo.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "complemento",
+      "rotulo": "Faixa",
+      "limite": 70,
+      "dica": "Pergunta para o dono. Ex.: Você sabe onde está *cada unidade* do seu estoque?",
+      "obrigatorio": true
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 26,
+      "dica": "Vazio = Leia a legenda",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "titulo": "Canetas *emagrecedoras* viraram *alvo.*",
+    "complemento": "Você sabe onde está *cada unidade* do seu estoque?",
+    "pilula": "Leia a legenda"
+  }
+}

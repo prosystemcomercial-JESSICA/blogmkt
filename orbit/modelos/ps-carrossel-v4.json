@@ -1,0 +1,135 @@
+{
+  "familia": "ProSystem",
+  "nome": "Carrossel V4: instrução",
+  "descricao": "Especialista ensinando o dono a corrigir um erro comum (caderno de marca, proposta de 04/11/2026, ainda aguardando aprovação). Capa com tarja do público; cena com 3 desculpas e 'Eu pararia aqui.'; 3 passos práticos; solução com provas. Foto cheia escurecida em todas. Não misture com V2 nem V3.",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 6,
+  "tipo_peca": "carrossel",
+  "usa_foto": true,
+  "foto_dica": "Uma foto por página (capa = 1, miolo = 2 a 6); o texto fica na metade de baixo, escurecida. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "capa_publico",
+      "rotulo": "Capa: tarja do público",
+      "limite": 22,
+      "dica": "Ex.: Dono de farmácia...",
+      "obrigatorio": true
+    },
+    {
+      "nome": "capa_titulo",
+      "rotulo": "Capa: título",
+      "limite": 70,
+      "dica": "Fino com o *final* destacado. Ex.: Antes do próximo pedido, *olhe para essa prateleira.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "cena_texto",
+      "rotulo": "Página 2: cena",
+      "limite": 90,
+      "dica": "Ex.: Você tem estoque para semanas, mas continua comprando toda semana porque:",
+      "obrigatorio": true
+    },
+    {
+      "nome": "desculpa1",
+      "rotulo": "Página 2: desculpa 1",
+      "limite": 26,
+      "dica": "Sem aspas. Ex.: o representante deu prazo",
+      "obrigatorio": true
+    },
+    {
+      "nome": "desculpa2",
+      "rotulo": "Página 2: desculpa 2",
+      "limite": 26,
+      "dica": "Ex.: estava em oferta",
+      "obrigatorio": true
+    },
+    {
+      "nome": "desculpa3",
+      "rotulo": "Página 2: desculpa 3",
+      "limite": 26,
+      "dica": "Ex.: vai que falta",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo1_titulo",
+      "rotulo": "Passo 1: título",
+      "limite": 60,
+      "dica": "Ex.: Liste o que está *parado há 60 dias.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo1_apoio",
+      "rotulo": "Passo 1: faixa",
+      "limite": 80,
+      "dica": "Ex.: Produto sem giro é dinheiro preso na prateleira.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo2_titulo",
+      "rotulo": "Passo 2: título",
+      "limite": 60,
+      "dica": "Ex.: Compre pela *média de venda,* não pela oferta.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo2_apoio",
+      "rotulo": "Passo 2: faixa",
+      "limite": 80,
+      "dica": "Ex.: Estoque mínimo e máximo de cada item antes de fechar o pedido.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo3_titulo",
+      "rotulo": "Passo 3: título",
+      "limite": 60,
+      "dica": "Ex.: Proteja primeiro a *curva A.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "passo3_apoio",
+      "rotulo": "Passo 3: faixa",
+      "limite": 80,
+      "dica": "Ex.: O que mais vende não pode faltar. O resto pode esperar.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fim_titulo",
+      "rotulo": "Página 6: solução",
+      "limite": 55,
+      "dica": "Só função confirmada. Ex.: O Prosystem *faz essa conta* para você.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "fim_apoio",
+      "rotulo": "Página 6: faixa",
+      "limite": 90,
+      "dica": "Ex.: Sugestão de compras com média de venda, curva ABC e dias sem giro na mesma tela.",
+      "obrigatorio": true
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "capa_publico": "Dono de farmácia...",
+    "capa_titulo": "Antes do próximo pedido, *olhe para essa prateleira.*",
+    "cena_texto": "Você tem estoque para semanas, mas continua comprando toda semana porque:",
+    "desculpa1": "o representante deu prazo",
+    "desculpa2": "estava em oferta",
+    "desculpa3": "vai que falta",
+    "passo1_titulo": "Liste o que está *parado há 60 dias.*",
+    "passo1_apoio": "Produto sem giro é dinheiro preso na prateleira.",
+    "passo2_titulo": "Compre pela *média de venda,* não pela oferta.",
+    "passo2_apoio": "Estoque mínimo e máximo de cada item antes de fechar o pedido.",
+    "passo3_titulo": "Proteja primeiro a *curva A.*",
+    "passo3_apoio": "O que mais vende não pode faltar. O resto pode esperar.",
+    "fim_titulo": "O Prosystem *faz essa conta* para você.",
+    "fim_apoio": "Sugestão de compras com média de venda, curva ABC e dias sem giro na mesma tela."
+  }
+}

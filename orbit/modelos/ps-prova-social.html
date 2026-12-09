@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+{% set branco = ((t.fundo or '')|lower).startswith('bra') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ background:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);
+ --forte:#2E6DB4;--tinta:#081330;--realce:#38C8F8;--pil:#F88818;--piltx:#081330;--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{background:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);
+ --forte:#C2410C;--tinta:#2B1408;--realce:#F88818;--pil:#fff;--piltx:#B83C0A;--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+body.br{background:#fff}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:4px solid rgba(255,255,255,.75)}
+.br .g{border-color:var(--realce)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.frase{position:absolute;left:90px;right:90px;top:250px;bottom:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:60px;z-index:3}
+h1{font-size:104px;line-height:1.05;font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.br h1{color:var(--forte)}
+.faixa{padding:28px 38px;border-radius:22px;background:#fff;color:var(--tinta);font-size:40px;line-height:1.28;font-weight:500;text-wrap:balance}
+.br .faixa{background:var(--forte);color:#fff}
+.est{display:inline-flex;gap:8px;margin-bottom:8px}
+.est svg{width:44px;height:44px}
+.selo{position:absolute;left:0;right:0;bottom:84px;text-align:center;z-index:4}
+.pil{display:inline-block;padding:20px 46px;border-radius:99px;font-size:34px;font-weight:800;background:var(--pil);color:var(--piltx)}
+.br.la .pil{background:#C2410C;color:#fff}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }} {{ 'br' if branco else '' }}">
+  <span class="g" style="width:300px;height:300px;top:-170px;left:-150px"></span>
+  <span class="g" style="width:260px;height:260px;top:-150px;right:-110px"></span>
+  <span class="gf" style="width:240px;height:240px;bottom:-140px;left:-100px"></span>
+  <span class="g" style="width:280px;height:280px;bottom:-180px;right:-80px"></span>
+  <img class="lg" src="{{ 'https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png' if branco else 'https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png' }}" alt="ProSystem">
+  <div class="frase">
+    <h1>{{ t.titulo|enfase }}</h1>
+    {% if t.nome %}
+    {# Com nome: a faixa vira trecho de avaliação do Google, com estrelas brancas (nunca amarelas). #}
+    <p class="faixa"><span class="est">{% for _ in range(5) %}<svg viewBox="0 0 24 24"><polygon points="12,2.6 14.9,8.6 21.5,9.5 16.7,14.1 17.9,20.7 12,17.5 6.1,20.7 7.3,14.1 2.5,9.5 9.1,8.6" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>{% endfor %}</span><br>&ldquo;{{ t.apoio|enfase }}&rdquo;<br><i>{{ t.nome }}</i></p>
+    {% else %}
+    <p class="faixa">{{ t.apoio|enfase }}</p>
+    {% endif %}
+  </div>
+  <div class="selo"><span class="pil">{{ t.pilula or 'Fale com um especialista' }}</span></div>
+</body></html>

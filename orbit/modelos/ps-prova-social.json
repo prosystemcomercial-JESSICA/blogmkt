@@ -1,0 +1,61 @@
+{
+  "familia": "ProSystem",
+  "nome": "Prova social",
+  "descricao": "Frase grande com faixa de apoio e pílula 'Fale com um especialista' (caderno de marca, prova social de 30/10/2026). Com nome preenchido, a faixa vira trecho de avaliação do Google com estrelas brancas.",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "fundo",
+      "rotulo": "Fundo",
+      "limite": 6,
+      "obrigatorio": false,
+      "dica": "forte (degradê) ou branco."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 70,
+      "dica": "Fino com *trecho* em extrabold. Só prova confirmada (+600 clientes, +16 anos, suporte das 7h às 22h). Ex.: Tem cliente com a gente há *quase 15 anos.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "apoio",
+      "rotulo": "Faixa",
+      "limite": 110,
+      "dica": "Ex.: *+600 clientes* e *+16 anos* de experiência. Com nome: trecho real da avaliação, sem aspas.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "nome",
+      "rotulo": "Nome (avaliação)",
+      "limite": 40,
+      "dica": "Só se a faixa for trecho de avaliação do Google.",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Vazio = Fale com um especialista.",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "fundo": "forte",
+    "titulo": "Tem cliente com a gente há *quase 15 anos.*",
+    "apoio": "*+600 clientes* e *+16 anos* de experiência"
+  }
+}

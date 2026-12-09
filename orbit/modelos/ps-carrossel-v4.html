@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+{% set fotos = [foto] + (extras|list) %}
+{% macro F(n) %}{{ (fotos[n] if fotos|length > n and fotos[n] else foto) or '' }}{% endmacro %}
+{% set LOGO = 'https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png' %}
+{# Carrossel V4: instrução (caderno de marca, proposta de 04/11/2026). Tarja laranja na farmácia e branca na padaria: amarelo é proibido. #}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W*N }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ --fundo:12,34,86;--sombra:8,19,48;--faixa:#2E6DB4;--tarja:#F88818;--tarjatx:#081330;--ver:#F88818;--los:rgba(56,200,248,.8)}
+body.la{--fundo:92,30,6;--sombra:43,20,8;--faixa:#C2410C;--tarja:#fff;--tarjatx:#B83C0A;--ver:#fff;--los:rgba(248,136,24,.9)}
+.pg{position:absolute;top:0;width:{{ W }}px;height:{{ H }}px;overflow:hidden;background:#081330}
+.cheia{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tom{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--sombra),.7) 0%,rgba(var(--sombra),.1) 20%,rgba(var(--fundo),.35) 38%,rgba(var(--fundo),.88) 58%,rgba(var(--fundo),.97) 78%,rgba(var(--fundo),1) 100%)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.los{position:absolute;transform:rotate(45deg);border-radius:46px;border:4px solid var(--los);z-index:3}
+.txt{position:absolute;left:72px;right:72px;bottom:120px;z-index:4;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.tarja{display:inline-block;background:var(--tarja);color:var(--tarjatx);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1;padding:12px 30px}
+.publico{font-size:62px;white-space:nowrap}
+.passo{font-size:40px;padding:10px 26px}
+h2{font-size:78px;line-height:1.08;font-weight:300;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 4px 24px rgba(0,0,0,.35)}
+i{font-style:normal;font-weight:800}
+.capa h2{font-size:88px}
+.capa h2 i{font-style:italic;color:var(--ver)}
+.la .capa h2 i{color:#fff;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:12px}
+.cena p{font-size:46px;line-height:1.25;font-weight:600;text-wrap:balance}
+.desculpas{display:flex;flex-direction:column;align-items:center;gap:16px}
+.desculpas span{font-size:48px;padding:10px 28px;text-transform:none}
+.veredito{font-size:96px;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;color:var(--ver);line-height:1}
+.faixa{padding:24px 34px;border-radius:22px;background:var(--faixa);font-size:38px;line-height:1.28;font-weight:500;text-wrap:balance}
+.pil{display:inline-block;padding:20px 46px;border-radius:99px;font-size:34px;font-weight:800;background:var(--tarja);color:var(--tarjatx)}
+.pil.contorno{background:transparent;border:3px solid #fff;color:#fff;font-weight:700}
+.provas{display:flex;align-items:stretch;gap:44px;justify-content:center}
+.provas div{display:flex;flex-direction:column;gap:6px}
+.provas strong{font-size:64px;line-height:1;font-weight:800}
+.provas span{font-size:28px;font-weight:500}
+.provas b{width:3px;background:rgba(255,255,255,.7)}
+.site{font-size:30px;font-weight:700}
+.num{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:.08em;opacity:.8;z-index:4}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+{% macro abre(i, cls) %}<div class="pg {{ cls }}" style="left:{{ W*(i-1) }}px"><img class="cheia" src="{{ F(i-1) }}" alt="" style="object-position:{{ foco or '50% 35%' }}"><div class="tom"></div><i class="los" style="width:300px;height:300px;left:-170px;top:-150px"></i><i class="los" style="width:240px;height:240px;right:-150px;top:430px"></i><img class="lg" src="{{ LOGO }}" alt="ProSystem">{% endmacro %}
+
+{{ abre(1, 'capa') }}
+  <div class="txt"><span class="tarja publico">{{ t.capa_publico }}</span><h2>{{ t.capa_titulo|enfase }}</h2><span class="pil contorno">Arraste para o lado →</span></div>
+</div>
+
+{{ abre(2, 'cena') }}
+  <div class="txt"><p>{{ t.cena_texto }}</p>
+    <div class="desculpas">{% for d in [t.desculpa1, t.desculpa2, t.desculpa3] if d %}<span class="tarja">&ldquo;{{ d }}&rdquo;</span>{% endfor %}</div>
+    <div class="veredito">Eu pararia aqui.</div></div>
+  <div class="num">2 / 6</div>
+</div>
+
+{% for k in [1, 2, 3] %}
+{{ abre(k + 2, '') }}
+  <div class="txt"><span class="tarja passo">Passo {{ k }}</span><h2>{{ t['passo' ~ k ~ '_titulo']|enfase }}</h2><p class="faixa">{{ t['passo' ~ k ~ '_apoio']|enfase }}</p></div>
+  <div class="num">{{ k + 2 }} / 6</div>
+</div>
+{% endfor %}
+
+{{ abre(6, '') }}
+  <div class="txt"><h2>{{ t.fim_titulo|enfase }}</h2><p class="faixa">{{ t.fim_apoio|enfase }}</p>
+    <div class="provas"><div><strong>+600</strong><span>clientes</span></div><b></b><div><strong>+16</strong><span>anos de experiência</span></div></div>
+    <span class="pil">Fale com um especialista</span><div class="site">prosystemnet.com.br</div></div>
+</div>
+</body></html>
