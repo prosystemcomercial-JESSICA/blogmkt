@@ -54,3 +54,6 @@ Colocar as chaves na conta da ProSystem no Orbit (começando pelo Pexels), ver o
 - A ProSystem só volta a ter Pexels quando a Jessica criar uma chave na conta Pexels da própria ProSystem.
 - O blog, o aviso ao Bing e o `llms.txt` do Orbit têm o site da Letícia fixo no código (6 arquivos em
   `mktecosystem/apps/api/app`). Isso precisa virar configuração por cliente antes de ligar o blog da ProSystem.
+- **Revisto no mesmo dia:** a Jessica autorizou manter a chave do Pexels da Letícia na ProSystem como empréstimo
+  temporário, até a ProSystem ter uma chave própria. A chave foi gravada de novo e validada (final VjS9).
+  A ProSystem não tem chave própria do Pexels em nenhum arquivo deste computador.
