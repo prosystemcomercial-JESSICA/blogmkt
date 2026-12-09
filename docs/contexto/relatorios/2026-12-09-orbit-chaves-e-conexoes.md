@@ -45,3 +45,12 @@ Colocar as chaves na conta da ProSystem no Orbit (começando pelo Pexels), ver o
 - Erro novo: o Orbit tentou enviar `https://prosystemnet.com.br/sitemap.xml`, porque o site no Perfil do Google é o .com.br.
   Para corrigir, a Jessica precisa trocar o site do Perfil para `https://prosystemnet.com/`.
 - Os dois registros TXT ficam no DNS: apagar qualquer um deles desfaz a verificação.
+
+## Correção (09/12): chave do Pexels removida
+- A Jessica definiu que Letícia, ProSystem e Rafaela Diniz são ecossistemas totalmente separados no Orbit, sem
+  compartilhar nem chave de API.
+- A chave do Pexels copiada da Letícia foi removida da conta da ProSystem (`remover_chave`, no contêiner `vps-api-1`).
+  A ProSystem ficou sem nenhuma chave própria; a busca de fotos usa os bancos sem chave (Openverse etc.).
+- A ProSystem só volta a ter Pexels quando a Jessica criar uma chave na conta Pexels da própria ProSystem.
+- O blog, o aviso ao Bing e o `llms.txt` do Orbit têm o site da Letícia fixo no código (6 arquivos em
+  `mktecosystem/apps/api/app`). Isso precisa virar configuração por cliente antes de ligar o blog da ProSystem.
