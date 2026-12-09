@@ -1,0 +1,70 @@
+{
+  "familia": "ProSystem",
+  "nome": "Checklist",
+  "descricao": "Lista curta para o dono conferir e salvar: título, 3 ou 4 itens com número em losango no degradê do segmento e pílula 'Salve para conferir depois' (fundo branco). Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "claro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 60,
+      "dica": "Fino com *trecho* em extrabold. Ex.: Antes de fechar o mês, *confira:*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "item1",
+      "rotulo": "Item 1",
+      "limite": 45,
+      "dica": "Ação curta, com termo do setor. Ex.: Produtos com validade em *60 dias*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "item2",
+      "rotulo": "Item 2",
+      "limite": 45,
+      "dica": "Ex.: Itens da *curva A* sem estoque",
+      "obrigatorio": true
+    },
+    {
+      "nome": "item3",
+      "rotulo": "Item 3",
+      "limite": 45,
+      "dica": "Ex.: Notas de entrada *sem lançar*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "item4",
+      "rotulo": "Item 4",
+      "limite": 45,
+      "dica": "Opcional. Ex.: Diferença entre *sistema e prateleira*",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Vazio = Salve para conferir depois",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "titulo": "Antes de fechar o mês, *confira:*",
+    "item1": "Produtos com validade em *60 dias*",
+    "item2": "Itens da *curva A* sem estoque",
+    "item3": "Notas de entrada *sem lançar*",
+    "item4": "Diferença entre *sistema e prateleira*"
+  }
+}

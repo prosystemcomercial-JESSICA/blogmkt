@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;background:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--realce:#38C8F8;--l2:#417ABC;--pil:#F88818;--piltx:#081330;--grad:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{--forte:#C2410C;--tinta:#2B1408;--realce:#F88818;--l2:#C2410C;--pil:#fff;--piltx:#B83C0A;--grad:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid var(--realce)}
+.g.b{border-color:var(--l2)}
+.g.w{border-color:rgba(255,255,255,.75)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.pil{display:inline-block;padding:18px 44px;border-radius:99px;font-size:32px;font-weight:800;background:var(--pil);color:var(--piltx)}
+.topo{position:absolute;left:0;right:0;top:0;height:640px;background:#1b2433;overflow:hidden}
+.topo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55)}
+.topo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,19,48,.55),rgba(8,19,48,.25) 40%,rgba(8,19,48,.75))}
+.la .topo:after{background:linear-gradient(180deg,rgba(43,20,8,.55),rgba(43,20,8,.25) 40%,rgba(43,20,8,.75))}
+.base{position:absolute;left:0;right:0;top:640px;bottom:0;background:var(--grad)}
+.bl{position:absolute;left:90px;right:90px;z-index:3}
+.bl.a{bottom:calc(100% - 640px + 50px)}
+.bl.b{top:690px}
+.tag{display:inline-block;padding:12px 30px;border-radius:99px;font-size:28px;font-weight:800;letter-spacing:.1em;margin-bottom:22px}
+.a .tag{border:3px solid rgba(255,255,255,.85)}
+.b .tag{background:var(--pil);color:var(--piltx)}
+.bl p{font-size:54px;line-height:1.14;font-weight:300;text-wrap:balance}
+.lg{top:60px}
+.rod{position:absolute;left:90px;bottom:80px;z-index:4}
+.rod .pil{background:#fff;color:var(--forte)}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+  <div class="topo">{% if foto %}<img src="{{ foto }}" alt="" style="object-position:{{ foco }}">{% endif %}</div>
+  <div class="base"></div>
+  <span class="g w" style="width:300px;height:300px;bottom:-170px;right:-120px"></span>
+  <span class="gf" style="width:220px;height:220px;bottom:300px;right:-150px"></span>
+  <img class="lg" src="https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png" alt="ProSystem">
+  <div class="bl a"><span class="tag">{{ t.sem_rotulo or 'SEM CONTROLE' }}</span><p>{{ t.sem|enfase }}</p></div>
+  <div class="bl b"><span class="tag">{{ t.com_rotulo or 'COM O PROSYSTEM' }}</span><p>{{ t.com|enfase }}</p></div>
+  <div class="rod"><span class="pil">{{ t.pilula or 'Fale com um especialista' }}</span></div>
+</body></html>

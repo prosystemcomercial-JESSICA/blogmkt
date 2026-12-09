@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;background:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--realce:#38C8F8;--l2:#417ABC;--pil:#F88818;--piltx:#081330;--grad:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{--forte:#C2410C;--tinta:#2B1408;--realce:#F88818;--l2:#C2410C;--pil:#fff;--piltx:#B83C0A;--grad:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid var(--realce)}
+.g.b{border-color:var(--l2)}
+.g.w{border-color:rgba(255,255,255,.75)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.pil{display:inline-block;padding:18px 44px;border-radius:99px;font-size:32px;font-weight:800;background:var(--pil);color:var(--piltx)}
+.c{position:absolute;left:90px;right:90px;top:240px;bottom:180px;display:flex;flex-direction:column;justify-content:center;gap:50px;z-index:3}
+h1{font-size:74px;line-height:1.08;font-weight:300;letter-spacing:-.015em;color:var(--forte);text-wrap:balance}
+ul{list-style:none;display:flex;flex-direction:column;gap:28px}
+li{display:flex;align-items:center;gap:34px;font-size:42px;line-height:1.2;font-weight:500;color:var(--tinta)}
+.n{flex:none;width:84px;height:84px;display:grid;place-items:center}
+.n:before{content:"";position:absolute;width:62px;height:62px;transform:rotate(45deg);border-radius:16px;background:var(--grad)}
+.n b{position:relative;color:#fff;font-size:34px;font-weight:800}
+.rod{position:absolute;left:0;right:0;bottom:72px;text-align:center;z-index:4}
+.rod .pil{background:var(--forte);color:#fff}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+  <span class="g" style="width:300px;height:300px;top:-170px;left:-150px"></span>
+  <span class="gf" style="width:230px;height:230px;top:-120px;right:-90px"></span>
+  <span class="g b" style="width:280px;height:280px;bottom:-190px;right:-120px"></span>
+  <img class="lg" src="https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png" alt="ProSystem">
+  <div class="c">
+    <h1>{{ t.titulo|enfase }}</h1>
+    <ul>
+      {% for item in [t.item1, t.item2, t.item3, t.item4] if item %}
+      <li><span class="n" style="position:relative"><b>{{ loop.index }}</b></span><span>{{ item|enfase }}</span></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="rod"><span class="pil">{{ t.pilula or 'Salve para conferir depois' }}</span></div>
+</body></html>

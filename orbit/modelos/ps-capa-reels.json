@@ -1,0 +1,39 @@
+{
+  "familia": "ProSystem",
+  "nome": "Capa de reels",
+  "descricao": "Capa do reels em 1080×1920: foto cheia, degradê do segmento subindo do pé, logo e título dentro do recorte central que aparece no perfil (4:5), selo opcional. Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "escuro",
+  "formato": "vertical",
+  "paginas": 1,
+  "tipo_peca": "capa_reels",
+  "usa_foto": true,
+  "foto_dica": "Quadro do próprio vídeo ou foto da cena principal, com a pessoa ou o objeto na metade de cima. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 50,
+      "dica": "Provoca, fino com *trecho* em extrabold. Ex.: O pão que sobra *também custa.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "selo",
+      "rotulo": "Selo",
+      "limite": 22,
+      "dica": "Opcional. Ex.: Em 30 segundos",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "padaria",
+    "titulo": "O pão que sobra *também custa.*",
+    "selo": "Em 30 segundos"
+  }
+}

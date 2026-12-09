@@ -1,0 +1,62 @@
+{
+  "familia": "ProSystem",
+  "nome": "Story de dica",
+  "descricao": "Story 1080×1920 com dica rápida e espaço livre para enquete ou caixinha de perguntas (1300 a 1580px): logo, selo, título, faixa e pílula opcional. Nada nos 250px do alto nem abaixo de 1580px. Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "escuro",
+  "formato": "vertical",
+  "paginas": 1,
+  "tipo_peca": "stories",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "fundo",
+      "rotulo": "Fundo",
+      "limite": 6,
+      "obrigatorio": false,
+      "dica": "forte (degradê) ou branco."
+    },
+    {
+      "nome": "titulo",
+      "rotulo": "Título",
+      "limite": 60,
+      "dica": "Fino com *trecho* em extrabold. Ex.: Pedido de compra *pela média de venda,* não pela oferta.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "apoio",
+      "rotulo": "Faixa",
+      "limite": 80,
+      "dica": "Ex.: Oferta boa é a que gira. O resto vira dinheiro parado.",
+      "obrigatorio": false
+    },
+    {
+      "nome": "selo",
+      "rotulo": "Selo",
+      "limite": 22,
+      "dica": "Vazio = Dica rápida",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Opcional, acima da figurinha. Ex.: Responda na enquete ↓",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "fundo": "forte",
+    "titulo": "Pedido de compra *pela média de venda,* não pela oferta.",
+    "apoio": "Oferta boa é a que gira. O resto vira dinheiro parado.",
+    "pilula": "Responda na enquete ↓"
+  }
+}

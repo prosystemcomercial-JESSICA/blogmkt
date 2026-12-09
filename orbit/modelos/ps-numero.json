@@ -1,0 +1,63 @@
+{
+  "familia": "ProSystem",
+  "nome": "Número em destaque",
+  "descricao": "Um dado do setor em número gigante, frase curta que explica e faixa opcional com a pergunta para o dono; fonte sempre no pé. Fundo forte (degradê) ou branco: alterne na grade. Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "fundo",
+      "rotulo": "Fundo",
+      "limite": 6,
+      "obrigatorio": false,
+      "dica": "forte (degradê) ou branco. Alterne entre as peças."
+    },
+    {
+      "nome": "numero",
+      "rotulo": "Número",
+      "limite": 8,
+      "dica": "Só número com fonte. Ex.: 30%, R$ 2 mi, 1 em 4",
+      "obrigatorio": true
+    },
+    {
+      "nome": "texto",
+      "rotulo": "O que o número diz",
+      "limite": 80,
+      "dica": "Peso fino com *trecho* em extrabold. Ex.: das perdas da farmácia vêm de produto *vencido na prateleira.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "complemento",
+      "rotulo": "Faixa",
+      "limite": 60,
+      "dica": "Pergunta para o dono. Ex.: Você sabe quanto venceu *no último mês?*",
+      "obrigatorio": false
+    },
+    {
+      "nome": "fonte",
+      "rotulo": "Fonte",
+      "limite": 60,
+      "dica": "Quem publicou o dado, com o ano. Ex.: Pesquisa Abrafarma, 2026. Sem fonte, não use este modelo.",
+      "obrigatorio": true
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "fundo": "forte",
+    "numero": "+600",
+    "texto": "clientes confiam a *gestão do negócio* ao Prosystem.",
+    "complemento": "Há *mais de 16 anos* no mercado.",
+    "fonte": "ProSystem Sistemas"
+  }
+}

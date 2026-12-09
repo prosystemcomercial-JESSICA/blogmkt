@@ -1,0 +1,53 @@
+{
+  "familia": "ProSystem",
+  "nome": "Mito ou verdade",
+  "descricao": "Desmente uma crença comum do dono: tarja MITO com a frase entre aspas e faixa na cor do segmento com a VERDADE (fundo branco, losangos nos cantos, logo no alto). Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "claro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": false,
+  "foto_dica": "",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "mito",
+      "rotulo": "Mito",
+      "limite": 70,
+      "dica": "A crença do dono, sem aspas (o modelo põe). Ex.: Se o caixa fecha, o estoque está certo.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "verdade",
+      "rotulo": "Verdade",
+      "limite": 120,
+      "dica": "O que acontece de fato, só com dado da pesquisa; *trecho* em extrabold. Ex.: O caixa mostra o que entrou. Só o *inventário por lote* mostra o que sumiu.",
+      "obrigatorio": true
+    },
+    {
+      "nome": "rotulo",
+      "rotulo": "Rótulo da faixa",
+      "limite": 12,
+      "dica": "Vazio = VERDADE. Ex.: NA PRÁTICA",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Opcional. Ex.: Leia a legenda",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "mito": "Se o caixa fecha, o estoque está certo.",
+    "verdade": "O caixa mostra o que entrou. Só o *inventário por lote* mostra o que sumiu."
+  }
+}

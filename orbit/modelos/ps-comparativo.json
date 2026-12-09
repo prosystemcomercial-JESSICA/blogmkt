@@ -1,0 +1,60 @@
+{
+  "familia": "ProSystem",
+  "nome": "Comparativo: sem e com controle",
+  "descricao": "Duas metades: no alto a foto em preto e branco escurecida com a tarja SEM CONTROLE e a dor; embaixo o degradê do segmento com a tarja COM O PROSYSTEM e o ganho; pílula 'Fale com um especialista'. Proposta de 09/12/2026, aguardando aprovação da Jessica.",
+  "tema": "escuro",
+  "formato": "feed45",
+  "paginas": 1,
+  "tipo_peca": "estatico",
+  "usa_foto": true,
+  "foto_dica": "A cena da dor (balcão cheio, prateleira bagunçada, conferência no papel); vai em preto e branco na metade de cima. Foto real, sem cara de IA, sem texto em inglês, sem celular nem tablet, sem marca de remédio. Pessoas com aparência brasileira, em ação.",
+  "campos": [
+    {
+      "nome": "segmento",
+      "rotulo": "Segmento",
+      "limite": 8,
+      "obrigatorio": true,
+      "dica": "Escreva só farmacia ou padaria. Padaria fica laranja (sem azul); farmácia fica azul. Nunca os dois na mesma peça."
+    },
+    {
+      "nome": "sem",
+      "rotulo": "Sem controle",
+      "limite": 70,
+      "dica": "A dor, fina com *trecho* em extrabold. Ex.: Você descobre o vencido *quando o cliente reclama.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "com",
+      "rotulo": "Com o Prosystem",
+      "limite": 70,
+      "dica": "Só função confirmada. Ex.: O sistema avisa o lote que vence *antes de virar perda.*",
+      "obrigatorio": true
+    },
+    {
+      "nome": "sem_rotulo",
+      "rotulo": "Tarja de cima",
+      "limite": 16,
+      "dica": "Vazio = SEM CONTROLE",
+      "obrigatorio": false
+    },
+    {
+      "nome": "com_rotulo",
+      "rotulo": "Tarja de baixo",
+      "limite": 16,
+      "dica": "Vazio = COM O PROSYSTEM",
+      "obrigatorio": false
+    },
+    {
+      "nome": "pilula",
+      "rotulo": "Pílula",
+      "limite": 28,
+      "dica": "Vazio = Fale com um especialista",
+      "obrigatorio": false
+    }
+  ],
+  "exemplo": {
+    "segmento": "farmacia",
+    "sem": "Você descobre o vencido *quando o cliente reclama.*",
+    "com": "O sistema avisa o lote que vence *antes de virar perda.*"
+  }
+}

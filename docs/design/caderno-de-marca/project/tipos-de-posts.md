@@ -16,6 +16,12 @@ Cada tipo tem um exemplo ao vivo em Componentes. Os textos dos exemplos só most
 | Padaria com foto | Dor e conteúdo de padaria | Título, foto em cartão e pílula branca | Exemplo |
 | Story de destaque | Destaques fixos do perfil (Quem somos, Segmentos, Ferramentas, Integrações, Suporte, Depoimentos, Contato) | 1080×1920, logo no alto (262px), selo com o nome do destaque, título fino+extrabold, foto em cartão, losango ou tela real, faixa. Abertura de cada destaque também em MP4 de 8 s. Capas 1080×1080 com o losango de vidro no degradê azul. Mesmas zonas seguras do story de artigo | v1 em `outputs/criativos/destaques/` (04/11/2026), aguardando aprovação. Ícones das capas em aberto |
 | Story de artigo | Divulgar artigo novo do blog com a figurinha de link | 1080×1920, selo "Novo artigo no blog", título, apoio e pílula "Toque no link e leia ↓". Nada nos 250px do alto nem nos 340px de baixo; a faixa de 1300 a 1580px fica livre para a figurinha | Primeiros em `outputs/criativos/nov-dez/stories/` (03/11/2026), aguardando aprovação |
+| Mito ou verdade | Desmentir uma crença do dono | Fundo branco, tarja MITO com a frase entre aspas e faixa na cor do segmento com a VERDADE | Proposta de 09/12/2026 no Orbit (`ps-mito-verdade`), aguardando aprovação |
+| Número em destaque | Dado do setor ou prova confirmada | Número gigante, frase fina+extrabold, faixa com a pergunta e fonte no pé. Sem fonte, não use | Proposta de 09/12/2026 (`ps-numero`), aguardando aprovação |
+| Checklist | Lista para o dono conferir e salvar | Fundo branco, título, 3 ou 4 itens com número em losango no degradê, pílula "Salve para conferir depois" | Proposta de 09/12/2026 (`ps-checklist`), aguardando aprovação |
+| Comparativo | Sem controle × com o Prosystem | Metade de cima com foto em preto e branco escurecida e a dor; metade de baixo no degradê com o ganho; pílula | Proposta de 09/12/2026 (`ps-comparativo`), aguardando aprovação |
+| Capa de reels | Capa do vídeo | 1080×1920, foto cheia, degradê do segmento subindo do pé, logo e título no recorte 4:5 do perfil | Proposta de 09/12/2026 (`ps-capa-reels`), aguardando aprovação |
+| Story de dica | Dica rápida com enquete ou caixinha | 1080×1920, selo "Dica rápida", título, faixa e pílula; 1300 a 1580px livre para a figurinha | Proposta de 09/12/2026 (`ps-story-dica`), aguardando aprovação |
 
 A Jessica pediu "carrossel, estático, frases de impacto que chamam atenção, memes, depoimentos e etc". Outros tipos entram aqui quando forem criados e aprovados.
 

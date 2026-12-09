@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+{% set branco = ((t.fundo or '')|lower).startswith('bra') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;color:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--realce:#38C8F8;--l2:#417ABC;--pil:#F88818;--piltx:#081330;--grad:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{--forte:#C2410C;--tinta:#2B1408;--realce:#F88818;--l2:#C2410C;--pil:#fff;--piltx:#B83C0A;--grad:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid var(--realce)}
+.g.b{border-color:var(--l2)}
+.g.w{border-color:rgba(255,255,255,.75)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.pil{display:inline-block;padding:18px 44px;border-radius:99px;font-size:32px;font-weight:800;background:var(--pil);color:var(--piltx)}
+body{background:var(--grad)} body.br{background:#fff;color:var(--tinta)}
+.c{position:absolute;left:90px;right:90px;top:260px;bottom:190px;display:flex;flex-direction:column;justify-content:center;gap:34px;z-index:3}
+.num{font-size:230px;line-height:.95;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.br .num{color:var(--forte)}
+.txt{font-size:56px;line-height:1.14;font-weight:300;text-wrap:balance;max-width:880px}
+.faixa{align-self:flex-start;padding:24px 34px;border-radius:22px;background:#fff;color:var(--tinta);font-size:36px;line-height:1.28;font-weight:500;text-wrap:balance}
+.br .faixa{background:var(--forte);color:#fff}
+.fonte{position:absolute;left:90px;right:90px;bottom:84px;font-size:24px;font-weight:500;opacity:.9;z-index:4}
+.br .fonte{color:var(--tinta);opacity:.8}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }} {{ 'br' if branco else '' }}">
+  <span class="g {{ '' if branco else 'w' }}" style="width:300px;height:300px;top:-170px;right:-140px"></span>
+  <span class="gf" style="width:260px;height:260px;bottom:-150px;right:-90px"></span>
+  <span class="g {{ 'b' if branco else 'w' }}" style="width:330px;height:330px;bottom:-230px;left:-170px"></span>
+  <img class="lg" src="{{ 'https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png' if branco else 'https://api.orbit.advogadaleticiabarros.com.br/media/eda1332c-c9c3-431c-95ac-ddcfd1668398.png' }}" alt="ProSystem">
+  <div class="c">
+    <div class="num">{{ t.numero }}</div>
+    <p class="txt">{{ t.texto|enfase }}</p>
+    {% if t.complemento %}<p class="faixa">{{ t.complemento|enfase }}</p>{% endif %}
+  </div>
+  <p class="fonte">Fonte: {{ t.fonte }}</p>
+</body></html>

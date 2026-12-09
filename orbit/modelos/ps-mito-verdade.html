@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+{% set pad = ((t.segmento or '')|lower).startswith('pad') %}
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:{{ W }}px;height:{{ H }}px;position:relative;overflow:hidden;font-family:'Montserrat',Arial,sans-serif;background:#fff;
+ --forte:#2E6DB4;--tinta:#081330;--realce:#38C8F8;--l2:#417ABC;--pil:#F88818;--piltx:#081330;--grad:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);--fill:linear-gradient(135deg,rgba(56,200,248,.95),rgba(65,122,188,.55))}
+body.la{--forte:#C2410C;--tinta:#2B1408;--realce:#F88818;--l2:#C2410C;--pil:#fff;--piltx:#B83C0A;--grad:linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%);--fill:linear-gradient(135deg,rgba(255,190,120,.75),rgba(234,88,12,.35))}
+i{font-style:normal;font-weight:800}
+.g{position:absolute;transform:rotate(45deg);border-radius:46px;border:3.5px solid var(--realce)}
+.g.b{border-color:var(--l2)}
+.g.w{border-color:rgba(255,255,255,.75)}
+.gf{position:absolute;transform:rotate(45deg);border-radius:46px;background:var(--fill)}
+.lg{position:absolute;top:70px;left:50%;transform:translateX(-50%);width:324px;z-index:5}
+.pil{display:inline-block;padding:18px 44px;border-radius:99px;font-size:32px;font-weight:800;background:var(--pil);color:var(--piltx)}
+.c{position:absolute;left:90px;right:90px;top:250px;bottom:150px;display:flex;flex-direction:column;justify-content:center;gap:56px;z-index:3}
+.tag{display:inline-block;padding:12px 30px;border-radius:99px;font-size:30px;font-weight:800;letter-spacing:.12em}
+.mito .tag{border:3px solid var(--forte);color:var(--forte)}
+.mito p{margin-top:26px;font-size:62px;line-height:1.12;font-weight:300;color:var(--tinta);text-wrap:balance}
+.mito p:before{content:"\201C"}.mito p:after{content:"\201D"}
+.verdade{background:var(--forte);border-radius:22px;padding:46px 50px;color:#fff}
+.verdade .tag{background:var(--pil);color:var(--piltx)}
+.verdade p{margin-top:26px;font-size:46px;line-height:1.24;font-weight:300;text-wrap:balance}
+.rod{position:absolute;left:0;right:0;bottom:70px;text-align:center;z-index:4}
+.la .verdade .tag{background:#fff;color:#C2410C}
+.rod .pil{background:var(--forte);color:#fff}
+</style></head>
+<body class="{{ 'la' if pad else 'az' }}">
+  <span class="g" style="width:300px;height:300px;top:-170px;left:-150px"></span>
+  <span class="gf" style="width:230px;height:230px;top:-120px;right:-90px"></span>
+  <span class="g b" style="width:280px;height:280px;bottom:-190px;right:-110px"></span>
+  <img class="lg" src="https://api.orbit.advogadaleticiabarros.com.br/media/6ad29663-07d9-4592-b191-82f8c2ad8190.png" alt="ProSystem">
+  <div class="c">
+    <div class="mito"><span class="tag">MITO</span><p>{{ t.mito|enfase }}</p></div>
+    <div class="verdade"><span class="tag">{{ t.rotulo or 'VERDADE' }}</span><p>{{ t.verdade|enfase }}</p></div>
+  </div>
+  {% if t.pilula %}<div class="rod"><span class="pil">{{ t.pilula }}</span></div>{% endif %}
+</body></html>
