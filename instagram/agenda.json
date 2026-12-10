@@ -1184,11 +1184,18 @@
     "id": "story-google-kits-natal-padaria-combo",
     "quando": "2026-12-10T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Qui 10/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-10-kits-natal-padaria-combo.jpg"
-    ]
+    ],
+    "ids": [
+      "18117138617580259"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-10T20:00:47.822Z",
+    "media_id": "18117138617580259",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "carrossel-farmacia-uso-continuo-v3",
