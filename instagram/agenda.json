@@ -1236,11 +1236,18 @@
     "id": "story-google-estoque-parado-farmacia",
     "quando": "2026-12-12T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Sáb 12/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-12-estoque-parado-farmacia.jpg"
-    ]
+    ],
+    "ids": [
+      "17919397794498534"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-12T20:00:43.394Z",
+    "media_id": "17919397794498534",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "frase-padaria-gestao-v1",
