@@ -1227,7 +1227,10 @@
     ],
     "legenda": "Controle de lote na farmácia: quando a Anvisa manda recolher um lote, a pergunta é para quem ele foi vendido.\n\nSem o lote registrado na venda, a farmácia não sabe quem avisar nem quanto do lote ainda está na prateleira. Com o registro, a resposta sai em minutos. Vale arrumar isso antes de 2027.\n\nNo Prosystem, o lote de cada venda fica registrado, e a tela de venda destaca os produtos pré-vencidos.\n\nFale com um especialista pelo link da bio.",
     "tags": "#gestaodefarmacia #loteevalidade #farmacia #sistemaparafarmacia",
-    "status": "agendado"
+    "status": "publicado",
+    "publicado_em": "2026-12-12T15:30:46.122Z",
+    "media_id": "18136911409759796",
+    "link": "https://www.instagram.com/p/Dg2oT9EoD4k/"
   },
   {
     "id": "story-google-estoque-parado-farmacia",
