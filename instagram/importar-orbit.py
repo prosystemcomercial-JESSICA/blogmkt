@@ -3,6 +3,7 @@
 # Quem publica continua sendo o publicar.mjs (GitHub Actions). Rodar de novo atualiza, não duplica.
 #   python instagram/importar-orbit.py           mostra o que mandaria (não envia)
 #   python instagram/importar-orbit.py --enviar  envia
+#   --para-aprovar   em vez da agenda, manda instagram/para-aprovar.json para a fila "Para aprovar" (ela decide no Orbit)
 # Login: %USERPROFILE%\.orbit\prosystem.env (ORBIT_EMAIL, ORBIT_SENHA). Nunca imprimir a senha.
 import json, sys, pathlib, urllib.request, urllib.parse
 
@@ -44,9 +45,16 @@ def peca(x):
     }
 
 
+def para_aprovar(x):
+    url = lambda a: RAW + urllib.parse.quote(a)
+    return {**x, "situacao": "para_aprovar", "video": url(x["video"]), "capa": url(x["capa"]), "imagens": []}
+
+
 agenda = json.loads((AQUI / "agenda.json").read_text(encoding="utf-8"))
 fora = [x["id"] for x in agenda if x["status"] not in ("publicado", "agendado", "manual")]
 pecas = [peca(x) for x in agenda if x["status"] in ("publicado", "agendado", "manual")]
+if "--para-aprovar" in sys.argv:
+    fora, pecas = [], [para_aprovar(x) for x in json.loads((AQUI / "para-aprovar.json").read_text(encoding="utf-8"))]
 assert all(p["imagens"] or p["video"] for p in pecas), "post sem mídia"
 print(f"{len(pecas)} posts; fora da importação: {fora or 'nenhum'}")
 
@@ -68,6 +76,8 @@ print("Conta conferida:", marca)
 erros = 0
 for i in range(0, len(pecas), 50):
     for r in pedir("POST", "/producao/importar", pecas[i:i + 50], token=token):
+        if "--para-aprovar" in sys.argv:
+            print(r)
         if r.get("erro"):
             erros += 1
             print("ERRO", r["origem_id"], r["erro"])

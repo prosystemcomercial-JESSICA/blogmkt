@@ -11,11 +11,16 @@ const saida = prancha ? a3 : a2;
 if (!html || !saida) { console.log('Uso: node tools/render_quadros.js <animacao.html> <saida.mp4> [audio.mp3]'); process.exit(2); }
 
 (async () => {
-  const browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1080, height: 1920 });
-  await page.goto('file:///' + path.resolve(html).replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 60000 });
-  await page.waitForFunction(() => typeof tl !== 'undefined' && !!tl, { timeout: 20000 });
+  let browser, page;
+  const abre = async () => {
+    if (browser) await browser.close().catch(() => {});
+    browser = await puppeteer.launch({ headless: true, args: ['--no-sandbox'] });
+    page = await browser.newPage();
+    await page.setViewport({ width: 1080, height: 1920 });
+    await page.goto('file:///' + path.resolve(html).replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 60000 });
+    await page.waitForFunction(() => typeof tl !== 'undefined' && !!tl, { timeout: 20000 });
+  };
+  await abre();
   const dur = await page.evaluate(() => tl.duration());
   const passo = prancha ? parseFloat(a4 || '0.5') : 1 / FPS;
   const total = Math.floor(dur / passo);
@@ -32,8 +37,12 @@ if (!html || !saida) { console.log('Uso: node tools/render_quadros.js <animacao.
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   const fim = new Promise((ok, erro) => { ff.on('error', erro); ff.on('close', c => c ? erro(new Error('ffmpeg saiu com ' + c)) : ok()); });
   for (let i = 0; i < total; i++) {
-    await page.evaluate(t => { tl.time(t); }, i * passo); // sem retornar tl: a timeline tem .then e travaria
-    const img = await page.screenshot({ type: 'jpeg', quality: 95 });
+    if (i && i % 250 === 0) await abre(); // o navegador cai em vídeo longo se ficar aberto o tempo todo
+    const foto = async () => {
+      await page.evaluate(t => { tl.time(t); }, i * passo); // sem retornar tl: a timeline tem .then e travaria
+      return page.screenshot({ type: 'jpeg', quality: 95 });
+    };
+    const img = await foto().catch(async e => { console.error(`quadro ${i}: ${e.message}; reabrindo`); await abre(); return foto(); });
     if (!ff.stdin.write(img)) await new Promise(r => ff.stdin.once('drain', r));
   }
   ff.stdin.end();
