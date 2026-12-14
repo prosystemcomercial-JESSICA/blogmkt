@@ -10,17 +10,17 @@
 
 ## 3. Verificado
 - `checar_margens.js`: OK em 24,4 s. Áudio: −14,6 LUFS, pico −1,7 dB. Oito quadros conferidos em tamanho grande.
-- **Não verificado:** áudio de ouvido, botão na página publicada e MP4 (não gerado).
+- **Não verificado:** áudio de ouvido, botão na página publicada. O MP4 foi gerado depois: ver `2026-12-14-envio-orbit-reels.md`.
 
 ## 4. Decisões e porquês
 - "Link na bio" no lugar do endereço: no Reels o endereço não é clicável.
 - Objeto da abertura no fim: fecha a história e emenda bem quando o vídeo repete.
 
 ## 5. Pendente
-- Jessica: "pode" para os MP4 da validade e da CBS.
-- Jessica: confirmar se o ProSystem **avisa** antes do vencimento, como diz a narração. Se não, trocar a fala.
-- O calendário mostra "DEZ". Para publicar em janeiro, trocar o mês na abertura e no fim.
+- Os dois MP4 foram gerados em 14/12. Falta a aprovação das peças no Orbit.
+- Resolvido: a Jessica confirmou que o ProSystem avisa antes do vencimento. A fala fica.
+- Resolvido: o vídeo vai ao ar em dezembro, então o "DEZ" fica.
 - Conferir se o link da bio leva ao contato com um especialista.
 
 ## 6. Próxima sessão
-Com o "pode": `node squads/squad-editor/tools/render_quadros.js <animacao.html> <saida.mp4> <audio.mp3>`, um por vez. Skills: `motion-prosystem`, `relatorio-final`.
+Continuar por `2026-12-14-envio-orbit-reels.md`. Para gerar o MP4 de novo: `node squads/squad-editor/tools/render_quadros.js <animacao.html> <saida.mp4> <audio.mp3>`, um por vez. Skills: `motion-prosystem`, `relatorio-final`.

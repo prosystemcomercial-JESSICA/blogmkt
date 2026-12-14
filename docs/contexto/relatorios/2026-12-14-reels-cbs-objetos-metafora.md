@@ -18,7 +18,7 @@
 - Quadros conferidos em prancha e seis em tamanho grande.
 - `checar_margens.js` acusa cerca de 30 avisos. Pelos quadros e horários, são textos entrando, saindo ou assentando; parados, ficam na zona segura.
 - Nenhuma legenda de nov-dez cita 11,3% como texto de post.
-- **Não verificado:** o botão de som na página publicada e o MP4, que não foi gerado.
+- **Não verificado:** o botão de som na página publicada. O MP4 foi gerado depois: ver `2026-12-14-envio-orbit-reels.md`.
 
 ## 4. Decisões e porquês
 - Antibiótico, e não remédio de pressão ou diabetes: esses podem ter alíquota zero.
@@ -29,9 +29,9 @@
 
 ## 5. Pendente
 - Conferir se o link da bio leva ao contato com um especialista.
-- Jessica: aprovar o vídeo e dar o "pode" para o MP4.
+- Vídeo aprovado e MP4 gerado em 14/12. Falta a aprovação da peça no Orbit.
 - Contador: confirmar a condição da CMED (art. 133, §2º) e o texto antes de publicar.
 - Reels de validade v4: continua esperando o "pode" e a resposta sobre o aviso antes do vencimento.
 
 ## 6. Próxima sessão
-Com o "pode": `node squads/squad-editor/tools/render_quadros.js <animacao.html> <saida.mp4> <audio.mp3>`. Skills: `motion-prosystem`, `relatorio-final`.
+Continuar por `2026-12-14-envio-orbit-reels.md`. Para gerar o MP4 de novo: `node squads/squad-editor/tools/render_quadros.js <animacao.html> <saida.mp4> <audio.mp3>`. Skills: `motion-prosystem`, `relatorio-final`.

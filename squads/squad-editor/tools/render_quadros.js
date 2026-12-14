@@ -30,7 +30,9 @@ if (!html || !saida) { console.log('Uso: node tools/render_quadros.js <animacao.
     args = ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-i', '-', '-vf', `scale=240:-1,tile=8x${Math.ceil(total / 8)}`, '-frames:v', '1', saida];
   } else {
     args = ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-'];
-    const video = ['-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-t', String(total / FPS)];
+    // JPEG vem em faixa cheia (bt601); o Instagram espera bt709 em faixa de TV, senão o azul muda de tom
+    const cor = ['-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+    const video = [...cor, '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-t', String(total / FPS)];
     if (a3) args.push('-i', a3, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-ar', '48000', '-ac', '2', '-b:a', '192k');
     args.push(...video, saida);
   }
