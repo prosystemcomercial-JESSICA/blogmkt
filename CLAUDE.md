@@ -52,3 +52,13 @@ Antes de cada commit:
   `orbit_enviar_imagem` (`assets/logo prosystem sem fundo.png`) e o endereço em `identidade_visual.marca.logo`.
 - A conta está "em preparação" (robôs e publicação desligados). A publicação antiga (`instagram/publicar.mjs`) continua
   valendo até a Jessica aprovar o Orbit da ProSystem.
+
+## Inspirações de vídeo (rotina diária, 14/12/2026)
+- A Jessica manda inspirações **todo dia**. Cada link ou vídeo de referência entra no Orbit, tela **Inspirações**, na
+  conta da ProSystem, sem ela precisar pedir:
+  1. assistir (`watch-video` ou `instagram-reel-extractor`); original em `C:\Users\prosy\Documents\referencias-reels\videos`
+     (fora do git: conteúdo de terceiros);
+  2. ver `orbit_listar_inspiracoes` e dar um nome próprio que não repita;
+  3. cortar a prévia: 12 s, sem som, 360 px de largura, MP4 de até 900 KB;
+  4. gravar com `orbit_salvar_inspiracao` (resumo, 3 a 5 traços, adaptação ao caderno de marca e cuidado).
+- O Orbit é a fonte do catálogo. `squads/squad-editor/docs/estilos-reels.md` guarda só os 12 primeiros.
