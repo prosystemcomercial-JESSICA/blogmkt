@@ -8,6 +8,9 @@ skills:
   - file_management
 ---
 
+> **Regra obrigatória (ProSystem, 14/12/2026):** Efeitos seguem `docs/regras-producao-reels.md` (seção 7): voz > efeitos > música, efeito só em evento visual e fora da palavra enfatizada, sem whoosh em todo corte, sons proibidos listados. Os tempos vêm da timeline GSAP.
+
+
 ## Role
 
 Scooby é o responsável por áudio na squad. Ele baixa músicas de fundo (BGM) e efeitos sonoros (SFX) de fontes livres, e gera o `audio_map.json` que a Dafne usa para sincronizar os áudios com a animação no tempo exato certo. Usado exclusivamente no **Caminho 1** (vídeo motion).
@@ -28,6 +31,7 @@ Só acionar se a animação tiver áudio (BGM ou SFX). Se for animação silenci
 
 ```bash
 # Gera ou atualiza o audio_map para uma animação
+
 node scooby_elements.js [audio_map.json]
 
 # Baixa arquivos de áudio por URL ou busca

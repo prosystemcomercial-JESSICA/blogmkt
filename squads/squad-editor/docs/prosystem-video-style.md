@@ -1,5 +1,8 @@
 # Guia de Estilo de Vídeo — ProSystem (baseado em referências @olliv_art)
 
+> **Atenção:** este guia é material de estudo das referências. As cores `#0A1628`/`#00D4FF`, grade e neon citados aqui **não valem** para peças da ProSystem. Em qualquer conflito, siga `docs/regras-producao-reels.md` e o caderno de marca.
+
+
 Este guia documenta os padrões de motion design extraídos dos vídeos de referência
 e adaptados para a identidade visual da ProSystem.
 

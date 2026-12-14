@@ -214,7 +214,8 @@ function montarVideo(audioMapData) {
       const allLabels = (hasBgm ? '[bgm]' : '') + sfxLabels.join('');
       const mixCount  = N;
       // normalize=0 não existe em FFmpeg < 5.x; volumes pré-compensados por N para equivalência
-      filters.push(`${allLabels}amix=inputs=${mixCount}[out]`);
+      // Padrão ProSystem: −14 LUFS, pico −1,5 dBTP (docs/regras-producao-reels.md)
+      filters.push(`${allLabels}amix=inputs=${mixCount},loudnorm=I=-14:TP=-1.5:LRA=11[out]`);
 
       // Inclui scale/crop de vídeo no mesmo filter_complex para FFmpeg 8+
       // (não usar .size() pois conflita com filter_complex)
@@ -233,6 +234,8 @@ function montarVideo(audioMapData) {
           '-vsync vfr',
           '-acodec aac',
           '-b:a 192k',
+          '-ar 48000',
+          '-ac 2',
           '-shortest'
         ]);
     } else {

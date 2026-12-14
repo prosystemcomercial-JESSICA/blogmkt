@@ -1,5 +1,8 @@
 # Engenharia Reversa — Vídeos de Referência Instagram
 
+> **Atenção:** este guia é material de estudo das referências. As cores `#0A1628`/`#00D4FF`, grade e neon citados aqui **não valem** para peças da ProSystem. Em qualquer conflito, siga `docs/regras-producao-reels.md` e o caderno de marca.
+
+
 Análise frame a frame de 2 vídeos de referência (14/12/2026).
 
 ## Ref 1: squad.com (DgAQSKPMtDp) — ~37s, 1080×1920

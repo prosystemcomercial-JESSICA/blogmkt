@@ -1,7 +1,8 @@
 # ProSystem Sistemas — Configuração de Marca para Vídeos
 
-Este arquivo configura o squad-editor para produzir vídeos na identidade visual da ProSystem.
 Leia antes de qualquer produção. Prevalece sobre defaults genéricos dos agentes.
+Fonte da verdade de cor, fonte, foto e elementos: o caderno de marca, `docs/design/caderno-de-marca/project/`
+(`README.md`, `tokens.json`, `decisoes.md`). Regras de vídeo: `docs/regras-producao-reels.md` desta squad.
 
 ## Empresa
 
@@ -10,94 +11,75 @@ Leia antes de qualquer produção. Prevalece sobre defaults genéricos dos agent
 - **Público:** dono de farmácia, dono de padaria, gestor de varejo
 - **Tom:** direto, fala com o dono sobre o dinheiro dele. Sem floreio, sem tom de coach.
 - **Assinatura:** "ProSystem Sistemas"
-- **Provas confirmadas:** "+600 clientes", "+16 anos de experiência", suporte humanizado das 7h às 22h (inclusive sábado e domingo). Nunca "24 horas".
+- **Provas confirmadas:** "+600 clientes", "+16 anos de experiência", suporte humanizado das 7h às 22h (inclusive
+  sábado e domingo). Nunca "24 horas". Não inventar número, cliente ou depoimento.
 
 ## Duas identidades por segmento
 
-| Segmento | Cores | Degradê | Proibição |
+| Segmento | Cor dominante | Degradê | Laranja |
 |---|---|---|---|
-| Farmácia / drogaria | Azul-profundo → ciano | `#0A1628` → `#00D4FF` | Nunca laranja como cor dominante |
-| Padaria | Laranja-queimado → laranja | `#C2410C` → `#F97316` | Nunca azul em peça de padaria |
+| Farmácia, drogaria, manipulação e demais | Azul até ciano | `degrade-azul` | Só na pílula, `laranja-atencao` |
+| Padaria | Laranja | `degrade-laranja` | É a cor da peça. Nunca azul |
 
-Defina o segmento antes de tudo. Ele determina paleta, fotos e vocabulário.
+## Paleta — farmácia e demais (tokens do caderno)
 
-## Paleta de cores — Farmácia (padrão)
+| Token | Hex | Uso no vídeo |
+|---|---|---|
+| azul-profundo | `#2E6DB4` | Atrás de texto branco pequeno; título sobre branco |
+| azul-marca | `#417ABC` | Atrás de texto médio |
+| azul-vivo | `#3898D8` | Atrás de título |
+| ciano | `#38C8F8` | Destaque, fim do degradê, losangos. Não recebe texto branco: usar azul-noite |
+| azul-noite | `#081330` | Texto sobre branco e ciano; fundo de ênfase (no máximo 1 cena por vídeo) |
+| laranja-atencao | `#F88818` | Só pílula do CTA, texto azul-noite |
+| branco | `#FFFFFF` | Fundo claro; texto sobre azul |
+
+`degrade-azul`: `linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%)`. Texto na parte escura
+(alto e esquerda).
+
+## Paleta — padaria
 
 | Token | Hex | Uso |
 |---|---|---|
-| azul-profundo | `#0A1628` | Fundo escuro, texto pequeno sobre branco |
-| azul-marca | `#1A3A5C` | Fundo médio |
-| azul-vivo | `#2563EB` | Destaque, título |
-| ciano | `#00D4FF` | Acento, glow, elemento decorativo (não recebe texto branco) |
-| azul-noite | `#0F172A` | Texto sobre ciano |
-| branco | `#FFFFFF` | Texto principal sobre escuro |
+| laranja-queimado | `#C2410C` | Atrás de texto branco pequeno |
+| laranja-forte | `#EA580C` | Atrás de título |
+| padaria-laranja-feed | `#F88818` | Só fundo e forma |
+| padaria-tinta | `#2B1408` | Texto sobre branco e laranja claro; ênfase |
 
-## Paleta de cores — Padaria
+`degrade-laranja`: `linear-gradient(155deg,#B83C0A 0%,#D9500B 50%,#F07A12 85%,#F88818 100%)`.
 
-| Token | Hex | Uso |
-|---|---|---|
-| laranja-queimado | `#C2410C` | Fundo escuro, texto pequeno |
-| laranja-forte | `#EA580C` | Título, destaque |
-| padaria-laranja-feed | `#F97316` | Fundo, forma |
-| branco | `#FFFFFF` | Texto principal |
+## Proibido
 
-## Cores proibidas
-
-- Amarelo e âmbar (`#F59E0B` e similares) — proibidos em qualquer peça
-- Verde-limão (tipo `#CCFF00` da olliv_art) — substituir por `ciano` (#00D4FF) na farmácia ou `laranja-forte` (#EA580C) na padaria
+- `#0A1628` e `#00D4FF` (cores das referências usadas nos vídeos-teste, fora do caderno)
+- Amarelo e âmbar; verde-limão
+- Grade ou textura de fundo, neon, partículas genéricas
+- Emoji; ícones desenhados sem aprovação
+- Celular e tablet em qualquer imagem
+- Tela do sistema desenhada por código: só tela real de `banco imagens/telas-para-mockup/`
 
 ## Tipografia
 
-- **Fonte única:** Montserrat (Google Fonts)
-- **Assinatura tipográfica:** misturar peso fino (300) e extrabold (800) na mesma frase
-  - Exemplo: "A **gestão** da sua **FARMÁCIA**"
-  - O 300 conduz, o 800 marca a palavra que importa
-- **Tamanhos (base 1080×1920 vertical):**
-  - Título/hook: 72–96px, Montserrat 800
-  - Complemento: 36–48px, Montserrat 300
-  - Destaque (highlight): mesma linha, Montserrat 800 com fundo ciano ou laranja
+- Só Montserrat. Peso 300 conduz, 800 marca a palavra que importa, na mesma frase.
+- Tamanhos de vídeo em `docs/regras-producao-reels.md` (mínimo 45 px no arquivo 1080×1920).
 
-## Elementos visuais
+## Elementos (raios do caderno)
 
-- **Losangos de cantos redondos:** quadrado girado 45°, contorno fino ou preenchido com degradê. Entram pelos cantos. Manter longe do texto.
-- **Faixa:** bloco em azul-profundo ou laranja-queimado para complemento do título
-- **Pílula:** chamada pequena arredondada ("Fale com um especialista", "Arraste →")
-- **Sem textura de fundo** (fundo limpo, sem grid)
-- **Sem emoji** nas artes
-- **Sem ícones desenhados** sem aprovação
+- **Losango**: `raio-losango` 46 px, contorno fino ou degradê, entra pelos cantos, longe de texto e logo.
+- **Faixa**: `raio-faixa` 22 px, azul-profundo ou laranja-queimado.
+- **Pílula**: `raio-pilula` 99 px.
+- **Cartão de foto inclinado**: `raio-cartao` 34 px. **Painel**: `raio-painel` 30 px.
 
 ## Logo
 
-- `logo-light.png` sobre fundo escuro (azul, laranja, foto escurecida)
-- `logo-dark.png` sobre fundo branco
-- Altura: 200px (aprovada pela Jessica)
-- Localização: `docs/design/caderno-de-marca/project/assets/`
+- `logo-light.png` sobre azul, laranja e foto escurecida; `logo-dark.png` sobre branco.
+- Arquivos em `docs/design/caderno-de-marca/project/assets/Logos/`. Nunca redesenhar.
+- No vídeo: só no encerramento, centralizado.
 
 ## Fotos
 
-- Sempre de brasileiros (fisionomia, cenário)
-- Sem texto em inglês na foto
-- Sem celular ou tablet na mão
-- Sem marca de terceiros visível
-- Farmácia: ambiente de farmácia, prateleiras, balcão, manipulação
-- Padaria: forno, pães, vitrine, preparo
-- Buscar no Pexels com palavras-chave em português
+- Primeiro `banco imagens/farma/` ou `banco imagens/padaria/`; depois Pexels com crédito em `CREDITOS.md`.
+- Ligadas ao assunto da frase; brasileiros; sem texto em inglês; sem marca de terceiros; sem cara de IA.
 
 ## Voz para narração (edge-tts)
 
-- **Voz padrão:** `pt-BR-AntonioNeural` (masculina, tom firme e profissional)
-- **Alternativa:** `pt-BR-FranciscaNeural` (feminina, tom acolhedor)
-- **Rate:** `+10%` para ritmo levemente acelerado (dinâmico sem corrido)
-- **Pitch:** `+0Hz` (natural)
-- O narrador fala como consultor, não como vendedor. Frases curtas, afirmativas.
-
-## Regras de vídeo
-
-1. Formato: 1080×1920 (9:16 vertical, Reels/Stories)
-2. Duração: 15–40 segundos (sweet spot: 25–35s)
-3. Máximo de 5 cenas por vídeo
-4. Máximo de 12 palavras por tela (legibilidade em celular)
-5. Hook nos primeiros 2 segundos — visual impactante + frase provocativa
-6. CTA no final com pílula arredondada
-7. Fundo escuro predominante (azul-profundo ou laranja-queimado)
-8. Texto branco como padrão, destaque em ciano ou laranja conforme segmento
+- Padrão `pt-BR-AntonioNeural`; alternativa `pt-BR-FranciscaNeural`. Rate `+10%`, pitch natural.
+- Fala de consultor, não de vendedor. Frases curtas, afirmativas.

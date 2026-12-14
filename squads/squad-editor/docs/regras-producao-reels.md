@@ -1,0 +1,186 @@
+# Regras de produção de Reels — ProSystem
+
+Regras obrigatórias para todo vídeo vertical da squad (Reels, Stories, anúncio em Reels). Valem para pessoa e para
+agente. **Em conflito com qualquer outro arquivo da squad, este prevalece**, exceto o caderno de marca
+(`docs/design/caderno-de-marca/project/`), que manda em cor, fonte, foto e elementos.
+
+Origem: Playbook de Vídeo da squad (dez/2026), pesquisa de mercado sobre zonas seguras, legenda, algoritmo, motion e
+som (fontes no guia publicado), caderno de marca e as reprovações da Jessica nos vídeos-teste v1 a v3 (14/12/2026).
+
+Verificação automática: `node tools/checar_margens.js <animacao.html> [duracao]` antes de qualquer render.
+
+Guias para leitura (Claude, privados da Jessica): produção de Reels https://claude.ai/artifact/L6yUZXxLAVjL9vhq7hq7pf ·
+motion da ProSystem (cores, elementos, fotos, som, storyboard) https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
+
+---
+
+## 1. Tela e zonas seguras (1080×1920, 9:16)
+
+| Peça | Tudo que se lê ou se reconhece fica dentro de |
+|---|---|
+| Reels orgânico | x 120–940, y 220–1440 |
+| Anúncio em Reels (Meta) | x 65–1015, y 269–1248 (14% topo, 35% base, 6% laterais); com aviso legal, base livre de 40% |
+| Story | x 120–960, y 250–1500 |
+| Capa (grade do perfil, recorte 3:4) | y 240–1680, centro; título e rosto também dentro da área do Reels |
+
+- A zona vale **durante o movimento**: zoom, deslize e câmera não levam nada para fora no meio do caminho.
+- Decoração pode vazar (losangos, luz). Marque com a classe `deco` para o verificador ignorar.
+- O topo de 220 px é do app. A coluna de botões ocupa a direita: por isso 140 px livres à direita.
+- Encerramento no centro exato (540 × 960).
+
+## 2. Texto: posição, alinhamento e tamanho
+
+**Alinhamento**
+- Um eixo por cena: tudo na margem esquerda (x 120) ou tudo no centro (x 540). Nunca os dois no mesmo bloco.
+- Esquerda para frase de 2 linhas ou mais. Centro para 1 a 3 palavras, número, selo e CTA.
+- Objetos (cartão, gráfico, pílula, mockup) seguem o mesmo eixo do texto da cena.
+
+**Espaçamento**
+- Régua de 24 px: todo espaço entre blocos é 24, 48, 72 ou 96.
+- Título → objeto: no mínimo 48 px. Folga de 24 px até a borda da zona segura.
+- Entrelinha 1,05–1,15 em título; 1,2–1,3 em frase. Até ~32 caracteres por linha, no máximo 2 linhas por vez.
+
+**Tamanho (px no arquivo 1080×1920)**
+
+| Elemento | Tamanho | Peso |
+|---|---|---|
+| Palavra de impacto, número | 96–160 | 800 |
+| Gancho na tela (3 a 7 palavras, sai em ~2,6 s) | 70–90 | 300 + 800 |
+| Frase cinética | 56–72 | 300 + 800 |
+| Legenda de fala (até 3 palavras por cartão) | 56–72 | 700–800 |
+| Rótulo, pílula, selo | 45–52 | 700 |
+| **Mínimo para qualquer texto que precise ser lido** | **45** | |
+
+- Texto de tela do sistema dentro do mockup é textura. A informação que importa é repetida fora dele, ampliada,
+  com as mesmas palavras da tela (regra do caderno).
+- Assinatura tipográfica: Montserrat 300 conduz, 800 marca a palavra que importa. Uma palavra destacada por frase.
+- Texto sobre foto ou vídeo sempre com tratamento (degradê da marca por baixo, sombra ou faixa).
+- Nunca texto sobre rosto. Pessoa em quadro: olhos em y ≈ 640, legenda na altura do peito.
+
+## 3. Ritmo e retenção
+
+- Gancho completo no primeiro 1,5 s: texto na tela (3–7 palavras), primeira fala com tensão (5–10 palavras),
+  movimento visual e emoção. Nunca "oi gente", contexto ou logo na abertura.
+- Algo muda a cada 2 a 3 s; 26 a 32 trocas por minuto. Nenhuma pausa acima de 2 s no motion, exceto CTA e leitura de
+  número.
+- Um CTA só, no fim. Último quadro com CTA ou assinatura, nunca preto.
+- Duração de peça de motion de produto: 20 a 35 s.
+
+## 4. Motion
+
+1. **Cada frase vira um objeto ligado a ela.** Texto animado sozinho é reprovado.
+2. **Objetos reais**: foto do banco, tela real do sistema em mockup, nota de dinheiro, caixa de remédio. Tela do
+   sistema **nunca desenhada por código** (reprovado pela Jessica em 30/10/2026): usar
+   `banco imagens/telas-para-mockup/<função>/`.
+3. **Profundidade**: perspectiva, sombra, primeiro plano desfocado, cartão inclinado com `raio-cartao` (34 px).
+4. **Câmera viva**: push-in lento (1,00 → 1,06) em toda cena; entradas com desfoque de movimento.
+5. **Física**: antecipação curta antes de entrar, leve passada do ponto (`back.out(1.4–1.8)`) e assentamento. Peso
+   da marca é sóbrio: nada de quique exagerado.
+6. **Camadas em sequência**: fundo → foto/objeto → texto → detalhe, com 0,08–0,15 s entre elas.
+7. **Continuidade**: cada cena nasce da anterior (o objeto vira o próximo, o losango cresce e vira o fundo, a câmera
+   atravessa). Corte seco com fundo novo a cada frase é proibido.
+8. **Um objeto que evolui** prende mais que um ícone novo por frase.
+
+## 5. Cor e elementos da marca no vídeo
+
+Cores sempre do caderno (`tokens.json`). **Não usar** `#0A1628`, `#00D4FF`, grade, neon nem partículas genéricas: eram
+das referências, não da marca.
+
+**Rodízio de fundos (farmácia e demais segmentos)** — nunca o mesmo em duas cenas seguidas:
+
+| Fundo | Valor | Quando |
+|---|---|---|
+| Degradê azul | `degrade-azul` (155°, #2E6DB4 → #417ABC → #3898D8 → #38C8F8) | Gancho, solução, CTA |
+| Branco | `#FFFFFF`, título em `azul-profundo`, apoio em `azul-noite` | Pergunta, comparação, dado |
+| Foto com degradê | foto cheia no alto, degradê azul cobrindo a metade de baixo | Cena do dia a dia, dor real |
+| Azul-noite | `#081330` | Só ênfase: perda, alerta, número dramático (no máximo 1 por vídeo) |
+
+Padaria: mesmo rodízio com `degrade-laranja`, branco, foto com degradê laranja e `padaria-tinta` `#2B1408`. Nunca azul.
+
+**Destaques**
+- Palavra destacada: caixa `ciano` `#38C8F8` com texto `azul-noite` (ciano nunca recebe texto branco).
+- Perda e perigo: vermelho só em número ou selo de alerta, nunca como fundo.
+- `laranja-atencao` `#F88818` só na pílula do CTA, com texto `azul-noite`.
+- Proibidos: amarelo, âmbar, emoji, ícone desenhado sem aprovação, celular e tablet.
+
+**Elementos como motion**
+- **Losango** (`raio-losango` 46 px, contorno fino ou degradê) é o elemento de movimento da marca: entra pelos cantos,
+  gira devagar (±8°), cresce para virar transição de cena, serve de moldura para foto de pessoa.
+- **Faixa** (`raio-faixa` 22 px) desliza por baixo do complemento do título.
+- **Pílula** (`raio-pilula` 99 px) entra com mola no CTA e nos rótulos.
+- **Logo**: `logo-light.png` sobre azul/foto escura, `logo-dark.png` sobre branco, só no encerramento, centralizado.
+  Nunca redesenhar.
+
+## 6. Fotos de banco no motion
+
+- Ordem de busca: `banco imagens/farma/` ou `banco imagens/padaria/` → Pexels (crédito em `CREDITOS.md`).
+- Regras do caderno: ligada ao assunto da frase, brasileiros, sem texto em inglês (conferir ampliado), sem celular ou
+  tablet, sem marca de terceiros, sem cara de IA.
+- **Tratamentos permitidos** (um por cena):
+  - **Ken Burns**: zoom 1,00 → 1,08 ou deslize lento, nunca parada.
+  - **Foto com degradê**: o formato aprovado pela Jessica (04/11/2026); assunto da foto no terço de cima.
+  - **Recorte 2.5D**: sujeito recortado (rembg) em camada própria, fundo se movendo mais devagar que o sujeito.
+  - **Cartão inclinado**: foto em cartão com `raio-cartao`, sombra e leve rotação, flutuando sobre o fundo.
+  - **Losango-máscara**: foto dentro do losango, que cresce até virar a cena inteira.
+  - **Tingimento da marca**: foto em preto e branco com camada `degrade-azul` em `multiply` (ou `screen` no claro),
+    para foto que destoa da paleta.
+- Foto nunca aparece parada e nunca ocupa a cena inteira por mais de 3 s sem texto ou objeto entrando.
+
+## 7. Som
+
+Ordem fixa: **voz > efeitos > música**.
+
+| Camada | Nível | Regra |
+|---|---|---|
+| Voz | −14 LUFS integrado (±1), pico abaixo de −1,5 dBTP | Conferir os últimos 0,5 s da narração sintética |
+| Efeitos | −18 a −12 dB, sempre abaixo da voz | Só em acontecimento visual; nunca em cima de palavra-chave falada |
+| Música | ~−12 dB sob os efeitos | Baixa 8–12 dB onde houver voz |
+
+**Onde cada efeito entra** (biblioteca em `sfx/`, CC0):
+
+| Acontecimento | Categoria | Arquivos | Tempo |
+|---|---|---|---|
+| Troca de cena com movimento | whoosh | `whoosh.ogg`, `fs-169867-swoosh.ogg` | começa 2 quadros antes do corte, 400–500 ms |
+| Objeto/cartão/pílula aparece | pop | `pop.ogg`, `fs-824189-pop-in-sfx.ogg`, `fs-447910-plop.ogg` | no quadro, < 200 ms |
+| Objeto assenta no lugar | drop | `kenney-interface-drop-001..003.ogg` | no quadro do assentamento |
+| Clique, linha da tela acende | click / tick | `click.ogg`, `fs-467951-ui-button-click.ogg`, `tick.ogg` | no quadro, bem baixo |
+| Revelação, número final | impact | `impact.ogg`, `kenney-impact-impactsoft-heavy-000/001.ogg` | no quadro, o efeito mais alto |
+| Subida até a revelação | riser | `riser.ogg`, `fs-685256-riser-sound-effect-short-wav.ogg` | **termina** no impacto, 1–3 s |
+| Sucesso, alerta resolvido | ding | `kenney-digital-powerup1..3.ogg` | no quadro |
+
+- Família de som consistente: sons limpos de interface. **Proibidos** em peça da ProSystem: `micheal-bay-hit`,
+  `dramatic-hit`, `scary-hits-risers`, `lowfrequency-explosion` (exagerados para marca B2B).
+- Sem whoosh em todo corte: no máximo um a cada duas trocas.
+- Efeito cai **na pausa entre frases ou na sílaba fraca**, não na palavra que o narrador enfatiza.
+- Variar os arquivos da mesma categoria para não soar repetido.
+- Cada efeito ligado a um evento da timeline GSAP: o tempo vem do código, não do ouvido.
+
+## 8. Exportação
+
+- 1080×1920, 30 fps, H.264 em MP4, `yuv420p`, CRF 18 (ou 8–10 Mbps).
+- Áudio AAC **48 kHz estéreo**, 192 kbps, normalizado a −14 LUFS (`loudnorm=I=-14:TP=-1.5:LRA=11`). Mono e 24 kHz são
+  reprovados.
+- Não julgar a qualidade pela versão 720p que a API devolve. Conferir no celular.
+- Um render por vez, só com o "pode" da Jessica.
+
+## 9. Checklist antes de mostrar
+
+- [ ] Intenção e papel do vídeo escritos em uma linha no topo do HTML
+- [ ] Gancho completo em 1,5 s; um CTA só; fim sem preto
+- [ ] `tools/checar_margens.js` sem erro (zona segura e tamanho mínimo)
+- [ ] Um eixo por cena; espaços na régua de 24 px
+- [ ] Cada frase com objeto; nenhuma pausa acima de 2 s
+- [ ] Fundos em rodízio, cores do caderno, sem grade, neon, emoji, amarelo
+- [ ] Tela do sistema real (banco de mockups), nunca desenhada
+- [ ] Fotos conferidas (assunto, brasileiros, sem inglês, sem celular)
+- [ ] Efeitos em eventos visuais, abaixo da voz, sem sons proibidos
+- [ ] Áudio estéreo 48 kHz, −14 LUFS; vídeo 1080×1920 30 fps
+- [ ] Assistido no celular, com e sem som
+
+## 10. Reprovações registradas (não repetir)
+
+| Data | Vídeo | Reprovado |
+|---|---|---|
+| 14/12/2026 | farmácia validade v1 | Qualidade abaixo da referência: texto entrando sozinho, pouco movimento |
+| 14/12/2026 | v2 | Pouco dinamismo, alinhamento desorganizado, poucos elementos visuais |
+| 14/12/2026 | v3 (revisão pelo guia) | Pílulas em y 1580 (fora da zona); notebook vazando as laterais; texto de tela em 14–16 px; todas as cenas escuras; tela do sistema desenhada por código; cores fora do caderno (#0A1628/#00D4FF), grade e emoji; áudio mono 24 kHz sem efeitos |

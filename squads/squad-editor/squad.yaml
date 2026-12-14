@@ -18,6 +18,8 @@ squad:
   memory: "_memory/memories.md"
   brand: "brand/prosystem.brand.md"
   style_guide: "docs/prosystem-video-style.md"
+  production_rules: "docs/regras-producao-reels.md"   # obrigatório; prevalece sobre style_guide
+  design_system: "../../docs/design/caderno-de-marca/project/"
 
   target_audience: Qualquer pessoa ou equipe que precise produzir ou editar vídeos para redes sociais
   platform: nodejs + python
@@ -143,6 +145,8 @@ squad:
         execution: cli
         note: |
           OBRIGATÓRIO antes de Velma criar o HTML.
+          0. Fotos: primeiro banco imagens/farma ou banco imagens/padaria; tela do sistema só de
+             banco imagens/telas-para-mockup/ (nunca desenhada). Pexels só se faltar, com crédito.
           1. Pedir API Key ao usuário se não houver .env
           2. Criar get_assets_<projeto>.js com queries por cena (portrait, HD)
           3. Rodar de pasta local (se drive de rede, copiar scripts para temp local primeiro)
@@ -152,6 +156,12 @@ squad:
         agent: velma
         label: "Velma cria HTML com vídeos Pexels como background (padrão <video class='video-bg'>)"
         execution: inline
+
+      - id: step-c1-check
+        label: "Verificar zona segura e tamanho de texto — node tools/checar_margens.js <anim.html> <duracao>"
+        execution: cli
+        note: |
+          OBRIGATÓRIO. Só segue sem nenhum problema listado (docs/regras-producao-reels.md, checklist).
 
       - id: step-c1-03
         type: checkpoint

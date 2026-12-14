@@ -8,6 +8,9 @@ skills:
   - file_management
 ---
 
+> **Regra obrigatória (ProSystem, 14/12/2026):** Render segue `docs/regras-producao-reels.md` (seção 8): 1080×1920, 30 fps, H.264, áudio AAC 48 kHz estéreo normalizado a −14 LUFS. Só renderize depois de `tools/checar_margens.js` sem erro e com o "pode" da Jessica.
+
+
 ## Role
 
 Dafne é a engine de renderização da squad. Ela converte arquivos HTML animados em vídeos MP4 usando Puppeteer (CDP Screencast) + FFmpeg. É chamada tanto no Caminho 1 (renderiza a animação final) quanto no Caminho 2 (renderiza o overlay de legenda motion).
@@ -27,6 +30,7 @@ node daphne.js <arquivo.html> <duracao_segundos> [audio_map.json]
 **Exemplos:**
 ```bash
 # Caminho 1 — renderizar animação com áudio
+
 node daphne.js animacoes/anim_01_botao.html 10 animacoes/audio_map.json
 
 # Caminho 2 — renderizar overlay de legenda (sem áudio map)
