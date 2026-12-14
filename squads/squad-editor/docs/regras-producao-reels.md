@@ -11,6 +11,8 @@ Verificação automática: `node tools/checar_margens.js <animacao.html> [duraca
 
 Guia para leitura (Claude, privado da Jessica), com tudo destas regras ilustrado: https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
 
+Estilos de Reels com nome (pedir "faz no estilo X"): `docs/estilos-reels.md` e https://claude.ai/artifact/FqUQ2fFiNX8wKdxmqiA8qR
+
 ---
 
 ## 1. Tela e zonas seguras (1080×1920, 9:16)
