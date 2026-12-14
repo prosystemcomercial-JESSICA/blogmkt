@@ -25,15 +25,13 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4;font-family:M
 .etq{position:absolute;left:40px;width:400px;text-align:center;font-size:54px;font-weight:800;line-height:60px}
 .lin{position:absolute;left:44px;right:44px;height:112px;display:flex;align-items:center;justify-content:space-between;font-size:50px;font-weight:800;border-bottom:3px solid #d8e2ed}.lin em{font-style:normal;font-weight:300}
 .orb{position:absolute;border:3px solid rgba(46,109,180,.4);border-radius:50%}.orb i{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--prof);left:50%;top:-16px}
+.chao{border-radius:50%;background:#081330;filter:blur(20px);opacity:.6}
+/* luz na quina e sombra suave na parede: a faixa encosta no fundo sem corte seco */
+#piso{box-shadow:0 -10px 46px rgba(46,109,180,.38)}#piso::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(120,185,235,.6),transparent)}
 </style></head><body>
 <div class="cheio deco" id="parede"></div>
 
 <section class="cheio" id="tras">
-  <div class="abs" id="carro" style="left:130px;top:560px;width:800px;height:847px">
-    <div class="obj" id="aX" style="left:225px;top:-92px;width:168px"><img src="assets/frasco.png" width="168"><div class="rot" data-textura style="top:215px;font-size:38px">xampu</div></div>
-    <div class="obj" id="aC" style="left:400px;top:10px;width:330px"><img src="assets/caixa.png" width="330"></div>
-    <img class="obj" src="assets/carrinho.png" width="800">
-  </div>
   <div class="abs" id="nota" style="left:220px;top:470px;width:640px;height:1000px;visibility:hidden;background:#fff;box-shadow:0 30px 60px rgba(8,19,48,.28);clip-path:polygon(0 18px,5% 0,10% 18px,15% 0,20% 18px,25% 0,30% 18px,35% 0,40% 18px,45% 0,50% 18px,55% 0,60% 18px,65% 0,70% 18px,75% 0,80% 18px,85% 0,90% 18px,95% 0,100% 18px,100% 100%,0 100%)">
     <div class="abs" style="left:0;right:0;top:64px;text-align:center;font-size:54px;font-weight:800">Nota fiscal</div>
     <div class="lin" style="top:170px">Antibiótico<em>1 un.</em></div>
@@ -44,8 +42,16 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4;font-family:M
 
 <div class="abs deco" id="piso" style="left:-40px;right:-40px;top:0"><div class="los" id="p1" style="width:380px;height:380px;right:-130px;top:330px"></div><div class="los" id="p2" style="width:260px;height:260px;left:-90px;top:120px"></div></div>
 <div class="abs deco" id="janela"></div>
+<div class="abs deco" id="boca" style="left:180px;top:1160px;width:720px;height:40px;border-radius:20px;background:linear-gradient(180deg,#081330 55%,#1d4c86);box-shadow:0 18px 34px rgba(8,19,48,.35);visibility:hidden"></div>
 
-<section class="cena" id="s1"><div class="sub" id="t1a" style="top:236px">Na sua</div><div class="tit" id="t1" style="top:300px"></div><div class="tit" id="t1b" style="top:300px"></div></section>
+<section class="cena" id="s1">
+  <div class="abs" id="carro" style="left:130px;top:545px;width:800px;height:861px">
+    <div class="abs deco chao" style="left:70px;top:690px;width:230px;height:60px"></div><div class="abs deco chao" style="left:440px;top:805px;width:260px;height:66px"></div><div class="abs deco chao" style="left:120px;top:720px;width:540px;height:90px;opacity:.45"></div>
+    <div class="obj" id="aX" style="left:225px;top:-58px;width:168px"><img src="assets/frasco.png" width="168"><div class="rot" data-textura style="top:215px;font-size:38px">xampu</div></div>
+    <div class="obj" id="aC" style="left:400px;top:10px;width:330px"><img src="assets/caixa.png" width="330"></div>
+    <img class="obj" src="assets/carrinho.png" width="800">
+  </div>
+<div class="sub" id="t1a" style="top:236px">Na sua</div><div class="tit" id="t1" style="top:300px"></div><div class="tit" id="t1b" style="top:300px"></div></section>
 
 <section class="cena" id="s2"><div class="tit" id="t2" style="top:640px"></div>
   <div class="sub" id="t2a" style="top:236px">Cada um paga um imposto</div><div class="tit" id="t2c" style="top:310px"></div>
@@ -127,8 +133,8 @@ function monta() {
   tl.fromTo('#p1', { rotation: 30 }, { rotation: 150, duration: 31.2, ease: 'none' }, 0).fromTo('#p2', { rotation: 70 }, { rotation: -40, duration: 31.2, ease: 'none' }, 0);
 
   // 1 · carrinho no balcão
-  gsap.set('#piso', { y: 1230 });
-  mostra('#s1', 0, 4.2);
+  gsap.set('#piso', { y: 1195 });
+  mostra('#s1', 0, 4.32);
   tl.fromTo('#carro', { x: 420, scale: 1.25 }, { x: 0, scale: 1, duration: .7, ease: 'power3.out' }, 0);
   tl.fromTo('#t1a', { opacity: 1, scale: 1.2, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .35, ease: 'power3.out' }, 0);
   queda('#t1', 'FARMÁCIA', .14);
@@ -185,7 +191,8 @@ function monta() {
   tl.to('#etq', { x: -1300, rotation: -20, duration: .4, ease: 'power3.in' }, 20.4); sai('#t5b', 20.42);
 
   // 6 · a nota sai do balcão
-  piso(1180, 20.3); mostra('#s6', 20.6, 23); mostra('#nota', 20.6, 23);
+  piso(1180, 20.3); mostra('#s6', 20.6, 23); mostra('#nota', 20.6, 23); mostra('#boca', 20.5, 22.95);
+  tl.fromTo('#boca', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .24, ease: 'back.out(1.6)' }, 20.5).to('#boca', { scaleX: 0, opacity: 0, duration: .16 }, 22.78);
   entra('#t6a', 20.66, { y: 40 }, .32);
   tl.fromTo('#nota', { y: 760 }, { y: 420, duration: .3, ease: 'steps(5)' }, 20.66).to('#nota', { y: 170, duration: .3, ease: 'steps(5)' }, 21.06).to('#nota', { y: 100, duration: .22, ease: 'steps(4)' }, 21.5);
   tl.fromTo('#risca', { scaleX: 0 }, { scaleX: 1, duration: .2 }, 21.56);

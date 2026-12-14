@@ -7,6 +7,7 @@
 - Pauta: em 2027, xampu e antibiótico pagam CBS diferente, e quem separa um do outro é o cadastro do produto.
 - Pasta `outputs/criativos/reels/cbs-xampu-antibiotico/`: `animacao.html`, `audio.mp3` (mapa em `audio.json`), `narracao.mp3`, `roteiro.txt`, `briefing.md` (legenda, texto alternativo, fontes, créditos) e `assets/`.
 - Prévia privada com botão de som: https://claude.ai/artifact/NU7kFccisBBLBgyQb9JVzJ
+- Ajuste pedido pela Jessica ("a faixa azul está cortando os primeiros elementos"): carrinho recortado de novo, inteiro e com rodas, na frente da faixa e com sombra de contato; borda da faixa com luz e sombra suaves; nota saindo de uma boca de impressora.
 - Pesquisa de 30/10 recebeu aviso de que a CBS de 11,3% está desatualizada.
 
 ## 3. Verificado
