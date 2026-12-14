@@ -2,7 +2,7 @@
 <!-- Intenção: fazer o dono de farmácia perceber que o lote vencido é lucro perdido e que o ProSystem prioriza o que vence antes.
      Estilo: Frase Digitada (docs/estilos-reels.md). Produtos e datas são fictícios. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vídeo validade v4</title>
-<meta name="claude:search" content="Prévia animada de um vídeo vertical de 22 segundos sobre controle de validade em farmácia. Um botão toca a animação com narração e efeitos sonoros. Visual azul, branco e ciano, com texto que aparece palavra a palavra.">
+<meta name="claude:search" content="Prévia animada de um vídeo vertical de 24 segundos sobre controle de validade em farmácia. Um botão toca a animação com narração e efeitos sonoros. Visual azul, branco e ciano, com texto que aparece palavra a palavra.">
 
 <style>
 @font-face{font-family:Montserrat;src:url(assets/montserrat.woff2);font-weight:300 800}
@@ -85,10 +85,18 @@ body{width:1080px;height:1920px;overflow:hidden;background:#2E6DB4;font-family:M
   <div class="selo ch" id="k3" style="left:160px;top:1240px;width:400px;height:104px">Compras</div></section>
 
 <section class="cena" id="s5" style="background:var(--grad)">
-  <div class="los deco" id="l5" style="width:900px;height:900px;left:90px;top:410px"></div><div class="los deco" id="l6" style="width:420px;height:420px;right:-180px;top:-60px"></div><div class="los deco" id="l7" style="width:420px;height:420px;left:-200px;top:1500px"></div>
-  <img id="logo" data-check src="assets/logo-light.png" style="position:absolute;left:220px;top:640px;width:640px">
-  <div class="abs" id="cta" style="left:170px;width:740px;top:810px;text-align:center;color:#fff;font-size:76px;line-height:88px;font-weight:300">Fale com um<br><b style="font-weight:800">especialista</b></div>
-  <div class="selo" id="site" style="left:210px;top:1070px;width:660px;height:128px;background:var(--laranja);color:var(--noite);font-size:54px">prosystemnet.com</div></section>
+  <div class="cheio deco" id="foto5"><img class="abs deco" src="assets/prateleiras.jpg" style="left:-60px;top:-80px;width:1200px;height:1600px;object-fit:cover;filter:blur(5px)"><div class="cheio deco" style="background:linear-gradient(180deg,rgba(46,109,180,.9) 0%,rgba(46,109,180,.78) 30%,rgba(46,109,180,.62) 45%,#2E6DB4 66%,#3898D8 100%)"></div></div>
+  <div class="los deco" id="l6" style="width:420px;height:420px;right:-180px;top:-60px"></div><div class="los deco" id="l7" style="width:420px;height:420px;left:-210px;top:1380px"></div>
+  <img id="logo" data-check src="assets/logo-light.png" style="position:absolute;left:290px;top:240px;width:500px">
+  <div class="frase branco meio" id="f5a" style="top:340px"></div><div class="frase branco meio" id="f5b" style="top:450px"></div>
+  <div class="cart" id="cal5" style="left:325px;top:620px;width:430px;height:460px">
+    <div class="abs deco" style="left:0;right:0;top:0;height:130px;background:var(--prof);border-radius:34px 34px 0 0"></div>
+    <div class="abs" style="left:0;right:0;top:26px;text-align:center;color:#fff;font-size:58px;font-weight:800;line-height:78px">DEZ</div>
+    <div class="abs" id="dia5" style="left:0;right:0;top:150px;text-align:center;font-size:230px;font-weight:800;line-height:280px">14</div>
+  </div>
+  <div class="selo" id="site" style="left:160px;top:1150px;width:760px;height:128px;background:var(--laranja);color:var(--noite);font-size:51px;font-weight:800;box-shadow:0 22px 44px rgba(8,19,48,.3)">Fale com um especialista</div>
+  <div class="abs" id="bio" style="left:160px;width:760px;top:1300px;text-align:center;color:#fff;font-size:52px;line-height:62px;font-weight:800">Link na bio</div></section>
+<style>.meio .linha{left:50%;transform:translateX(-50%);font-size:64px}.meio .p{margin-right:16px}.meio .p:last-child{margin-right:0}</style>
 <style>.ch{background:#fff;color:var(--prof);font-size:54px;box-shadow:0 16px 40px rgba(8,19,48,.22)}</style>
 
 <script src="assets/gsap.min.js"></script>
@@ -203,16 +211,20 @@ function monta() {
   tl.to('#lugar', { scale: 5.5, duration: .44, ease: 'power3.in' }, 16.88);
 
   // 5 · encerramento
+  // a prateleira e o calendário da abertura voltam: o fim responde ao começo
   mostra('#s5', 17.28);
-  tl.fromTo('#l5', { scale: .3, rotation: 0, opacity: 0 }, { scale: 1, rotation: 45, opacity: 1, duration: .8, ease: 'power3.out' }, 17.28);
-  tl.to('#l5', { rotation: 53, duration: 4, ease: 'none' }, 18.08);
-  tl.fromTo('#l6', { rotation: 20 }, { rotation: 65, duration: 4.8, ease: 'none' }, 17.28);
-  tl.fromTo('#l7', { rotation: 70 }, { rotation: 25, duration: 4.8, ease: 'none' }, 17.28);
-  entra('#logo', 17.34, { y: 50 }, .45);
-  entra('#cta', 17.8, { y: 60 }, .42);
-  entra('#site', 19.5, { y: 40, scale: .5 }, .4);
-  tl.to('#site', { scale: 1.05, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 20.3);
-  tl.to({}, { duration: .2 }, 21.9);
+  tl.fromTo('#foto5', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: .6, ease: 'power2.out' }, 17.3).to('#foto5', { scale: 1.06, duration: 6.4, ease: 'none' }, 17.95);
+  tl.fromTo('#l6', { rotation: 20 }, { rotation: 80, duration: 7, ease: 'none' }, 17.28).fromTo('#l7', { rotation: 70 }, { rotation: 10, duration: 7, ease: 'none' }, 17.28);
+  frase('#f5a', [['E', 17.3], ['na', 17.44], ['sua', 17.54], ['farmácia,', 17.72, 'f']]);
+  frase('#f5b', [['o', 18.62], ['que', 18.7], ['vence', 18.82, 'f'], ['primeiro?', 19.1, 'h']]);
+  entra('#logo', 17.36, { y: 30 }, .4);
+  tl.fromTo('#cal5', { opacity: 0, y: 160, scale: .8, rotation: -9, filter: 'blur(14px)' }, { opacity: 1, y: 0, scale: 1, rotation: -3, filter: 'blur(0px)', duration: .45, ease: 'back.out(1.5)' }, 17.6);
+  troca('#dia5', [['15', 18.1], ['16', 18.32], ['17', 18.54], ['18', 18.76], ['?', 19.1]]);
+  tl.to('#cal5', { scale: 1.06, rotation: 0, duration: .15, yoyo: true, repeat: 1 }, 19.1).to('#cal5', { rotation: 3, duration: 2.2, ease: 'sine.inOut' }, 19.5).to('#cal5', { rotation: -2, duration: 2.4, ease: 'sine.inOut' }, 21.7);
+  entra('#site', 19.94, { y: 60, scale: .9 }, .42);
+  entra('#bio', 22.14, { y: 30 }, .35);
+  tl.to('#site', { scale: 1.035, duration: .38, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 21.4);
+  tl.to({}, { duration: .2 }, 24.2);
 }
 // A medida das palavras depende da fonte: só monta depois que ela carrega.
 Promise.all(['300', '700', '800'].map(p => document.fonts.load(p + ' 72px Montserrat'))).then(() => {

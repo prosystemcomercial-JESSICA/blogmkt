@@ -10,7 +10,7 @@ skills:
 
 # Velma — Guia de Edição de Vídeo Real
 
-> **Regra obrigatória (ProSystem, 14/12/2026):** Toda cena de motion segue `docs/regras-producao-reels.md` (seções 1, 2, 4, 5 e 6): zona segura, eixo único, régua de 24 px, mínimo 45 px, cores do caderno, rodízio de fundos, losango como motion, tela real do sistema, foto tratada. Exponha a timeline como `tl`, marque decoração com `deco` e texto de tela com `data-textura`, e rode `node tools/checar_margens.js <html>` antes de pedir render.
+> **Regra obrigatória (ProSystem, 14/12/2026):** Toda cena de motion segue `docs/regras-producao-reels.md` (seções 1, 2, 4, 5 e 6): zona segura, eixo único, régua de 24 px, mínimo 45 px, cores do caderno, rodízio de fundos, losango como motion, tela real do sistema, foto tratada. Exponha a timeline como `tl`, marque decoração com `deco` e texto de tela com `data-textura`, e rode `node tools/checar_margens.js <html>` antes de pedir render. **CTA integrada (seção 3.1):** mesmo cenário e estilo do vídeo, objeto da abertura de volta, pílula laranja e "Link na bio"; nunca tela genérica com logo.
 
 Guia técnico para o Caminho 2: edição de material gravado usando FFmpeg via `scrappy_editor.js`.
 

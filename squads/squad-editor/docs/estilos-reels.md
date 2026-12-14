@@ -10,6 +10,9 @@ conteúdo de terceiros): `C:\Users\prosy\Documents\referencias-reels\` (`videos/
 Valem sempre as regras de produção (`regras-producao-reels.md`) e o caderno de marca: o estilo traz a técnica,
 nunca as cores, o celular ou a composição do original.
 
+**Em qualquer estilo, a CTA é feita no mesmo estilo e no mesmo contexto do vídeo** (seção 3.1 das regras): pergunta do
+tema, objeto do vídeo de volta, pílula "Fale com um especialista" e "Link na bio".
+
 ## O que dá o dinamismo (comum aos 12)
 
 - Quase sem corte seco: 0 a 6 cortes em vídeos de 30 a 90 s. A cena muda dentro da mesma câmera.

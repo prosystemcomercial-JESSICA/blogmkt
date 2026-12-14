@@ -64,8 +64,25 @@ Estilos de Reels com nome (pedir "faz no estilo X"): `docs/estilos-reels.md` e h
   movimento visual e emoção. Nunca "oi gente", contexto ou logo na abertura.
 - Algo muda a cada 2 a 3 s; 26 a 32 trocas por minuto. Nenhuma pausa acima de 2 s no motion, exceto CTA e leitura de
   número.
-- Um CTA só, no fim. Último quadro com CTA ou assinatura, nunca preto.
+- Um CTA só, no fim. Último quadro com CTA ou assinatura, nunca preto. A CTA segue a seção 3.1.
 - Duração de peça de motion de produto: 20 a 35 s.
+
+### 3.1 CTA integrada ao vídeo (regra da Jessica, 14/12/2026)
+
+**A CTA continua a história do vídeo, no mesmo contexto.** Tela genérica só com logo, "Fale com um especialista" e
+fundo azul vazio é reprovada. Toda CTA tem:
+
+1. **Pergunta do tema**, ligada à dor do gancho e respondível pelo dono da loja. Ex.: "O seu cadastro está pronto para 2027?".
+2. **Objeto do próprio vídeo de volta**, de preferência o da abertura, com um movimento que feche a ideia.
+   Ex.: o calendário do "vence hoje" volta e para em "?".
+3. **Mesmo mundo visual e mesmo estilo** das cenas: cenário, tipografia e jeito de entrar. A cena anterior se transforma na CTA, sem corte seco.
+4. **Uma ação só**: pílula laranja "Fale com um especialista" e, embaixo, "Link na bio". No Reels o endereço do site não
+   é clicável, então não é o destino principal.
+5. **Narração igual à tela**: pergunta, convite e "O link está na bio". A pílula entra junto com a fala.
+6. Logo pequeno no alto (cerca de 500 px). Quem manda na cena é a pergunta.
+
+Teste: tire o logo e mostre só a CTA. Se ela servir para qualquer outro vídeo, está errada.
+Exemplos: `outputs/criativos/reels/cbs-xampu-antibiotico/` (aprovado em 14/12/2026) e `outputs/criativos/video-teste/v4/`.
 
 ## 4. Motion
 
@@ -193,6 +210,9 @@ Ordem fixa: **voz > efeitos > música**.
 
 - [ ] Intenção e papel do vídeo escritos em uma linha no topo do HTML
 - [ ] Gancho completo em 1,5 s; um CTA só; fim sem preto
+- [ ] CTA integrada (seção 3.1): pergunta do tema, objeto do vídeo de volta, mesmo cenário e "Link na bio"
+- [ ] Objeto importante inteiro em cena, sem ser cortado por faixa ou piso
+- [ ] Nome de produto gravado na imagem, não em texto solto por cima da foto (pisca)
 - [ ] `tools/checar_margens.js` sem erro (zona segura e tamanho mínimo)
 - [ ] Um eixo por cena; espaços na régua de 24 px
 - [ ] Cada frase com objeto; nenhuma pausa acima de 2 s
@@ -211,3 +231,5 @@ Ordem fixa: **voz > efeitos > música**.
 | 14/12/2026 | farmácia validade v1 | Qualidade abaixo da referência: texto entrando sozinho, pouco movimento |
 | 14/12/2026 | v2 | Pouco dinamismo, alinhamento desorganizado, poucos elementos visuais |
 | 14/12/2026 | v3 (revisão pelo guia) | Pílulas em y 1580 (fora da zona); notebook vazando as laterais; texto de tela em 14–16 px; todas as cenas escuras; tela do sistema desenhada por código; cores fora do caderno (#0A1628/#00D4FF), grade e emoji; áudio mono 24 kHz sem efeitos |
+| 14/12/2026 | CBS xampu e antibiótico | Faixa azul cortando o carrinho na abertura; nome do xampu piscando no fim |
+| 14/12/2026 | CBS e validade v4 | CTA genérica, sem ligação com o assunto do vídeo (virou a seção 3.1) |
