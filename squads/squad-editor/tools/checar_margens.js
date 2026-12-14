@@ -25,7 +25,9 @@ if (!html || !zona) { console.log('Uso: node tools/checar_margens.js <animacao.h
   await page.setViewport({ width: 1080, height: 1920 });
   await page.goto('file:///' + path.resolve(html).replace(/\\/g, '/'), { waitUntil: 'networkidle0', timeout: 60000 });
   await page.evaluate(() => document.fonts.ready);
+  await page.waitForFunction(() => typeof tl !== 'undefined' && tl, { timeout: 20000 });
   const total = dur || await page.evaluate(() => (typeof tl !== 'undefined' ? tl.duration() : 0));
+  if (!(total > 0)) throw new Error('Timeline `tl` vazia: nada foi conferido.');
   await page.evaluate(() => { if (typeof tl !== 'undefined') tl.pause(); gsap.globalTimeline.pause(); });
 
   const falhas = new Map();

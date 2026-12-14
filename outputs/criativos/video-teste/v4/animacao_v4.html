@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!-- Intenção: fazer o dono de farmácia perceber que o lote vencido é lucro perdido e que o ProSystem prioriza o que vence antes.
+     Estilo: Frase Digitada (docs/estilos-reels.md). Produtos e datas são fictícios. -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+
+<style>
+@font-face{font-family:Montserrat;src:url(assets/montserrat.woff2);font-weight:300 800}
+:root{--prof:#2E6DB4;--marca:#417ABC;--vivo:#3898D8;--ciano:#38C8F8;--noite:#081330;--laranja:#F88818;--grad:linear-gradient(155deg,#2E6DB4,#417ABC 35%,#3898D8 70%,#38C8F8)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#2E6DB4;font-family:Montserrat,sans-serif;color:var(--noite)}
+.cena,.cam,.cheio{position:absolute;inset:0}
+.cena{visibility:hidden;overflow:hidden}
+.abs{position:absolute}
+.claro{background:#fff}
+.mancha{position:absolute;border-radius:50%;filter:blur(90px)}
+.los{position:absolute;border:3px solid rgba(255,255,255,.4);border-radius:46px}
+/* frase digitada: uma linha que corre para a esquerda */
+.frase{position:absolute;left:120px;width:820px;height:130px}
+.linha{position:absolute;left:0;top:0;white-space:nowrap;font-size:72px;line-height:130px;font-weight:300}
+.p{display:inline-block;position:relative;margin-right:20px}
+.p.f{font-weight:800}
+.p.h{font-weight:800;color:var(--noite);padding:0 20px}
+.p.h i{position:absolute;inset:14px 0;background:var(--ciano);border-radius:22px;z-index:-1;transform-origin:left}
+.p span{display:inline-block}
+.branco .p:not(.h){color:#fff}
+.cart{position:absolute;background:#fff;border-radius:34px;box-shadow:0 40px 90px rgba(8,19,48,.28)}
+.selo{position:absolute;border-radius:99px;font-weight:700;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.lin{position:absolute;left:40px;right:40px;height:104px;display:flex;align-items:center;justify-content:space-between;font-size:52px}
+.lin b{font-weight:800}.lin em{font-style:normal;font-weight:700;color:var(--prof)}
+.risco{position:absolute;left:-8px;right:-8px;top:50px;height:7px;border-radius:9px;background:#D92D3A;transform-origin:left}
+</style></head><body>
+
+<section class="cena" id="s1"><div class="cam" id="c1">
+  <img class="abs deco" id="foto" src="assets/prateleiras.jpg" style="left:-60px;top:-80px;width:1200px;height:1600px;object-fit:cover;filter:blur(3px)">
+  <div class="cheio deco" style="background:linear-gradient(180deg,rgba(46,109,180,.15) 0%,rgba(46,109,180,.35) 38%,#2E6DB4 66%,#3898D8 100%)"></div>
+  <div class="los deco" id="l1" style="width:420px;height:420px;right:-210px;top:1380px"></div>
+  <div class="cart" id="cal" style="left:150px;top:400px;width:460px;height:500px">
+    <div class="abs deco" id="calTopo" style="left:0;right:0;top:0;height:140px;background:var(--prof);border-radius:34px 34px 0 0"></div>
+    <div class="abs" id="mes" style="left:0;right:0;top:30px;text-align:center;color:#fff;font-size:60px;font-weight:800;line-height:80px">DEZ</div>
+    <div class="abs" id="dia" style="left:0;right:0;top:170px;text-align:center;font-size:240px;font-weight:800;line-height:290px">02</div>
+  </div>
+  <div class="selo" id="vence" style="left:360px;top:850px;width:460px;height:108px;background:#D92D3A;color:#fff;font-size:52px">Vence hoje</div>
+</div><div class="frase branco" id="f1" style="top:1130px"></div></section>
+
+<section class="cena claro" id="s2"><div class="mancha deco" id="m1" style="width:800px;height:800px;right:-300px;top:-200px;background:#bfeafd"></div>
+  <div class="mancha deco" id="m2" style="width:700px;height:700px;left:-320px;bottom:-60px;background:#c9def5"></div>
+  <div class="frase" id="f2" style="top:270px"></div>
+  <div class="cheio" id="c2" style="perspective:1600px"><div class="cart" id="lotes" style="left:140px;top:500px;width:780px;height:680px">
+    <div class="abs" style="left:40px;top:34px;font-size:52px;font-weight:300">Lotes na prateleira</div>
+    <div class="lin" id="r1" style="top:120px"><b>Dipirona</b><em>vence 12/12</em><div class="risco deco"></div></div>
+    <div class="lin" id="r2" style="top:230px"><b>Losartana</b><em>vence 14/12</em><div class="risco deco"></div></div>
+    <div class="lin" id="r3" style="top:340px"><b>Loratadina</b><em>vence 14/12</em><div class="risco deco"></div></div>
+    <div class="abs" id="lucro" style="left:40px;top:490px;font-size:50px;font-weight:800;color:var(--prof)">Seu lucro</div>
+    <div class="abs deco" style="left:40px;top:580px;width:700px;height:44px;border-radius:22px;background:#e3edf7"></div>
+    <div class="abs deco" id="barra" style="left:40px;top:580px;width:700px;height:44px;border-radius:22px;background:linear-gradient(90deg,#2E6DB4,#38C8F8);transform-origin:left"></div>
+  </div></div><div id="notas" class="deco"></div></section>
+
+<section class="cena" id="s3" style="background:var(--grad)">
+  <div class="los deco" id="l3" style="width:520px;height:520px;left:-300px;top:1250px"></div><div class="los deco" id="l4" style="width:300px;height:300px;right:-150px;top:120px"></div>
+  <div class="frase branco" id="f3" style="top:270px"></div>
+  <div class="cheio" style="perspective:1600px">
+    <div class="cart" id="tela" style="left:130px;top:490px;width:800px;height:215px;padding:40px"><img src="assets/tela-prioridade-recorte.png" data-textura style="width:720px;display:block;border-radius:8px"><div class="abs deco" id="foco" style="left:34px;top:74px;width:732px;height:38px;border:5px solid #F88818;border-radius:10px"></div></div>
+    <div class="cart" id="prio" style="left:130px;top:760px;width:800px;height:420px">
+      <div class="abs" style="left:40px;top:44px;font-size:50px;font-weight:300;line-height:60px">Prioridade de venda</div>
+      <div class="abs" id="dias" style="left:40px;top:120px;font-size:190px;font-weight:800;line-height:210px;color:var(--prof)">90</div>
+      <div class="abs" id="diasT" style="left:340px;top:190px;font-size:50px;line-height:60px;font-weight:700">dias antes<br>de vencer</div>
+    </div>
+    <div class="cart" id="fila" style="left:130px;top:490px;width:800px;height:640px">
+      <div class="abs" style="left:40px;top:34px;font-size:50px;font-weight:300">Ordem de saída</div>
+      <div class="lin" id="q1" style="top:130px"><b>Lote A</b><em>vence em 90 dias</em></div>
+      <div class="lin" id="q2" style="top:260px"><b>Lote B</b><em>vence em 60 dias</em></div>
+      <div class="lin" id="q3" style="top:390px"><div class="abs deco" id="q3f" style="inset:0 -20px;background:#38C8F8;border-radius:22px"></div><b style="position:relative">Lote C</b><em style="position:relative;color:#081330">vence em 30 dias</em></div>
+    </div>
+    <div class="selo" id="primeiro" style="left:130px;top:1180px;width:520px;height:112px;background:#081330;color:#fff;font-size:52px">Sai primeiro</div>
+  </div></section>
+
+<section class="cena claro" id="s4"><div class="mancha deco" id="m3" style="width:800px;height:800px;left:-320px;top:-160px;background:#bfeafd"></div>
+  <div class="frase" id="f4" style="top:270px"></div>
+  <div class="abs" id="num" style="left:120px;top:470px;font-size:300px;line-height:320px;font-weight:800;color:var(--prof);padding-left:10px">+0</div>
+  <div class="abs" id="cli" style="left:120px;top:780px;font-size:72px;font-weight:300">clientes</div>
+  <div class="cart deco" id="lugar" style="left:120px;top:960px;width:820px;height:420px;background:var(--grad)"></div>
+  <div class="selo ch" id="k1" style="left:160px;top:1000px;width:400px;height:104px">Validade</div>
+  <div class="selo ch" id="k2" style="left:160px;top:1120px;width:400px;height:104px">Estoque</div>
+  <div class="selo ch" id="k3" style="left:160px;top:1240px;width:400px;height:104px">Compras</div></section>
+
+<section class="cena" id="s5" style="background:var(--grad)">
+  <div class="los deco" id="l5" style="width:900px;height:900px;left:90px;top:410px"></div><div class="los deco" id="l6" style="width:420px;height:420px;right:-180px;top:-60px"></div><div class="los deco" id="l7" style="width:420px;height:420px;left:-200px;top:1500px"></div>
+  <img id="logo" data-check src="assets/logo-light.png" style="position:absolute;left:220px;top:640px;width:640px">
+  <div class="abs" id="cta" style="left:170px;width:740px;top:810px;text-align:center;color:#fff;font-size:76px;line-height:88px;font-weight:300">Fale com um<br><b style="font-weight:800">especialista</b></div>
+  <div class="selo" id="site" style="left:210px;top:1070px;width:660px;height:128px;background:var(--laranja);color:var(--noite);font-size:54px">prosystemnet.com</div></section>
+<style>.ch{background:#fff;color:var(--prof);font-size:54px;box-shadow:0 16px 40px rgba(8,19,48,.22)}</style>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+var tl; // global: checar_margens.js e render_quadros.js posicionam o tempo por aqui
+const $ = s => document.querySelector(s);
+
+// Palavras: [texto, início na narração, 'f' forte | 'h' destacada em ciano]
+function frase(id, palavras) {
+  const caixa = $(id), linha = document.createElement('div');
+  linha.className = 'linha';
+  linha.innerHTML = palavras.map(([t,, k]) => `<div class="p ${k || ''}">${k === 'h' ? '<i class="deco"></i>' : ''}<span>${t}</span></div>`).join('');
+  caixa.appendChild(linha);
+  const els = [...linha.children], pos = els.map(e => [e.offsetLeft, e.offsetLeft + e.offsetWidth]);
+  const some = new Set(); let desloc = 0;
+  els.forEach((e, i) => {
+    const t = palavras[i][1];
+    const novo = Math.max(desloc, pos[i][1] - 820);
+    if (novo > desloc) {
+      desloc = novo;
+      tl.to(linha, { x: -desloc, duration: .15, ease: 'power2.inOut' }, Math.max(0, t - .15));
+      els.forEach((a, j) => { if (j < i && !some.has(j) && pos[j][0] < desloc) { some.add(j); tl.to(a, { opacity: 0, duration: .06 }, Math.max(0, t - .17)); } });
+    }
+    tl.fromTo(e.querySelector('span'), { opacity: 0, y: 34, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .2, ease: 'power3.out' }, t);
+    const cx = e.querySelector('i');
+    if (cx) tl.fromTo(cx, { scaleX: 0 }, { scaleX: 1, duration: .26, ease: 'power3.out' }, t - .04);
+  });
+}
+const mostra = (s, a, b) => { tl.set(s, { visibility: 'visible' }, a); if (b) tl.set(s, { visibility: 'hidden' }, b); };
+const entra = (s, t, de = {}, dur = .5) => tl.fromTo(s, { opacity: 0, y: 90, scale: .86, filter: 'blur(14px)', ...de }, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, filter: 'blur(0px)', duration: dur, ease: 'back.out(1.5)' }, t);
+const troca = (s, vals) => vals.forEach(([v, t]) => tl.set(s, { textContent: v }, t).fromTo(s, { y: -46, opacity: .2, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .17, ease: 'power2.out' }, t));
+
+function monta() {
+  tl = gsap.timeline({ paused: true });
+  gsap.set('.los', { rotation: 45 });
+
+  // 1 · prateleira e calendário
+  mostra('#s1', 0, 3.0);
+  tl.fromTo('#foto', { scale: 1.18 }, { scale: 1, duration: 3, ease: 'power1.out' }, 0);
+  tl.fromTo('#l1', { rotation: 30 }, { rotation: 52, duration: 3, ease: 'none' }, 0);
+  tl.fromTo('#cal', { y: 70, scale: .9, rotation: -7 }, { y: 0, scale: 1, rotation: -3, duration: .4, ease: 'back.out(1.6)' }, 0);
+  troca('#dia', [['05', .3], ['08', .52], ['10', .74], ['12', .96], ['13', 1.2], ['14', 1.5]]);
+  tl.to('#calTopo', { backgroundColor: '#D92D3A', duration: .12 }, 1.5);
+  tl.to('#cal', { scale: 1.05, rotation: 0, duration: .14, yoyo: true, repeat: 1 }, 1.5);
+  entra('#vence', 1.86, { y: 0, scale: .4 }, .32);
+  frase('#f1', [['Tem', 0], ['dinheiro', .2, 'f'], ['vencendo', .56, 'h'], ['na', 1.04], ['sua', 1.2], ['prateleira', 1.4, 'f'], ['agora.', 1.86, 'h']]);
+  // o calendário cresce e vira o fundo branco
+  tl.to(['#f1', '#vence', '#dia', '#mes'], { opacity: 0, duration: .16 }, 2.46);
+  tl.to('#calTopo', { opacity: 0, duration: .16 }, 2.46);
+  tl.to('#cal', { scale: 7.5, x: 190, y: 310, duration: .46, ease: 'power3.in' }, 2.5);
+
+  // 2 · lotes riscados e lucro escoando
+  mostra('#s2', 2.96, 7.5);
+  tl.fromTo('#m1', { x: 0 }, { x: -260, y: 160, duration: 4.5, ease: 'none' }, 2.96);
+  tl.fromTo('#m2', { x: 0 }, { x: 240, y: -140, duration: 4.5, ease: 'none' }, 2.96);
+  tl.fromTo('#lotes', { opacity: 0, y: 260, rotationX: 38, rotationY: -14, filter: 'blur(16px)' }, { opacity: 1, y: 0, rotationX: 8, rotationY: -7, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, 2.98);
+  tl.to('#lotes', { rotationX: 3, rotationY: 6, duration: 3.3, ease: 'sine.inOut' }, 3.48);
+  ['#r1', '#r2', '#r3'].forEach((r, i) => {
+    tl.fromTo(r, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: .24, ease: 'power3.out' }, 3.2 + i * .16);
+    tl.fromTo(r + ' .risco', { scaleX: 0 }, { scaleX: 1, duration: .18, ease: 'power2.out' }, 3.74 + i * .17);
+    tl.to([r + ' b', r + ' em'], { opacity: .4, duration: .18 }, 3.8 + i * .17);
+  });
+  tl.fromTo('#lucro', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .25 }, 4.3);
+  tl.fromTo('#barra', { scaleX: 0 }, { scaleX: 1, duration: .34, ease: 'power3.out' }, 4.32);
+  tl.to('#barra', { scaleX: .08, duration: 1.8, ease: 'power1.in' }, 4.78);
+  $('#notas').innerHTML = Array.from({ length: 9 }, (_, i) => `<div class="selo" id="n${i}" style="left:${720 - i * 58}px;top:1080px;width:150px;height:84px;font-size:46px;background:#38C8F8">R$</div>`).join('');
+  for (let i = 0; i < 9; i++) tl.fromTo('#n' + i, { opacity: 0, scale: .4, y: 0, x: 0, rotation: 0, filter: 'blur(0px)' },
+    { keyframes: [{ opacity: 1, scale: 1, y: 60, duration: .18 }, { opacity: 0, y: 560 + (i % 3) * 90, x: (i % 2 ? 1 : -1) * (80 + i * 22), rotation: (i % 2 ? 40 : -40), filter: 'blur(9px)', duration: .85, ease: 'power1.in' }] }, 4.82 + i * .2);
+  frase('#f2', [['Cada', 2.98], ['produto', 3.32], ['perdido', 3.68, 'f'], ['é', 4.24], ['lucro', 4.34, 'h'], ['que', 4.64], ['sai', 4.78, 'f'], ['do', 5.02], ['seu', 5.16], ['bolso', 5.3, 'h'], ['sem', 5.68], ['fazer', 5.9], ['barulho.', 6.24, 'f']]);
+  tl.to(['#f2', '#lotes > *'], { opacity: 0, duration: .13 }, 6.86);
+  tl.to('#lotes', { x: -1250, rotationY: 46, filter: 'blur(18px)', duration: .42, ease: 'power3.in' }, 6.98);
+
+  // losango cresce e vira o fundo azul
+  mostra('#s3', 7.1, 12.1);
+  tl.fromTo('#s3', { clipPath: 'polygon(100% 100%,100% 100%,100% 100%,100% 100%)' }, { clipPath: 'polygon(50% -90%,250% 50%,50% 190%,-150% 50%)', duration: .46, ease: 'power3.inOut' }, 7.1);
+
+  // 3 · prioridade de venda e fila que se reordena
+  tl.fromTo('#l3', { rotation: 20 }, { rotation: 70, duration: 5, ease: 'none' }, 7.1);
+  tl.fromTo('#l4', { rotation: 70 }, { rotation: 20, duration: 5, ease: 'none' }, 7.1);
+  tl.fromTo('#tela', { opacity: 0, y: 180, rotationX: -40, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationX: 0, filter: 'blur(0px)', duration: .46, ease: 'power3.out' }, 7.7);
+  tl.fromTo('#foco', { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, 8.26);
+  tl.fromTo('#prio', { opacity: 0, y: 200, rotationY: 24, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationY: -5, filter: 'blur(0px)', duration: .42, ease: 'back.out(1.3)' }, 8.2);
+  tl.to('#prio', { rotationY: 4, duration: 1.1, ease: 'sine.inOut' }, 8.62);
+  troca('#dias', [['75', 8.62], ['60', 8.8], ['45', 8.98], ['30', 9.18]]);
+  tl.to('#dias', { scale: 1.1, transformOrigin: 'left center', duration: .12, yoyo: true, repeat: 1 }, 9.36);
+  tl.to(['#tela', '#prio'], { opacity: 0, y: -240, filter: 'blur(14px)', duration: .26, ease: 'power3.in', stagger: .05 }, 9.62);
+  tl.fromTo('#fila', { opacity: 0, y: 240, rotationX: 26, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationX: 0, filter: 'blur(0px)', duration: .42, ease: 'back.out(1.2)' }, 9.8);
+  tl.fromTo('#q3f', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: .22 }, 10.2);
+  tl.to('#q3', { y: -260, duration: .46, ease: 'back.inOut(1.3)' }, 10.44);
+  tl.to(['#q1', '#q2'], { y: 130, duration: .42, ease: 'power3.inOut' }, 10.46);
+  entra('#primeiro', 10.96, { y: 0, scale: .4 }, .34);
+  frase('#f3', [['O', 7.54], ['ProSystem', 7.74, 'f'], ['avisa', 8.24, 'h'], ['antes', 8.62, 'f'], ['do', 8.92], ['vencimento', 9.1], ['e', 9.64], ['gira', 9.76, 'h'], ['seu', 9.96], ['estoque', 10.16, 'f'], ['no', 10.58], ['tempo', 10.7], ['certo.', 10.96, 'h']]);
+  tl.to(['#f3', '#primeiro'], { opacity: 0, duration: .14 }, 11.62);
+  tl.to('#fila > *', { opacity: 0, duration: .14 }, 11.62);
+  tl.to('#fila', { scale: 6, duration: .46, ease: 'power3.in' }, 11.64);
+
+  // 4 · +600 clientes e funções que entram no mesmo cartão
+  mostra('#s4', 12.06, 17.3);
+  tl.fromTo('#m3', { x: 0 }, { x: 420, y: 260, duration: 5, ease: 'none' }, 12.06);
+  const c = { v: 0 };
+  entra('#num', 12.24, { y: 60, scale: 1 }, .36);
+  tl.to(c, { v: 600, duration: .82, ease: 'power2.out', onUpdate: () => { $('#num').textContent = '+' + Math.round(c.v); } }, 12.3);
+  tl.fromTo('#cli', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 13.08);
+  tl.to('#num', { scale: 1.05, transformOrigin: 'left center', duration: 2.4, ease: 'sine.inOut' }, 13.2);
+  [['#k1', 14.28, 0, -5], ['#k2', 15.06, 340, 4], ['#k3', 15.48, 120, -3]].forEach(([k, t, x, r]) =>
+    tl.fromTo(k, { opacity: 0, scale: .4, x, y: 90, rotation: r * 4, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x, y: 0, rotation: r, filter: 'blur(0px)', duration: .34, ease: 'back.out(1.7)' }, t));
+  tl.fromTo('#lugar', { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .36, ease: 'back.out(1.4)' }, 15.9);
+  tl.to(['#k1', '#k2', '#k3'], { x: 210, rotation: 0, duration: .36, ease: 'back.out(1.4)', stagger: .04 }, 15.94);
+  frase('#f4', [['Mais', 12.3], ['de', 12.56], ['600', 12.72, 'h'], ['clientes', 13.08, 'f'], ['já', 13.72], ['controlam', 13.84], ['validade,', 14.28, 'f'], ['estoque', 15.06, 'f'], ['e', 15.4], ['compras', 15.48, 'f'], ['num', 15.88], ['lugar', 15.98], ['só.', 16.26, 'h']]);
+  tl.to(['#f4', '#num', '#cli', '.ch'], { opacity: 0, duration: .15 }, 16.86);
+  tl.to('#lugar', { scale: 5.5, duration: .44, ease: 'power3.in' }, 16.88);
+
+  // 5 · encerramento
+  mostra('#s5', 17.28);
+  tl.fromTo('#l5', { scale: .3, rotation: 0, opacity: 0 }, { scale: 1, rotation: 45, opacity: 1, duration: .8, ease: 'power3.out' }, 17.28);
+  tl.to('#l5', { rotation: 53, duration: 4, ease: 'none' }, 18.08);
+  tl.fromTo('#l6', { rotation: 20 }, { rotation: 65, duration: 4.8, ease: 'none' }, 17.28);
+  tl.fromTo('#l7', { rotation: 70 }, { rotation: 25, duration: 4.8, ease: 'none' }, 17.28);
+  entra('#logo', 17.34, { y: 50 }, .45);
+  entra('#cta', 17.8, { y: 60 }, .42);
+  entra('#site', 19.5, { y: 40, scale: .5 }, .4);
+  tl.to('#site', { scale: 1.05, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 20.3);
+  tl.to({}, { duration: .2 }, 21.9);
+}
+// A medida das palavras depende da fonte: só monta depois que ela carrega.
+Promise.all(['300', '700', '800'].map(p => document.fonts.load(p + ' 72px Montserrat'))).then(() => {
+  monta();
+  tl.time(0);
+  if (location.hash === '#play') tl.play();
+});
+</script></body></html>
