@@ -1,0 +1,692 @@
+<!--
+  TEMPLATE: ANIM 16 SHOWCASE
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}   — Nome curto da empresa/marca (ex: "ACME", "FLOW", "ZEUS")
+  {{PRODUTO}}   — Nome completo do produto (ex: "ACME CRM", "FLOW PRO")
+  {{URL}}       — URL de destino exibida no CTA final (ex: "minhaempresa.com/produto")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      width:1080px; height:1920px; overflow:hidden;
+      font-family:'Inter',sans-serif; position:relative; background:#fff;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .scene {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+    }
+    .scene.active { opacity:1; pointer-events:auto; }
+
+    /* ══ S1 — PROGRESSIVE TYPE ══════════════════════════════ */
+    #s1 { background:#fff; }
+
+    /* Animated light blobs — white bg never static */
+    .s1-blob { position:absolute; border-radius:50%; pointer-events:none; }
+    .s1-b1 {
+      width:700px; height:700px;
+      background:radial-gradient(circle, rgba(20,255,0,.05) 0%, transparent 70%);
+      top:-180px; left:-200px;
+      animation:blobA 10s ease-in-out infinite alternate;
+    }
+    .s1-b2 {
+      width:500px; height:500px;
+      background:radial-gradient(circle, rgba(61,59,219,.04) 0%, transparent 70%);
+      bottom:100px; right:-100px;
+      animation:blobB 13s ease-in-out infinite alternate;
+    }
+    .s1-b3 {
+      width:300px; height:300px;
+      background:radial-gradient(circle, rgba(255,59,48,.04) 0%, transparent 70%);
+      top:900px; left:700px;
+      animation:blobC 8s ease-in-out infinite alternate;
+    }
+
+    .s1-wrap {
+      display:flex; flex-direction:column; align-items:center;
+      gap:14px; text-align:center; padding:60px; position:relative; z-index:2;
+    }
+    .prog-word {
+      font-family:'Sora',sans-serif; font-weight:800; color:#111; line-height:1;
+      opacity:0; transform:translateY(30px);
+    }
+    .pw1 { font-size:44px; font-weight:400; color:#999; }
+    .pw2 { font-size:72px; font-weight:700; color:#444; }
+    .pw3 { font-size:112px; font-weight:800; color:#111; }
+    .pw4 { font-size:164px; font-weight:900; color:#111; letter-spacing:-6px; }
+    .pw5 { font-size:164px; font-weight:900; color:#FF3B30; letter-spacing:-6px; }
+    .cursor {
+      display:inline-block; width:6px; height:120px;
+      background:#FF3B30; margin-left:6px; vertical-align:middle;
+      opacity:0; animation:cursorBlink .8s step-end infinite;
+    }
+
+    /* ══ S2 — BLURRED SCROLL LIST ═══════════════════════════ */
+    #s2 { background:#0A0A0A; }
+
+    /* Subtle horizontal scan-line that moves down */
+    .s2-scan {
+      position:absolute; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, transparent, rgba(20,255,0,.15), transparent);
+      animation:scanDown 4s linear infinite;
+      pointer-events:none; z-index:1;
+    }
+    .s2-logo {
+      position:absolute; top:80px; right:80px;
+      font-family:'Sora',sans-serif; font-size:26px; font-weight:800;
+      color:#14FF00; letter-spacing:1px; opacity:0; z-index:5;
+    }
+    .s2-label {
+      position:absolute; top:260px; left:0; right:0; text-align:center;
+      font-size:20px; font-weight:600; color:rgba(255,255,255,.2);
+      text-transform:uppercase; letter-spacing:6px; opacity:0; z-index:5;
+    }
+    .word-list-wrap {
+      position:relative; width:100%; height:720px;
+      overflow:hidden; display:flex; align-items:center; z-index:4;
+    }
+    .word-list-wrap::before,.word-list-wrap::after {
+      content:''; position:absolute; left:0; right:0;
+      height:240px; z-index:10; pointer-events:none;
+    }
+    .word-list-wrap::before { top:0; background:linear-gradient(to bottom,#0A0A0A,transparent); }
+    .word-list-wrap::after  { bottom:0; background:linear-gradient(to top,#0A0A0A,transparent); }
+    .word-list {
+      width:100%; display:flex; flex-direction:column;
+      align-items:flex-start; padding:0 100px; gap:0;
+      transition:transform 500ms cubic-bezier(.76,0,.24,1);
+    }
+    .wl-row {
+      width:100%; display:flex; align-items:center; gap:24px;
+      padding:16px 0;
+      transition:all 480ms cubic-bezier(.76,0,.24,1);
+    }
+    .wl-arrow { font-size:52px; color:rgba(255,255,255,0); font-weight:900; flex-shrink:0; width:68px; transition:all 480ms ease; }
+    .wl-text {
+      font-family:'Sora',sans-serif; font-size:58px; font-weight:700;
+      color:rgba(255,255,255,.10); filter:blur(6px);
+      transition:all 480ms cubic-bezier(.76,0,.24,1); white-space:nowrap;
+    }
+    .wl-row.near2 .wl-text { font-size:60px; color:rgba(255,255,255,.18); filter:blur(4px); }
+    .wl-row.near1 .wl-text { font-size:70px; color:rgba(255,255,255,.38); filter:blur(2px); }
+    .wl-row.active  .wl-arrow { color:#fff; }
+    .wl-row.active  .wl-text  { font-size:90px; font-weight:900; color:#fff; filter:blur(0); animation:breatheText 2.5s ease-in-out infinite; }
+    .wl-row.active.crm .wl-text { color:#14FF00; }
+
+    /* ══ S3 — PILL CAROUSEL ══════════════════════════════════ */
+    #s3 { background:#3D3BDB; }
+    .concentric-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .cc { animation:concentricPulse 4s ease-in-out infinite; }
+    .cc:nth-child(1) { animation-delay:0s; }
+    .cc:nth-child(2) { animation-delay:-.6s; }
+    .cc:nth-child(3) { animation-delay:-1.2s; }
+    .cc:nth-child(4) { animation-delay:-1.8s; }
+    .cc:nth-child(5) { animation-delay:-2.4s; }
+    .cc:nth-child(6) { animation-delay:-3s; }
+    .s3-eyebrow {
+      font-size:22px; font-weight:600; color:rgba(255,255,255,.4);
+      letter-spacing:6px; text-transform:uppercase; margin-bottom:56px; opacity:0;
+      position:relative; z-index:2;
+    }
+    .pill-track { position:relative; display:flex; flex-direction:column; align-items:center; gap:16px; width:920px; z-index:2; }
+    .pill {
+      width:100%; padding:26px 60px; border-radius:120px;
+      border:1.5px solid rgba(255,255,255,.15);
+      background:rgba(255,255,255,.08);
+      color:rgba(255,255,255,.35);
+      font-family:'Sora',sans-serif; font-size:32px; font-weight:600;
+      text-align:center; transition:all 600ms cubic-bezier(.76,0,.24,1); opacity:0;
+    }
+    .pill.visible { opacity:1; }
+    .pill.active {
+      background:#fff; color:#1a1a1a;
+      font-size:40px; font-weight:800; border-color:transparent;
+      box-shadow:0 24px 80px rgba(0,0,0,.28);
+      transform:scale(1.04);
+      animation:pillPulse 2.5s ease-in-out infinite;
+    }
+
+    /* ══ S4 — PHONE + BUBBLES ════════════════════════════════ */
+    #s4 { background:linear-gradient(160deg,#EEF0F8 0%,#EBF7ED 100%); }
+    /* animated gradient */
+    #s4::before {
+      content:''; position:absolute; inset:0;
+      background:radial-gradient(ellipse at 20% 30%, rgba(20,255,0,.06) 0%, transparent 60%),
+                 radial-gradient(ellipse at 80% 70%, rgba(61,59,219,.05) 0%, transparent 60%);
+      animation:bgShift 8s ease-in-out infinite alternate;
+    }
+    .s4-headline { text-align:center; margin-bottom:40px; position:relative; z-index:2; }
+    .s4-hl-sub  { font-size:22px; font-weight:600; color:rgba(0,0,0,.32); letter-spacing:4px; text-transform:uppercase; margin-bottom:12px; opacity:0; transform:translateY(-16px); }
+    .s4-hl-main { font-family:'Sora',sans-serif; font-size:70px; font-weight:800; color:#111; line-height:1.05; letter-spacing:-2px; opacity:0; transform:translateY(-16px); }
+    .s4-hl-main span { color:#14FF00; }
+
+    /* Phone float wrapper — outer layer handles float; inner handles reveal */
+    .phone-float {
+      animation:phoneFloat 4s ease-in-out infinite;
+      position:relative; z-index:2;
+    }
+    .phone-reveal { opacity:0; transform:translateY(40px) scale(.85); }
+    .phone-front {
+      width:370px; height:780px;
+      background:linear-gradient(180deg,#1c1c1c 0%,#0a0a0a 100%);
+      border-radius:50px;
+      box-shadow:0 0 0 2px rgba(255,255,255,.08), 0 60px 120px rgba(0,0,0,.35), 0 20px 40px rgba(0,0,0,.2);
+      position:relative; overflow:hidden;
+    }
+    .phone-front::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:45%;
+      background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,transparent 100%);
+      border-radius:50px 50px 0 0; pointer-events:none; z-index:10;
+    }
+    .pf-island { position:absolute; top:18px; left:50%; transform:translateX(-50%); width:130px; height:34px; background:#000; border-radius:20px; z-index:20; }
+    .pf-screen { position:absolute; top:10px; left:8px; right:8px; bottom:10px; border-radius:42px; background:#FAFBFF; overflow:hidden; }
+    .pf-indicator { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:126px; height:5px; background:rgba(0,0,0,.25); border-radius:3px; z-index:20; }
+    .crm-pf { width:100%; height:100%; display:flex; flex-direction:column; background:#F6F7FB; font-family:'Inter',sans-serif; }
+    .crm-pf-hdr { background:#0A0A0A; padding:60px 24px 20px; }
+    .crm-pf-logo  { font-size:14px; font-weight:800; color:#14FF00; }
+    .crm-pf-title { font-size:24px; font-weight:900; color:#fff; margin-top:4px; }
+    .crm-pf-meta  { font-size:13px; color:rgba(255,255,255,.3); }
+    .crm-pf-body  { flex:1; padding:14px 12px; }
+    .crm-pf-card  {
+      background:#fff; border-radius:16px; padding:16px; margin-bottom:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,.06); border-left:4px solid #14FF00;
+      display:flex; align-items:center; gap:12px;
+      opacity:0; transform:translateX(30px);
+    }
+    .crm-pf-card.ob { border-left-color:#FF9500; }
+    .crm-pf-card.rb { border-left-color:#FF3B30; }
+    .pf-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+    .pf-dg { background:#14FF00; }
+    .pf-do { background:#FF9500; }
+    .pf-dr { background:#FF3B30; }
+    .pf-cn { font-size:16px; font-weight:700; color:#111; }
+    .pf-cv { font-size:13px; color:rgba(0,0,0,.4); }
+    .crm-pf-footer { padding:12px; }
+    .crm-pf-fab { background:#0A0A0A; color:#14FF00; font-size:14px; font-weight:800; padding:14px; border-radius:14px; text-align:center; }
+
+    /* Floating bubbles */
+    .bubble { position:absolute; background:#fff; border-radius:20px; padding:16px 24px; box-shadow:0 16px 48px rgba(0,0,0,.15); font-family:'Inter',sans-serif; opacity:0; transform:scale(.6) translateY(10px); white-space:nowrap; z-index:5; }
+    .bubble-title { font-size:17px; font-weight:800; color:#111; }
+    .bubble-sub   { font-size:14px; color:rgba(0,0,0,.4); margin-top:2px; }
+    .bd { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+    .b1 { top:80px; left:-200px; border-left:4px solid #14FF00; }
+    .b2 { top:320px; right:-200px; border-left:4px solid #FF9500; }
+    .b3 { bottom:200px; left:-180px; border-left:4px solid #3D3BDB; }
+    .b1.live { animation:bubbleFloat1 3.2s ease-in-out infinite; }
+    .b2.live { animation:bubbleFloat2 4s ease-in-out infinite; }
+    .b3.live { animation:bubbleFloat3 3.6s ease-in-out infinite; }
+
+    /* ══ S5 — WORD-BY-WORD ═══════════════════════════════════ */
+    /* FIXED: replaced ugly triangle SVG with animated gradient blobs */
+    #s5 { background:#F2F2F2; }
+    .s5-blob { position:absolute; border-radius:50%; pointer-events:none; }
+    .s5-b1 { width:560px; height:560px; background:radial-gradient(circle,rgba(20,255,0,.10) 0%,transparent 70%); top:-120px; left:-120px; animation:blobA 9s ease-in-out infinite alternate; }
+    .s5-b2 { width:440px; height:440px; background:radial-gradient(circle,rgba(61,59,219,.07) 0%,transparent 70%); bottom:80px; right:-80px; animation:blobB 11s ease-in-out infinite alternate; }
+    .s5-b3 { width:300px; height:300px; background:radial-gradient(circle,rgba(20,255,0,.06) 0%,transparent 70%); top:800px; left:350px; animation:blobC 7s ease-in-out infinite alternate; }
+    .wbw-word {
+      font-family:'Sora',sans-serif; font-size:148px; font-weight:900; color:#111;
+      text-align:center; letter-spacing:-5px; line-height:1;
+      opacity:0; transform:scale(.85);
+      position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+      z-index:2;
+    }
+    /* FIXED: removed -webkit-text-stroke that was causing bad overlap */
+    .wbw-word.grn { color:#14FF00; }
+    .wbw-word.dark { color:#0A0A0A; }
+
+    /* ══ S6 — ORBIT DIAGRAM ══════════════════════════════════ */
+    #s6 { background:#F4F4F4; }
+    .watermark-bg { position:absolute; inset:0; opacity:.04; }
+    .watermark-bg svg { width:100%; height:100%; }
+    .s6-title {
+      font-family:'Sora',sans-serif; font-size:54px; font-weight:900; color:#111;
+      text-align:center; letter-spacing:-1px;
+      margin-bottom:24px; opacity:0; transform:translateY(-20px);
+      position:relative; z-index:2;
+    }
+    .orbit-wrap { position:relative; width:900px; height:900px; flex-shrink:0; }
+    .orbit-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .orbit-line { stroke:rgba(20,255,0,.22); stroke-width:2; stroke-dasharray:6 6; opacity:0; animation:linePulse 3s ease-in-out infinite; }
+    .ol1 { animation-delay:-.3s; } .ol2 { animation-delay:-.6s; } .ol3 { animation-delay:-.9s; } .ol4 { animation-delay:-1.2s; }
+    .orbit-center {
+      position:absolute; top:50%; left:50%;
+      transform:translate(-50%,-50%) scale(.5); opacity:0;
+      width:220px; height:220px; border-radius:50%; background:#0A0A0A;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px;
+      z-index:5;
+      box-shadow:0 0 0 4px #14FF00, 0 20px 60px rgba(0,0,0,.2);
+    }
+    .orbit-center.live { animation:centerPulse 3s ease-in-out infinite; }
+    .oc-brand { font-size:32px; font-weight:900; color:#fff; letter-spacing:-1px; }
+    .oc-sub   { font-size:20px; font-weight:700; color:#14FF00; letter-spacing:3px; }
+    .orbit-node {
+      position:absolute; width:148px; height:148px; border-radius:50%;
+      background:#fff; border:3px solid #14FF00;
+      box-shadow:0 8px 32px rgba(0,0,0,.12);
+      transform:translate(-50%,-50%) scale(0); opacity:0;
+      z-index:3;
+    }
+    /* Inner div — this floats after reveal */
+    .on-inner {
+      width:100%; height:100%; border-radius:50%;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    }
+    .orbit-wrap.floating .on-inner { animation:floatUD 3s ease-in-out var(--fd,0s) infinite; }
+    .n0 { top:130px; left:450px; } .n0 .on-inner { --fd:0s; }
+    .n1 { top:324px; left:754px; } .n1 .on-inner { --fd:-.6s; }
+    .n2 { top:644px; left:654px; } .n2 .on-inner { --fd:-1.2s; }
+    .n3 { top:644px; left:246px; } .n3 .on-inner { --fd:-1.8s; }
+    .n4 { top:324px; left:146px; } .n4 .on-inner { --fd:-2.4s; }
+    .on-icon { font-size:32px; }
+    .on-lbl  { font-size:16px; font-weight:800; color:#111; }
+
+    /* ══ S7 — CTA ════════════════════════════════════════════ */
+    #s7 { background:#0A0A0A; }
+    #ptcl { position:absolute; inset:0; pointer-events:none; z-index:1; }
+    .cta-l1 { font-family:'Sora',sans-serif; font-size:136px; font-weight:900; color:#fff; text-transform:uppercase; line-height:1; letter-spacing:-5px; opacity:0; transform:translateY(60px) scale(.86); position:relative; z-index:2; }
+    .cta-l2 { font-family:'Sora',sans-serif; font-size:136px; font-weight:900; color:#14FF00; text-transform:uppercase; line-height:1; letter-spacing:-5px; opacity:0; transform:translateY(60px) scale(.86); margin-top:8px; position:relative; z-index:2; }
+    .cta-l2.live { animation:glowGreen 2.2s ease-in-out infinite; }
+    .cta-div { width:160px; height:5px; background:#14FF00; border-radius:3px; transform:scaleX(0); transform-origin:center; margin:40px 0 28px; position:relative; z-index:2; }
+    .cta-logo { font-family:'Sora',sans-serif; text-align:center; opacity:0; position:relative; z-index:2; }
+    .cta-expx { display:block; font-size:78px; font-weight:900; color:#fff; letter-spacing:-3px; }
+    .cta-flow { display:block; font-size:46px; font-weight:700; color:#14FF00; letter-spacing:20px; margin-top:-6px; }
+    .cta-url  { font-size:26px; font-weight:600; color:rgba(255,255,255,.25); letter-spacing:4px; text-transform:uppercase; margin-top:28px; opacity:0; position:relative; z-index:2; }
+
+    /* ══ KEYFRAMES ════════════════════════════════════════════ */
+    @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+    @keyframes fadeIn    { to{opacity:1} }
+    @keyframes wordBuild { to{opacity:1;transform:translateY(0)} }
+    @keyframes springUp  { to{opacity:1;transform:translateY(0)} }
+    @keyframes springIn  { to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes scaleIn   { to{opacity:1;transform:scale(1)} }
+    @keyframes divGrow   { to{transform:scaleX(1)} }
+    @keyframes bubblePop { to{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes cardSlide { to{opacity:1;transform:translateX(0)} }
+    @keyframes crtaSpring{ to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes lineReveal{ to{opacity:1} }
+    @keyframes wbwReveal { to{opacity:1;transform:scale(1)} }
+    @keyframes wbwHide   { to{opacity:0;transform:scale(1.08)} }
+    @keyframes nodeReveal{ to{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+    @keyframes centerReveal { to{opacity:1;transform:translate(-50%,-50%) scale(1)} }
+
+    /* Continuous life animations */
+    @keyframes blobA { 0%{transform:translate(0,0) scale(1)}  100%{transform:translate(320px,280px) scale(1.2)} }
+    @keyframes blobB { 0%{transform:translate(0,0) scale(1)}  100%{transform:translate(-180px,-260px) scale(.85)} }
+    @keyframes blobC { 0%{transform:translate(0,0)}            100%{transform:translate(-120px,180px)} }
+    @keyframes scanDown { 0%{top:-4px;opacity:0} 10%{opacity:1} 90%{opacity:.6} 100%{top:1924px;opacity:0} }
+    @keyframes concentricPulse { 0%,100%{opacity:.06} 50%{opacity:.14} }
+    @keyframes breatheText { 0%,100%{transform:scale(1)} 50%{transform:scale(1.025)} }
+    @keyframes pillPulse { 0%,100%{box-shadow:0 24px 80px rgba(0,0,0,.28)} 50%{box-shadow:0 28px 100px rgba(0,0,0,.38),0 0 50px rgba(61,59,219,.15)} }
+    @keyframes bgShift { 0%{opacity:1} 50%{opacity:.6} 100%{opacity:1} }
+    @keyframes phoneFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes bubbleFloat1 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.02) translateY(-8px)} }
+    @keyframes bubbleFloat2 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.015) translateY(-12px)} }
+    @keyframes bubbleFloat3 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.02) translateY(-6px)} }
+    @keyframes floatUD { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes centerPulse { 0%,100%{box-shadow:0 0 0 4px #14FF00,0 20px 60px rgba(0,0,0,.2)} 50%{box-shadow:0 0 0 5px #14FF00,0 20px 80px rgba(0,0,0,.3),0 0 40px rgba(20,255,0,.2)} }
+    @keyframes linePulse   { 0%,100%{opacity:.18} 50%{opacity:.40} }
+    @keyframes glowGreen   { 0%,100%{text-shadow:0 0 40px rgba(20,255,0,.4)} 50%{text-shadow:0 0 100px rgba(20,255,0,1),0 0 180px rgba(20,255,0,.4)} }
+  </style>
+</head>
+<body>
+
+  <!-- ══ S1 ─ PROGRESSIVE TYPE ═══════════════════════════════ -->
+  <div id="s1" class="scene">
+    <div class="s1-blob s1-b1"></div>
+    <div class="s1-blob s1-b2"></div>
+    <div class="s1-blob s1-b3"></div>
+    <div class="s1-wrap" id="s1wrap">
+      <span class="prog-word pw1" id="pw1">você sabe que</span>
+      <span class="prog-word pw2" id="pw2">está perdendo</span>
+      <span class="prog-word pw3" id="pw3">DEALS</span>
+      <span class="prog-word pw4" id="pw4">TODO</span>
+      <span class="prog-word pw5" id="pw5">DIA.<span class="cursor" id="cur1"></span></span>
+    </div>
+  </div>
+
+  <!-- ══ S2 ─ BLURRED SCROLL LIST ═══════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="s2-scan"></div>
+    <div class="s2-logo"  id="s2logo">{{PRODUTO}}</div>
+    <div class="s2-label" id="s2lbl">você usa isso pra vender?</div>
+    <div class="word-list-wrap">
+      <div class="word-list" id="wlist">
+        <div class="wl-row"     id="wl0"><span class="wl-arrow">→</span><span class="wl-text">EXCEL</span></div>
+        <div class="wl-row"     id="wl1"><span class="wl-arrow">→</span><span class="wl-text">ANOTAÇÕES</span></div>
+        <div class="wl-row"     id="wl2"><span class="wl-arrow">→</span><span class="wl-text">E-MAIL</span></div>
+        <div class="wl-row"     id="wl3"><span class="wl-arrow">→</span><span class="wl-text">WHATSAPP</span></div>
+        <div class="wl-row"     id="wl4"><span class="wl-arrow">→</span><span class="wl-text">POST-IT</span></div>
+        <div class="wl-row crm" id="wl5"><span class="wl-arrow">→</span><span class="wl-text">CRM</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S3 ─ PILL CAROUSEL ════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <svg class="concentric-svg" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+      <circle class="cc" cx="540" cy="960" r="200"  fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+      <circle class="cc" cx="540" cy="960" r="380"  fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <circle class="cc" cx="540" cy="960" r="560"  fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <circle class="cc" cx="540" cy="960" r="760"  fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <circle class="cc" cx="540" cy="960" r="980"  fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <circle class="cc" cx="540" cy="960" r="1200" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+      <line x1="540" y1="0" x2="540" y2="1920" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+      <line x1="0" y1="960" x2="1080" y2="960" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+    </svg>
+    <div class="s3-eyebrow" id="s3eye">apresentando</div>
+    <div class="pill-track" id="pilltrack">
+      <div class="pill" id="p0">Pipeline Visual</div>
+      <div class="pill" id="p1">{{PRODUTO}}</div>
+      <div class="pill" id="p2">Automações</div>
+      <div class="pill" id="p3">Fechamentos</div>
+      <div class="pill" id="p4">Resultados Reais</div>
+    </div>
+  </div>
+
+  <!-- ══ S4 ─ PHONE + BUBBLES ══════════════════════════════ -->
+  <div id="s4" class="scene">
+    <div class="s4-headline">
+      <div class="s4-hl-sub"  id="s4sub">feature principal</div>
+      <div class="s4-hl-main" id="s4main">Seu CRM na<br><span>palma da mão</span></div>
+    </div>
+    <!-- Outer float wrapper, inner reveal wrapper -->
+    <div class="phone-float">
+      <div class="phone-reveal" id="phonerv">
+        <div class="bubble b1" id="bb1">
+          <div class="bubble-title"><span class="bd" style="background:#14FF00"></span>XYZ Corp — Fechado</div>
+          <div class="bubble-sub">R$ 22.000 · agora mesmo</div>
+        </div>
+        <div class="bubble b2" id="bb2">
+          <div class="bubble-title"><span class="bd" style="background:#FF9500"></span>Follow-up enviado</div>
+          <div class="bubble-sub">Tech Startup · automático</div>
+        </div>
+        <div class="bubble b3" id="bb3">
+          <div class="bubble-title"><span class="bd" style="background:#3D3BDB"></span>Novo lead qualificado</div>
+          <div class="bubble-sub">Empresa ABC · agora</div>
+        </div>
+        <div class="phone-front">
+          <div class="pf-island"></div>
+          <div class="pf-screen">
+            <div class="crm-pf">
+              <div class="crm-pf-hdr">
+                <div class="crm-pf-logo">{{PRODUTO}}</div>
+                <div class="crm-pf-title">Seu Pipeline</div>
+                <div class="crm-pf-meta">3 negociações ativas · hoje</div>
+              </div>
+              <div class="crm-pf-body">
+                <div class="crm-pf-card"    id="pc1"><div class="pf-dot pf-dg"></div><div><div class="pf-cn">XYZ Corp</div><div class="pf-cv">R$ 22.000 · Fechado ✓</div></div></div>
+                <div class="crm-pf-card ob" id="pc2"><div class="pf-dot pf-do"></div><div><div class="pf-cn">Tech Startup</div><div class="pf-cv">R$ 8.400 · Proposta</div></div></div>
+                <div class="crm-pf-card rb" id="pc3"><div class="pf-dot pf-dr"></div><div><div class="pf-cn">Empresa ABC</div><div class="pf-cv">R$ 15k · Follow-up</div></div></div>
+              </div>
+              <div class="crm-pf-footer"><div class="crm-pf-fab">+ NOVO DEAL</div></div>
+            </div>
+          </div>
+          <div class="pf-indicator"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S5 ─ WORD-BY-WORD ══════════════════════════════════ -->
+  <div id="s5" class="scene">
+    <!-- FIXED: animated gradient blobs, no ugly triangles -->
+    <div class="s5-blob s5-b1"></div>
+    <div class="s5-blob s5-b2"></div>
+    <div class="s5-blob s5-b3"></div>
+    <div class="wbw-word dark" id="ww1">PIPELINE</div>
+    <div class="wbw-word grn"  id="ww2">FECHADO.</div>
+    <div class="wbw-word dark" id="ww3">CLIENTES</div>
+    <div class="wbw-word grn"  id="ww4">FELIZES.</div>
+    <div class="wbw-word dark" id="ww5">{{EMPRESA}}</div>
+    <div class="wbw-word grn"  id="ww6">{{PRODUTO}}.</div>
+  </div>
+
+  <!-- ══ S6 ─ ORBIT DIAGRAM ════════════════════════════════ -->
+  <div id="s6" class="scene">
+    <div class="watermark-bg">
+      <svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="ip" x="0" y="0" width="110" height="110" patternUnits="userSpaceOnUse">
+            <text x="18" y="38" font-size="24" fill="#000">💼</text>
+            <text x="65" y="88" font-size="20" fill="#000">📊</text>
+            <text x="2"  y="95" font-size="18" fill="#000">📱</text>
+          </pattern>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#ip)"/>
+      </svg>
+    </div>
+    <div class="s6-title" id="s6ttl">Tudo em um só lugar.</div>
+    <div class="orbit-wrap" id="owrap">
+      <svg class="orbit-lines" viewBox="0 0 900 900">
+        <line class="orbit-line ol0" id="ol0" x1="450" y1="450" x2="450" y2="130"/>
+        <line class="orbit-line ol1" id="ol1" x1="450" y1="450" x2="754" y2="324"/>
+        <line class="orbit-line ol2" id="ol2" x1="450" y1="450" x2="654" y2="644"/>
+        <line class="orbit-line ol3" id="ol3" x1="450" y1="450" x2="246" y2="644"/>
+        <line class="orbit-line ol4" id="ol4" x1="450" y1="450" x2="146" y2="324"/>
+      </svg>
+      <div class="orbit-center" id="ocenter"><span class="oc-brand">{{EMPRESA}}</span><span class="oc-sub">{{PRODUTO}}</span></div>
+      <div class="orbit-node n0" id="on0"><div class="on-inner"><span class="on-icon">📋</span><span class="on-lbl">Pipeline</span></div></div>
+      <div class="orbit-node n1" id="on1"><div class="on-inner"><span class="on-icon">⚡</span><span class="on-lbl">Automação</span></div></div>
+      <div class="orbit-node n2" id="on2"><div class="on-inner"><span class="on-icon">📊</span><span class="on-lbl">Relatórios</span></div></div>
+      <div class="orbit-node n3" id="on3"><div class="on-inner"><span class="on-icon">💬</span><span class="on-lbl">WhatsApp</span></div></div>
+      <div class="orbit-node n4" id="on4"><div class="on-inner"><span class="on-icon">🔔</span><span class="on-lbl">Follow-up</span></div></div>
+    </div>
+  </div>
+
+  <!-- ══ S7 ─ CTA ═══════════════════════════════════════════ -->
+  <div id="s7" class="scene">
+    <canvas id="ptcl" width="1080" height="1920"></canvas>
+    <div class="cta-l1"  id="cl1">FECHE MAIS.</div>
+    <div class="cta-l2"  id="cl2">PERCA MENOS.</div>
+    <div class="cta-div" id="cdiv"></div>
+    <div class="cta-logo" id="clogo"><span class="cta-expx">{{EMPRESA}}</span><span class="cta-flow">{{PRODUTO}}</span></div>
+    <div class="cta-url" id="curl">{{URL}}</div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    function fire(el, anim, ms, timing) {
+      if (!el) return;
+      el.style.animation = `${anim} ${ms}ms ${timing||'ease'} forwards`;
+    }
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => {
+        s.classList.remove('active'); s.style.animation = '';
+      });
+      const s = document.getElementById(id);
+      if (!s) return;
+      s.classList.add('active');
+      s.style.animation = 'fadeIn 80ms ease forwards';
+    }
+
+    /* ── Word-list scroll ─────────────────────────────────── */
+    function setWL(idx) {
+      document.querySelectorAll('.wl-row').forEach((r,i) => {
+        r.classList.remove('active','near1','near2');
+        const d = Math.abs(i-idx);
+        if (d===0) r.classList.add('active');
+        else if (d===1) r.classList.add('near1');
+        else if (d===2) r.classList.add('near2');
+      });
+      document.getElementById('wlist').style.transform = `translateY(${340 - idx*130}px)`;
+    }
+
+    /* ── Pill carousel ────────────────────────────────────── */
+    function setPill(idx) {
+      document.querySelectorAll('.pill').forEach((p,i) => {
+        p.classList.remove('active');
+        if (i===idx) p.classList.add('active');
+      });
+    }
+
+    /* ── Word-by-word ─────────────────────────────────────── */
+    const wbwIds = ['ww1','ww2','ww3','ww4','ww5','ww6'];
+    let wbwI = 0;
+    function wbwNext() {
+      const prev = document.getElementById(wbwIds[wbwI-1]);
+      if (prev) fire(prev, 'wbwHide', 240, 'ease');
+      const el = document.getElementById(wbwIds[wbwI]);
+      if (el) fire(el, 'wbwReveal', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      wbwI++;
+    }
+
+    /* ── Particles ────────────────────────────────────────── */
+    function startParticles() {
+      const c = document.getElementById('ptcl');
+      const ctx = c.getContext('2d');
+      const pts = Array.from({length:100}, () => ({
+        x:Math.random()*1080, y:Math.random()*1920,
+        r:1.5+Math.random()*5, vx:(Math.random()-.5)*.8,
+        vy:-.3-Math.random()*1.4, a:.3+Math.random()*.5, da:.002+Math.random()*.003
+      }));
+      const draw = () => {
+        ctx.clearRect(0,0,1080,1920);
+        pts.forEach(p => {
+          p.x+=p.vx; p.y+=p.vy; p.a-=p.da;
+          if (p.a<=0) { p.x=Math.random()*1080; p.y=1930; p.a=.3+Math.random()*.5; }
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(20,255,0,${p.a})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      };
+      draw();
+    }
+
+    /* ══ RUN ═════════════════════════════════════════════════ */
+    async function run() {
+      await wait(50);
+
+      /* ─ S1: PROGRESSIVE TYPE (0–6s) ──────────────────────── */
+      showScene('s1');
+      fire(document.getElementById('pw1'), 'wordBuild', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(550);
+      fire(document.getElementById('pw2'), 'wordBuild', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(550);
+      fire(document.getElementById('pw3'), 'wordBuild', 550, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(550);
+      fire(document.getElementById('pw4'), 'wordBuild', 600, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(500);
+      fire(document.getElementById('pw5'), 'wordBuild', 650, 'cubic-bezier(0.34,1.56,0.64,1)');
+      document.getElementById('cur1').style.animationPlayState = 'running';
+      await wait(3600);
+
+      /* ─ S2: BLURRED SCROLL (6–12s) ───────────────────────── */
+      showScene('s2');
+      fire(document.getElementById('s2logo'), 'fadeIn', 400, 'ease');
+      fire(document.getElementById('s2lbl'),  'fadeIn', 600, 'ease');
+      document.querySelectorAll('.wl-row').forEach(r => r.style.opacity='1');
+      setWL(0);
+      await wait(800);
+      for (let i=1; i<=5; i++) {
+        setWL(i);
+        await wait(i===5 ? 1200 : 720);
+      }
+      await wait(1800);
+
+      /* ─ S3: PILL CAROUSEL (12–18.5s) ─────────────────────── */
+      showScene('s3');
+      fire(document.getElementById('s3eye'), 'fadeIn', 500, 'ease');
+      document.querySelectorAll('.pill').forEach((p,i) => {
+        setTimeout(() => {
+          p.classList.add('visible');
+          p.style.animation = 'springUp 450ms cubic-bezier(0.34,1.2,0.64,1) forwards';
+        }, i*120);
+      });
+      await wait(800);
+      // FIXED: cycle through ALL 5 pills before returning to {{PRODUTO}}
+      const pillSeq = [0, 1, 2, 3, 4, 1];
+      const pillWait= [900, 900, 700, 700, 700, 1400];
+      for (let i=0; i<pillSeq.length; i++) {
+        setPill(pillSeq[i]);
+        await wait(pillWait[i]);
+      }
+      await wait(200);
+
+      /* ─ S4: PHONE + BUBBLES (18.5–27s) ───────────────────── */
+      showScene('s4');
+      fire(document.getElementById('s4sub'),  'springUp', 450, 'cubic-bezier(0.34,1.1,0.64,1)');
+      fire(document.getElementById('s4main'), 'springUp', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(450);
+      fire(document.getElementById('phonerv'), 'springIn', 650, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(500);
+      fire(document.getElementById('pc1'), 'cardSlide', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      fire(document.getElementById('pc2'), 'cardSlide', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      fire(document.getElementById('pc3'), 'cardSlide', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(600);
+      // bubbles pop in then float
+      fire(document.getElementById('bb1'), 'bubblePop', 450, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(() => document.getElementById('bb1').classList.add('live'), 500);
+      await wait(350);
+      fire(document.getElementById('bb2'), 'bubblePop', 450, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(() => document.getElementById('bb2').classList.add('live'), 350);
+      await wait(350);
+      fire(document.getElementById('bb3'), 'bubblePop', 450, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(() => document.getElementById('bb3').classList.add('live'), 350);
+      await wait(5200);
+
+      /* ─ S5: WORD-BY-WORD (27–33s) ────────────────────────── */
+      showScene('s5');
+      wbwI = 0;
+      for (let i=0; i<wbwIds.length; i++) {
+        wbwNext();
+        await wait(900);
+      }
+      await wait(500);
+
+      /* ─ S6: ORBIT DIAGRAM (33–39s) ───────────────────────── */
+      showScene('s6');
+      fire(document.getElementById('s6ttl'), 'springUp', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(400);
+      const oc = document.getElementById('ocenter');
+      oc.style.animation = 'centerReveal 600ms cubic-bezier(0.34,1.56,0.64,1) forwards';
+      await wait(300);
+      for (let i=0; i<5; i++) {
+        document.getElementById('on'+i).style.animation = 'nodeReveal 450ms cubic-bezier(0.34,1.56,0.64,1) forwards';
+        document.getElementById('ol'+i).style.animation = 'lineReveal 300ms ease forwards';
+        await wait(240);
+      }
+      // Add floating after all revealed + glow on center
+      setTimeout(() => {
+        document.getElementById('owrap').classList.add('floating');
+        document.getElementById('ocenter').classList.add('live');
+      }, 1600);
+      await wait(3800);
+
+      /* ─ S7: CTA (39–44s) ─────────────────────────────────── */
+      showScene('s7');
+      startParticles();
+      await wait(600);
+      fire(document.getElementById('cl1'), 'crtaSpring', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(350);
+      fire(document.getElementById('cl2'), 'crtaSpring', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(500);
+      document.getElementById('cdiv').style.animation = 'divGrow 450ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(380);
+      fire(document.getElementById('clogo'), 'fadeIn', 600, 'ease');
+      await wait(700);
+      fire(document.getElementById('curl'), 'fadeIn', 500, 'ease');
+      setTimeout(() => {
+        const el = document.getElementById('cl2');
+        if (el) { el.style.opacity='1'; el.classList.add('live'); }
+      }, 1800);
+      await wait(4000);
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

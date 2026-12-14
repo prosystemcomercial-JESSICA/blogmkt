@@ -1,0 +1,53 @@
+{
+  "_scooby": "Audio map anim_28 — vídeo institucional 27s. BGM: bgm_tech_loop.mp3. SFX sincronizados com timings CSS.",
+
+  "_catalog": {
+    "bgm_escolhida": "bgm_tech_loop.mp3 — tech loop energético, combina com estilo impactante/dinâmico",
+    "transicao_rapida": "quick-woosh.mp3",
+    "transicao_longa": "Swoosh_Swish_048.wav",
+    "pop_elemento": ["Pop Up 01.mp3", "Pop Up 02.mp3", "Pop Up 03.mp3", "Pop Up 04.mp3", "Animation Pop Up - OhmLab.mp3"],
+    "impact_logo": "Metallic Pop Up.mp3",
+    "ping_notif": ["Pop Ping 1.mp3", "Pop Ping 2.mp3", "Pop Ping 3.mp3"],
+    "scroll_swish": ["Swishes 1.mp3","Swishes 2.mp3","Swishes 3.mp3"]
+  },
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.18,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    { "t": 0.65, "file": "audio/Efeito Sonoro/Pop Up 01.mp3",                  "volume": 0.42, "desc": "S1 — 'Você tem uma' aparece (slideRight)" },
+    { "t": 1.00, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",                  "volume": 0.48, "desc": "S1 — 'software house...' desliza" },
+    { "t": 1.45, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3",  "volume": 0.62, "desc": "S1 — 'e ela ainda não cresceu' impacta (impactBounce)" },
+
+    { "t": 3.75, "file": "audio/Efeito Sonoro/Woosh 1.mp3",                    "volume": 0.70, "desc": "S1→S2 — wipeRight branco" },
+    { "t": 4.80, "file": "audio/Efeito Sonoro/Swishes 1.mp3",                  "volume": 0.36, "desc": "S2 — texto CEO sobe" },
+    { "t": 5.20, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",             "volume": 0.82, "desc": "S2 — 'TRAVA' shake impact" },
+    { "t": 5.60, "file": "audio/Efeito Sonoro/Swishes 2.mp3",                  "volume": 0.34, "desc": "S2 — 'antes de escalar' sobe" },
+    { "t": 6.65, "file": "audio/Efeito Sonoro/Pop Ping 1.mp3",                 "volume": 0.38, "desc": "S2 — mensagem positiva verde aparece" },
+
+    { "t": 8.65, "file": "audio/Efeito Sonoro/Swoosh_Swish_048.wav",           "volume": 0.72, "desc": "S2→S3 — circleReveal video bg" },
+    { "t": 9.95, "file": "audio/Efeito Sonoro/Pop Up 03.mp3",                  "volume": 0.55, "desc": "S3 — '+700 empresas.' dropBounce" },
+    { "t":10.85, "file": "audio/Efeito Sonoro/Pop Up 04.mp3",                  "volume": 0.52, "desc": "S3 — 'Uma metodologia.' dropBounce" },
+    { "t":11.75, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",            "volume": 0.88, "desc": "S3 — 'Resultados reais.' verde destaque" },
+
+    { "t":13.45, "file": "audio/Efeito Sonoro/Woosh 2.mp3",                    "volume": 0.75, "desc": "S3→S4 — curtainFall preto" },
+    { "t":14.45, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3",  "volume": 0.78, "desc": "S4 — counter 0→700 começa (impactBounce)" },
+    { "t":15.40, "file": "audio/Efeito Sonoro/Pop Ping 2.mp3",                 "volume": 0.45, "desc": "S4 — 'software houses aceleradas' sobe" },
+    { "t":15.85, "file": "audio/Efeito Sonoro/Swishes 3.mp3",                  "volume": 0.38, "desc": "S4 — '+1.500 empreendedores' subtexto" },
+
+    { "t":18.75, "file": "audio/Efeito Sonoro/quick-woosh.mp3",                "volume": 0.68, "desc": "S4→S5 — circleReveal flash branco" },
+    { "t":19.15, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",            "volume": 0.95, "desc": "S5 — 'US$ 100 MILHÕES' impacto máximo" },
+    { "t":20.00, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",                  "volume": 0.52, "desc": "S5 — 'Uma software house brasileira.' sobe" },
+    { "t":20.40, "file": "audio/Efeito Sonoro/Pop Ping 3.mp3",                 "volume": 0.40, "desc": "S5 — subtexto Canopy aparece" },
+
+    { "t":22.75, "file": "audio/Efeito Sonoro/Swoosh_Swish_048.wav",           "volume": 0.70, "desc": "S5→S6 — wipeLeft branco CTA" },
+    { "t":23.35, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3",  "volume": 0.72, "desc": "S6 — logo Expx impactBounce" },
+    { "t":23.95, "file": "audio/Efeito Sonoro/Swishes 1.mp3",                  "volume": 0.36, "desc": "S6 — tagline 'Metodologia. 6 pilares.' sobe" },
+    { "t":25.05, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",            "volume": 0.80, "desc": "S6 — botão CTA spring in (impactBounce)" },
+    { "t":25.65, "file": "audio/Efeito Sonoro/Pop Ping 1.mp3",                 "volume": 0.35, "desc": "S6 — tag '700+' aparece no rodapé" }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_fred": "Audio map anim_16_showcase — 7 cenas, 7 estilos diferentes dos exemplos. t=(JS_event_ms-50)/1000. Duração ~44s.",
+
+  "bgm": { "file": "audio/bgm_upbeat_122.mp3", "volume": 0.20, "loop": true, "start": 0.0 },
+
+  "sfx": [
+    { "t": 0.60, "file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S1 — 'você sabe que' aparece" },
+    { "t": 1.15, "file": "audio/pop_tag.mp3",          "volume": 0.44, "desc": "S1 — 'está perdendo'" },
+    { "t": 1.70, "file": "audio/impact_soft.mp3",      "volume": 0.55, "desc": "S1 — 'DEALS' (tamanho cresce)" },
+    { "t": 2.25, "file": "audio/impact_soft.mp3",      "volume": 0.65, "desc": "S1 — 'TODO'" },
+    { "t": 2.75, "file": "audio/impact_logo.mp3",      "volume": 0.85, "desc": "S1 — 'DIA.' impacto máximo + cursor" },
+
+    { "t": 5.95, "file": "audio/woosh_transition.mp3", "volume": 0.70, "desc": "S1→S2 — transição" },
+    { "t": 6.85, "file": "audio/slide_up.mp3",         "volume": 0.35, "desc": "S2 — lista aparece" },
+    { "t": 7.55, "file": "audio/slide_up.mp3",         "volume": 0.30, "desc": "S2 — scroll para ANOTAÇÕES" },
+    { "t": 8.25, "file": "audio/slide_up.mp3",         "volume": 0.30, "desc": "S2 — scroll para E-MAIL" },
+    { "t": 8.95, "file": "audio/slide_up.mp3",         "volume": 0.32, "desc": "S2 — scroll para WHATSAPP" },
+    { "t": 9.65, "file": "audio/slide_up.mp3",         "volume": 0.34, "desc": "S2 — scroll para POST-IT" },
+    { "t": 10.35,"file": "audio/impact_logo.mp3",      "volume": 0.80, "desc": "S2 — CRM em destaque verde" },
+
+    { "t": 11.95,"file": "audio/woosh_long.mp3",       "volume": 0.75, "desc": "S2→S3 — transição pill carousel" },
+    { "t": 12.10,"file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S3 — pill 1 aparece" },
+    { "t": 12.22,"file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S3 — pill 2" },
+    { "t": 12.34,"file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S3 — pill 3" },
+    { "t": 12.46,"file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S3 — pill 4" },
+    { "t": 12.58,"file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S3 — pill 5" },
+    { "t": 13.80,"file": "audio/impact_soft.mp3",      "volume": 0.45, "desc": "S3 — pill 0 active" },
+    { "t": 15.00,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S3 — EXPX FLOW pill ativa" },
+    { "t": 16.00,"file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S3 — Automações" },
+    { "t": 16.70,"file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S3 — Fechamentos" },
+    { "t": 17.40,"file": "audio/impact_logo.mp3",      "volume": 0.65, "desc": "S3 — volta EXPX FLOW" },
+
+    { "t": 17.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S3→S4 — transição" },
+    { "t": 18.50,"file": "audio/impact_soft.mp3",      "volume": 0.55, "desc": "S4 — phone desliza" },
+    { "t": 19.00,"file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S4 — deal card 1" },
+    { "t": 19.20,"file": "audio/pop_tag.mp3",          "volume": 0.38, "desc": "S4 — deal card 2" },
+    { "t": 19.40,"file": "audio/pop_tag.mp3",          "volume": 0.38, "desc": "S4 — deal card 3" },
+    { "t": 20.00,"file": "audio/impact_check.mp3",     "volume": 0.75, "desc": "S4 — bubble 1 (fechado!)" },
+    { "t": 20.35,"file": "audio/notif_ping.mp3",       "volume": 0.60, "desc": "S4 — bubble 2 (follow-up)" },
+    { "t": 20.70,"file": "audio/notif_ping.mp3",       "volume": 0.65, "desc": "S4 — bubble 3 (lead novo)" },
+
+    { "t": 25.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S4→S5 — transição" },
+    { "t": 26.10,"file": "audio/impact_soft.mp3",      "volume": 0.55, "desc": "S5 — PIPELINE" },
+    { "t": 27.00,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S5 — FECHADO." },
+    { "t": 27.90,"file": "audio/impact_soft.mp3",      "volume": 0.55, "desc": "S5 — CLIENTES" },
+    { "t": 28.80,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S5 — FELIZES." },
+    { "t": 29.70,"file": "audio/impact_soft.mp3",      "volume": 0.60, "desc": "S5 — EXPX" },
+    { "t": 30.60,"file": "audio/impact_logo.mp3",      "volume": 0.85, "desc": "S5 — FLOW." },
+
+    { "t": 31.95,"file": "audio/woosh_long.mp3",       "volume": 0.70, "desc": "S5→S6 — orbit" },
+    { "t": 32.40,"file": "audio/impact_soft.mp3",      "volume": 0.50, "desc": "S6 — title" },
+    { "t": 32.85,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S6 — orbit center EXPX FLOW" },
+    { "t": 33.25,"file": "audio/pop_tag.mp3",          "volume": 0.45, "desc": "S6 — node Pipeline" },
+    { "t": 33.50,"file": "audio/pop_tag.mp3",          "volume": 0.43, "desc": "S6 — node Automação" },
+    { "t": 33.75,"file": "audio/pop_tag.mp3",          "volume": 0.43, "desc": "S6 — node Relatórios" },
+    { "t": 34.00,"file": "audio/pop_tag.mp3",          "volume": 0.43, "desc": "S6 — node WhatsApp" },
+    { "t": 34.25,"file": "audio/pop_tag.mp3",          "volume": 0.43, "desc": "S6 — node Follow-up" },
+
+    { "t": 37.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S6→S7 — CTA" },
+    { "t": 38.65,"file": "audio/impact_logo.mp3",      "volume": 0.85, "desc": "S7 — FECHE MAIS." },
+    { "t": 39.00,"file": "audio/impact_logo.mp3",      "volume": 0.80, "desc": "S7 — PERCA MENOS." },
+    { "t": 39.50,"file": "audio/shine_sweep.mp3",      "volume": 0.40, "desc": "S7 — divider" },
+    { "t": 39.90,"file": "audio/impact_soft.mp3",      "volume": 0.50, "desc": "S7 — logo" },
+    { "t": 40.58,"file": "audio/shine_sweep.mp3",      "volume": 0.28, "desc": "S7 — URL" }
+  ]
+}

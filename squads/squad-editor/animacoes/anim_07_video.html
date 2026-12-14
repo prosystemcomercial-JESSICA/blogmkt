@@ -1,0 +1,454 @@
+<!--
+  TEMPLATE: ANIM 07 VIDEO
+  Substitua os placeholders abaixo antes de usar:
+
+  {{SEGMENTO}}     — Segmento ou categoria da empresa exibida na tag superior (ex: "Software House Exponencial", "Agência de Marketing")
+  {{HEADLINE}}     — Primeira linha do headline principal (ex: "Seus devs poderiam")
+  {{HEADLINE_ACCENT}} — Segunda linha do headline em destaque/verde (ex: "entregar 3× mais.")
+  {{SUBTITULO}}    — Subtítulo abaixo do headline (ex: "Sem contratar ninguém.")
+  {{METRICA_1}}    — Valor numérico do primeiro chip de métrica (ex: "82%")
+  {{LABEL_METRICA_1}} — Descrição do primeiro chip de métrica (ex: "menos docs")
+  {{METRICA_2}}    — Valor numérico do segundo chip de métrica (ex: "83%")
+  {{LABEL_METRICA_2}} — Descrição do segundo chip de métrica (ex: "menos bugs")
+  {{EVENTO}}       — Label/categoria da cena 2, acima do nome da marca (ex: "imersão", "lançamento", "evento")
+  {{MARCA}}        — Nome da marca/produto exibido em destaque na cena 2 (ex: "Exponenc<span class="green">IA</span>")
+  {{DATA}}         — Data do evento ou chamada (ex: "23 e 24 de Outubro · 2026")
+  {{LOCAL}}        — Local do evento (ex: "Presencial · São Paulo, SP", "Online · ao vivo")
+  {{CTA}}          — Texto do botão de call-to-action (ex: "GARANTIR VAGA →", "QUERO SABER MAIS →")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+
+    .green { color: #1EDE3A; }
+
+    /* ══ SCENE 1 — VIDEO BACKGROUND ══════════════════════════════════════════ */
+    #s1 {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .video-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+    }
+
+    /* Three-layer overlay for depth */
+    .overlay-top {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.55) 0%,
+        rgba(0,0,0,0.20) 22%,
+        transparent 45%
+      );
+      z-index: 1;
+    }
+
+    .overlay-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.98) 0%,
+        rgba(0,0,0,0.85) 28%,
+        rgba(0,0,0,0.45) 55%,
+        transparent 75%
+      );
+      z-index: 1;
+    }
+
+    /* subtle green tint from bottom for brand cohesion */
+    .overlay-green {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 600px;
+      background: linear-gradient(to top, rgba(30,222,58,0.07) 0%, transparent 100%);
+      z-index: 2;
+    }
+
+    .s1-content {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      padding: 0 80px 100px;
+      z-index: 3;
+    }
+
+    .s1-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      opacity: 0;
+    }
+    .s1-tag-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #1EDE3A;
+      flex-shrink: 0;
+    }
+    .s1-tag-text {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .s1-headline {
+      font-size: 96px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.06;
+      opacity: 0;
+      transform: translateY(28px);
+      margin-bottom: 0;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.5);
+    }
+
+    .s1-headline-accent {
+      font-size: 96px;
+      font-weight: 900;
+      color: #1EDE3A;
+      line-height: 1.06;
+      opacity: 0;
+      transform: translateY(28px);
+      margin-bottom: 20px;
+      text-shadow:
+        0 0 40px rgba(30,222,58,0.55),
+        0 2px 24px rgba(0,0,0,0.5);
+    }
+
+    .s1-sub {
+      font-size: 40px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.60);
+      opacity: 0;
+      transform: translateY(16px);
+      margin-bottom: 52px;
+      line-height: 1.35;
+    }
+
+    .s1-chips {
+      display: flex;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .s1-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 60px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .s1-chip strong {
+      color: #1EDE3A;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    /* ══ SCENE 2 — DARK — curtain down from top ══════════════════════════════ */
+    #s2 {
+      position: absolute;
+      inset: 0;
+      background: #0A0A0A;
+      z-index: 10;
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,222,58,0.030) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,222,58,0.030) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-tl {
+      position: absolute;
+      top: -240px; left: -240px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(30,222,58,0.09) 0%, transparent 62%);
+      pointer-events: none; z-index: 0;
+    }
+    .bg-glow-br {
+      position: absolute;
+      bottom: -200px; right: -200px;
+      width: 680px; height: 680px;
+      background: radial-gradient(circle, rgba(30,222,58,0.06) 0%, transparent 62%);
+      pointer-events: none; z-index: 0;
+    }
+
+    canvas#particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .s2-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 80px;
+      z-index: 5;
+      color: #fff;
+    }
+
+    .s2-label {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .s2-brand {
+      font-size: 140px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: -3px;
+      opacity: 0;
+      transform: scale(0.6);
+      margin-bottom: 60px;
+    }
+    .s2-brand .green {
+      text-shadow: 0 0 60px rgba(30,222,58,0.55), 0 0 120px rgba(30,222,58,0.22);
+    }
+
+    .s2-divider {
+      width: 840px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #1EDE3A 15%, #1EDE3A 85%, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      margin-bottom: 64px;
+      opacity: 0;
+    }
+
+    .s2-date {
+      font-size: 64px;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      margin-bottom: 12px;
+    }
+    .s2-date em { color: #1EDE3A; font-style: normal; }
+
+    .s2-place {
+      font-size: 28px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.34);
+      text-align: center;
+      letter-spacing: 1px;
+      opacity: 0;
+      margin-bottom: 96px;
+    }
+
+    .s2-btn {
+      width: 860px;
+      background: #1EDE3A;
+      color: #000;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      text-align: center;
+      padding: 54px 60px;
+      border-radius: 22px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    /* ══ Keyframes ═══════════════════════════════════════════════════════════ */
+    @keyframes fadeIn    { to { opacity: 1; } }
+    @keyframes fadeUp    { to { opacity: 1; transform: translateY(0); } }
+    @keyframes springIn  { to { opacity: 1; transform: scale(1); } }
+    @keyframes lineIn    { to { opacity: 1; transform: scaleX(1); } }
+    @keyframes curtainDown {
+      from { clip-path: inset(100% 0 0 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes btnReveal {
+      0%   { opacity: 0; transform: scale(0.9); }
+      60%  { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 44px rgba(30,222,58,0.42); }
+      50%       { box-shadow: 0 0 110px rgba(30,222,58,0.88), 0 0 220px rgba(30,222,58,0.26); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SCENE 1: VIDEO ─────────────────────────────────── -->
+  <div id="s1">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/video_dev_coding.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="overlay-green"></div>
+    <div class="s1-content">
+      <div class="s1-tag" id="s1tag">
+        <div class="s1-tag-dot"></div>
+        <span class="s1-tag-text">{{SEGMENTO}}</span>
+      </div>
+      <div class="s1-headline"        id="s1h1">{{HEADLINE}}</div>
+      <div class="s1-headline-accent" id="s1h2">{{HEADLINE_ACCENT}}</div>
+      <div class="s1-sub"             id="s1sub">{{SUBTITULO}}</div>
+      <div class="s1-chips"           id="s1chips">
+        <div class="s1-chip"><strong>{{METRICA_1}}</strong> {{LABEL_METRICA_1}}</div>
+        <div class="s1-chip"><strong>{{METRICA_2}}</strong> {{LABEL_METRICA_2}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2: DARK (curtain down) ──────────────────── -->
+  <div id="s2">
+    <div class="bg-grid"></div>
+    <div class="bg-glow-tl"></div>
+    <div class="bg-glow-br"></div>
+    <canvas id="particles"></canvas>
+    <div class="s2-wrap">
+      <div class="s2-label"   id="s2lbl">{{EVENTO}}</div>
+      <div class="s2-brand"   id="s2br">{{MARCA}}</div>
+      <div class="s2-divider" id="s2div"></div>
+      <div class="s2-date"    id="s2dt">{{DATA}}</div>
+      <div class="s2-place"   id="s2pl">{{LOCAL}}</div>
+      <div class="s2-btn"     id="s2btn">{{CTA}}</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    function fire(el, anim, ms, wait = 0, timing = 'ease') {
+      setTimeout(() => { el.style.animation = `${anim} ${ms}ms ${timing} forwards`; }, wait);
+    }
+
+    /* ── particles ── */
+    (function initParticles() {
+      const cv = $('particles');
+      cv.width = 1080; cv.height = 1920;
+      const ctx = cv.getContext('2d');
+      const pts = Array.from({ length: 22 }, () => ({
+        x: Math.random() * 1080,
+        y: Math.random() * 1920,
+        r: Math.random() * 1.8 + 0.4,
+        a: Math.random() * 0.20 + 0.04,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, 1080, 1920);
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(30,222,58,${p.a})`;
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > 1080) p.vx *= -1;
+          if (p.y < 0 || p.y > 1920) p.vy *= -1;
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    /* ── main ── */
+    (async function run() {
+      // Espera o vídeo estar pronto para reproduzir antes de começar animações.
+      // Isso garante que o CDP Screencast já tem frames antes do _animStartPerf,
+      // essencial para sincronização de áudio em daphne.js.
+      await new Promise(resolve => {
+        const v = document.querySelector('video');
+        if (!v || v.readyState >= 2) return resolve();
+        v.addEventListener('canplay', resolve, { once: true });
+        setTimeout(resolve, 3000); // fallback
+      });
+      window._animStartPerf = performance.now();
+      await delay(50);
+
+      /* ─ Scene 1: video + text ─ */
+      fire($('s1tag'),   'fadeIn',   480,  380);
+      fire($('s1h1'),    'fadeUp',   580,  900);
+      fire($('s1h2'),    'springIn', 700, 1480, 'cubic-bezier(0.34,1.4,0.64,1)');
+      fire($('s1sub'),   'fadeUp',   500, 2300);
+      fire($('s1chips'), 'fadeUp',   440, 2900);
+
+      await delay(7800);
+
+      /* ─ Curtain down transition ─ */
+      $('s2').style.animation = 'curtainDown 650ms cubic-bezier(0.87,0,0.13,1) forwards';
+
+      await delay(450);
+
+      /* ─ Scene 2: brand + CTA ─ */
+      fire($('s2lbl'), 'fadeUp',   400,    0);
+      fire($('s2br'),  'springIn', 720,  480, 'cubic-bezier(0.34,1.3,0.64,1)');
+      fire($('s2div'), 'lineIn',   600, 1260);
+      fire($('s2dt'),  'fadeUp',   440, 1900);
+      fire($('s2pl'),  'fadeIn',   360, 2360);
+
+      setTimeout(() => {
+        const btn = $('s2btn');
+        btn.style.animation = 'btnReveal 720ms cubic-bezier(0.34,1.2,0.64,1) forwards';
+        setTimeout(() => {
+          btn.style.animation = 'none';
+          btn.style.opacity   = '1';
+          btn.style.transform = 'none';
+          btn.offsetHeight;
+          btn.style.animation = 'btnPulse 2s ease-in-out infinite';
+        }, 720);
+      }, 3200);
+
+      await delay(5000);
+    })();
+  </script>
+</body>
+</html>

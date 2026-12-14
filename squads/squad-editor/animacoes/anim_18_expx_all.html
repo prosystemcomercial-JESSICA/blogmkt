@@ -1,0 +1,366 @@
+<!--
+  TEMPLATE: ANIM 18 EXPX ALL
+  Substitua os placeholders abaixo antes de usar:
+
+  {{PRODUTO}}    — Nome do produto/solução (ex: "EXPX FLOW", "MeuCRM Pro")
+  {{URL}}        — URL de destino exibida no final (ex: "expx.com.br", "meusite.com.br/produto")
+  {{LOGO_URL}}   — Caminho para o logo branco da empresa (ex: "assets/logo_empresa_branco.png")
+  {{METRICA_1}}  — Número/destaque da métrica principal (ex: "700+", "1.000+", "R$ 10M")
+  {{METRICA_2}}  — Descrição da métrica principal (ex: "software houses aceleradas", "clientes satisfeitos")
+  {{SLOGAN}}     — Palavra ou frase de impacto no CTA final (ex: "EXPONENCIAL.", "DIFERENTE.", "AGORA.")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      width:1080px; height:1920px; overflow:hidden;
+      font-family:'Sora',sans-serif; background:#fff;
+      -webkit-font-smoothing:antialiased;
+    }
+    .scene {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+    }
+    .scene.active { opacity:1; pointer-events:auto; }
+    .scene-bg {
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; object-position:center; z-index:0;
+    }
+    .overlay {
+      position:absolute; inset:0; z-index:1;
+    }
+    .ov-mid   { background:linear-gradient(180deg,rgba(0,0,0,.60) 0%,rgba(0,0,0,.55) 50%,rgba(0,0,0,.80) 100%); }
+    .ov-heavy { background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.68) 50%,rgba(0,0,0,.88) 100%); }
+
+    /* ══ S1 — PROBLEMA: vídeo em retângulo + progressive type ══ */
+    #s1 { background:#FAFAFA; }
+    .s1-b { position:absolute; border-radius:50%; pointer-events:none; }
+    .s1-b1 { width:680px; height:680px; background:radial-gradient(circle,rgba(20,255,0,.06) 0%,transparent 70%); top:-180px; left:-160px; animation:bA 11s ease-in-out infinite alternate; }
+    .s1-b2 { width:480px; height:480px; background:radial-gradient(circle,rgba(0,0,0,.03) 0%,transparent 70%); bottom:100px; right:-60px; animation:bB 14s ease-in-out infinite alternate; }
+
+    /* VIDEO EM RETÂNGULO */
+    .vid-rect {
+      width:920px; height:520px;
+      border-radius:28px; overflow:hidden;
+      box-shadow:0 32px 80px rgba(0,0,0,.18), 0 8px 20px rgba(0,0,0,.08);
+      margin-bottom:52px; position:relative; z-index:2;
+      opacity:0; transform:translateY(28px) scale(.96);
+    }
+    .vid-rect video { width:100%; height:100%; object-fit:cover; object-position:center top; }
+    /* label badge on top of video */
+    .vid-badge {
+      position:absolute; top:24px; left:24px;
+      background:rgba(0,0,0,.65); color:rgba(255,255,255,.8);
+      font-size:18px; font-weight:600; padding:8px 20px;
+      border-radius:100px; letter-spacing:2px; text-transform:uppercase;
+      backdrop-filter:blur(8px);
+    }
+
+    .pt-wrap { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; position:relative; z-index:2; padding:0 60px; }
+    .pw { font-weight:900; line-height:1; opacity:0; transform:translateY(24px); }
+    .pw1 { font-size:40px; font-weight:400; color:#aaa; }
+    .pw2 { font-size:84px; font-weight:800; color:#111; letter-spacing:-2px; }
+    .pw3 { font-size:96px; font-weight:900; color:#FF3B30; letter-spacing:-3px; }
+
+    /* ══ S2 — BLURRED SCROLL ═══════════════════════════════════ */
+    #s2 { background:#0A0A0A; }
+    .s2-scan { position:absolute; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,rgba(20,255,0,.14),transparent); animation:scanDown 3.5s linear infinite; pointer-events:none; }
+    .s2-lbl  { position:absolute; top:260px; left:0; right:0; text-align:center; font-size:20px; font-weight:600; color:rgba(255,255,255,.22); letter-spacing:7px; text-transform:uppercase; opacity:0; z-index:5; }
+    .wl-wrap { position:relative; width:100%; height:780px; overflow:hidden; display:flex; align-items:center; z-index:4; }
+    .wl-wrap::before { content:''; position:absolute; top:0; left:0; right:0; height:260px; background:linear-gradient(to bottom,#0A0A0A,transparent); z-index:10; }
+    .wl-wrap::after  { content:''; position:absolute; bottom:0; left:0; right:0; height:260px; background:linear-gradient(to top,#0A0A0A,transparent); z-index:10; }
+    .wl { width:100%; display:flex; flex-direction:column; align-items:flex-start; padding:0 120px; transition:transform 460ms cubic-bezier(.76,0,.24,1); }
+    .wl-row { width:100%; display:flex; align-items:center; gap:26px; padding:14px 0; transition:all 460ms cubic-bezier(.76,0,.24,1); }
+    .wl-a { font-size:50px; color:rgba(255,255,255,0); font-weight:900; flex-shrink:0; width:64px; transition:all 460ms ease; }
+    .wl-t { font-size:56px; font-weight:700; color:rgba(255,255,255,.10); filter:blur(6px); transition:all 460ms cubic-bezier(.76,0,.24,1); white-space:nowrap; }
+    .wl-row.n2 .wl-t { font-size:60px; color:rgba(255,255,255,.18); filter:blur(4px); }
+    .wl-row.n1 .wl-t { font-size:72px; color:rgba(255,255,255,.38); filter:blur(2px); }
+    .wl-row.on .wl-a { color:#fff; }
+    .wl-row.on .wl-t { font-size:92px; font-weight:900; color:#fff; filter:blur(0); animation:btxt 2.5s ease-in-out infinite; }
+    .wl-row.on.hi .wl-t { color:#14FF00; }
+
+    /* ══ S3 — PHONE + BUBBLES ══════════════════════════════════ */
+    #s3 { background:linear-gradient(155deg,#EDF0F8 0%,#EBF7ED 100%); }
+    #s3::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 25% 30%,rgba(20,255,0,.06) 0%,transparent 55%), radial-gradient(ellipse at 75% 70%,rgba(61,59,219,.05) 0%,transparent 55%); animation:bgShift 8s ease-in-out infinite alternate; }
+    .s3-head { text-align:center; margin-bottom:36px; position:relative; z-index:2; }
+    .s3-sub  { font-size:20px; font-weight:600; color:rgba(0,0,0,.3); letter-spacing:4px; text-transform:uppercase; margin-bottom:10px; opacity:0; transform:translateY(-14px); }
+    .s3-ttl  { font-size:68px; font-weight:900; color:#111; line-height:1.05; letter-spacing:-2px; opacity:0; transform:translateY(-14px); }
+    .s3-ttl span { color:#14FF00; }
+
+    /* Phone frontal */
+    .ph-float-w { animation:pfloat 4s ease-in-out infinite; position:relative; z-index:2; }
+    .ph-reveal   { opacity:0; transform:translateY(36px) scale(.87); }
+    .ph-body {
+      width:360px; height:760px;
+      background:linear-gradient(180deg,#1c1c1c 0%,#0a0a0a 100%);
+      border-radius:48px; position:relative; overflow:hidden;
+      box-shadow:0 0 0 2px rgba(255,255,255,.08),0 60px 120px rgba(0,0,0,.35),0 20px 40px rgba(0,0,0,.2);
+    }
+    .ph-body::before { content:''; position:absolute; top:0; left:0; right:0; height:45%; background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,transparent 100%); border-radius:48px 48px 0 0; pointer-events:none; z-index:10; }
+    .ph-island { position:absolute; top:18px; left:50%; transform:translateX(-50%); width:128px; height:33px; background:#000; border-radius:20px; z-index:20; }
+    .ph-screen { position:absolute; top:10px; left:8px; right:8px; bottom:10px; border-radius:40px; background:#FAFBFF; overflow:hidden; }
+    .ph-bar    { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); width:124px; height:5px; background:rgba(0,0,0,.25); border-radius:3px; z-index:20; }
+    .crm { width:100%; height:100%; display:flex; flex-direction:column; }
+    .crm-hdr  { background:#0A0A0A; padding:58px 22px 18px; }
+    .crm-logo { font-size:13px; font-weight:800; color:#14FF00; }
+    .crm-ttl  { font-size:22px; font-weight:900; color:#fff; margin-top:3px; }
+    .crm-sub  { font-size:12px; color:rgba(255,255,255,.3); }
+    .crm-body { flex:1; padding:12px; }
+    .crm-card { background:#fff; border-radius:14px; padding:14px; margin-bottom:9px; box-shadow:0 2px 10px rgba(0,0,0,.06); border-left:4px solid #14FF00; display:flex; align-items:center; gap:10px; opacity:0; transform:translateX(28px); }
+    .crm-card.ob { border-left-color:#FF9500; }
+    .crm-card.rb { border-left-color:#FF3B30; }
+    .dot   { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+    .dg    { background:#14FF00; }
+    .do    { background:#FF9500; }
+    .dr    { background:#FF3B30; }
+    .cn    { font-size:15px; font-weight:700; color:#111; }
+    .cv    { font-size:12px; color:rgba(0,0,0,.4); }
+    .crm-foot { padding:10px; }
+    .crm-fab  { background:#0A0A0A; color:#14FF00; font-size:13px; font-weight:800; padding:13px; border-radius:12px; text-align:center; }
+
+    /* Bubbles */
+    .bbl { position:absolute; background:#fff; border-radius:18px; padding:14px 22px; box-shadow:0 14px 44px rgba(0,0,0,.14); font-family:'Sora',sans-serif; opacity:0; transform:scale(.6) translateY(8px); white-space:nowrap; z-index:5; }
+    .bbl-t { font-size:16px; font-weight:800; color:#111; }
+    .bbl-s { font-size:13px; color:rgba(0,0,0,.4); margin-top:2px; }
+    .bd    { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+    .b1 { top:60px;   left:-190px; border-left:4px solid #14FF00; }
+    .b2 { top:300px;  right:-185px; border-left:4px solid #FF9500; }
+    .b3 { bottom:210px; left:-170px; border-left:4px solid #3D3BDB; }
+    .b1.live { animation:bf1 3.2s ease-in-out infinite; }
+    .b2.live { animation:bf2 4s ease-in-out infinite; }
+    .b3.live { animation:bf3 3.7s ease-in-out infinite; }
+
+    /* ══ S4 — CTA: vídeo como fundo full ════════════════════════ */
+    #s4 {}
+    #ptcl { position:absolute; inset:0; pointer-events:none; z-index:2; }
+    .s4-logo-img { position:relative; z-index:3; width:180px; margin-bottom:32px; opacity:0; transform:translateY(-16px); }
+    .s4-stat { position:relative; z-index:3; text-align:center; margin-bottom:48px; opacity:0; transform:scale(.72); }
+    .s4-num  { font-size:152px; font-weight:900; color:#14FF00; letter-spacing:-6px; line-height:1; }
+    .s4-lbl  { font-size:28px; font-weight:600; color:rgba(255,255,255,.7); letter-spacing:3px; text-transform:uppercase; }
+    .s4-div  { width:130px; height:5px; background:#14FF00; border-radius:3px; transform:scaleX(0); transform-origin:center; position:relative; z-index:3; margin:0 auto 36px; }
+    .s4-cta  { position:relative; z-index:3; text-align:center; opacity:0; transform:translateY(48px) scale(.88); }
+    .s4-l1   { font-size:120px; font-weight:900; color:#fff; text-transform:uppercase; line-height:1; letter-spacing:-5px; }
+    .s4-l2   { font-size:120px; font-weight:900; color:#14FF00; text-transform:uppercase; line-height:1; letter-spacing:-5px; }
+    .s4-l2.glow { animation:glowG 2s ease-in-out infinite; }
+    .s4-url  { position:relative; z-index:3; font-size:24px; font-weight:500; color:rgba(255,255,255,.35); letter-spacing:4px; margin-top:32px; opacity:0; }
+
+    /* ══ KEYFRAMES ═══════════════════════════════════════════════ */
+    @keyframes bA { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(260px,240px) scale(1.2)} }
+    @keyframes bB { 0%{transform:translate(0,0)} 100%{transform:translate(-150px,-200px) scale(.88)} }
+    @keyframes scanDown { 0%{top:-4px;opacity:0} 8%{opacity:1} 92%{opacity:.5} 100%{top:1924px;opacity:0} }
+    @keyframes btxt { 0%,100%{transform:scale(1)} 50%{transform:scale(1.025)} }
+    @keyframes bgShift { 0%{opacity:1} 50%{opacity:.6} 100%{opacity:1} }
+    @keyframes pfloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes bf1 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.02) translateY(-8px)} }
+    @keyframes bf2 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.015) translateY(-12px)} }
+    @keyframes bf3 { 0%,100%{transform:scale(1) translateY(0)} 50%{transform:scale(1.02) translateY(-7px)} }
+    @keyframes glowG { 0%,100%{text-shadow:0 0 40px rgba(20,255,0,.4)} 50%{text-shadow:0 0 100px rgba(20,255,0,1),0 0 180px rgba(20,255,0,.4)} }
+    @keyframes fadeIn  { to{opacity:1} }
+    @keyframes revealU { to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes wordB   { to{opacity:1;transform:translateY(0)} }
+    @keyframes cardS   { to{opacity:1;transform:translateX(0)} }
+    @keyframes bblPop  { to{opacity:1;transform:scale(1) translateY(0)} }
+    @keyframes statI   { to{opacity:1;transform:scale(1)} }
+    @keyframes ctaI    { to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes divG    { to{transform:scaleX(1)} }
+  </style>
+</head>
+<body>
+
+  <!-- ══ S1 — PROBLEMA: vídeo em retângulo + progressive type ══ -->
+  <div id="s1" class="scene">
+    <div class="s1-b s1-b1"></div>
+    <div class="s1-b s1-b2"></div>
+
+    <!-- VÍDEO EM RETÂNGULO — diretriz aplicada -->
+    <div class="vid-rect" id="vr1">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="assets/bg_s1_frustrated.mp4" type="video/mp4">
+      </video>
+      <div class="vid-badge">realidade de muitas equipes</div>
+    </div>
+
+    <div class="pt-wrap">
+      <span class="pw pw1" id="pw1">isso ainda é</span>
+      <span class="pw pw2" id="pw2">o seu CRM?</span>
+      <span class="pw pw3" id="pw3">CHEGA.</span>
+    </div>
+  </div>
+
+  <!-- ══ S2 — BLURRED SCROLL ══════════════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="s2-scan"></div>
+    <div class="s2-lbl" id="s2lbl">troca por algo melhor</div>
+    <div class="wl-wrap">
+      <div class="wl" id="wl">
+        <div class="wl-row"    id="r0"><span class="wl-a">→</span><span class="wl-t">EXCEL</span></div>
+        <div class="wl-row"    id="r1"><span class="wl-a">→</span><span class="wl-t">WHATSAPP</span></div>
+        <div class="wl-row"    id="r2"><span class="wl-a">→</span><span class="wl-t">ANOTAÇÕES</span></div>
+        <div class="wl-row"    id="r3"><span class="wl-a">→</span><span class="wl-t">E-MAIL</span></div>
+        <div class="wl-row hi" id="r4"><span class="wl-a">→</span><span class="wl-t">{{PRODUTO}}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S3 — PHONE + BUBBLES ═════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <div class="s3-head">
+      <div class="s3-sub" id="s3sub">seu CRM</div>
+      <div class="s3-ttl" id="s3ttl">Pipeline na <span>palma da mão</span></div>
+    </div>
+    <div class="ph-float-w">
+      <div class="ph-reveal" id="phrv">
+        <div class="bbl b1" id="bb1"><div class="bbl-t"><span class="bd" style="background:#14FF00"></span>Deal fechado!</div><div class="bbl-s">R$ 22.000 · agora</div></div>
+        <div class="bbl b2" id="bb2"><div class="bbl-t"><span class="bd" style="background:#FF9500"></span>Follow-up enviado</div><div class="bbl-s">Tech Startup · auto</div></div>
+        <div class="bbl b3" id="bb3"><div class="bbl-t"><span class="bd" style="background:#3D3BDB"></span>Lead qualificado</div><div class="bbl-s">Empresa ABC · novo</div></div>
+        <div class="ph-body">
+          <div class="ph-island"></div>
+          <div class="ph-screen">
+            <div class="crm">
+              <div class="crm-hdr"><div class="crm-logo">{{PRODUTO}}</div><div class="crm-ttl">Seu Pipeline</div><div class="crm-sub">3 deals ativos · hoje</div></div>
+              <div class="crm-body">
+                <div class="crm-card"    id="c1"><div class="dot dg"></div><div><div class="cn">XYZ Corp</div><div class="cv">R$22k · Fechado ✓</div></div></div>
+                <div class="crm-card ob" id="c2"><div class="dot do"></div><div><div class="cn">Tech Startup</div><div class="cv">R$8.400 · Proposta</div></div></div>
+                <div class="crm-card rb" id="c3"><div class="dot dr"></div><div><div class="cn">Empresa ABC</div><div class="cv">R$15k · Follow-up</div></div></div>
+              </div>
+              <div class="crm-foot"><div class="crm-fab">+ NOVO DEAL</div></div>
+            </div>
+          </div>
+          <div class="ph-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S4 — CTA: vídeo full como fundo ══════════════════════ -->
+  <div id="s4" class="scene">
+    <!-- VÍDEO COMO FUNDO FULL — diretriz aplicada -->
+    <video class="scene-bg" id="vs4" autoplay muted loop playsinline preload="auto">
+      <source src="assets/bg_s3_sales.mp4" type="video/mp4">
+    </video>
+    <div class="overlay ov-heavy"></div>
+    <canvas id="ptcl" width="1080" height="1920"></canvas>
+
+    <!-- Substituir {{LOGO_URL}} pelo caminho do logo da empresa -->
+    <img class="s4-logo-img" id="s4logo" src="{{LOGO_URL}}" alt="{{PRODUTO}}">
+    <div class="s4-stat" id="stat"><div class="s4-num">{{METRICA_1}}</div><div class="s4-lbl">{{METRICA_2}}</div></div>
+    <div class="s4-div" id="s4div"></div>
+    <div class="s4-cta" id="cta"><div class="s4-l1">SEJA</div><div class="s4-l2" id="l2">{{SLOGAN}}</div></div>
+    <div class="s4-url" id="s4url">{{URL}}</div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    function fire(el, anim, ms, ease) { if (el) el.style.animation = `${anim} ${ms}ms ${ease||'ease'} forwards`; }
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => { s.classList.remove('active'); s.style.animation=''; });
+      const s = document.getElementById(id);
+      if (s) { s.classList.add('active'); s.style.animation='fadeIn 80ms ease forwards'; }
+    }
+    function setWL(idx) {
+      document.querySelectorAll('.wl-row').forEach((r,i) => {
+        r.classList.remove('on','n1','n2');
+        const d = Math.abs(i-idx);
+        if (d===0) r.classList.add('on');
+        else if (d===1) r.classList.add('n1');
+        else if (d===2) r.classList.add('n2');
+      });
+      document.getElementById('wl').style.transform = `translateY(${330-idx*130}px)`;
+    }
+    function startPtcl() {
+      const c = document.getElementById('ptcl'), ctx = c.getContext('2d');
+      const pts = Array.from({length:80}, () => ({
+        x:Math.random()*1080, y:Math.random()*1920, r:1.5+Math.random()*4,
+        vx:(Math.random()-.5)*.7, vy:-.3-Math.random()*1.3,
+        a:.3+Math.random()*.5, da:.002+Math.random()*.003
+      }));
+      (function draw(){ ctx.clearRect(0,0,1080,1920); pts.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; p.a-=p.da; if(p.a<=0){p.x=Math.random()*1080;p.y=1930;p.a=.3+Math.random()*.5;} ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(20,255,0,${p.a})`;ctx.fill();}); requestAnimationFrame(draw); })();
+    }
+    // preload bg vídeos
+    ['vs4'].forEach(id => { const v=document.getElementById(id); if(v){v.load();v.play().catch(()=>{});} });
+
+    async function run() {
+      await wait(50);
+
+      /* ── S1: 0–6.5s ──────────────────────────────────────── */
+      // t=0.0s — vídeo em retângulo sobe + texto
+      showScene('s1');
+      fire(document.getElementById('vr1'), 'revealU', 700, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(500);
+      // t=0.55s
+      fire(document.getElementById('pw1'), 'wordB', 480, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(500);
+      // t=1.05s
+      fire(document.getElementById('pw2'), 'wordB', 520, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(520);
+      // t=1.57s — CHEGA. impacto
+      fire(document.getElementById('pw3'), 'wordB', 650, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(4600); // hold
+
+      /* ── S2: 6.7–12s ─────────────────────────────────────── */
+      // t=6.72s — woosh
+      showScene('s2');
+      fire(document.getElementById('s2lbl'), 'fadeIn', 500, 'ease');
+      document.querySelectorAll('.wl-row').forEach(r => r.style.opacity='1');
+      setWL(0);
+      await wait(700);
+      for (let i=1; i<=4; i++) {
+        setWL(i);
+        await wait(i===4 ? 1400 : 680); // linger on {{PRODUTO}}
+      }
+      await wait(1500);
+
+      /* ── S3: 12–18.5s ────────────────────────────────────── */
+      // t=12.0s
+      showScene('s3');
+      fire(document.getElementById('s3sub'), 'revealU', 420, 'cubic-bezier(0.34,1.1,0.64,1)');
+      fire(document.getElementById('s3ttl'), 'revealU', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(450);
+      fire(document.getElementById('phrv'), 'revealU', 680, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(550);
+      fire(document.getElementById('c1'), 'cardS', 360, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(190); fire(document.getElementById('c2'), 'cardS', 360, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(190); fire(document.getElementById('c3'), 'cardS', 360, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(550);
+      fire(document.getElementById('bb1'), 'bblPop', 430, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(()=>document.getElementById('bb1').classList.add('live'), 480);
+      await wait(300);
+      fire(document.getElementById('bb2'), 'bblPop', 430, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(()=>document.getElementById('bb2').classList.add('live'), 430);
+      await wait(300);
+      fire(document.getElementById('bb3'), 'bblPop', 430, 'cubic-bezier(0.34,1.56,0.64,1)');
+      setTimeout(()=>document.getElementById('bb3').classList.add('live'), 430);
+      await wait(3600);
+
+      /* ── S4: 18.5–25s ────────────────────────────────────── */
+      // t=18.5s — vídeo de equipe como fundo
+      showScene('s4');
+      startPtcl();
+      fire(document.getElementById('s4logo'), 'revealU', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(400);
+      fire(document.getElementById('stat'), 'statI', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(1100);
+      document.getElementById('s4div').style.animation = 'divG 400ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(360);
+      fire(document.getElementById('cta'), 'ctaI', 650, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(700);
+      document.getElementById('l2').classList.add('glow');
+      await wait(600);
+      fire(document.getElementById('s4url'), 'fadeIn', 500, 'ease');
+      await wait(3500);
+
+      document.title = 'READY';
+    }
+    run();
+  </script>
+</body>
+</html>

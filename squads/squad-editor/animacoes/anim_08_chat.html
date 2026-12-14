@@ -1,0 +1,544 @@
+<!--
+  TEMPLATE: ANIM 08 CHAT
+  Substitua os placeholders abaixo antes de usar:
+  {{EMPRESA}}      — Nome da empresa exibido no header do chat e na cena de CTA (ex: "Exponencial")
+  {{EMPRESA_LABEL}} — Label descritivo acima do nome da empresa na cena de CTA (ex: "sua software house")
+  {{EMPRESA_BRAND}} — Versão estilizada do nome da empresa na cena de CTA; use <span class="green"> para destacar parte do nome (ex: Exponenc<span class="green">IA</span>)
+  {{ATENDENTE}}    — Nome e empresa da atendente exibido como sender label nas mensagens do lado direito (ex: "Ana · Exponencial")
+  {{SLOGAN}}       — Tagline/slogan da empresa exibida na cena de CTA (ex: "Automatize. Escale. Cresça.")
+  {{CTA}}          — Texto do botão de call-to-action na cena de CTA (ex: "FALAR COM ESPECIALISTA →")
+  {{INICIAL}}      — Letra ou símbolo exibido no avatar circular do header do chat (ex: "E")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0d0d0d;
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* ══ SCENE 1 — CHAT ══════════════════════════════════════════════════════ */
+    #s1 { position: absolute; inset: 0; z-index: 5; }
+
+    .video-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    /* Gradient overlay: top lighter (video shows through), bottom darker for chat */
+    .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.42) 0%,
+        rgba(0,0,0,0.52) 28%,
+        rgba(0,0,0,0.82) 50%,
+        rgba(0,0,0,0.96) 100%
+      );
+      z-index: 1;
+    }
+
+    /* Full phone UI */
+    .phone-ui {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      z-index: 2;
+    }
+
+    /* Status bar */
+    .status-bar {
+      height: 56px;
+      padding: 0 44px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: rgba(255,255,255,0.80);
+      font-size: 22px; font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .status-right { display: flex; gap: 16px; align-items: center; font-size: 20px; }
+
+    /* Chat header */
+    .chat-header {
+      background: rgba(10,10,10,0.90);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 18px 32px;
+      display: flex; align-items: center; gap: 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .header-back {
+      font-size: 44px; font-weight: 900;
+      color: #1EDE3A; line-height: 1;
+      margin-top: -4px;
+    }
+    .header-avatar {
+      width: 82px; height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1EDE3A 0%, #0daa28 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 900; color: #000;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(30,222,58,0.35);
+    }
+    .header-info { flex: 1; }
+    .header-name {
+      font-size: 32px; font-weight: 700; color: #fff;
+      line-height: 1.2;
+    }
+    .header-status {
+      font-size: 20px; font-weight: 500;
+      color: #1EDE3A;
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 2px;
+    }
+    .online-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%; background: #1EDE3A;
+      box-shadow: 0 0 6px #1EDE3A;
+      flex-shrink: 0;
+    }
+    .header-icons { color: rgba(255,255,255,0.35); font-size: 30px; }
+
+    /* Chat body — fixed height so messages scroll/push off top */
+    .chat-body {
+      flex: 1;
+      padding: 20px 28px 12px;
+      overflow-y: scroll;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end; /* messages stack from bottom */
+      gap: 6px;
+    }
+    .chat-body::-webkit-scrollbar { display: none; }
+
+    /* Message groups */
+    .msg-group {
+      display: flex; flex-direction: column;
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    .msg-group.left  { align-items: flex-start; }
+    .msg-group.right { align-items: flex-end; }
+
+    .sender-label {
+      font-size: 19px; font-weight: 600;
+      margin-bottom: 5px; padding: 0 16px;
+      color: rgba(255,255,255,0.35);
+    }
+    .sender-label.right { color: rgba(30,222,58,0.65); }
+
+    .bubble {
+      max-width: 76%;
+      padding: 16px 22px;
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+    .bubble.left {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      border-radius: 20px 20px 20px 5px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .bubble.right {
+      background: #1EDE3A;
+      color: #000;
+      border-radius: 20px 20px 5px 20px;
+    }
+
+    .bubble-time {
+      font-size: 17px;
+      margin-top: 4px; padding: 0 14px;
+      color: rgba(255,255,255,0.25);
+    }
+    .bubble-time.right { color: rgba(0,140,30,0.55); }
+
+    /* Typing indicator */
+    .typing-wrap {
+      display: flex; flex-direction: column;
+      align-items: flex-start;
+      opacity: 0; transform: translateY(30px);
+    }
+    .typing-wrap.right { align-items: flex-end; }
+
+    .typing-bubble {
+      padding: 18px 24px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px 20px 20px 5px;
+      display: flex; gap: 7px; align-items: center;
+    }
+    .typing-wrap.right .typing-bubble {
+      background: rgba(30,222,58,0.18);
+      border-color: rgba(30,222,58,0.2);
+      border-radius: 20px 20px 5px 20px;
+    }
+    .typing-dot {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      animation: typingBounce 1.1s infinite;
+    }
+    .typing-wrap.right .typing-dot { background: #1EDE3A; }
+    .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0) scale(0.75); opacity: 0.35; }
+      40%            { transform: translateY(-5px) scale(1.1); opacity: 1; }
+    }
+
+    /* Chat input bar */
+    .chat-input {
+      background: rgba(10,10,10,0.90);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 18px 24px;
+      display: flex; align-items: center; gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .input-field {
+      flex: 1;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 32px;
+      padding: 18px 28px;
+      color: rgba(255,255,255,0.30);
+      font-size: 24px;
+      font-family: 'Poppins', sans-serif;
+    }
+    .send-btn {
+      width: 72px; height: 72px;
+      border-radius: 50%; flex-shrink: 0;
+      background: #1EDE3A;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: #000;
+    }
+
+    /* ══ SCENE 2 — CTA ════════════════════════════════════════════════════════ */
+    #s2 {
+      position: absolute; inset: 0;
+      background: #0A0A0A;
+      z-index: 10;
+      clip-path: inset(100% 0 0 0);
+    }
+
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(30,222,58,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,222,58,0.028) 1px, transparent 1px);
+      background-size: 90px 90px;
+      z-index: 0;
+    }
+    .bg-glow-tr {
+      position: absolute; top: -180px; right: -180px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,222,58,0.08) 0%, transparent 65%);
+      z-index: 0;
+    }
+    .bg-glow-bl {
+      position: absolute; bottom: -180px; left: -180px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,222,58,0.06) 0%, transparent 65%);
+      z-index: 0;
+    }
+
+    .s2-wrap {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 100px 80px;
+      z-index: 5; color: #fff; text-align: center;
+    }
+
+    .s2-label {
+      font-size: 20px; font-weight: 600;
+      letter-spacing: 10px; text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      margin-bottom: 22px;
+      opacity: 0; transform: translateY(16px);
+    }
+    .s2-brand {
+      font-size: 136px; font-weight: 900;
+      line-height: 1; white-space: nowrap; letter-spacing: -3px;
+      opacity: 0; transform: scale(0.6);
+      margin-bottom: 20px;
+    }
+    .s2-brand .green {
+      color: #1EDE3A;
+      text-shadow: 0 0 60px rgba(30,222,58,0.55), 0 0 120px rgba(30,222,58,0.22);
+    }
+    .s2-tagline {
+      font-size: 34px; font-weight: 600;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 72px;
+      opacity: 0; transform: translateY(14px);
+    }
+    .s2-divider {
+      width: 840px; height: 2px;
+      background: linear-gradient(90deg, transparent, #1EDE3A 15%, #1EDE3A 85%, transparent);
+      transform: scaleX(0); transform-origin: center;
+      margin-bottom: 68px; opacity: 0;
+    }
+    .s2-btn {
+      width: 860px;
+      background: #1EDE3A;
+      color: #000;
+      font-family: 'Poppins', sans-serif;
+      font-size: 46px; font-weight: 900;
+      text-align: center;
+      padding: 52px 60px;
+      border-radius: 22px;
+      letter-spacing: 1px;
+      opacity: 0; transform: scale(0.9);
+    }
+
+    /* ══ Keyframes ════════════════════════════════════════════════════════════ */
+    @keyframes msgIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp   { to { opacity: 1; transform: translateY(0); } }
+    @keyframes springIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes lineIn   { to { opacity: 1; transform: scaleX(1); } }
+    @keyframes curtainDown {
+      from { clip-path: inset(100% 0 0 0); }
+      to   { clip-path: inset(0 0 0 0); }
+    }
+    @keyframes btnReveal {
+      0%   { opacity: 0; transform: scale(0.9); }
+      60%  { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 44px rgba(30,222,58,0.42); }
+      50%       { box-shadow: 0 0 110px rgba(30,222,58,0.88), 0 0 220px rgba(30,222,58,0.26); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SCENE 1: CHAT ─────────────────────────────────── -->
+  <div id="s1">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/video_phone_typing.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <div class="phone-ui">
+      <div class="status-bar">
+        <span>14:32</span>
+        <div class="status-right">
+          <span>4G</span>
+          <span>88%</span>
+        </div>
+      </div>
+
+      <div class="chat-header">
+        <div class="header-back">‹</div>
+        <div class="header-avatar">{{INICIAL}}</div>
+        <div class="header-info">
+          <div class="header-name">{{EMPRESA}}</div>
+          <div class="header-status">
+            <div class="online-dot"></div>
+            online agora
+          </div>
+        </div>
+        <div class="header-icons">⋮</div>
+      </div>
+
+      <div class="chat-body" id="chatBody"></div>
+
+      <div class="chat-input">
+        <div class="input-field">Mensagem</div>
+        <div class="send-btn">➤</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2: CTA ───────────────────────────────────── -->
+  <div id="s2">
+    <div class="bg-grid"></div>
+    <div class="bg-glow-tr"></div>
+    <div class="bg-glow-bl"></div>
+    <div class="s2-wrap">
+      <div class="s2-label"   id="s2lbl">{{EMPRESA_LABEL}}</div>
+      <div class="s2-brand"   id="s2br">{{EMPRESA_BRAND}}</div>
+      <div class="s2-tagline" id="s2tag">{{SLOGAN}}</div>
+      <div class="s2-divider" id="s2div"></div>
+      <div class="s2-btn"     id="s2btn">{{CTA}}</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+    const chatBody = $('chatBody');
+
+    function fire(el, anim, ms, wait = 0, timing = 'ease') {
+      setTimeout(() => { el.style.animation = `${anim} ${ms}ms ${timing} forwards`; }, wait);
+    }
+
+    function scrollToBottom() {
+      const end = chatBody.scrollHeight - chatBody.clientHeight;
+      if (end <= chatBody.scrollTop) return;
+      const start = chatBody.scrollTop;
+      const diff  = end - start;
+      const dur   = 360;
+      const t0    = performance.now();
+      (function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const e = p < 0.5 ? 2*p*p : -1+(4-2*p)*p;
+        chatBody.scrollTop = start + diff * e;
+        if (p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    }
+
+    function removeTyping() {
+      const el = chatBody.querySelector('.typing-wrap');
+      if (el) el.remove();
+    }
+
+    function addMessage(side, text, showLabel, labelText) {
+      removeTyping();
+      const group = document.createElement('div');
+      group.className = `msg-group ${side}`;
+
+      if (showLabel) {
+        const lbl = document.createElement('div');
+        lbl.className = `sender-label ${side}`;
+        lbl.textContent = labelText || (side === 'left' ? 'Cliente' : '{{ATENDENTE}}');
+        group.appendChild(lbl);
+      }
+
+      const bubble = document.createElement('div');
+      bubble.className = `bubble ${side}`;
+      bubble.innerHTML = text;
+      group.appendChild(bubble);
+
+      const time = document.createElement('div');
+      time.className = `bubble-time ${side}`;
+      time.textContent = side === 'right' ? '14:32 ✓✓' : '14:32';
+      group.appendChild(time);
+
+      chatBody.appendChild(group);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          group.style.animation = 'msgIn 400ms cubic-bezier(0.34,1.15,0.64,1) forwards';
+          scrollToBottom();
+        });
+      });
+    }
+
+    function addTyping(side) {
+      removeTyping();
+      const wrap = document.createElement('div');
+      wrap.className = `typing-wrap ${side}`;
+      wrap.innerHTML = `<div class="typing-bubble">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      </div>`;
+      chatBody.appendChild(wrap);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          wrap.style.animation = 'msgIn 300ms ease forwards';
+          scrollToBottom();
+        });
+      });
+    }
+
+    // Conversa humanizada entre cliente e {{EMPRESA}}
+    // JS events relativos a _animStartPerf (após await delay(50))
+    const script = [
+      // Cliente inicia
+      { at: 800,   type: 'msg',    side: 'left',  text: 'Oi boa tarde! 👋',                              label: true  },
+      { at: 1700,  type: 'msg',    side: 'left',  text: 'vi vocês no insta e adorei o trabalho 😍'                    },
+      { at: 2500,  type: 'msg',    side: 'left',  text: 'to precisando de um sistema pra minha empresa 😅'             },
+
+      // Atendente responde
+      { at: 3200,  type: 'typing', side: 'right'                                                                        },
+      { at: 4100,  type: 'msg',    side: 'right', text: 'Oi!! Boa tarde 😊',                              label: true  },
+      { at: 4800,  type: 'msg',    side: 'right', text: 'Que bom que nos encontrou!'                                   },
+      { at: 5500,  type: 'msg',    side: 'right', text: 'Qual tipo de sistema você precisa? 🤔'                        },
+
+      // Cliente detalha
+      { at: 6400,  type: 'msg',    side: 'left',  text: 'controle de vendas, clientes e estoque 📦'                   },
+      { at: 7200,  type: 'msg',    side: 'left',  text: 'to no excel ainda kkk 😅'                                    },
+
+      // Atendente responde
+      { at: 7900,  type: 'typing', side: 'right'                                                                        },
+      { at: 8800,  type: 'msg',    side: 'right', text: 'Perfeito! É exatamente o que a gente faz 🚀'                 },
+      { at: 9600,  type: 'msg',    side: 'right', text: 'Pode esquecer o excel haha 😄'                               },
+      { at: 10400, type: 'msg',    side: 'right', text: 'Posso te enviar uma proposta hoje?'                           },
+
+      // Cliente fecha
+      { at: 11200, type: 'msg',    side: 'left',  text: 'Siimm!! 🙌🙌'                                                },
+      { at: 11900, type: 'msg',    side: 'left',  text: 'Aguardando!! 🤩'                                             },
+    ];
+
+    (async function run() {
+      // Espera vídeo pronto para garantir que screencast inicia antes das animações
+      await new Promise(resolve => {
+        const v = document.querySelector('video');
+        if (!v || v.readyState >= 2) return resolve();
+        v.addEventListener('canplay', resolve, { once: true });
+        setTimeout(resolve, 3000);
+      });
+      window._animStartPerf = performance.now();
+      await delay(50);
+
+      // Agenda todos os eventos do script
+      for (const ev of script) {
+        if (ev.type === 'typing') {
+          setTimeout(() => addTyping(ev.side), ev.at);
+        } else {
+          setTimeout(() => addMessage(ev.side, ev.text, ev.label || false), ev.at);
+        }
+      }
+
+      // Aguarda conversa terminar
+      await delay(12800);
+
+      // ── Transição para CTA ──────────────────────────────────────
+      $('s2').style.animation = 'curtainDown 650ms cubic-bezier(0.87,0,0.13,1) forwards';
+      await delay(450);
+
+      fire($('s2lbl'), 'fadeUp',   400,    0);
+      fire($('s2br'),  'springIn', 720,  480, 'cubic-bezier(0.34,1.3,0.64,1)');
+      fire($('s2tag'), 'fadeUp',   420,  920);
+      fire($('s2div'), 'lineIn',   600, 1280);
+
+      setTimeout(() => {
+        const btn = $('s2btn');
+        btn.style.animation = 'btnReveal 720ms cubic-bezier(0.34,1.2,0.64,1) forwards';
+        setTimeout(() => {
+          btn.style.animation = 'none';
+          btn.style.opacity   = '1';
+          btn.style.transform = 'none';
+          btn.offsetHeight;
+          btn.style.animation = 'btnPulse 2s ease-in-out infinite';
+        }, 720);
+      }, 2200);
+
+      await delay(5000);
+    })();
+  </script>
+</body>
+</html>

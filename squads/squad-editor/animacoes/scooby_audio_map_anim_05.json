@@ -1,0 +1,73 @@
+{
+  "_scooby": "Audio map anim_05_simples — t = (JS_event_ms - 50) / 1000. Duração ~11.2s. 2 cenas: branco (3× hook) → escuro (ExponencIA + CTA) via circle reveal. BGM mais alto (0.25).",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.25,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.27,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.48,
+      "descricao": "Badge 'Software House Exponencial' aparece (pill arredondada) — JS+320ms"
+    },
+    {
+      "t": 0.77,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.42,
+      "descricao": "Headline 'Sua equipe vai entregar' desliza — JS+820ms"
+    },
+    {
+      "t": 1.47,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.80,
+      "descricao": "'3×' spring reveal — JS+1520ms, impacto principal da cena 1"
+    },
+    {
+      "t": 2.78,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.52,
+      "descricao": "Chips de stats surgem — JS+2830ms"
+    },
+    {
+      "t": 5.50,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.60,
+      "descricao": "Circle reveal inicia cena escura — JS+5550ms"
+    },
+    {
+      "t": 5.98,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.28,
+      "descricao": "Label 'imersão' surge — JS+6030ms"
+    },
+    {
+      "t": 6.46,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.72,
+      "descricao": "ExponencIA brand reveal — JS+6510ms, segundo impacto forte"
+    },
+    {
+      "t": 7.24,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.38,
+      "descricao": "Linha divisória expande — JS+7290ms"
+    },
+    {
+      "t": 7.88,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.52,
+      "descricao": "Data '23 e 24 de Outubro' aparece — JS+7930ms"
+    },
+    {
+      "t": 9.18,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.75,
+      "descricao": "Botão GARANTIR VAGA revela (retângulo arredondado) — JS+9230ms"
+    }
+  ]
+}

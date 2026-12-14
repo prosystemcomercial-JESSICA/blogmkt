@@ -1,0 +1,329 @@
+<!--
+  TEMPLATE: ANIM 10 TRICTION
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}     — Nome da empresa (ex: "Triction", "EXPX", "Acme Corp")
+  {{PRODUTO}}     — Nome do produto ou solução oferecida (ex: "CRM", "ERP", "Plataforma")
+  {{LOGO_URL}}    — Caminho para o arquivo de logo da empresa (ex: "assets/logo_empresa.png")
+  {{LINHA_1}}     — Primeira linha do texto principal (ex: "Em poucas semanas")
+  {{LINHA_2}}     — Segunda linha do texto principal (ex: "para lançar {{PRODUTO}} com")
+  {{LINHA_3}}     — Terceira linha do texto principal (ex: "com marca própria")
+  {{LINHA_4}}     — Quarta linha do texto principal (ex: "usando o {{EMPRESA}}.")
+  {{VIDEO_URL}}   — Caminho para o vídeo de fundo (ex: "assets/video_empresa_team.mp4")
+  {{CTA}}         — Texto do botão call-to-action (ex: "Arraste para o lado", "Saiba mais")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #ffffff;
+      overflow: hidden;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      position: relative;
+    }
+
+    /* ══ Z-INDEX MAP ════════════════════════════════════════════
+       1  — vídeo (fundo do retângulo)
+       5  — overlay gradiente sobre o vídeo
+       10 — blobs pretos (sobre o vídeo)
+       12 — elementos verdes decorativos (sobre blobs)
+       20 — logo, texto, botão (top layer)
+    ════════════════════════════════════════════════════════════ */
+
+    /* ══ Video rectangle ════════════════════════════════════════ */
+    .video-wrap {
+      position: absolute;
+      top: 185px;
+      left: 50px; right: 50px;
+      height: 850px;
+      border-radius: 22px;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transform: scale(0.93) translateY(14px);
+      animation: videoIn 700ms cubic-bezier(0.34,1.05,0.64,1) 0.55s forwards;
+    }
+
+    .video-el {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Subtle vignette at the bottom of video for text legibility */
+    .video-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,0.07);
+      z-index: 5;
+    }
+
+    /* ══ Corner blobs — z-index 10 (por cima do vídeo) ═════════ */
+    .blob {
+      position: absolute;
+      background: #000000;
+      z-index: 10;
+    }
+
+    .blob-tl {
+      width: 310px; height: 295px;
+      top: -148px; left: -118px;
+      border-radius: 55px;
+      transform: rotate(-14deg);
+      opacity: 0;
+      animation: blobTL 650ms cubic-bezier(0.25,0.46,0.45,0.94) 0.05s forwards;
+    }
+    .blob-tr {
+      width: 255px; height: 355px;
+      top: -155px; right: -90px;
+      border-radius: 55px;
+      transform: rotate(13deg);
+      opacity: 0;
+      animation: blobTR 650ms cubic-bezier(0.25,0.46,0.45,0.94) 0.1s forwards;
+    }
+    .blob-bl {
+      width: 295px; height: 275px;
+      bottom: -138px; left: -108px;
+      border-radius: 55px;
+      transform: rotate(14deg);
+      opacity: 0;
+      animation: blobBL 650ms cubic-bezier(0.25,0.46,0.45,0.94) 0.08s forwards;
+    }
+    .blob-br {
+      width: 355px; height: 278px;
+      bottom: -118px; right: -115px;
+      border-radius: 55px;
+      transform: rotate(-11deg);
+      opacity: 0;
+      animation: blobBR 650ms cubic-bezier(0.25,0.46,0.45,0.94) 0.06s forwards;
+    }
+
+    /* ══ Green decorative — z-index 12 (sobre blobs) ══════════ */
+    .green-drop {
+      position: absolute;
+      top: 138px; right: 88px;
+      width: 92px; height: 150px;
+      background: #62C200;
+      border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%;
+      z-index: 12;
+      opacity: 0;
+      transform: scale(0.5) translateY(-20px);
+      animation: greenPop 500ms cubic-bezier(0.34,1.35,0.64,1) 0.45s forwards;
+    }
+
+    .green-oval {
+      position: absolute;
+      bottom: 228px; right: 68px;
+      width: 82px; height: 82px;
+      background: #62C200;
+      border-radius: 50%;
+      z-index: 12;
+      opacity: 0;
+      transform: scale(0.4);
+      animation: greenPop 500ms cubic-bezier(0.34,1.35,0.64,1) 1.85s forwards;
+    }
+
+    /* ══ Logo — z-index 20 ══════════════════════════════════════ */
+    .logo-wrap {
+      position: absolute;
+      top: 78px;
+      left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(-22px);
+      animation: logoIn 550ms cubic-bezier(0.34,1.1,0.64,1) 0.3s forwards;
+    }
+
+    /* Logo PNG (se disponível) */
+    .logo-png {
+      height: 60px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Logo fallback CSS (usado quando PNG não está disponível) */
+    .logo-inner {
+      position: relative;
+      display: inline-block;
+    }
+    .logo-text {
+      font-family: 'Nunito', sans-serif;
+      font-size: 70px;
+      font-weight: 800;
+      color: #111111;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    .logo-leaf {
+      position: absolute;
+      top: -8px; left: 4px;
+      width: 10px; height: 15px;
+      background: #62C200;
+      border-radius: 50% 50% 40% 60% / 55% 45% 55% 45%;
+      transform: rotate(-18deg);
+    }
+
+    /* ══ Text block — z-index 20 ════════════════════════════════ */
+    .txt-block {
+      position: absolute;
+      top: 1078px;
+      left: 60px; right: 60px;
+      text-align: center;
+      z-index: 20;
+    }
+
+    .txt-line {
+      font-family: 'Inter', sans-serif;
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #111111;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .txt-line.green { color: #62C200; }
+
+    .txt-line:nth-child(1) { animation: lineUp 480ms cubic-bezier(0.34,1.1,0.64,1) 1.05s forwards; }
+    .txt-line:nth-child(2) { animation: lineUp 480ms cubic-bezier(0.34,1.1,0.64,1) 1.23s forwards; }
+    .txt-line:nth-child(3) { animation: lineUp 480ms cubic-bezier(0.34,1.1,0.64,1) 1.41s forwards; }
+    .txt-line:nth-child(4) { animation: lineUp 480ms cubic-bezier(0.34,1.1,0.64,1) 1.59s forwards; }
+
+    /* ══ CTA button — z-index 20 ════════════════════════════════ */
+    .cta-wrap {
+      position: absolute;
+      top: 1565px;
+      left: 0; right: 0;
+      text-align: center;
+      z-index: 20;
+      opacity: 0;
+      transform: scale(0.82);
+      animation: btnIn 650ms cubic-bezier(0.34,1.4,0.64,1) 1.95s forwards;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #62C200;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      padding: 26px 80px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 32px rgba(98,194,0,0.35);
+      animation: btnPulse 2.8s ease-in-out 2.7s infinite;
+    }
+
+    /* ══ Keyframes ══════════════════════════════════════════════ */
+    @keyframes videoIn {
+      from { opacity: 0; transform: scale(0.93) translateY(14px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes blobTL {
+      from { opacity: 0; transform: rotate(-14deg) scale(0.55) translate(-40px,-40px); }
+      to   { opacity: 1; transform: rotate(-14deg) scale(1) translate(0,0); }
+    }
+    @keyframes blobTR {
+      from { opacity: 0; transform: rotate(13deg) scale(0.55) translate(40px,-40px); }
+      to   { opacity: 1; transform: rotate(13deg) scale(1) translate(0,0); }
+    }
+    @keyframes blobBL {
+      from { opacity: 0; transform: rotate(14deg) scale(0.55) translate(-40px,40px); }
+      to   { opacity: 1; transform: rotate(14deg) scale(1) translate(0,0); }
+    }
+    @keyframes blobBR {
+      from { opacity: 0; transform: rotate(-11deg) scale(0.55) translate(40px,40px); }
+      to   { opacity: 1; transform: rotate(-11deg) scale(1) translate(0,0); }
+    }
+    @keyframes greenPop {
+      from { opacity: 0; transform: scale(0.5) translateY(-20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes logoIn {
+      from { opacity: 0; transform: translateY(-22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lineUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes btnIn {
+      from { opacity: 0; transform: scale(0.82); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 8px 32px rgba(98,194,0,0.35); }
+      50%       { box-shadow: 0 8px 55px rgba(98,194,0,0.65), 0 0 80px rgba(98,194,0,0.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Vídeo (z-index 1 — atrás de tudo) ─────────── -->
+  <div class="video-wrap">
+    <video class="video-el" autoplay muted loop playsinline>
+      <source src="{{VIDEO_URL}}" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- ── Corner blobs (z-index 10 — sobre o vídeo) ─── -->
+  <div class="blob blob-tl"></div>
+  <div class="blob blob-tr"></div>
+  <div class="blob blob-bl"></div>
+  <div class="blob blob-br"></div>
+
+  <!-- ── Green shapes (z-index 12) ─────────────────── -->
+  <div class="green-drop"></div>
+  <div class="green-oval"></div>
+
+  <!-- ── Logo (z-index 20) ─────────────────────────── -->
+  <div class="logo-wrap">
+    <!--
+      LOGO PNG: substitua o bloco abaixo pela tag img quando tiver o arquivo.
+      Exemplo: <img class="logo-png" src="{{LOGO_URL}}" alt="{{EMPRESA}}">
+    -->
+    <!-- Substituir {{LOGO_URL}} pelo caminho do logo da empresa -->
+    <img class="logo-png" src="{{LOGO_URL}}" alt="{{EMPRESA}}">
+  </div>
+
+  <!-- ── Texto (z-index 20) ─────────────────────────── -->
+  <div class="txt-block">
+    <div class="txt-line green">{{LINHA_1}}</div>
+    <div class="txt-line">{{LINHA_2}}</div>
+    <div class="txt-line">{{LINHA_3}}</div>
+    <div class="txt-line">usando o <strong>{{EMPRESA}}.</strong></div>
+  </div>
+
+  <!-- ── Botão CTA (z-index 20) ─────────────────────── -->
+  <div class="cta-wrap">
+    <div class="cta-btn">{{CTA}}</div>
+  </div>
+
+  <script>
+    // Aguarda vídeo pronto antes de marcar início da animação (padrão Daphne)
+    (async function run() {
+      await new Promise(resolve => {
+        const v = document.querySelector('video');
+        if (!v || v.readyState >= 2) return resolve();
+        v.addEventListener('canplay', resolve, { once: true });
+        setTimeout(resolve, 3000);
+      });
+      window._animStartPerf = performance.now();
+    })();
+  </script>
+</body>
+</html>

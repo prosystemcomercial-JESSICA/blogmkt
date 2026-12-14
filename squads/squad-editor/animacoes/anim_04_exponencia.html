@@ -1,0 +1,525 @@
+<!--
+  TEMPLATE: ANIM 04 EXPONENCIA
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}     — Nome da empresa ou produto principal (ex: "Software House Exponencial")
+  {{EVENTO}}      — Nome/título do evento ou imersão (ex: "Imersão", "Bootcamp")
+  {{MARCA}}       — Nome de marca estilizado exibido em destaque na scene 3 (ex: "ExponencIA")
+  {{MARCA_SUFIXO}}— Parte do nome de marca que recebe cor verde (ex: "IA" em "ExponencIA")
+  {{METRICA_1_NUM}}  — Número/valor da métrica 1 (ex: "3×")
+  {{METRICA_1_DESC}} — Descrição curta da métrica 1 (ex: "mais features por sprint")
+  {{METRICA_1_SUB}}  — Detalhe/subtítulo da métrica 1 (ex: "de 3–4 para 10–12 entregas")
+  {{METRICA_2_NUM}}  — Valor numérico alvo da métrica 2 para countUp (ex: 82)
+  {{METRICA_2_SUFFIX}}— Sufixo da métrica 2 (ex: "%")
+  {{METRICA_2_DESC}} — Descrição curta da métrica 2 (ex: "menos documentação")
+  {{METRICA_2_SUB}}  — Detalhe/subtítulo da métrica 2 (ex: "agentes geram doc automaticamente")
+  {{METRICA_3_NUM}}  — Valor numérico alvo da métrica 3 para countUp (ex: 83)
+  {{METRICA_3_SUFFIX}}— Sufixo da métrica 3 (ex: "%")
+  {{METRICA_3_DESC}} — Descrição curta da métrica 3 (ex: "menos bugs em produção")
+  {{METRICA_3_SUB}}  — Detalhe/subtítulo da métrica 3 (ex: "de 12 para 2 ocorrências/mês")
+  {{PROVA_SOCIAL}}   — Frase de prova social com número (ex: "Provamos em 35 software houses reais")
+  {{RODAPE_METRICA}} — Frase de rodapé da cena de métricas (ex: "sem contratar nenhum dev a mais")
+  {{LOCAL}}       — Local do evento (ex: "Presencial · São Paulo, SP")
+  {{DATA}}        — Data do evento (ex: "23 e 24 de Outubro")
+  {{ANO}}         — Ano do evento (ex: "de 2026")
+  {{VAGAS}}       — Número e tipo de vagas (ex: "35 vagas exclusivas")
+  {{HOOK_CTA}}    — Frase de urgência na cena final (ex: "Sua vaga não<br>vai esperar.")
+  {{CTA}}         — Texto do botão CTA (ex: "GARANTIR VAGA →")
+  {{URL}}         — URL exibida abaixo do botão (ex: "lp.softwarehouseexponencial.com.br")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0A0A0A;
+      overflow: hidden;
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      color: #fff;
+    }
+
+    /* ── Background ── */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,222,58,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,222,58,0.035) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-tl {
+      position: absolute;
+      top: -300px; left: -300px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(30,222,58,0.10) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    .bg-glow-br {
+      position: absolute;
+      bottom: -300px; right: -300px;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(30,222,58,0.07) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+    canvas#particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Scenes ── */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 80px;
+      opacity: 0;
+      z-index: 10;
+    }
+
+    .green { color: #1EDE3A; }
+
+    /* ── Scene 1: Hook ── */
+    .s1-tag {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #1EDE3A;
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .s1-line {
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1.05;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    .s1-big {
+      font-size: 340px;
+      font-weight: 900;
+      color: #1EDE3A;
+      line-height: 0.85;
+      text-align: center;
+      display: block;
+      margin: 16px 0;
+      opacity: 0;
+      transform: scale(3);
+      text-shadow:
+        0 0 60px rgba(30,222,58,0.70),
+        0 0 140px rgba(30,222,58,0.35),
+        0 0 280px rgba(30,222,58,0.15);
+    }
+
+    /* ── Scene 2: Metrics ── */
+    .s2-header {
+      font-size: 28px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.42);
+      letter-spacing: 0.5px;
+      text-align: center;
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .metric-card {
+      width: 100%;
+      background: #111;
+      border-left: 7px solid #1EDE3A;
+      border-radius: 18px;
+      padding: 44px 52px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      opacity: 0;
+      transform: translateX(100px);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(30,222,58,0.08);
+    }
+    .metric-num {
+      font-size: 96px;
+      font-weight: 900;
+      color: #1EDE3A;
+      line-height: 1;
+      min-width: 260px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .metric-text { flex: 1; }
+    .metric-desc {
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+    .metric-sub {
+      font-size: 24px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.38);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .s2-footer {
+      font-size: 28px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 8px;
+      opacity: 0;
+    }
+
+    /* ── Scene 3: Brand ── */
+    .s3-imersao {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    .s3-brand {
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      transform: scale(0.65);
+      margin-bottom: 56px;
+      letter-spacing: -2px;
+    }
+    .s3-brand .green {
+      text-shadow: 0 0 50px rgba(30,222,58,0.5);
+    }
+    .s3-line {
+      width: 860px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #1EDE3A 15%, #1EDE3A 85%, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      margin-bottom: 56px;
+      opacity: 0;
+    }
+    .s3-detail {
+      font-size: 42px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.65);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      margin-bottom: 16px;
+    }
+    .s3-date {
+      font-size: 62px;
+      font-weight: 900;
+      color: #1EDE3A;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      margin-bottom: 12px;
+    }
+    .s3-year {
+      font-size: 32px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.32);
+      text-align: center;
+      opacity: 0;
+      margin-bottom: 36px;
+    }
+    .s3-vagas {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      text-align: center;
+      opacity: 0;
+    }
+
+    /* ── Scene 4: CTA ── */
+    .s4-hook {
+      font-size: 76px;
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      opacity: 0;
+      transform: translateY(32px);
+      margin-bottom: 80px;
+    }
+    .s4-btn {
+      width: 900px;
+      background: #1EDE3A;
+      color: #000;
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 54px;
+      font-weight: 900;
+      text-align: center;
+      padding: 56px 60px;
+      border-radius: 22px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(32px) scale(0.95);
+    }
+    .s4-url {
+      font-size: 26px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.28);
+      margin-top: 48px;
+      opacity: 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes fadeIn   { to { opacity: 1; } }
+    @keyframes fadeUp   { to { opacity: 1; transform: translateY(0); } }
+    @keyframes scaleIn  { to { opacity: 1; transform: scale(1); } }
+    @keyframes slideL   { to { opacity: 1; transform: translateX(0); } }
+    @keyframes lineIn   { to { opacity: 1; transform: scaleX(1); } }
+    @keyframes sceneOut { to { opacity: 0; transform: scale(0.975); } }
+    @keyframes btnReveal {
+      0%   { opacity: 0; transform: translateY(32px) scale(0.95); }
+      60%  { transform: translateY(-6px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 50px rgba(30,222,58,0.45); }
+      50%       { box-shadow: 0 0 110px rgba(30,222,58,0.85), 0 0 220px rgba(30,222,58,0.25); }
+    }
+    @keyframes numPop {
+      0%   { opacity: 0; transform: scale(0.5); }
+      60%  { transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow-tl"></div>
+  <div class="bg-glow-br"></div>
+  <canvas id="particles"></canvas>
+
+  <!-- SCENE 1: HOOK -->
+  <div class="scene" id="s1">
+    <div class="s1-tag"  id="s1tag">{{EMPRESA}}</div>
+    <div class="s1-line" id="s1a">Sua equipe vai codar</div>
+    <span class="s1-big" id="s1big">10×</span>
+    <div class="s1-line" id="s1b">mais rápido.</div>
+  </div>
+
+  <!-- SCENE 2: METRICS -->
+  <div class="scene" id="s2">
+    <div class="s2-header" id="s2h">{{PROVA_SOCIAL}}</div>
+
+    <div class="metric-card" id="m1">
+      <div class="metric-num" id="m1n"></div>
+      <div class="metric-text">
+        <div class="metric-desc">{{METRICA_1_DESC}}</div>
+        <div class="metric-sub">{{METRICA_1_SUB}}</div>
+      </div>
+    </div>
+
+    <div class="metric-card" id="m2">
+      <div class="metric-num" id="m2n"></div>
+      <div class="metric-text">
+        <div class="metric-desc">{{METRICA_2_DESC}}</div>
+        <div class="metric-sub">{{METRICA_2_SUB}}</div>
+      </div>
+    </div>
+
+    <div class="metric-card" id="m3">
+      <div class="metric-num" id="m3n"></div>
+      <div class="metric-text">
+        <div class="metric-desc">{{METRICA_3_DESC}}</div>
+        <div class="metric-sub">{{METRICA_3_SUB}}</div>
+      </div>
+    </div>
+
+    <div class="s2-footer" id="s2f">{{RODAPE_METRICA}}</div>
+  </div>
+
+  <!-- SCENE 3: BRAND -->
+  <div class="scene" id="s3">
+    <div class="s3-imersao" id="s3im">{{EVENTO}}</div>
+    <div class="s3-brand"   id="s3br">{{MARCA}}<span class="green">{{MARCA_SUFIXO}}</span></div>
+    <div class="s3-line"    id="s3ln"></div>
+    <div class="s3-detail"  id="s3dt">{{LOCAL}}</div>
+    <div class="s3-date"    id="s3da">{{DATA}}</div>
+    <div class="s3-year"    id="s3yr">{{ANO}}</div>
+    <div class="s3-vagas"   id="s3vg">{{VAGAS}}</div>
+  </div>
+
+  <!-- SCENE 4: CTA -->
+  <div class="scene" id="s4">
+    <div class="s4-hook" id="s4h">{{HOOK_CTA}}</div>
+    <div class="s4-btn"  id="s4btn">{{CTA}}</div>
+    <div class="s4-url"  id="s4url">{{URL}}</div>
+  </div>
+
+  <script>
+    /* ── utils ── */
+    const $ = id => document.getElementById(id);
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    // anim = nome do keyframe apenas (ex: 'fadeUp'), ms = duração, timing = easing
+    function fire(el, anim, ms, wait = 0, timing = 'ease') {
+      setTimeout(() => { el.style.animation = `${anim} ${ms}ms ${timing} forwards`; }, wait);
+    }
+
+    function countUp(el, target, suffix, duration, startDelay) {
+      setTimeout(() => {
+        const t0 = performance.now();
+        (function tick() {
+          const p = Math.min((performance.now() - t0) / duration, 1);
+          const v = Math.round((1 - Math.pow(1 - p, 2)) * target);
+          el.textContent = v + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        })();
+      }, startDelay);
+    }
+
+    /* ── particles ── */
+    (function initParticles() {
+      const cv = $('particles');
+      cv.width = 1080; cv.height = 1920;
+      const ctx = cv.getContext('2d');
+      const pts = Array.from({ length: 28 }, () => ({
+        x: Math.random() * 1080,
+        y: Math.random() * 1920,
+        r: Math.random() * 1.8 + 0.4,
+        a: Math.random() * 0.22 + 0.04,
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, 1080, 1920);
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(30,222,58,${p.a})`;
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > 1080) p.vx *= -1;
+          if (p.y < 0 || p.y > 1920) p.vy *= -1;
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    /* ── scenes ── */
+    async function scene1() {
+      const el = $('s1');
+      el.style.animation = 'fadeIn 220ms ease forwards';
+      await delay(220);
+
+      fire($('s1tag'), 'fadeUp',  420,  0);
+      fire($('s1a'),   'fadeUp',  500,  380);
+      fire($('s1big'), 'scaleIn', 650, 1020, 'cubic-bezier(0.34,1.56,0.64,1)');
+      fire($('s1b'),   'fadeUp',  400, 1840);
+
+      await delay(2900);
+      el.style.animation = 'sceneOut 380ms ease forwards';
+      await delay(380);
+    }
+
+    async function scene2() {
+      const el = $('s2');
+      el.style.animation = 'fadeIn 220ms ease forwards';
+      await delay(220);
+
+      fire($('s2h'), 'fadeUp',  400,    0);
+      fire($('m1'),  'slideL',  520,  520, 'cubic-bezier(0.25,0.46,0.45,0.94)');
+      fire($('m2'),  'slideL',  520, 1120, 'cubic-bezier(0.25,0.46,0.45,0.94)');
+      fire($('m3'),  'slideL',  520, 1720, 'cubic-bezier(0.25,0.46,0.45,0.94)');
+      fire($('s2f'), 'fadeIn',  400, 2600);
+
+      // number reveals (pop after card lands)
+      // {{METRICA_1_NUM}} — valor fixo exibido com numPop (ex: '3×')
+      setTimeout(() => {
+        $('m1n').style.animation = 'numPop 400ms cubic-bezier(0.34,1.4,0.64,1) forwards';
+        $('m1n').textContent = '{{METRICA_1_NUM}}';
+      }, 1040);
+      // {{METRICA_2_NUM}} e {{METRICA_2_SUFFIX}} — countUp animado (ex: 82, '%')
+      countUp($('m2n'), {{METRICA_2_NUM}}, '{{METRICA_2_SUFFIX}}', 650, 1640);
+      // {{METRICA_3_NUM}} e {{METRICA_3_SUFFIX}} — countUp animado (ex: 83, '%')
+      countUp($('m3n'), {{METRICA_3_NUM}}, '{{METRICA_3_SUFFIX}}', 650, 2240);
+
+      await delay(4200);
+      el.style.animation = 'sceneOut 380ms ease forwards';
+      await delay(380);
+    }
+
+    async function scene3() {
+      const el = $('s3');
+      el.style.animation = 'fadeIn 220ms ease forwards';
+      await delay(220);
+
+      fire($('s3im'), 'fadeUp',  400,    0);
+      fire($('s3br'), 'scaleIn', 700,  440, 'cubic-bezier(0.34,1.3,0.64,1)');
+      fire($('s3ln'), 'lineIn',  600, 1240);
+      fire($('s3dt'), 'fadeUp',  400, 1900);
+      fire($('s3da'), 'fadeUp',  420, 2400);
+      fire($('s3yr'), 'fadeIn',  380, 2820);
+      fire($('s3vg'), 'fadeIn',  380, 3300);
+
+      await delay(4100);
+      el.style.animation = 'sceneOut 380ms ease forwards';
+      await delay(380);
+    }
+
+    async function scene4() {
+      const el = $('s4');
+      el.style.animation = 'fadeIn 220ms ease forwards';
+      await delay(220);
+
+      fire($('s4h'), 'fadeUp', 520, 340);
+
+      // btn: reveal + then pulse loop
+      setTimeout(() => {
+        const btn = $('s4btn');
+        btn.style.animation = 'btnReveal 700ms cubic-bezier(0.34,1.2,0.64,1) forwards';
+        setTimeout(() => {
+          btn.style.animation = 'none';
+          btn.style.opacity  = '1';
+          btn.style.transform = 'none';
+          btn.offsetHeight; // force reflow
+          btn.style.animation = 'btnPulse 2s ease-in-out infinite';
+        }, 700);
+      }, 1060);
+
+      fire($('s4url'), 'fadeIn', 400, 1900);
+
+      await delay(4200);
+    }
+
+    /* ── main ── */
+    (async function run() {
+      await delay(50);
+      await scene1();
+      await scene2();
+      await scene3();
+      await scene4();
+    })();
+  </script>
+</body>
+</html>

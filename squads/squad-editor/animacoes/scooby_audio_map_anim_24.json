@@ -1,0 +1,18 @@
+{
+  "video": "anim_24_exponia",
+  "duracao_total_s": 12.5,
+  "bgm": {
+    "file": "audio/Música de Fundo/MP3_Uplifting Corporate.mp3",
+    "volume": 0.80,
+    "loop": true
+  },
+  "sfx": [
+    { "t": 0.05, "file": "audio/Efeito Sonoro/Pop Up 01.mp3",   "volume": 0.38, "descricao": "Eyebrow aparece" },
+    { "t": 0.35, "file": "audio/Efeito Sonoro/Swishes 1.mp3",   "volume": 0.55, "descricao": "Título 'exponen' entra" },
+    { "t": 0.60, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",   "volume": 0.50, "descricao": "'cIA' salta" },
+    { "t": 1.10, "file": "audio/Efeito Sonoro/Pop Up 03.mp3",   "volume": 0.38, "descricao": "Subheadline linhas" },
+    { "t": 1.70, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.45, "descricao": "Imagem esquerda" },
+    { "t": 2.05, "file": "audio/Efeito Sonoro/Woosh 1.mp3",     "volume": 0.42, "descricao": "Imagem direita" },
+    { "t": 2.70, "file": "audio/Efeito Sonoro/Pop Up 04.mp3",   "volume": 0.55, "descricao": "CTA estoura" }
+  ]
+}

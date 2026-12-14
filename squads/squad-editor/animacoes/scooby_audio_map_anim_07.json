@@ -1,0 +1,79 @@
+{
+  "_scooby": "Audio map anim_07_video — t = (JS_event_ms - 50) / 1000. Duração ~13.3s. 2 cenas: vídeo real (cottonbro dev coding) + curtain-down para dark brand. Sons novos (receitas modernas 2025).",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.22,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.38,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.48,
+      "descricao": "Tag 'Software House Exponencial' aparece (pill arredondada) — JS+430ms"
+    },
+    {
+      "t": 0.90,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.45,
+      "descricao": "Headline 'Seus devs poderiam' desliza — JS+950ms"
+    },
+    {
+      "t": 1.48,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.82,
+      "descricao": "'entregar 3× mais' spring reveal — JS+1530ms, impacto sub-bass"
+    },
+    {
+      "t": 2.30,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.32,
+      "descricao": "'Sem contratar ninguém.' aparece — JS+2350ms"
+    },
+    {
+      "t": 2.90,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.55,
+      "descricao": "Chips de stats surgem — JS+2950ms"
+    },
+    {
+      "t": 7.80,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.65,
+      "descricao": "Curtain down — cena escura desce do topo — JS+7850ms"
+    },
+    {
+      "t": 8.25,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.28,
+      "descricao": "Label 'imersão' surge — JS+8300ms"
+    },
+    {
+      "t": 8.73,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.72,
+      "descricao": "ExponencIA brand reveal — JS+8780ms"
+    },
+    {
+      "t": 9.51,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.40,
+      "descricao": "Linha divisória expande — JS+9560ms"
+    },
+    {
+      "t": 10.15,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.55,
+      "descricao": "Data '23 e 24 de Outubro' aparece — JS+10200ms"
+    },
+    {
+      "t": 11.45,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.75,
+      "descricao": "Botão GARANTIR VAGA revela (retângulo arredondado) — JS+11500ms"
+    }
+  ]
+}

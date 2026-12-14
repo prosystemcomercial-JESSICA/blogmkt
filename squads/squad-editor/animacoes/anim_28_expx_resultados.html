@@ -1,0 +1,628 @@
+<!--
+  TEMPLATE: ANIM 28 EXPX RESULTADOS
+  Substitua os placeholders abaixo antes de usar:
+
+  {{SEGMENTO}}       — Tipo de negocio que a animacao se dirige (ex: "software house", "agencia", "consultoria")
+  {{SLOGAN_EYEBROW}} — Chamada pequena acima do titulo principal (ex: "software house")
+  {{GANCHO_L1}}      — Primeira linha do gancho (ex: "Voce tem uma")
+  {{GANCHO_L2}}      — Segunda linha do gancho (ex: "software house...")
+  {{GANCHO_QUESTION}}— Pergunta de tensao do gancho (ex: "e ela ainda nao<br>cresceu como<br>deveria?")
+  {{GANCHO_LABEL}}   — Frase de transicao abaixo do gancho (ex: "isso esta prestes a mudar")
+  {{PROBLEMA_T1}}    — Primeira linha do bloco de problema (ex: "A maioria das software houses")
+  {{PROBLEMA_T3}}    — Terceira linha do bloco de problema (ex: "antes de escalar.")
+  {{PROBLEMA_T4}}    — Descricao do problema (ex: "Sem metodologia, sem processo, sem previsibilidade.")
+  {{PROBLEMA_T5}}    — Frase de virada (ex: "Mas existe um jeito diferente.")
+  {{ECOSISTEMA}}     — Descricao do ecossistema (ex: "o maior ecossistema do Brasil")
+  {{METRICA_1}}      — Primeira metrica de prova social (ex: "+700 empresas.")
+  {{METRICA_2}}      — Segunda metrica/descricao (ex: "Uma metodologia.")
+  {{METRICA_3}}      — Terceira metrica/resultado (ex: "Resultados reais.")
+  {{COUNTER_TARGET}} — Numero final do contador animado (ex: 700) — tambem alterar no JS no final
+  {{COUNTER_LABEL}}  — Rotulo abaixo do contador (ex: "software houses aceleradas")
+  {{METRICA_SUB}}    — Submetrica complementar (ex: "+1.500 empreendedores transformados<br>desde 2016.")
+  {{CASO_EYEBROW}}   — Eyebrow do caso real (ex: "caso real")
+  {{METRICA_VALOR}}  — Valor de destaque do caso (ex: "US$ 100 MILHOES")
+  {{CASO_SUB1}}      — Primeira linha do caso (ex: "Uma software house brasileira.")
+  {{CASO_SUB2}}      — Segunda linha do caso (ex: "Adquirida por fundo internacional<br>(Canopy) apos acelerar com a Expx.")
+  {{EMPRESA}}        — Nome da empresa/marca (ex: "EXPX")
+  {{LOGO_URL}}       — Caminho do logo da empresa (ex: ../assets/logo_expx_preto.png)
+  {{CTA_T1}}         — Primeira linha do CTA (ex: "Metodologia. 6 pilares.")
+  {{CTA_T2}}         — Segunda linha do CTA (ex: "Resultado real.")
+  {{URL}}            — URL de destino do CTA (ex: softwarehouseexponencial.com.br)
+  {{CTA_TAG}}        — Tag de rodape do CTA (ex: "700+ software houses aceleradas desde 2016")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px; height: 1920px;
+      background: #0a0a0a;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+    }
+
+    /* ══ BASE ══════════════════════════════════════════════════════ */
+    .scene {
+      position: absolute; inset: 0;
+    }
+
+    .deco-x {
+      position: absolute;
+      pointer-events: none;
+    }
+    .deco-x svg { width: 100%; height: 100%; }
+
+    .img-rect {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 20px;
+      left: 50px;
+    }
+    .img-rect img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+
+    /* ══ SCENE 1 ─ BLACK KINETIC GANCHO (0–4s) ═══════════════════ */
+    #s1 { z-index: 1; background: #0a0a0a; }
+
+    .s1-bg-x {
+      width: 800px; height: 800px;
+      right: -220px; bottom: -180px;
+      opacity: 0.05;
+      animation: spinSlow 20s linear infinite;
+    }
+
+    .s1-eyebrow {
+      position: absolute;
+      top: 620px; left: 0; right: 0;
+      text-align: center;
+      font-size: 28px; font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 6px; text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 600ms ease 0.2s forwards;
+    }
+    .s1-l1 {
+      position: absolute;
+      top: 680px; left: 0; right: 0;
+      text-align: center;
+      font-size: 64px; font-weight: 800; color: #fff;
+      opacity: 0; transform: translateX(-50px);
+      animation: slideRight 550ms cubic-bezier(0.34,1.1,0.64,1) 0.5s forwards;
+    }
+    .s1-l2 {
+      position: absolute;
+      top: 758px; left: 0; right: 0;
+      text-align: center;
+      font-size: 64px; font-weight: 800; color: #fff;
+      opacity: 0; transform: translateX(-50px);
+      animation: slideRight 550ms cubic-bezier(0.34,1.1,0.64,1) 0.85s forwards;
+    }
+    .s1-question {
+      position: absolute;
+      top: 870px; left: 60px; right: 60px;
+      text-align: center;
+      font-size: 56px; font-weight: 900;
+      color: #14FF00; line-height: 1.2;
+      text-shadow: 0 0 40px rgba(20,255,0,0.5);
+      opacity: 0; transform: scale(0.7);
+      animation: impactBounce 700ms cubic-bezier(0.34,1.4,0.64,1) 1.3s forwards;
+    }
+    .s1-label {
+      position: absolute;
+      top: 1060px; left: 0; right: 0;
+      text-align: center;
+      font-size: 30px; font-weight: 500;
+      color: rgba(255,255,255,0.28);
+      opacity: 0;
+      animation: fadeIn 500ms ease 2.2s forwards;
+    }
+
+    /* ══ SCENE 2 ─ WHITE + CEO + TENSÃO (4–9s) ══════════════════ */
+    #s2 {
+      z-index: 2;
+      background: #ffffff;
+      clip-path: inset(0 100% 0 0);
+      animation: wipeRight 650ms cubic-bezier(0.77,0,0.18,1) 3.8s forwards;
+    }
+
+    .s2-bg-x {
+      width: 700px; height: 700px;
+      right: -120px; bottom: -120px;
+      opacity: 0.035;
+    }
+
+    .s2-img {
+      width: 980px; height: 480px;
+      top: 170px;
+      box-shadow: 0 22px 70px rgba(0,0,0,0.18);
+    }
+
+    .s2-t1 {
+      position: absolute;
+      top: 710px; left: 0; right: 0;
+      text-align: center;
+      font-size: 46px; font-weight: 700; color: #222;
+      opacity: 0; transform: translateY(22px);
+      animation: fadeUp 500ms ease 4.7s forwards;
+    }
+    .s2-t2 {
+      position: absolute;
+      top: 776px; left: 0; right: 0;
+      text-align: center;
+      font-size: 80px; font-weight: 900;
+      color: #FF3B30; line-height: 1.05;
+      letter-spacing: -2px;
+      opacity: 0; transform: translateY(22px);
+      animation: fadeUp 500ms ease 5.1s forwards, shakeIt 600ms ease 5.8s;
+    }
+    .s2-t3 {
+      position: absolute;
+      top: 952px; left: 0; right: 0;
+      text-align: center;
+      font-size: 46px; font-weight: 700; color: #222;
+      opacity: 0; transform: translateY(22px);
+      animation: fadeUp 500ms ease 5.5s forwards;
+    }
+    .s2-t4 {
+      position: absolute;
+      top: 1026px; left: 120px; right: 120px;
+      text-align: center;
+      font-size: 36px; font-weight: 500;
+      color: rgba(0,0,0,0.4); line-height: 1.45;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 500ms ease 6.0s forwards;
+    }
+    .s2-t5 {
+      position: absolute;
+      top: 1180px; left: 0; right: 0;
+      text-align: center;
+      font-size: 42px; font-weight: 800;
+      color: #14FF00;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 500ms ease 6.6s forwards;
+    }
+
+    /* ══ SCENE 3 ─ VIDEO BG + VIRADA (9–14s) ════════════════════ */
+    #s3 {
+      z-index: 3;
+      clip-path: circle(0% at 50% 50%);
+      animation: circleReveal 750ms cubic-bezier(0.77,0,0.18,1) 8.7s forwards;
+    }
+    .s3-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+    }
+    .s3-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.50) 0%,
+        rgba(0,0,0,0.75) 55%,
+        rgba(0,0,0,0.92) 100%
+      );
+    }
+    .s3-eyebrow {
+      position: absolute;
+      top: 620px; left: 0; right: 0;
+      text-align: center;
+      font-size: 26px; font-weight: 700;
+      color: rgba(255,255,255,0.32);
+      letter-spacing: 6px; text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 600ms ease 9.5s forwards;
+    }
+    .s3-p1 {
+      position: absolute;
+      top: 700px; left: 0; right: 0;
+      text-align: center;
+      font-size: 96px; font-weight: 900; color: #fff;
+      opacity: 0; transform: translateY(-50px);
+      animation: dropBounce 550ms cubic-bezier(0.34,1.2,0.64,1) 9.9s forwards;
+    }
+    .s3-p2 {
+      position: absolute;
+      top: 820px; left: 0; right: 0;
+      text-align: center;
+      font-size: 80px; font-weight: 900;
+      color: rgba(255,255,255,0.72);
+      opacity: 0; transform: translateY(-50px);
+      animation: dropBounce 550ms cubic-bezier(0.34,1.2,0.64,1) 10.8s forwards;
+    }
+    .s3-p3 {
+      position: absolute;
+      top: 924px; left: 0; right: 0;
+      text-align: center;
+      font-size: 96px; font-weight: 900;
+      color: #14FF00;
+      text-shadow: 0 0 40px rgba(20,255,0,0.65);
+      opacity: 0; transform: translateY(-50px);
+      animation: dropBounce 550ms cubic-bezier(0.34,1.2,0.64,1) 11.7s forwards;
+    }
+
+    /* ══ SCENE 4 ─ BLACK + CONFERÊNCIA + COUNTER 700+ (14–19s) ══ */
+    #s4 {
+      z-index: 4;
+      background: #0a0a0a;
+      clip-path: inset(0 0 100% 0);
+      animation: curtainFall 620ms cubic-bezier(0.77,0,0.18,1) 13.5s forwards;
+    }
+    .s4-bg-x {
+      width: 900px; height: 900px;
+      left: -250px; top: 400px;
+      opacity: 0.04;
+      animation: spinSlow 28s linear infinite reverse;
+    }
+    .s4-img {
+      width: 980px; height: 480px;
+      top: 160px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      opacity: 0;
+      animation: fadeIn 500ms ease 14.1s forwards;
+    }
+    .s4-pre {
+      position: absolute;
+      top: 710px; left: 0; right: 0;
+      text-align: center;
+      font-size: 32px; font-weight: 700;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 4px; text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 500ms ease 14.3s forwards;
+    }
+    .s4-number {
+      position: absolute;
+      top: 758px; left: 0; right: 0;
+      text-align: center;
+      font-size: 200px; font-weight: 900;
+      color: #14FF00; letter-spacing: -8px; line-height: 1;
+      text-shadow: 0 0 70px rgba(20,255,0,0.45);
+      opacity: 0;
+      animation: impactBounce 600ms cubic-bezier(0.34,1.4,0.64,1) 14.4s forwards;
+    }
+    .s4-post {
+      position: absolute;
+      top: 960px; left: 0; right: 0;
+      text-align: center;
+      font-size: 48px; font-weight: 800; color: #fff;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 500ms ease 15.3s forwards;
+    }
+    .s4-sub {
+      position: absolute;
+      top: 1026px; left: 120px; right: 120px;
+      text-align: center;
+      font-size: 34px; font-weight: 500;
+      color: rgba(255,255,255,0.35); line-height: 1.4;
+      opacity: 0; transform: translateY(14px);
+      animation: fadeUp 500ms ease 15.8s forwards;
+    }
+
+    /* ══ SCENE 5 ─ BLACK + US$100M + DEAL IMG (19–23s) ══════════ */
+    #s5 {
+      z-index: 5;
+      background: #0a0a0a;
+      clip-path: circle(0% at 50% 50%);
+      animation: circleReveal 420ms cubic-bezier(0.34,1.2,0.64,1) 18.8s forwards;
+    }
+    .s5-flash {
+      position: absolute; inset: 0;
+      background: #ffffff; z-index: 10;
+      opacity: 0;
+      animation: flashOut 500ms ease 18.8s forwards;
+    }
+    .s5-bg-x {
+      width: 1000px; height: 1000px;
+      left: 50%; top: 50%;
+      transform: translate(-50%,-50%);
+      opacity: 0.04;
+      animation: spinSlow 18s linear infinite;
+    }
+    .s5-eyebrow {
+      position: absolute;
+      top: 540px; left: 0; right: 0;
+      text-align: center;
+      font-size: 28px; font-weight: 700;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 5px; text-transform: uppercase;
+      opacity: 0;
+      animation: fadeIn 500ms ease 19.5s forwards;
+    }
+    .s5-value {
+      position: absolute;
+      top: 590px; left: 0; right: 0;
+      text-align: center;
+      font-size: 96px; font-weight: 900;
+      color: #14FF00; letter-spacing: -2px; line-height: 1;
+      text-shadow: 0 0 60px rgba(20,255,0,0.6), 0 0 130px rgba(20,255,0,0.25);
+      opacity: 0; transform: scale(0.35);
+      animation: impactBounce 500ms cubic-bezier(0.34,1.5,0.64,1) 19.1s forwards;
+    }
+    .s5-sub1 {
+      position: absolute;
+      top: 740px; left: 0; right: 0;
+      text-align: center;
+      font-size: 44px; font-weight: 700; color: rgba(255,255,255,0.82);
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 450ms ease 19.9s forwards;
+    }
+    .s5-sub2 {
+      position: absolute;
+      top: 800px; left: 80px; right: 80px;
+      text-align: center;
+      font-size: 36px; font-weight: 500; color: rgba(255,255,255,0.46); line-height: 1.4;
+      opacity: 0; transform: translateY(14px);
+      animation: fadeUp 450ms ease 20.3s forwards;
+    }
+    .s5-img {
+      width: 980px; height: 440px;
+      top: 920px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+      opacity: 0;
+      animation: fadeUp 550ms ease 20.6s forwards;
+    }
+
+    /* ══ SCENE 6 ─ WHITE + EXPX + CTA (23–27s) ══════════════════ */
+    #s6 {
+      z-index: 6;
+      background: #ffffff;
+      clip-path: inset(0 0 0 100%);
+      animation: wipeLeft 680ms cubic-bezier(0.77,0,0.18,1) 22.8s forwards;
+    }
+    .s6-bg-x {
+      width: 650px; height: 650px;
+      right: -130px; top: 200px;
+      opacity: 0.04;
+    }
+    .s6-logo {
+      position: absolute;
+      top: 480px; left: 0; right: 0;
+      display: flex; justify-content: center;
+      opacity: 0; transform: scale(0.8);
+      animation: impactBounce 650ms cubic-bezier(0.34,1.2,0.64,1) 23.3s forwards;
+    }
+    .s6-logo img { height: 110px; width: auto; }
+    .s6-t1 {
+      position: absolute;
+      top: 650px; left: 0; right: 0;
+      text-align: center;
+      font-size: 52px; font-weight: 800; color: #111;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 500ms ease 23.9s forwards;
+    }
+    .s6-t2 {
+      position: absolute;
+      top: 720px; left: 0; right: 0;
+      text-align: center;
+      font-size: 60px; font-weight: 900;
+      color: #14FF00;
+      text-shadow: 0 0 28px rgba(20,255,0,0.32);
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 500ms ease 24.3s forwards;
+    }
+    .s6-divider {
+      position: absolute;
+      top: 840px; left: 180px; right: 180px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1) 20%, rgba(0,0,0,0.1) 80%, transparent);
+      transform: scaleX(0);
+      animation: lineExpand 600ms ease 24.7s forwards;
+    }
+    .s6-cta-wrap {
+      position: absolute;
+      top: 890px; left: 0; right: 0;
+      text-align: center;
+      opacity: 0; transform: scale(0.84);
+      animation: impactBounce 650ms cubic-bezier(0.34,1.4,0.64,1) 25.0s forwards;
+    }
+    .s6-cta {
+      display: inline-flex; align-items: center; gap: 20px;
+      background: #111; color: #fff;
+      font-size: 32px; font-weight: 900; letter-spacing: 1px;
+      padding: 24px 28px 24px 44px;
+      border-radius: 18px; width: 820px;
+      animation: ctaGlow 2.5s ease-in-out 25.8s infinite;
+    }
+    .s6-cta-icon {
+      width: 62px; height: 62px;
+      background: #14FF00; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: #000; font-weight: 900; flex-shrink: 0;
+    }
+    .s6-tag {
+      position: absolute;
+      top: 1060px; left: 0; right: 0;
+      text-align: center;
+      font-size: 28px; font-weight: 600;
+      color: rgba(0,0,0,0.25); letter-spacing: 2px;
+      opacity: 0;
+      animation: fadeIn 500ms ease 25.6s forwards;
+    }
+
+    /* ══ KEYFRAMES ═══════════════════════════════════════════════ */
+    @keyframes fadeIn     { to { opacity:1; } }
+    @keyframes fadeUp     { to { opacity:1; transform:translateY(0); } }
+    @keyframes slideRight { from{opacity:0;transform:translateX(-50px);}to{opacity:1;transform:translateX(0);} }
+    @keyframes dropBounce { from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes impactBounce { from{opacity:0;transform:scale(0.45);}to{opacity:1;transform:scale(1);} }
+    @keyframes lineExpand { to { transform:scaleX(1); } }
+
+    @keyframes wipeRight   { to { clip-path:inset(0 0% 0 0); } }
+    @keyframes wipeLeft    { to { clip-path:inset(0 0 0 0%); } }
+    @keyframes circleReveal{ to { clip-path:circle(150% at 50% 50%); } }
+    @keyframes curtainFall { to { clip-path:inset(0 0 0% 0); } }
+
+    @keyframes flashOut {
+      0%  { opacity:0.85; }
+      100%{ opacity:0; pointer-events:none; }
+    }
+
+    @keyframes spinSlow { to { transform:rotate(360deg); } }
+
+    @keyframes shakeIt {
+      0%,100%{ transform:translateX(0); }
+      14%{ transform:translateX(-8px); }
+      28%{ transform:translateX(8px); }
+      42%{ transform:translateX(-6px); }
+      57%{ transform:translateX(6px); }
+      71%{ transform:translateX(-3px); }
+      85%{ transform:translateX(3px); }
+    }
+
+    @keyframes ctaGlow {
+      0%,100%{ box-shadow:0 6px 24px rgba(0,0,0,0.22); }
+      50%    { box-shadow:0 8px 44px rgba(0,0,0,0.38),0 0 70px rgba(20,255,0,0.12); }
+    }
+
+    @keyframes glowPulseGreen {
+      0%,100%{ text-shadow:0 0 60px rgba(20,255,0,0.6),0 0 130px rgba(20,255,0,0.25); }
+      50%    { text-shadow:0 0 100px rgba(20,255,0,1),0 0 200px rgba(20,255,0,0.5),0 0 300px rgba(20,255,0,0.18); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ S1 — GANCHO ════════════════════════════════════════════ -->
+  <div id="s1" class="scene">
+    <div class="deco-x s1-bg-x">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="white" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="white" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+    <div class="s1-eyebrow">{{SLOGAN_EYEBROW}}</div>
+    <div class="s1-l1">{{GANCHO_L1}}</div>
+    <div class="s1-l2">{{GANCHO_L2}}</div>
+    <div class="s1-question">{{GANCHO_QUESTION}}</div>
+    <div class="s1-label">{{GANCHO_LABEL}}</div>
+  </div>
+
+  <!-- ══ S2 — TENSÃO ════════════════════════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="deco-x s2-bg-x">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="#111" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="#111" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+    <div class="img-rect s2-img">
+      <img src="../assets/img_s2_ceo_night.jpg" alt="">
+    </div>
+    <div class="s2-t1">{{PROBLEMA_T1}}</div>
+    <div class="s2-t2">TRAVA</div>
+    <div class="s2-t3">{{PROBLEMA_T3}}</div>
+    <div class="s2-t4">{{PROBLEMA_T4}}</div>
+    <div class="s2-t5">{{PROBLEMA_T5}}</div>
+  </div>
+
+  <!-- ══ S3 — VIRADA ════════════════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <video class="s3-video" id="bgVideo" autoplay muted loop playsinline preload="auto">
+      <source src="../assets/video_dev_coding.mp4" type="video/mp4">
+    </video>
+    <div class="s3-overlay"></div>
+    <div class="s3-eyebrow">{{ECOSISTEMA}}</div>
+    <div class="s3-p1">{{METRICA_1}}</div>
+    <div class="s3-p2">{{METRICA_2}}</div>
+    <div class="s3-p3">{{METRICA_3}}</div>
+  </div>
+
+  <!-- ══ S4 — PROVA 1: Counter ══════════════════════════════════ -->
+  <div id="s4" class="scene">
+    <div class="deco-x s4-bg-x">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="white" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="white" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+    <div class="img-rect s4-img">
+      <img src="../assets/img_s4_conference.jpg" alt="">
+    </div>
+    <div class="s4-pre">Já são</div>
+    <div class="s4-number"><span id="counter">0</span>+</div>
+    <div class="s4-post">{{COUNTER_LABEL}}</div>
+    <div class="s4-sub">{{METRICA_SUB}}</div>
+  </div>
+
+  <!-- ══ S5 — PROVA 2: Caso real ════════════════════════════════ -->
+  <div id="s5" class="scene">
+    <div class="s5-flash"></div>
+    <div class="deco-x s5-bg-x">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="white" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="white" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+    <div class="s5-eyebrow">{{CASO_EYEBROW}}</div>
+    <div class="s5-value" id="s5val">{{METRICA_VALOR}}</div>
+    <div class="s5-sub1">{{CASO_SUB1}}</div>
+    <div class="s5-sub2">{{CASO_SUB2}}</div>
+    <div class="img-rect s5-img">
+      <img src="../assets/img_s5_deal.jpg" alt="">
+    </div>
+  </div>
+
+  <!-- ══ S6 — CTA ════════════════════════════════════════════════ -->
+  <div id="s6" class="scene">
+    <div class="deco-x s6-bg-x">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="#111" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="#111" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+    <div class="s6-logo">
+      <!-- Substituir {{LOGO_URL}} pelo caminho do logo da empresa -->
+      <img src="{{LOGO_URL}}" alt="{{EMPRESA}}">
+    </div>
+    <div class="s6-t1">{{CTA_T1}}</div>
+    <div class="s6-t2">{{CTA_T2}}</div>
+    <div class="s6-divider"></div>
+    <div class="s6-cta-wrap">
+      <div class="s6-cta">
+        {{URL}}
+        <div class="s6-cta-icon">↗</div>
+      </div>
+    </div>
+    <div class="s6-tag">{{CTA_TAG}}</div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+
+    const vid = document.getElementById('bgVideo');
+    if (vid) { vid.load(); vid.play().catch(() => {}); }
+
+    function animCounter(el, target, duration) {
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min((now - t0) / duration, 1);
+        const ease = p < 0.5 ? 2*p*p : -1+(4-2*p)*p;
+        el.textContent = Math.round(ease * target);
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    }
+    // Alterar o segundo argumento (700) para o valor de {{COUNTER_TARGET}}
+    setTimeout(() => animCounter(document.getElementById('counter'), 700, 1000), 14500);
+
+    setTimeout(() => {
+      const el = document.getElementById('s5val');
+      if (el) {
+        el.style.opacity = '1';
+        el.style.transform = 'scale(1)';
+        el.style.animation = 'glowPulseGreen 2s ease-in-out infinite';
+      }
+    }, 19900);
+  </script>
+</body>
+</html>

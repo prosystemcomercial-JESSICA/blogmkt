@@ -1,0 +1,121 @@
+{
+  "_scooby": "Audio map anim_08_chat — conversa WhatsApp entre cliente e Exponencial. t = (JS_event_ms - 50) / 1000. Duração ~18s. Bolhas = pop_tag (regra: formas arredondadas). Transição = woosh_long. BGM casual/leve.",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.16,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.80,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.42,
+      "descricao": "Cliente msg 1: 'Oi boa tarde! 👋' — bolha arredondada surge — JS+850ms"
+    },
+    {
+      "t": 1.70,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "descricao": "Cliente msg 2: 'vi vocês no insta...' — JS+1750ms"
+    },
+    {
+      "t": 2.50,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.40,
+      "descricao": "Cliente msg 3: 'to precisando de um sistema...' — JS+2550ms"
+    },
+    {
+      "t": 4.10,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.48,
+      "descricao": "Atendente msg 1: 'Oi!! Boa tarde 😊' — notificação chegando — JS+4150ms"
+    },
+    {
+      "t": 4.80,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "descricao": "Atendente msg 2: 'Que bom que nos encontrou!' — JS+4850ms"
+    },
+    {
+      "t": 5.50,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "descricao": "Atendente msg 3: 'Qual tipo de sistema?' — JS+5550ms"
+    },
+    {
+      "t": 6.40,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.40,
+      "descricao": "Cliente msg 4: 'controle de vendas...' — JS+6450ms"
+    },
+    {
+      "t": 7.20,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "descricao": "Cliente msg 5: 'to no excel ainda kkk' — JS+7250ms"
+    },
+    {
+      "t": 8.80,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.50,
+      "descricao": "Atendente msg 4: 'Perfeito! É exatamente...' — JS+8850ms"
+    },
+    {
+      "t": 9.60,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "descricao": "Atendente msg 5: 'Pode esquecer o excel' — JS+9650ms"
+    },
+    {
+      "t": 10.40,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "descricao": "Atendente msg 6: 'Posso te enviar uma proposta?' — JS+10450ms"
+    },
+    {
+      "t": 11.20,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.55,
+      "descricao": "Cliente msg 6: 'Siimm!! 🙌🙌' — JS+11250ms"
+    },
+    {
+      "t": 11.90,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.42,
+      "descricao": "Cliente msg 7: 'Aguardando!! 🤩' — JS+11950ms"
+    },
+    {
+      "t": 12.80,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.65,
+      "descricao": "Curtain-down — transição para cena de CTA — JS+12850ms"
+    },
+    {
+      "t": 13.25,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.28,
+      "descricao": "Label 'sua software house' surge — JS+13300ms"
+    },
+    {
+      "t": 13.73,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.75,
+      "descricao": "ExponencIA brand reveal — JS+13780ms"
+    },
+    {
+      "t": 14.51,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.38,
+      "descricao": "Linha divisória expande — JS+14560ms"
+    },
+    {
+      "t": 15.45,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.80,
+      "descricao": "Botão FALAR COM ESPECIALISTA revela (retângulo arredondado) — JS+15500ms"
+    }
+  ]
+}

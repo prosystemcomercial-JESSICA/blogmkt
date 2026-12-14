@@ -1,0 +1,412 @@
+<!--
+  TEMPLATE: ANIM 24 EXPONIA
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}     — Nome da empresa que apresenta (ex: "EXPX", "Triction")
+  {{PRODUTO}}     — Nome do produto/evento (ex: "exponencIA") — parte branca do título
+  {{PRODUTO_DESTAQUE}} — Sufixo destacado do nome do produto em cor de destaque (ex: "cIA") — parte colorida do título
+  {{SLOGAN_L1}}   — Primeira linha do subheadline (ex: "Sua software house no próximo nível")
+  {{SLOGAN_L2}}   — Segunda linha do subheadline (ex: "IA aplicada onde o crescimento acontece")
+  {{CTA}}         — Texto do botão de chamada para ação (ex: "CONHECER AGORA")
+  {{URL}}         — URL exibida no rodapé (ex: "expx.com.br")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>window._animStartPerf = performance.now();</script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0A0A0A;
+      font-family: 'Inter', sans-serif;
+    }
+    #bg-three {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    #eyebrow {
+      position: absolute;
+      top: 130px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: #14FF00;
+      color: #000;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      padding: 14px 36px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    #titulo {
+      position: absolute;
+      top: 280px;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+      line-height: 1;
+    }
+    #tit-branco {
+      display: inline;
+      font-size: 172px;
+      font-weight: 900;
+      letter-spacing: -6px;
+      color: #ffffff;
+    }
+    #tit-verde {
+      display: inline;
+      font-size: 172px;
+      font-weight: 900;
+      letter-spacing: -6px;
+      color: #14FF00;
+    }
+    #subheadline {
+      position: absolute;
+      top: 610px;
+      width: 100%;
+      text-align: center;
+      z-index: 10;
+    }
+    #sub-l1 {
+      display: block;
+      font-size: 52px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.80);
+      line-height: 1.3;
+    }
+    #sub-l2 {
+      display: block;
+      font-size: 52px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.80);
+      line-height: 1.3;
+      margin-top: 8px;
+    }
+    #img-left {
+      position: absolute;
+      top: 840px;
+      left: 40px;
+      width: 480px;
+      height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      transform: rotate(-3deg);
+      z-index: 8;
+    }
+    #img-left img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #img-left .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.25);
+    }
+    #img-right {
+      position: absolute;
+      top: 960px;
+      right: 40px;
+      width: 480px;
+      height: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      transform: rotate(3deg);
+      z-index: 8;
+    }
+    #img-right img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #img-right .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.25);
+    }
+    #cta {
+      position: absolute;
+      top: 1470px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14FF00;
+      color: #000;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 36px 80px;
+      border-radius: 100px;
+      border: none;
+      white-space: nowrap;
+      z-index: 10;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+    #url {
+      position: absolute;
+      bottom: 80px;
+      width: 100%;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.28);
+      letter-spacing: 4px;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-three"></canvas>
+
+  <div id="eyebrow">{{EMPRESA}} APRESENTA</div>
+
+  <div id="titulo">
+    <span id="tit-branco">{{PRODUTO}}</span><span id="tit-verde">{{PRODUTO_DESTAQUE}}</span>
+  </div>
+
+  <div id="subheadline">
+    <span id="sub-l1">{{SLOGAN_L1}}</span>
+    <span id="sub-l2">{{SLOGAN_L2}}</span>
+  </div>
+
+  <div id="img-left">
+    <img
+      src="https://images.pexels.com/photos/3861959/pexels-photo-3861959.jpeg?auto=compress&cs=tinysrgb&w=600"
+      alt="time de desenvolvedores colaborando com ferramentas de IA na tela"
+      crossorigin="anonymous"
+    >
+    <div class="overlay"></div>
+  </div>
+
+  <div id="img-right">
+    <img
+      src="https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600"
+      alt="gráfico de crescimento acelerado de uma software house"
+      crossorigin="anonymous"
+    >
+    <div class="overlay"></div>
+  </div>
+
+  <button id="cta">{{CTA}}</button>
+
+  <div id="url">{{URL}}</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const { animate: motAnimate } = Motion;
+
+    // ── Three.js particle background ──────────────────────────────────────────
+    function initThreeParticles() {
+      const W = 1080, H = 1920;
+
+      const scene3 = new THREE.Scene();
+      const cam3 = new THREE.PerspectiveCamera(75, W / H, 0.1, 1000);
+      cam3.position.z = 6;
+
+      const canvas = document.getElementById('bg-three');
+      const ren3 = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      ren3.setSize(W, H);
+      ren3.setPixelRatio(1);
+      ren3.domElement.style.cssText = 'position:absolute;inset:0;z-index:0;';
+
+      // Particle field — cor de destaque
+      const count = 2800;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3]     = (Math.random() - 0.5) * 18;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 32;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const mat = new THREE.PointsMaterial({
+        color: 0x14FF00,
+        size: 0.035,
+        transparent: true,
+        opacity: 0.45,
+        sizeAttenuation: true
+      });
+      const pts = new THREE.Points(geo, mat);
+      scene3.add(pts);
+
+      // Ambient glow — ponto de luz para profundidade
+      const pointLight = new THREE.PointLight(0x14FF00, 1.2, 30);
+      pointLight.position.set(0, 0, 5);
+      scene3.add(pointLight);
+
+      // Animation loop
+      ren3.setAnimationLoop((time) => {
+        pts.rotation.y = time * 0.00004;
+        pts.rotation.x = time * 0.000025;
+        ren3.render(scene3, cam3);
+      });
+    }
+
+    // ── run ────────────────────────────────────────────────────────────────────
+    async function run() {
+      // Estado inicial — todos invisíveis
+      gsap.set('#eyebrow',    { opacity: 0 });
+      gsap.set('#tit-branco', { opacity: 0 });
+      gsap.set('#tit-verde',  { opacity: 0 });
+      gsap.set('#sub-l1',     { opacity: 0 });
+      gsap.set('#sub-l2',     { opacity: 0 });
+      gsap.set('#img-left',   { opacity: 0 });
+      gsap.set('#img-right',  { opacity: 0 });
+      gsap.set('#cta',        { opacity: 0 });
+      gsap.set('#url',        { opacity: 0 });
+
+      // Iniciar Three.js
+      initThreeParticles();
+
+      await wait(50);
+
+      // ── Timeline de entradas ────────────────────────────────────────────────
+      const tl = gsap.timeline();
+
+      // t=0.05s — eyebrow
+      tl.fromTo('#eyebrow',
+        { opacity: 0, y: -30 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' },
+        0.05
+      );
+
+      // t=0.35s — titulo branco
+      tl.fromTo('#tit-branco',
+        { opacity: 0, x: -80 },
+        { opacity: 1, x: 0, duration: 0.7, ease: 'expo.out' },
+        0.35
+      );
+
+      // t=0.60s — titulo verde
+      tl.fromTo('#tit-verde',
+        { opacity: 0, x: 80, scale: 0.7 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.7, ease: 'back.out(2.4)' },
+        0.60
+      );
+
+      // t=1.10s — sub linha 1
+      tl.fromTo('#sub-l1',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' },
+        1.10
+      );
+
+      // t=1.35s — sub linha 2
+      tl.fromTo('#sub-l2',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' },
+        1.35
+      );
+
+      // t=1.70s — imagem esquerda
+      tl.fromTo('#img-left',
+        { opacity: 0, x: -120, scale: 0.85 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.65, ease: 'back.out(1.4)' },
+        1.70
+      );
+
+      // t=2.05s — imagem direita
+      tl.fromTo('#img-right',
+        { opacity: 0, x: 120, scale: 0.85 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.65, ease: 'back.out(1.4)' },
+        2.05
+      );
+
+      // t=2.70s — CTA
+      tl.fromTo('#cta',
+        { opacity: 0, scale: 0 },
+        { opacity: 1, scale: 1, duration: 0.65, ease: 'elastic.out(1,0.5)' },
+        2.70
+      );
+
+      // t=3.10s — URL
+      tl.fromTo('#url',
+        { opacity: 0 },
+        { opacity: 0.28, duration: 0.4, ease: 'sine.inOut' },
+        3.10
+      );
+
+      // ── Loops flutuantes — iniciam após as entradas ─────────────────────────
+
+      // Eyebrow float
+      gsap.to('#eyebrow', {
+        y: -5, duration: 2.8, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.2
+      });
+
+      // Título branco + verde float sincronizados
+      gsap.to('#tit-branco', {
+        y: -8, duration: 3.5, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.0
+      });
+      gsap.to('#tit-verde', {
+        y: -8, duration: 3.5, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.0
+      });
+
+      // Sub-headline floats
+      gsap.to('#sub-l1', {
+        y: -5, duration: 3.2, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.3
+      });
+      gsap.to('#sub-l2', {
+        y: -5, duration: 3.0, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.5
+      });
+
+      // Imagem esquerda — float + balanço suave
+      gsap.to('#img-left', {
+        y: -18, rotation: 1, duration: 3.8, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.1
+      });
+
+      // Imagem direita — float + balanço suave inverso
+      gsap.to('#img-right', {
+        y: -14, rotation: -1, duration: 3.2, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.4
+      });
+
+      // CTA — pulse de escala
+      gsap.to('#cta', {
+        scale: 1.04, duration: 1.0, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.5
+      });
+
+      // CTA — glow pulsante
+      gsap.to('#cta', {
+        boxShadow: '0 0 40px rgba(20,255,0,0.5)',
+        duration: 1.4, ease: 'sine.inOut',
+        yoyo: true, repeat: -1, delay: 3.0
+      });
+
+      // Manter floating por ~12s desde o início
+      await wait(12000);
+
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

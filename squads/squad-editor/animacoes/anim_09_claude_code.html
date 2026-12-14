@@ -1,0 +1,458 @@
+<!--
+  TEMPLATE: ANIM 09 CLAUDE CODE
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}    — Nome da empresa exibido no header (ex: EXPX, ACME, TRICTION)
+  {{FERRAMENTA}} — Nome da ferramenta/produto principal em destaque no badge (ex: Claude, GPT-4, Gemini)
+  {{PRODUTO}}    — Nome completo do produto revelado letra a letra no título principal (ex: CLAUDE CODE, GPT PILOT)
+  {{SLOGAN}}     — Texto de pré-título acima do produto (ex: O fim do código manual com)
+  {{SUBTITULO}}  — Texto de subtítulo/descrição abaixo do título principal (ex: Como isso impacta a sua<br>Software House.)
+  {{CTA}}        — Chamada para ação no rodapé (ex: Arraste para o lado, Deslize para ver mais)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0a0a0a;
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      position: relative;
+    }
+
+    /* ══ Background ═════════════════════════════════════════════ */
+    .bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(57,255,20,0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,20,0.022) 1px, transparent 1px);
+      background-size: 72px 72px;
+      opacity: 0;
+      animation: fadeIn 1.4s ease 0.3s forwards;
+    }
+
+    .bg-radial {
+      position: absolute;
+      top: 320px; left: 50%;
+      transform: translateX(-50%);
+      width: 1000px; height: 750px;
+      background: radial-gradient(ellipse at center, rgba(57,255,20,0.04) 0%, transparent 65%);
+      opacity: 0;
+      animation: fadeIn 2s ease 0.8s forwards;
+    }
+
+    /* ══ Particles ══════════════════════════════════════════════ */
+    .pt {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(57,255,20,0.55);
+      animation: ptPulse var(--dur,3s) ease-in-out var(--del,0s) infinite;
+    }
+    @keyframes ptPulse {
+      0%, 100% { opacity: 0; transform: scale(0.2); }
+      50%       { opacity: 1; transform: scale(1); }
+    }
+
+    /* ══ Header ═════════════════════════════════════════════════ */
+    .header {
+      position: absolute;
+      top: 72px; left: 70px; right: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeDown 550ms ease 0.15s forwards;
+    }
+
+    .expx-logo {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #fff;
+    }
+
+    .hdr-icon {
+      width: 50px; height: 50px;
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    /* ══ Character outer — bounce + glow ════════════════════════ */
+    .char-outer {
+      position: absolute;
+      left: 290px; top: 265px;
+      transform: translateY(-950px);
+      animation:
+        bounceIn 980ms cubic-bezier(0.34, 1.38, 0.64, 1) 0.45s forwards,
+        copperAura 3.2s ease-in-out 1.7s infinite;
+    }
+
+    /* ══ Character canvas ═══════════════════════════════════════ */
+    .char {
+      position: relative;
+      width: 500px; height: 430px;
+      overflow: hidden;
+    }
+
+    /* Copper/bronze metallic block */
+    .px {
+      position: absolute;
+      background: linear-gradient(
+        148deg,
+        #f0d0a0 0%,
+        #d8a060 10%,
+        #c07838 28%,
+        #a86228 50%,
+        #bb7432 68%,
+        #d89a58 86%,
+        #aa6020 100%
+      );
+      border-top:    3px solid #f0cc88;
+      border-left:   3px solid #e4b870;
+      border-right:  2px solid #7a4510;
+      border-bottom: 3px solid #662e08;
+      box-shadow:
+        inset 0 2px 0 rgba(255,225,140,0.38),
+        inset 2px 0 0 rgba(255,210,120,0.18),
+        0 7px 0 rgba(60,25,5,0.95),
+        4px 0 0 rgba(80,32,8,0.6);
+    }
+
+    /* Block positions (relative to .char 500×430) */
+    .px-body  { left:90px;  top:122px; width:320px; height:188px; border-radius:7px; }
+    .px-topc  { left:185px; top:38px;  width:130px; height:90px;  border-radius:9px 9px 0 0; }
+    .px-topl  { left:90px;  top:66px;  width:82px;  height:62px;  border-radius:9px 0 0 0; }
+    .px-topr  { left:328px; top:66px;  width:82px;  height:62px;  border-radius:0 9px 0 0; }
+    .px-arml  { left:0px;   top:150px; width:92px;  height:124px; border-radius:9px 0 0 9px; }
+    .px-armr  { left:408px; top:150px; width:92px;  height:124px; border-radius:0 9px 9px 0; }
+    .px-footl { left:90px;  top:306px; width:90px;  height:84px;  border-radius:0 0 0 9px; }
+    .px-footr { left:320px; top:306px; width:90px;  height:84px;  border-radius:0 0 9px 0; }
+
+    /* Eye holes */
+    .eye {
+      position: absolute;
+      background: #120902;
+      border-radius: 5px;
+      box-shadow:
+        inset 0 3px 10px rgba(0,0,0,0.92),
+        inset 0 0 6px rgba(160,80,20,0.25);
+    }
+    .eye-l { left:138px; top:148px; width:82px; height:62px; }
+    .eye-r  { left:280px; top:148px; width:82px; height:62px; }
+
+    /* Shimmer sweep across character */
+    .shimmer {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        100deg,
+        transparent 0%,
+        rgba(255,245,210,0.38) 50%,
+        transparent 100%
+      );
+      transform: translateX(-130%);
+      animation: shimmerSweep 3s ease 2s infinite;
+    }
+
+    /* ══ Badge "{{FERRAMENTA}}" ═════════════════════════════════════════ */
+    .badge {
+      position: absolute;
+      top: 468px; left: 48px;
+      background: rgba(13,13,13,0.97);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 34px;
+      padding: 15px 26px 15px 20px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 580ms ease 1.75s forwards;
+    }
+
+    .badge-star {
+      font-size: 32px;
+      color: #c07838;
+      line-height: 1;
+    }
+
+    .badge-txt {
+      font-size: 31px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+
+    /* ══ Text — pre-title ═══════════════════════════════════════ */
+    .txt-pre {
+      position: absolute;
+      top: 1005px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 27px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 520ms ease 2.1s forwards;
+    }
+
+    /* ══ Text — {{PRODUTO}} ═════════════════════════════════════ */
+    .txt-main {
+      position: absolute;
+      top: 1050px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 118px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -4px;
+      color: #39FF14;
+      opacity: 0;
+    }
+
+    .txt-main .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(24px) scale(0.82);
+    }
+
+    /* ══ Text — subtitle ════════════════════════════════════════ */
+    .txt-sub {
+      position: absolute;
+      top: 1195px;
+      left: 80px; right: 80px;
+      text-align: center;
+      font-size: 38px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 520ms ease 3.15s forwards;
+    }
+
+    /* ══ Divider ════════════════════════════════════════════════ */
+    .divider {
+      position: absolute;
+      top: 1540px;
+      left: 80px; right: 80px;
+      height: 1px;
+      background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255,255,255,0.14) 20%,
+        rgba(255,255,255,0.14) 80%,
+        transparent 100%
+      );
+      transform: scaleX(0);
+      transform-origin: center;
+      animation: scaleIn 700ms ease 3.55s forwards;
+    }
+
+    /* ══ Footer ═════════════════════════════════════════════════ */
+    .footer {
+      position: absolute;
+      top: 1660px;
+      left: 0; right: 0;
+      text-align: center;
+      opacity: 0;
+      animation: fadeUp 480ms ease 3.85s forwards;
+    }
+
+    .footer-txt {
+      font-size: 22px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .footer-arrow {
+      display: inline-block;
+      color: rgba(57,255,20,0.65);
+      font-size: 34px;
+      margin-left: 8px;
+      vertical-align: middle;
+      animation: arrowBounce 1.1s ease-in-out 4.4s infinite;
+    }
+
+    /* ══ Keyframes ══════════════════════════════════════════════ */
+    @keyframes fadeIn   { to { opacity: 1; } }
+    @keyframes fadeDown { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp   { to { opacity: 1; transform: translateY(0); } }
+
+    @keyframes bounceIn {
+      from { transform: translateY(-950px); }
+      to   { transform: translateY(0); }
+    }
+
+    @keyframes copperAura {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(200,128,45,0.28)); }
+      50%       { filter: drop-shadow(0 0 55px rgba(235,165,65,0.72)); }
+    }
+
+    @keyframes shimmerSweep {
+      0%   { transform: translateX(-130%); }
+      100% { transform: translateX(230%); }
+    }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-9px); }
+    }
+
+    @keyframes letterIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes greenGlow {
+      0%, 100% {
+        text-shadow:
+          0 0 40px rgba(57,255,20,0.55),
+          0 0 90px rgba(57,255,20,0.22);
+      }
+      50% {
+        text-shadow:
+          0 0 70px rgba(57,255,20,0.98),
+          0 0 150px rgba(57,255,20,0.48),
+          0 0 240px rgba(57,255,20,0.18);
+      }
+    }
+
+    @keyframes scaleIn    { to { transform: scaleX(1); } }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0);    opacity: 0.65; }
+      50%       { transform: translateX(12px); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-radial"></div>
+
+  <!-- Particles (15 dots, staggered) -->
+  <div class="pt" style="width:4px;height:4px;top:155px;left:88px;--dur:3.1s;--del:0.4s"></div>
+  <div class="pt" style="width:3px;height:3px;top:290px;left:862px;--dur:2.7s;--del:1.2s"></div>
+  <div class="pt" style="width:5px;height:5px;top:420px;left:66px;--dur:3.8s;--del:0.2s"></div>
+  <div class="pt" style="width:3px;height:3px;top:570px;left:955px;--dur:2.5s;--del:1.9s"></div>
+  <div class="pt" style="width:4px;height:4px;top:710px;left:175px;--dur:3.4s;--del:0.7s"></div>
+  <div class="pt" style="width:3px;height:3px;top:810px;left:918px;--dur:2.9s;--del:2.2s"></div>
+  <div class="pt" style="width:5px;height:5px;top:940px;left:58px;--dur:3.2s;--del:0.5s"></div>
+  <div class="pt" style="width:4px;height:4px;top:1090px;left:992px;--dur:2.8s;--del:1.3s"></div>
+  <div class="pt" style="width:3px;height:3px;top:1230px;left:135px;--dur:3.6s;--del:0.9s"></div>
+  <div class="pt" style="width:4px;height:4px;top:1365px;left:878px;--dur:2.4s;--del:1.6s"></div>
+  <div class="pt" style="width:3px;height:3px;top:1490px;left:195px;--dur:3.3s;--del:0.3s"></div>
+  <div class="pt" style="width:5px;height:5px;top:1590px;left:932px;--dur:2.6s;--del:2.4s"></div>
+  <div class="pt" style="width:3px;height:3px;top:1710px;left:75px;--dur:3.7s;--del:1.0s"></div>
+  <div class="pt" style="width:4px;height:4px;top:1820px;left:755px;--dur:2.9s;--del:0.6s"></div>
+  <div class="pt" style="width:3px;height:3px;top:665px;left:512px;--dur:3.5s;--del:1.4s"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="expx-logo">{{EMPRESA}}</div>
+    <div class="hdr-icon"></div>
+  </div>
+
+  <!-- Character (Space Invader copper 3D) -->
+  <div class="char-outer">
+    <div class="char">
+      <!-- Copper pixel blocks -->
+      <div class="px px-body"></div>
+      <div class="px px-topc"></div>
+      <div class="px px-topl"></div>
+      <div class="px px-topr"></div>
+      <div class="px px-arml"></div>
+      <div class="px px-armr"></div>
+      <div class="px px-footl"></div>
+      <div class="px px-footr"></div>
+      <!-- Eye holes -->
+      <div class="eye eye-l"></div>
+      <div class="eye eye-r"></div>
+      <!-- Metallic shimmer sweep -->
+      <div class="shimmer"></div>
+    </div>
+  </div>
+
+  <!-- Badge -->
+  <div class="badge" id="badge">
+    <span class="badge-star">✳</span>
+    <span class="badge-txt">{{FERRAMENTA}}</span>
+  </div>
+
+  <!-- Text block -->
+  <div class="txt-pre">{{SLOGAN}}</div>
+  <div class="txt-main" id="txtMain"></div>
+  <div class="txt-sub">{{SUBTITULO}}</div>
+
+  <!-- Divider -->
+  <div class="divider"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-txt">{{CTA}}</span>
+    <span class="footer-arrow">›</span>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    // ── Letter-by-letter reveal: "{{PRODUTO}}" ────────────────────
+    (async function run() {
+      await delay(2350);
+
+      const el = document.getElementById('txtMain');
+      el.style.opacity = '1';
+      el.innerHTML = '';
+
+      const text = '{{PRODUTO}}';
+      let letterIdx = 0;
+      for (let i = 0; i < text.length; i++) {
+        const span = document.createElement('span');
+        if (text[i] === ' ') {
+          span.innerHTML = '&nbsp;';
+          span.style.display = 'inline-block';
+          span.style.width = '0.32em';
+        } else {
+          span.className = 'letter';
+          span.textContent = text[i];
+          const d = letterIdx * 82;
+          span.style.animation = `letterIn 360ms cubic-bezier(0.34,1.25,0.64,1) ${d}ms forwards`;
+          letterIdx++;
+        }
+        el.appendChild(span);
+      }
+
+      // Glow pulse após revelação completa (~10 letras × 82ms + 360ms = ~1180ms)
+      await delay(1250);
+      el.style.animation = 'greenGlow 2.3s ease-in-out infinite';
+      el.style.textShadow = '0 0 40px rgba(57,255,20,0.55), 0 0 90px rgba(57,255,20,0.22)';
+
+      // ── Badge float (após fadeUp completar) ──────────────────────
+    })();
+
+    // Badge float — adiciona após o fadeUp (1750ms delay + 580ms = 2330ms)
+    setTimeout(() => {
+      const b = document.getElementById('badge');
+      b.style.opacity = '1';
+      b.style.transform = 'translateY(0)';
+      b.style.animation = 'badgeFloat 3.6s ease-in-out infinite';
+    }, 2380);
+  </script>
+</body>
+</html>

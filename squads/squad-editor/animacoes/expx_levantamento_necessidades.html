@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+  }
+
+  /* ── CENA 1: VÍDEO DE FUNDO ── */
+  #s1 {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+  }
+
+  .video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+
+  .overlay-top {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+      rgba(0,0,0,0.65) 0%,
+      rgba(0,0,0,0.20) 30%,
+      transparent 55%
+    );
+    z-index: 1;
+  }
+
+  .overlay-bottom {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+      rgba(0,0,0,0.97) 0%,
+      rgba(0,0,0,0.88) 30%,
+      rgba(0,0,0,0.40) 58%,
+      transparent 78%
+    );
+    z-index: 1;
+  }
+
+  .overlay-blue {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 700px;
+    background: linear-gradient(to top, rgba(30,80,200,0.08) 0%, transparent 100%);
+    z-index: 2;
+  }
+
+  .s1-content {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 0 80px 120px;
+    z-index: 3;
+  }
+
+  .s1-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .s1-tag-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #60A5FA;
+    flex-shrink: 0;
+  }
+  .s1-tag-text {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.70);
+  }
+
+  .s1-headline {
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(28px);
+    margin-bottom: 16px;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.6);
+  }
+
+  .s1-headline-accent {
+    font-size: 88px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #60A5FA;
+    opacity: 0;
+    transform: translateY(28px);
+    margin-bottom: 28px;
+    text-shadow: 0 0 50px rgba(96,165,250,0.50), 0 2px 30px rgba(0,0,0,0.6);
+  }
+
+  .s1-sub {
+    font-size: 42px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.58);
+    opacity: 0;
+    transform: translateY(16px);
+    line-height: 1.4;
+    margin-bottom: 0;
+  }
+
+  /* ── CENA 2: ESCURA COM GRADE ── */
+  #s2 {
+    position: absolute;
+    inset: 0;
+    background: #080d1a;
+    z-index: 10;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+    background-size: 70px 70px;
+    z-index: 0;
+  }
+
+  .bg-glow {
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(37,99,235,0.10) 0%, transparent 65%);
+    z-index: 0;
+  }
+
+  .s2-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 80px;
+    z-index: 5;
+    text-align: center;
+  }
+
+  .s2-label {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.28);
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  .s2-number {
+    font-size: 260px;
+    font-weight: 900;
+    line-height: 1;
+    color: #60A5FA;
+    opacity: 0;
+    transform: scale(0.5);
+    margin-bottom: 10px;
+    text-shadow: 0 0 80px rgba(96,165,250,0.35);
+  }
+
+  .s2-desc {
+    font-size: 52px;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(24px);
+    margin-bottom: 30px;
+    line-height: 1.3;
+  }
+
+  .s2-divider {
+    width: 800px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #2563eb 20%, #60A5FA 50%, #2563eb 80%, transparent);
+    transform: scaleX(0);
+    transform-origin: center;
+    margin-bottom: 50px;
+    opacity: 0;
+  }
+
+  .s2-sub {
+    font-size: 44px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    opacity: 0;
+    transform: translateY(20px);
+    line-height: 1.5;
+    max-width: 900px;
+  }
+
+  .s2-sub strong {
+    color: #60A5FA;
+    font-weight: 700;
+  }
+
+  /* ── CENA 3: VIRADA ── */
+  #s3 {
+    position: absolute;
+    inset: 0;
+    background: #080d1a;
+    z-index: 15;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .s3-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 90px;
+    z-index: 5;
+    text-align: center;
+  }
+
+  .s3-quote {
+    font-size: 200px;
+    line-height: 0.7;
+    color: #1e3a8a;
+    font-family: Georgia, serif;
+    opacity: 0;
+    display: block;
+    margin-bottom: -20px;
+  }
+
+  .s3-quote-text {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(30px);
+    margin-bottom: 32px;
+  }
+
+  .s3-quote-text .hl {
+    color: #60A5FA;
+  }
+
+  /* ── CENA 4: PROVA + CTA ── */
+  #s4 {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .s4-video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: brightness(0.3) saturate(0.7);
+  }
+
+  .s4-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+      rgba(8,13,26,0.98) 0%,
+      rgba(8,13,26,0.85) 45%,
+      rgba(8,13,26,0.55) 100%
+    );
+    z-index: 1;
+  }
+
+  .s4-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px;
+    z-index: 5;
+    text-align: center;
+  }
+
+  .s4-number {
+    font-size: 230px;
+    font-weight: 900;
+    line-height: 1;
+    color: #60A5FA;
+    opacity: 0;
+    transform: scale(0.5);
+    text-shadow: 0 0 100px rgba(96,165,250,0.40);
+  }
+
+  .s4-desc {
+    font-size: 50px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    opacity: 0;
+    transform: translateY(28px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+    max-width: 880px;
+  }
+
+  .s4-divider {
+    width: 700px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #60A5FA, transparent);
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+    margin: 24px auto 32px;
+  }
+
+  .s4-brand {
+    font-size: 110px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #fff;
+    opacity: 0;
+    text-shadow: 0 0 60px rgba(96,165,250,0.30);
+  }
+
+  .s4-brand .hl { color: #60A5FA; }
+
+  .s4-cta-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff;
+    font-size: 48px;
+    font-weight: 700;
+    padding: 32px 80px;
+    border-radius: 100px;
+    opacity: 0;
+    transform: translateY(28px);
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+
+  @keyframes curtainDown {
+    from { clip-path: inset(100% 0 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes curtainRight {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes curtainUp {
+    from { clip-path: inset(0 0 100% 0); }
+    to   { clip-path: inset(0 0 0 0); }
+  }
+
+  @keyframes btnPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(37,99,235,0); }
+    50% { transform: scale(1.04); box-shadow: 0 0 40px rgba(37,99,235,0.5); }
+  }
+</style>
+</head>
+<body>
+
+<!-- CENA 1 — GANCHO COM VÍDEO DE FUNDO -->
+<div id="s1">
+  <video class="video-bg" autoplay muted loop playsinline id="vid1">
+    <source src="assets/bg_lev_s1_reuniao.mp4" type="video/mp4">
+  </video>
+  <div class="overlay-top"></div>
+  <div class="overlay-bottom"></div>
+  <div class="overlay-blue"></div>
+
+  <div class="s1-content">
+    <div class="s1-tag" id="s1tag">
+      <div class="s1-tag-dot"></div>
+      <span class="s1-tag-text">Vendas de Software</span>
+    </div>
+    <div class="s1-headline" id="s1h1">A pergunta mais usada</div>
+    <div class="s1-headline" id="s1h2">por vendedores de ERP</div>
+    <div class="s1-headline-accent" id="s1h3">afasta o cliente.</div>
+    <div class="s1-sub" id="s1sub">Entenda por que isso acontece.</div>
+  </div>
+</div>
+
+<!-- CENA 2 — NÚMERO 6 ETAPAS -->
+<div id="s2">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="s2-wrap">
+    <div class="s2-label" id="s2label">Processo de compra</div>
+    <div class="s2-number" id="s2num">6</div>
+    <div class="s2-desc" id="s2desc">etapas antes da decisão</div>
+    <div class="s2-divider" id="s2div"></div>
+    <div class="s2-sub" id="s2sub">
+      Vendedor que entra com pitch pronto na etapa 2<br>
+      oferece solução antes de existir <strong>dor reconhecida.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- CENA 3 — VIRADA / CITAÇÃO -->
+<div id="s3">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="s3-wrap">
+    <span class="s3-quote" id="s3q">"</span>
+    <div class="s3-quote-text" id="s3t">
+      Quem pergunta "tem interesse<br>em conhecer nossa solução?"<br>
+      <span class="hl">responde uma pergunta<br>que o cliente ainda não fez.</span>
+    </div>
+  </div>
+</div>
+
+<!-- CENA 4 — PROVA + CTA COM VÍDEO -->
+<div id="s4">
+  <video class="s4-video-bg" autoplay muted loop playsinline id="vid2">
+    <source src="assets/bg_lev_s4_sucesso.mp4" type="video/mp4">
+  </video>
+  <div class="s4-overlay"></div>
+  <div class="s4-wrap">
+    <div class="s4-number" id="s4num">+1.500</div>
+    <div class="s4-desc" id="s4desc">empreendedores de software treinados</div>
+    <div class="s4-divider" id="s4div"></div>
+    <div class="s4-brand" id="s4brand">E<span class="hl">X</span>P<span class="hl">X</span></div>
+    <div class="s4-cta-btn" id="s4btn">Link na bio</div>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function anim(el, props, duration, easing = 'cubic-bezier(0.22,1,0.36,1)') {
+    el.style.transition = `all ${duration}ms ${easing}`;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      Object.entries(props).forEach(([k, v]) => el.style[k] = v);
+    }));
+  }
+
+  function fadeUp(el, dur, ease) {
+    anim(el, { opacity: '1', transform: 'translateY(0)' }, dur, ease);
+  }
+
+  function scaleIn(el, dur, ease = 'cubic-bezier(0.34,1.4,0.64,1)') {
+    anim(el, { opacity: '1', transform: 'scale(1)' }, dur, ease);
+  }
+
+  function lineIn(el, dur) {
+    anim(el, { opacity: '1', transform: 'scaleX(1)' }, dur, 'cubic-bezier(0.22,1,0.36,1)');
+  }
+
+  (async () => {
+    // Aguarda vídeos carregarem
+    await new Promise(resolve => {
+      const v = $('vid1');
+      if (!v || v.readyState >= 2) return resolve();
+      v.addEventListener('canplay', resolve, { once: true });
+      setTimeout(resolve, 800);
+    });
+
+    await delay(50);
+
+    /* ── CENA 1: VÍDEO + TEXTO (0–8s) ── */
+    fadeUp($('s1tag'), 480);
+    await delay(380);
+    fadeUp($('s1h1'), 560);
+    await delay(180);
+    fadeUp($('s1h2'), 560);
+    await delay(180);
+    anim($('s1h3'), { opacity: '1', transform: 'translateY(0)' }, 700, 'cubic-bezier(0.34,1.3,0.64,1)');
+    await delay(600);
+    fadeUp($('s1sub'), 480);
+
+    await delay(6200);
+
+    /* ── TRANSIÇÃO → CENA 2 (curtain down) ── */
+    $('s2').style.animation = 'curtainDown 700ms cubic-bezier(0.87,0,0.13,1) forwards';
+    await delay(500);
+
+    /* ── CENA 2: NÚMERO 6 (8.5–16s) ── */
+    fadeUp($('s2label'), 400);
+    await delay(300);
+    scaleIn($('s2num'), 750);
+    await delay(650);
+    fadeUp($('s2desc'), 500);
+    await delay(400);
+    lineIn($('s2div'), 600);
+    await delay(500);
+    fadeUp($('s2sub'), 600);
+
+    await delay(5500);
+
+    /* ── TRANSIÇÃO → CENA 3 (curtain up) ── */
+    $('s3').style.animation = 'curtainUp 650ms cubic-bezier(0.87,0,0.13,1) forwards';
+    await delay(400);
+
+    /* ── CENA 3: CITAÇÃO (16.5–23s) ── */
+    anim($('s3q'), { opacity: '1' }, 400);
+    await delay(350);
+    fadeUp($('s3t'), 700, 'cubic-bezier(0.22,1,0.36,1)');
+
+    await delay(5800);
+
+    /* ── TRANSIÇÃO → CENA 4 (curtain right) ── */
+    $('s4').style.animation = 'curtainRight 700ms cubic-bezier(0.87,0,0.13,1) forwards';
+
+    // Aguarda vídeo 2
+    await new Promise(resolve => {
+      const v = $('vid2');
+      if (!v || v.readyState >= 2) return resolve();
+      v.addEventListener('canplay', resolve, { once: true });
+      setTimeout(resolve, 600);
+    });
+
+    await delay(400);
+
+    /* ── CENA 4: PROVA + CTA (23.5–33s) ── */
+    scaleIn($('s4num'), 800);
+    await delay(700);
+    fadeUp($('s4desc'), 550);
+    await delay(450);
+    lineIn($('s4div'), 550);
+    await delay(400);
+    anim($('s4brand'), { opacity: '1' }, 600, 'cubic-bezier(0.34,1.2,0.64,1)');
+    await delay(600);
+    fadeUp($('s4btn'), 550);
+    await delay(800);
+    $('s4btn').style.animation = 'btnPulse 1.8s ease-in-out infinite';
+
+    await delay(4000);
+  })();
+</script>
+</body>
+</html>

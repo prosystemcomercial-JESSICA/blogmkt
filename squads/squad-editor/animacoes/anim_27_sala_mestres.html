@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { width:1080px; height:1920px; overflow:hidden; font-family:'Inter',sans-serif; background:#0A0A0A; position:relative; }
+
+    .scene { position:absolute; inset:0; opacity:0; pointer-events:none; }
+    .scene.active { opacity:1; pointer-events:auto; }
+
+    .brand-green { color:#14FF00; }
+    .brand-red { color:#FF3B30; }
+    .brand-muted { color:rgba(255,255,255,0.4); }
+    .brand-white { color:#fff; }
+
+    /* ── Overlays ── */
+    #ov-circle {
+      position:fixed; inset:0; z-index:100;
+      background:#14FF00;
+      clip-path:circle(0px at 50% 50%);
+      pointer-events:none;
+    }
+    #ov-fade {
+      position:fixed; inset:0; z-index:99;
+      background:#0A0A0A;
+      opacity:0;
+      pointer-events:none;
+    }
+
+    /* ── S1 — Solidão do CEO ── */
+    #s1 { background:#0A0A0A; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px; }
+
+    /* ── S2 — Dado ── */
+    #s2 { background:#0A0A0A; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px; }
+
+    /* ── S3 — Causa raiz ── */
+    #s3 { background:#0A0A0A; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px; }
+
+    /* ── S4 — Prova social ── */
+    #s4 { background:#0A0A0A; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px; }
+
+    /* ── S5 — CTA ── */
+    #s5 { background:#0A0A0A; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:80px; }
+  </style>
+</head>
+<body>
+
+  <div id="ov-fade"></div>
+  <div id="ov-circle"></div>
+
+  <!-- ═══ S1: Solidão do CEO ═══ -->
+  <div id="s1" class="scene active">
+    <p id="s1-tag" style="position:absolute;top:300px;left:80px;font-size:18px;font-weight:700;color:rgba(255,255,255,0.25);letter-spacing:6px;text-transform:uppercase;">SALA DOS MESTRES</p>
+    <p id="s1-l1" style="position:absolute;top:380px;left:80px;font-size:88px;font-weight:900;color:#fff;text-transform:uppercase;line-height:1;">VOCÊ É CEO</p>
+    <p id="s1-l2" style="position:absolute;top:472px;left:80px;font-size:88px;font-weight:900;color:#fff;text-transform:uppercase;line-height:1;">DE SOFTWARE</p>
+    <p id="s1-l3" style="position:absolute;top:564px;left:80px;font-size:88px;font-weight:900;color:#fff;text-transform:uppercase;line-height:1;">HOUSE.</p>
+
+    <div id="s1-line" style="position:absolute;top:660px;left:80px;width:0;height:4px;background:#14FF00;border-radius:2px;"></div>
+
+    <p id="s1-p1" style="position:absolute;top:710px;left:80px;width:920px;font-size:36px;font-weight:500;color:rgba(255,255,255,0.7);line-height:1.4;">Toda decisão importante<br>você toma <span style="color:#FF3B30;font-weight:800;">sozinho</span>.</p>
+    <p id="s1-p2" style="position:absolute;top:830px;left:80px;width:920px;font-size:32px;font-weight:400;color:rgba(255,255,255,0.4);line-height:1.4;">Não porque quer &mdash;<br>porque não tem com quem dividir.</p>
+
+    <div style="position:absolute;bottom:200px;left:50%;transform:translateX(-50%);display:flex;gap:16px;">
+      <div id="s1-d1" style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div id="s1-d2" style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div id="s1-d3" style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div id="s1-d4" style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div id="s1-d5" style="width:16px;height:16px;border-radius:50%;background:rgba(14,255,0,0.6);"></div>
+    </div>
+  </div>
+
+  <!-- ═══ S2: Dado ═══ -->
+  <div id="s2" class="scene">
+    <p id="s2-stat" style="position:absolute;top:400px;left:80px;font-size:180px;font-weight:900;color:#14FF00;line-height:1;">70%</p>
+    <p id="s2-sub" style="position:absolute;top:590px;left:80px;width:920px;font-size:38px;font-weight:600;color:#fff;line-height:1.3;">dos CEOs de software house<br>relatam solidão nas<br>decisões estratégicas.</p>
+
+    <div style="position:absolute;top:780px;left:80px;width:920px;height:1px;background:rgba(255,255,255,0.1);"></div>
+
+    <p id="s2-p1" style="position:absolute;top:830px;left:80px;font-size:32px;font-weight:400;color:rgba(255,255,255,0.5);line-height:1.5;">Quem tem grupo de pares<br>cresce <span style="color:#14FF00;font-weight:700;">2,5x mais</span>.</p>
+
+    <div id="s2-bar-bg" style="position:absolute;top:1020px;left:80px;width:920px;height:40px;border-radius:8px;background:rgba(255,255,255,0.06);overflow:hidden;">
+      <div id="s2-bar" style="width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#14FF00,#0A0A0A);"></div>
+    </div>
+    <p id="s2-bar-label" style="position:absolute;top:1080px;left:80px;font-size:20px;font-weight:500;color:rgba(255,255,255,0.3);">Com grupo de pares &bull; 2,5x mais crescimento</p>
+  </div>
+
+  <!-- ═══ S3: Causa raiz ═══ -->
+  <div id="s3" class="scene">
+    <p id="s3-tag" style="position:absolute;top:300px;left:80px;font-size:18px;font-weight:700;color:rgba(255,255,255,0.2);letter-spacing:6px;text-transform:uppercase;">CAUSA RAIZ</p>
+    <p id="s3-l1" style="position:absolute;top:400px;left:80px;width:920px;font-size:48px;font-weight:700;color:#fff;line-height:1.3;">O problema não &eacute;<br>falta de capacidade.</p>
+    <p id="s3-l2" style="position:absolute;top:530px;left:80px;width:920px;font-size:48px;font-weight:700;color:rgba(255,255,255,0.6);line-height:1.3;">&Eacute; falta de um ambiente<br>onde outros CEOs entendam<br><span style="color:#FF3B30;font-weight:800;">o seu jogo</span>.</p>
+
+    <div style="position:absolute;top:720px;left:80px;width:920px;height:1px;background:rgba(255,255,255,0.08);"></div>
+
+    <p id="s3-p1" style="position:absolute;top:770px;left:80px;width:920px;font-size:30px;font-weight:400;color:rgba(255,255,255,0.45);line-height:1.5;">Seu time n&atilde;o vive<br>os mesmos problemas que voc&ecirc;.</p>
+
+    <div id="s3-card" style="position:absolute;top:920px;left:80px;width:920px;padding:40px;border:2px solid rgba(20,255,0,0.2);border-radius:24px;background:rgba(20,255,0,0.04);">
+      <p style="font-size:22px;font-weight:600;color:#14FF00;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">INSIGHT</p>
+      <p style="font-size:28px;font-weight:400;color:rgba(255,255,255,0.7);line-height:1.4;">"A diferen&ccedil;a entre crescer<br>e patinar &eacute; ter um conselho<br>que j&aacute; passou por isso."</p>
+    </div>
+  </div>
+
+  <!-- ═══ S4: Prova social ═══ -->
+  <div id="s4" class="scene">
+    <p id="s4-tag" style="position:absolute;top:300px;left:80px;font-size:18px;font-weight:700;color:rgba(255,255,255,0.2);letter-spacing:6px;text-transform:uppercase;">O QUE OS MELHORES FAZEM</p>
+
+    <p id="s4-l1" style="position:absolute;top:400px;left:80px;width:920px;font-size:44px;font-weight:800;color:#fff;line-height:1.2;">Sala dos Mestres</p>
+    <p id="s4-sub" style="position:absolute;top:470px;left:80px;font-size:28px;font-weight:500;color:rgba(255,255,255,0.5);">Encontros trimestrais. Casos reais. CEOs como voc&ecirc;.</p>
+
+    <div id="s4-divider" style="position:absolute;top:560px;left:80px;width:0;height:3px;background:#14FF00;border-radius:2px;"></div>
+
+    <div id="s4-case" style="position:absolute;top:620px;left:80px;width:920px;padding:36px;border:2px solid rgba(20,255,0,0.2);border-radius:24px;background:rgba(20,255,0,0.04);">
+      <p style="font-size:26px;font-weight:700;color:#14FF00;">Solus &mdash; Londrina/PR</p>
+      <p style="font-size:24px;font-weight:400;color:rgba(255,255,255,0.6);margin-top:8px;line-height:1.4;">Membro da Sala dos Mestres desde 2021.</p>
+      <div style="margin-top:20px;padding:20px;background:rgba(20,255,0,0.06);border-radius:16px;">
+        <p id="s4-value" style="font-size:56px;font-weight:900;color:#14FF00;">R$ 540M</p>
+        <p style="font-size:18px;font-weight:500;color:rgba(255,255,255,0.4);">Adquirida pela Canopy (Bessemer + Cloud9)</p>
+      </div>
+    </div>
+
+    <div style="position:absolute;bottom:200px;left:50%;transform:translateX(-50%);display:flex;gap:16px;">
+      <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+      <div style="width:16px;height:16px;border-radius:50%;background:rgba(14,255,0,0.6);"></div>
+      <div style="width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,0.15);"></div>
+    </div>
+  </div>
+
+  <!-- ═══ S5: CTA ═══ -->
+  <div id="s5" class="scene">
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+      <div id="s5-logo" style="width:120px;height:120px;border-radius:50%;border:4px solid #14FF00;display:flex;align-items:center;justify-content:center;margin-bottom:40px;">
+        <span style="font-size:48px;font-weight:900;color:#14FF00;">S</span>
+      </div>
+      <p id="s5-l1" style="font-size:72px;font-weight:900;color:#fff;text-align:center;line-height:1.1;">SALA DOS</p>
+      <p id="s5-l2" style="font-size:72px;font-weight:900;color:#14FF00;text-align:center;line-height:1.1;margin-bottom:40px;">MESTRES</p>
+
+      <div id="s5-line" style="width:0;height:3px;background:#14FF00;border-radius:2px;margin-bottom:40px;"></div>
+
+      <p id="s5-p1" style="font-size:28px;font-weight:400;color:rgba(255,255,255,0.6);text-align:center;line-height:1.5;">Pr&oacute;ximo encontro: <span style="color:#fff;font-weight:700;">vagas limitadas</span></p>
+
+      <div id="s5-cta" style="margin-top:60px;padding:24px 60px;border:2px solid #14FF00;border-radius:60px;background:rgba(20,255,0,0.08);">
+        <span style="font-size:28px;font-weight:700;color:#14FF00;">Garanta sua vaga &rarr;</span>
+      </div>
+
+      <p id="s5-url" style="margin-top:30px;font-size:22px;font-weight:500;color:rgba(255,255,255,0.3);">expx.com.br/sala-dos-mestres</p>
+    </div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => { s.classList.remove('active'); gsap.killTweensOf(s); });
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    async function run() {
+      await wait(50);
+
+      /* ── S1: Solidão do CEO ── 0ms → 5000ms ── */
+      gsap.set(['#s1-tag', '#s1-l1', '#s1-l2', '#s1-l3', '#s1-line', '#s1-p1', '#s1-p2', '#s1-d1', '#s1-d2', '#s1-d3', '#s1-d4', '#s1-d5'], { opacity: 0 });
+      gsap.set(['#s1-l1', '#s1-l2', '#s1-l3'], { y: 40 });
+      gsap.set(['#s1-p1', '#s1-p2'], { y: 20 });
+      gsap.set('#s1-d1', { scale: 0 });
+      gsap.set('#s1-d2', { scale: 0 });
+      gsap.set('#s1-d3', { scale: 0 });
+      gsap.set('#s1-d4', { scale: 0 });
+      gsap.set('#s1-d5', { scale: 0 });
+
+      showScene('s1');
+
+      const tl1 = gsap.timeline();
+      tl1.to('#s1-tag', { opacity: 1, duration: 0.3, ease: 'power2.out' })
+        .to('#s1-l1', { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s1-l2', { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s1-l3', { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s1-line', { width: 920, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s1-p1', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '+=0.05')
+        .to('#s1-p2', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '+=0.1');
+
+      gsap.to('#s1-d1', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', delay: 2.7 });
+      gsap.to('#s1-d2', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', delay: 2.9 });
+      gsap.to('#s1-d3', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', delay: 3.1 });
+      gsap.to('#s1-d4', { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', delay: 3.3 });
+      gsap.to('#s1-d5', { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2.5)', delay: 3.5 });
+
+      await wait(5000);
+
+      /* ── TRANSITION S1 → S2 ── */
+      gsap.to('#ov-fade', { opacity: 1, duration: 0.2, ease: 'power2.in' });
+      await wait(250);
+      gsap.set('#ov-fade', { opacity: 0 });
+
+      /* ── S2: Dado ── 5250ms → 10250ms ── */
+      gsap.set(['#s2-stat', '#s2-sub', '#s2-p1', '#s2-bar', '#s2-bar-label'], { opacity: 0 });
+      gsap.set('#s2-stat', { scale: 0.4, y: 40 });
+      gsap.set('#s2-sub', { y: 30 });
+      gsap.set('#s2-p1', { y: 20 });
+      gsap.set('#s2-bar-label', { y: 10 });
+
+      showScene('s2');
+
+      const tl2 = gsap.timeline();
+      tl2.to('#s2-stat', { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: 'back.out(2.5)' })
+        .to('#s2-sub', { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '+=0.15')
+        .to('#s2-p1', { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '+=0.2')
+        .to('#s2-bar', { width: 710, duration: 1.0, ease: 'expo.out' }, '+=0.2')
+        .to('#s2-bar-label', { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' }, '+=0.1');
+
+      await wait(5000);
+
+      /* ── TRANSITION S2 → S3 ── */
+      gsap.to('#ov-fade', { opacity: 1, duration: 0.2, ease: 'power2.in' });
+      await wait(250);
+      gsap.set('#ov-fade', { opacity: 0 });
+
+      /* ── S3: Causa raiz ── 10500ms → 15500ms ── */
+      gsap.set(['#s3-tag', '#s3-l1', '#s3-l2', '#s3-p1', '#s3-card'], { opacity: 0 });
+      gsap.set('#s3-l1', { x: -40 });
+      gsap.set('#s3-l2', { x: -40 });
+      gsap.set('#s3-p1', { y: 20 });
+      gsap.set('#s3-card', { y: 30, scale: 0.95 });
+
+      showScene('s3');
+
+      const tl3 = gsap.timeline();
+      tl3.to('#s3-tag', { opacity: 1, duration: 0.3, ease: 'power2.out' })
+        .to('#s3-l1', { opacity: 1, x: 0, duration: 0.55, ease: 'expo.out' }, '+=0.1')
+        .to('#s3-l2', { opacity: 1, x: 0, duration: 0.55, ease: 'expo.out' }, '+=0.15')
+        .to('#s3-p1', { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '+=0.15')
+        .to('#s3-card', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, '+=0.2');
+
+      gsap.to('#s3-card', {
+        boxShadow: '0 0 60px rgba(20,255,0,0.08)',
+        duration: 1.2,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 4
+      });
+
+      await wait(5000);
+
+      /* ── TRANSITION S3 → S4 ── */
+      gsap.to('#ov-circle', { clipPath: 'circle(1200px at 50% 50%)', duration: 0.5, ease: 'power3.inOut' });
+      await wait(550);
+      gsap.set('#ov-circle', { clipPath: 'circle(0px at 50% 50%)' });
+
+      /* ── S4: Prova social ── 16050ms → 21050ms ── */
+      gsap.set(['#s4-tag', '#s4-l1', '#s4-sub', '#s4-divider', '#s4-case', '#s4-value'], { opacity: 0 });
+      gsap.set('#s4-l1', { y: 30 });
+      gsap.set('#s4-sub', { y: 20 });
+      gsap.set('#s4-case', { y: 30, scale: 0.95 });
+      gsap.set('#s4-value', { scale: 0 });
+
+      showScene('s4');
+
+      const tl4 = gsap.timeline();
+      tl4.to('#s4-tag', { opacity: 1, duration: 0.3, ease: 'power2.out' })
+        .to('#s4-l1', { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s4-sub', { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '+=0.05')
+        .to('#s4-divider', { width: 920, duration: 0.5, ease: 'expo.out' }, '+=0.1')
+        .to('#s4-case', { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'back.out(1.6)' }, '+=0.15')
+        .to('#s4-value', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.5)' }, '+=0.3');
+
+      gsap.to('#s4-value', {
+        textShadow: '0 0 40px rgba(20,255,0,0.3)',
+        duration: 1.5,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 4
+      });
+
+      await wait(5000);
+
+      /* ── TRANSITION S4 → S5 ── */
+      gsap.to('#ov-fade', { opacity: 1, duration: 0.2, ease: 'power2.in' });
+      await wait(250);
+      gsap.set('#ov-fade', { opacity: 0 });
+
+      /* ── S5: CTA ── 21300ms → 26300ms ── */
+      gsap.set(['#s5-logo', '#s5-l1', '#s5-l2', '#s5-line', '#s5-p1', '#s5-cta', '#s5-url'], { opacity: 0 });
+      gsap.set('#s5-logo', { scale: 0, rotation: -180 });
+      gsap.set('#s5-l1', { x: -40 });
+      gsap.set('#s5-l2', { x: 40 });
+      gsap.set('#s5-p1', { y: 20 });
+      gsap.set('#s5-cta', { scale: 0.8 });
+      gsap.set('#s5-url', { y: 10 });
+
+      showScene('s5');
+
+      const tl5 = gsap.timeline();
+      tl5.to('#s5-logo', { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)' })
+        .to('#s5-l1', { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, '+=0.05')
+        .to('#s5-l2', { opacity: 1, x: 0, duration: 0.5, ease: 'expo.out' }, '+=0.05')
+        .to('#s5-line', { width: 200, duration: 0.4, ease: 'expo.out' }, '+=0.1')
+        .to('#s5-p1', { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '+=0.1')
+        .to('#s5-cta', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, '+=0.15')
+        .to('#s5-url', { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, '+=0.1');
+
+      gsap.to('#s5-cta', {
+        boxShadow: '0 0 50px rgba(20,255,0,0.15)',
+        duration: 1.5,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 3
+      });
+
+      await wait(5000);
+
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

@@ -1,4 +1,10 @@
 {
   "lockfileVersion": 1,
-  "dependencies": {}
+  "dependencies": {
+    "@gabriel/squad-editor": {
+      "version": "2.0.0",
+      "source": "C:\\Users\\prosy\\squads\\@gabriel\\squad-editor\\squad-editor",
+      "installed": "2026-12-14"
+    }
+  }
 }

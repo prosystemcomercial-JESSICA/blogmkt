@@ -1,0 +1,52 @@
+{
+  "_fred": "Audio map anim_15_expx_flow — v2 profissional. t=(JS_event_ms-50)/1000. Duração ~45s. 7 cenas com BG vídeo Pexels, 3D phone mockup, cenas centradas.",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.20,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    { "t": 0.40, "file": "audio/impact_soft.mp3",     "volume": 0.45, "desc": "S1 — h1 spring in (YOU LOSE SALES)" },
+    { "t": 1.20, "file": "audio/pop_tag.mp3",          "volume": 0.35, "desc": "S1 — sub text fade" },
+    { "t": 1.70, "file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S1 — badges group slides up" },
+    { "t": 6.00, "file": "audio/woosh_transition.mp3", "volume": 0.70, "desc": "S1→S2 — transição" },
+    { "t": 6.08, "file": "audio/pop_tag.mp3",          "volume": 0.38, "desc": "S2 — tool1 Excel pop" },
+    { "t": 6.21, "file": "audio/pop_tag.mp3",          "volume": 0.36, "desc": "S2 — tool2 WhatsApp" },
+    { "t": 6.34, "file": "audio/pop_tag.mp3",          "volume": 0.38, "desc": "S2 — tool3 Email" },
+    { "t": 6.47, "file": "audio/pop_tag.mp3",          "volume": 0.36, "desc": "S2 — tool4 Notas" },
+    { "t": 6.60, "file": "audio/pop_tag.mp3",          "volume": 0.34, "desc": "S2 — tool5 Drive" },
+    { "t": 7.08, "file": "audio/impact_logo.mp3",      "volume": 0.65, "desc": "S2 — strike through + ISSO NÃO É CRM" },
+    { "t": 8.17, "file": "audio/impact_soft.mp3",      "volume": 0.42, "desc": "S2 — contador aparece" },
+    { "t": 11.95,"file": "audio/woosh_long.mp3",       "volume": 0.80, "desc": "S2→S3 — woosh longo para o reveal" },
+    { "t": 12.00,"file": "audio/impact_logo.mp3",      "volume": 1.00, "desc": "S3 — circle burst verde EXPLODE" },
+    { "t": 12.35,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S3 — EXPX logo reveal" },
+    { "t": 12.55,"file": "audio/shine_sweep.mp3",      "volume": 0.50, "desc": "S3 — FLOW aparece" },
+    { "t": 13.25,"file": "audio/slide_up.mp3",         "volume": 0.35, "desc": "S3 — tagline fade in" },
+    { "t": 17.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S3→S4 — transição para kanban" },
+    { "t": 18.35,"file": "audio/pop_tag.mp3",          "volume": 0.52, "desc": "S4 — badge Kanban pops" },
+    { "t": 18.75,"file": "audio/impact_soft.mp3",      "volume": 0.55, "desc": "S4 — phone slides up" },
+    { "t": 19.35,"file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S4 — deal1 card in" },
+    { "t": 19.55,"file": "audio/pop_tag.mp3",          "volume": 0.38, "desc": "S4 — deal2 card in" },
+    { "t": 19.75,"file": "audio/pop_tag.mp3",          "volume": 0.40, "desc": "S4 — deal3 WON card" },
+    { "t": 20.10,"file": "audio/impact_check.mp3",     "volume": 0.85, "desc": "S4 — checkmark GANHO pop" },
+    { "t": 20.40,"file": "audio/pop_tag.mp3",          "volume": 0.32, "desc": "S4 — deal4 (late) card" },
+    { "t": 21.60,"file": "audio/shine_sweep.mp3",      "volume": 0.45, "desc": "S4 — CTA ARRASTE.FECHE.COMEMORE" },
+    { "t": 26.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S4→S5 — transição para automações" },
+    { "t": 27.80,"file": "audio/pop_tag.mp3",          "volume": 0.55, "desc": "S5 — feat1 slides in" },
+    { "t": 28.10,"file": "audio/notif_ping.mp3",       "volume": 0.55, "desc": "S5 — feat2 (WhatsApp report)" },
+    { "t": 28.40,"file": "audio/notif_ping.mp3",       "volume": 0.60, "desc": "S5 — feat3 (lead notificado)" },
+    { "t": 32.95,"file": "audio/woosh_long.mp3",       "volume": 0.75, "desc": "S5→S6 — woosh para números" },
+    { "t": 33.35,"file": "audio/impact_logo.mp3",      "volume": 0.80, "desc": "S6 — stat1 3× impacta" },
+    { "t": 33.95,"file": "audio/impact_logo.mp3",      "volume": 0.75, "desc": "S6 — stat2 ↑67%" },
+    { "t": 34.55,"file": "audio/impact_logo.mp3",      "volume": 0.70, "desc": "S6 — stat3 −40%" },
+    { "t": 38.95,"file": "audio/woosh_transition.mp3", "volume": 0.65, "desc": "S6→S7 — transição CTA final" },
+    { "t": 39.70,"file": "audio/impact_logo.mp3",      "volume": 0.85, "desc": "S7 — FECHE MAIS spring in" },
+    { "t": 40.05,"file": "audio/impact_logo.mp3",      "volume": 0.80, "desc": "S7 — PERCA MENOS spring in" },
+    { "t": 40.55,"file": "audio/shine_sweep.mp3",      "volume": 0.42, "desc": "S7 — divider verde expande" },
+    { "t": 40.95,"file": "audio/impact_soft.mp3",      "volume": 0.50, "desc": "S7 — EXPX FLOW logo" },
+    { "t": 41.65,"file": "audio/shine_sweep.mp3",      "volume": 0.30, "desc": "S7 — URL fade in" }
+  ]
+}

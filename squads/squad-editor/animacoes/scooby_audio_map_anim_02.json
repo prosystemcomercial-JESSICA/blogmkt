@@ -1,0 +1,121 @@
+{
+  "_scooby": "Audio map anim_02_pesquisa v2 — t = (anim_event_ms - 95) / 1000. 13 keyboard taps individuais, mouse_click na sugestão, impact_check no botão. Eventos após 5.61s cortados (CDP para de capturar frames).",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.20,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.35,
+      "file": "audio/slide_up.mp3",
+      "volume": 0.50,
+      "descricao": "Logo Google aparece — anim_event=400ms"
+    },
+    {
+      "t": 1.45,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.45,
+      "descricao": "Search box entra — anim_event=1500ms"
+    },
+    {
+      "t": 2.20,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.45,
+      "descricao": "Digita 'G' — char 0, anim_event=2295ms"
+    },
+    {
+      "t": 2.33,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.43,
+      "descricao": "Digita 'a' — char 1, anim_event=2425ms"
+    },
+    {
+      "t": 2.46,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.43,
+      "descricao": "Digita 'b' — char 2, anim_event=2555ms"
+    },
+    {
+      "t": 2.59,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.41,
+      "descricao": "Digita 'r' — char 3, anim_event=2685ms"
+    },
+    {
+      "t": 2.72,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.41,
+      "descricao": "Digita 'i' — char 4, anim_event=2815ms"
+    },
+    {
+      "t": 2.85,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.39,
+      "descricao": "Digita 'e' — char 5, anim_event=2945ms"
+    },
+    {
+      "t": 2.98,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.39,
+      "descricao": "Digita 'l' — char 6, anim_event=3075ms (sugestões surgem aqui)"
+    },
+    {
+      "t": 2.98,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.58,
+      "descricao": "Sugestões aparecem junto com 'l' — anim_event=3075ms"
+    },
+    {
+      "t": 3.11,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.38,
+      "descricao": "Digita ' ' — char 7, anim_event=3205ms"
+    },
+    {
+      "t": 3.24,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.37,
+      "descricao": "Digita 'é' — char 8, anim_event=3335ms"
+    },
+    {
+      "t": 3.37,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.36,
+      "descricao": "Digita ' ' — char 9, anim_event=3465ms"
+    },
+    {
+      "t": 3.50,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.35,
+      "descricao": "Digita 'u' — char 10, anim_event=3595ms"
+    },
+    {
+      "t": 3.63,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.34,
+      "descricao": "Digita 'm' — char 11, anim_event=3725ms"
+    },
+    {
+      "t": 3.76,
+      "file": "audio/keyboard_tap.mp3",
+      "volume": 0.32,
+      "descricao": "Digita ' ' — char 12, anim_event=3855ms"
+    },
+    {
+      "t": 5.09,
+      "file": "audio/mouse_click.mp3",
+      "volume": 0.65,
+      "descricao": "Clique na sugestão — anim_event=5140ms"
+    },
+    {
+      "t": 5.24,
+      "file": "audio/impact_check.mp3",
+      "volume": 0.55,
+      "descricao": "Botão Pesquisa Google aparece — anim_event=5290ms"
+    }
+  ]
+}

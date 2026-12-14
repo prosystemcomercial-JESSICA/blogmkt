@@ -1,0 +1,52 @@
+{
+  "_scooby": "Audio map anim_27 — 5 cenas, 26s. t = (anim_event_ms - 50) / 1000.",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.12,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {"t": 0.00, "file": "audio/woosh_long.mp3",       "volume": 0.55, "descricao": "S1 início — fundo preto revela tag"},
+    {"t": 0.45, "file": "audio/impact_soft.mp3",       "volume": 0.60, "descricao": "S1-l1 'VOCÊ É CEO' aparece"},
+    {"t": 0.65, "file": "audio/impact_soft.mp3",       "volume": 0.55, "descricao": "S1-l2 'DE SOFTWARE' aparece"},
+    {"t": 0.85, "file": "audio/impact_soft.mp3",       "volume": 0.50, "descricao": "S1-l3 'HOUSE.' aparece"},
+    {"t": 0.95, "file": "audio/woosh_slide.mp3",       "volume": 0.40, "descricao": "S1 linha verde cresce"},
+    {"t": 1.10, "file": "audio/slide_up.mp3",          "volume": 0.45, "descricao": "S1-p1 'Toda decisão importante'"},
+    {"t": 1.35, "file": "audio/slide_up.mp3",          "volume": 0.40, "descricao": "S1-p2 'Não porque quer'"},
+    {"t": 3.30, "file": "audio/pop_tag.mp3",           "volume": 0.35, "descricao": "S1 dots começam a aparecer"},
+    {"t": 3.55, "file": "audio/impact_check.mp3",      "volume": 0.50, "descricao": "S1 dot ativo (verde)"},
+
+    {"t": 4.95, "file": "audio/woosh_transition.mp3",  "volume": 0.60, "descricao": "Transição S1→S2 (fade)"},
+    {"t": 5.35, "file": "audio/impact_logo.mp3",       "volume": 0.70, "descricao": "S2 '70%' aparece com scale"},
+    {"t": 5.95, "file": "audio/slide_up.mp3",          "volume": 0.45, "descricao": "S2-sub 'dos CEOs...'"},
+    {"t": 6.30, "file": "audio/pop_tag.mp3",           "volume": 0.40, "descricao": "S2-p1 'Quem tem grupo de pares'"},
+    {"t": 6.55, "file": "audio/woosh_slide.mp3",       "volume": 0.35, "descricao": "S2 barra de progresso cresce"},
+
+    {"t": 10.20, "file": "audio/woosh_transition.mp3", "volume": 0.60, "descricao": "Transição S2→S3 (fade)"},
+    {"t": 10.55, "file": "audio/pop_tag.mp3",          "volume": 0.40, "descricao": "S3-tag 'CAUSA RAIZ'"},
+    {"t": 10.80, "file": "audio/impact_soft.mp3",      "volume": 0.55, "descricao": "S3-l1 'O problema não é'"},
+    {"t": 11.20, "file": "audio/impact_soft.mp3",      "volume": 0.50, "descricao": "S3-l2 'É falta de um ambiente'"},
+    {"t": 11.45, "file": "audio/slide_up.mp3",         "volume": 0.40, "descricao": "S3-p1 'Seu time não vive'"},
+    {"t": 11.75, "file": "audio/impact_check.mp3",     "volume": 0.55, "descricao": "S3 card insight aparece"},
+
+    {"t": 15.80, "file": "audio/woosh_long.mp3",       "volume": 0.60, "descricao": "Transição S3→S4 (circle reveal)"},
+    {"t": 16.30, "file": "audio/pop_tag.mp3",          "volume": 0.40, "descricao": "S4-tag 'O QUE OS MELHORES FAZEM'"},
+    {"t": 16.50, "file": "audio/impact_soft.mp3",      "volume": 0.55, "descricao": "S4-l1 'Sala dos Mestres'"},
+    {"t": 16.80, "file": "audio/slide_up.mp3",         "volume": 0.40, "descricao": "S4-sub 'Encontros trimestrais'"},
+    {"t": 17.10, "file": "audio/woosh_slide.mp3",      "volume": 0.40, "descricao": "S4 divider cresce"},
+    {"t": 17.50, "file": "audio/impact_check.mp3",     "volume": 0.55, "descricao": "S4 case Solus aparece"},
+    {"t": 17.85, "file": "audio/impact_logo.mp3",      "volume": 0.75, "descricao": "S4 'R$ 540M' value aparece"},
+
+    {"t": 20.95, "file": "audio/woosh_transition.mp3", "volume": 0.60, "descricao": "Transição S4→S5 (fade)"},
+    {"t": 21.35, "file": "audio/impact_logo.mp3",      "volume": 0.65, "descricao": "S5 logo 'S' aparece com rotação"},
+    {"t": 21.65, "file": "audio/slide_up.mp3",         "volume": 0.45, "descricao": "S5-l1 'SALA DOS'"},
+    {"t": 21.85, "file": "audio/slide_up.mp3",         "volume": 0.45, "descricao": "S5-l2 'MESTRES'"},
+    {"t": 22.05, "file": "audio/woosh_slide.mp3",      "volume": 0.35, "descricao": "S5 line cresce"},
+    {"t": 22.25, "file": "audio/slide_up.mp3",         "volume": 0.40, "descricao": "S5-p1 'Próximo encontro'"},
+    {"t": 22.50, "file": "audio/shine_sweep.mp3",      "volume": 0.50, "descricao": "S5 CTA button aparece"},
+    {"t": 23.00, "file": "audio/pop_tag.mp3",          "volume": 0.30, "descricao": "S5 URL aparece"}
+  ]
+}

@@ -1,0 +1,406 @@
+<!--
+  TEMPLATE: ANIM 06 SOFTWARE
+  Substitua os placeholders abaixo antes de usar:
+  {{EMPRESA}}    — Nome da empresa ou software house (ex: "Software House Exponencial")
+  {{METRICA_1}}  — Métrica de ganho principal, número + rótulo (ex: "3×" mais features)
+  {{METRICA_1_LABEL}} — Rótulo da métrica 1 (ex: "mais features")
+  {{METRICA_2}}  — Métrica de ganho secundária, número + rótulo (ex: "82%")
+  {{METRICA_2_LABEL}} — Rótulo da métrica 2 (ex: "menos bugs")
+  {{EVENTO}}     — Tipo/label do evento ou imersão (ex: "imersão")
+  {{PRODUTO}}    — Nome do produto ou marca principal (ex: "ExponencIA")
+  {{DATA}}       — Data do evento (ex: "23 e 24 de Outubro · 2026")
+  {{LOCAL}}      — Local do evento (ex: "Presencial · São Paulo, SP")
+  {{CTA}}        — Texto do botão de call-to-action (ex: "GARANTIR VAGA →")
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #0A0A0A;
+      overflow: hidden;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+    }
+
+    .green { color: #1EDE3A; }
+
+    /* ══ SCENE 1 — HERO PHOTO ═════════════════════════════════════════════════ */
+    #s1 {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transform-origin: center center;
+      animation: kenBurns 13s linear forwards;
+    }
+
+    /* dark gradient — transparent top, heavy bottom for text */
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.18) 0%,
+        rgba(0,0,0,0.04) 28%,
+        rgba(0,0,0,0.55) 62%,
+        rgba(0,0,0,0.90) 85%,
+        rgba(0,0,0,0.97) 100%
+      );
+      z-index: 1;
+    }
+
+    /* subtle green tint overlay — branding cohesion */
+    .photo-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 110%, rgba(30,222,58,0.09) 0%, transparent 55%);
+      z-index: 2;
+    }
+
+    .s1-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0 80px 110px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .s1-label {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #1EDE3A;
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .s1-line1 {
+      font-size: 90px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.08;
+      opacity: 0;
+      transform: translateY(30px);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+    }
+
+    .s1-line2 {
+      font-size: 90px;
+      font-weight: 900;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.08;
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(30px);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+    }
+
+    .s1-chips {
+      display: flex;
+      gap: 20px;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .s1-chip {
+      background: rgba(255,255,255,0.10);
+      border: 1.5px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 60px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .s1-chip strong {
+      color: #1EDE3A;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    /* ══ SCENE 2 — DARK BRAND — slide from right ══════════════════════════════ */
+    #s2 {
+      position: absolute;
+      inset: 0;
+      background: #0A0A0A;
+      z-index: 10;
+      transform: translateX(100%);
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(30,222,58,0.030) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30,222,58,0.030) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-tl {
+      position: absolute;
+      top: -240px; left: -240px;
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(30,222,58,0.09) 0%, transparent 62%);
+      pointer-events: none; z-index: 0;
+    }
+
+    .bg-glow-br {
+      position: absolute;
+      bottom: -200px; right: -200px;
+      width: 680px; height: 680px;
+      background: radial-gradient(circle, rgba(30,222,58,0.06) 0%, transparent 62%);
+      pointer-events: none; z-index: 0;
+    }
+
+    canvas#particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .s2-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 80px;
+      z-index: 5;
+      color: #fff;
+    }
+
+    .s2-label {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 10px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .s2-brand {
+      font-size: 140px;
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: -3px;
+      opacity: 0;
+      transform: scale(0.6);
+      margin-bottom: 60px;
+    }
+    .s2-brand .green {
+      text-shadow: 0 0 60px rgba(30,222,58,0.55), 0 0 120px rgba(30,222,58,0.22);
+    }
+
+    .s2-divider {
+      width: 840px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #1EDE3A 15%, #1EDE3A 85%, transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      margin-bottom: 64px;
+      opacity: 0;
+    }
+
+    .s2-date {
+      font-size: 64px;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+      margin-bottom: 12px;
+    }
+    .s2-date em { color: #1EDE3A; font-style: normal; }
+
+    .s2-place {
+      font-size: 28px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.34);
+      text-align: center;
+      letter-spacing: 1px;
+      opacity: 0;
+      margin-bottom: 96px;
+    }
+
+    .s2-btn {
+      width: 860px;
+      background: #1EDE3A;
+      color: #000;
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      text-align: center;
+      padding: 54px 60px;
+      border-radius: 22px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    /* ══ Keyframes ═══════════════════════════════════════════════════════════ */
+    @keyframes kenBurns {
+      from { transform: scale(1.00); }
+      to   { transform: scale(1.10); }
+    }
+    @keyframes fadeIn    { to { opacity: 1; } }
+    @keyframes fadeUp    { to { opacity: 1; transform: translateY(0); } }
+    @keyframes springIn  { to { opacity: 1; transform: scale(1); } }
+    @keyframes lineIn    { to { opacity: 1; transform: scaleX(1); } }
+    @keyframes slideIn   { to { transform: translateX(0); } }
+    @keyframes btnReveal {
+      0%   { opacity: 0; transform: scale(0.9); }
+      60%  { transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes btnPulse {
+      0%, 100% { box-shadow: 0 0 44px rgba(30,222,58,0.42); }
+      50%       { box-shadow: 0 0 110px rgba(30,222,58,0.88), 0 0 220px rgba(30,222,58,0.26); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SCENE 1: HERO PHOTO ────────────────────────────── -->
+  <div id="s1">
+    <img class="photo-bg" src="assets/photo_dev_dark.jpg" alt="">
+    <div class="photo-overlay"></div>
+    <div class="photo-tint"></div>
+    <div class="s1-content">
+      <div class="s1-label"  id="s1lbl">{{EMPRESA}}</div>
+      <div class="s1-line1"  id="s1l1">Seu time tem</div>
+      <div class="s1-line1"  id="s1l1b">potencial.</div>
+      <div class="s1-line2"  id="s1l2">Falta a ferramenta<br>certa.</div>
+      <div class="s1-chips"  id="s1chips">
+        <div class="s1-chip"><strong>{{METRICA_1}}</strong> {{METRICA_1_LABEL}}</div>
+        <div class="s1-chip"><strong>{{METRICA_2}}</strong> {{METRICA_2_LABEL}}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCENE 2: DARK BRAND ───────────────────────────── -->
+  <div id="s2">
+    <div class="bg-grid"></div>
+    <div class="bg-glow-tl"></div>
+    <div class="bg-glow-br"></div>
+    <canvas id="particles"></canvas>
+    <div class="s2-wrap">
+      <div class="s2-label"   id="s2lbl">{{EVENTO}}</div>
+      <div class="s2-brand"   id="s2br">{{PRODUTO}}</div>
+      <div class="s2-divider" id="s2div"></div>
+      <div class="s2-date"    id="s2dt"><em>{{DATA}}</em></div>
+      <div class="s2-place"   id="s2pl">{{LOCAL}}</div>
+      <div class="s2-btn"     id="s2btn">{{CTA}}</div>
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    function fire(el, anim, ms, wait = 0, timing = 'ease') {
+      setTimeout(() => { el.style.animation = `${anim} ${ms}ms ${timing} forwards`; }, wait);
+    }
+
+    /* ── particles ── */
+    (function initParticles() {
+      const cv = $('particles');
+      cv.width = 1080; cv.height = 1920;
+      const ctx = cv.getContext('2d');
+      const pts = Array.from({ length: 22 }, () => ({
+        x: Math.random() * 1080,
+        y: Math.random() * 1920,
+        r: Math.random() * 1.8 + 0.4,
+        a: Math.random() * 0.20 + 0.04,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22
+      }));
+      (function loop() {
+        ctx.clearRect(0, 0, 1080, 1920);
+        pts.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(30,222,58,${p.a})`;
+          ctx.fill();
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > 1080) p.vx *= -1;
+          if (p.y < 0 || p.y > 1920) p.vy *= -1;
+        });
+        requestAnimationFrame(loop);
+      })();
+    })();
+
+    /* ── main ── */
+    (async function run() {
+      await delay(50);
+
+      /* ─ Scene 1: photo + text ─ */
+      fire($('s1lbl'),  'fadeIn',   500,  380);
+      fire($('s1l1'),   'fadeUp',   580,  880);
+      fire($('s1l1b'),  'fadeUp',   580, 1280);
+      fire($('s1l2'),   'fadeUp',   580, 1820);
+      fire($('s1chips'),'fadeUp',   440, 2620);
+
+      await delay(7800);
+
+      /* ─ Slide transition: dark scene slides in from right ─ */
+      $('s2').style.animation = 'slideIn 700ms cubic-bezier(0.77,0,0.175,1) forwards';
+
+      await delay(400);
+
+      /* ─ Scene 2: brand + CTA ─ */
+      fire($('s2lbl'), 'fadeUp',   400,    0);
+      fire($('s2br'),  'springIn', 720,  480, 'cubic-bezier(0.34,1.3,0.64,1)');
+      fire($('s2div'), 'lineIn',   600, 1260);
+      fire($('s2dt'),  'fadeUp',   440, 1900);
+      fire($('s2pl'),  'fadeIn',   360, 2360);
+
+      setTimeout(() => {
+        const btn = $('s2btn');
+        btn.style.animation = 'btnReveal 720ms cubic-bezier(0.34,1.2,0.64,1) forwards';
+        setTimeout(() => {
+          btn.style.animation = 'none';
+          btn.style.opacity   = '1';
+          btn.style.transform = 'none';
+          btn.offsetHeight;
+          btn.style.animation = 'btnPulse 2s ease-in-out infinite';
+        }, 720);
+      }, 3200);
+
+      await delay(5000);
+    })();
+  </script>
+</body>
+</html>

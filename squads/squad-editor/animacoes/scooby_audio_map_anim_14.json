@@ -1,0 +1,306 @@
+{
+  "_fred": "Audio map anim_14_expx_flow — CRM product reveal. t = (JS_event_ms - 50) / 1000. Duração ~34s. 7 cenas: Hook → Problema → Reveal → Kanban → Automações → Resultados → CTA.",
+  "_timing_table": [
+    "S1 start:   50ms → t=0.00s",
+    "s1l1 snap: 350ms → t=0.30s",
+    "s1l2 snap: 570ms → t=0.52s",
+    "s1l3 imp: 1140ms → t=1.09s",
+    "b1 drop:  1840ms → t=1.79s",
+    "b2 drop:  1990ms → t=1.94s",
+    "b3 drop:  2140ms → t=2.09s",
+    "S2 start: 3240ms → t=3.19s",
+    "dc1 pop:  3540ms → t=3.49s",
+    "dc2 pop:  3700ms → t=3.65s",
+    "dc3 pop:  3860ms → t=3.81s",
+    "dc4 pop:  4020ms → t=3.97s",
+    "dc5 pop:  4180ms → t=4.13s",
+    "counter:  4580ms → t=4.53s",
+    "S3 start: 6640ms → t=6.59s",
+    "burst:    6640ms → t=6.59s",
+    "logo:     7040ms → t=6.99s",
+    "tagline:  7740ms → t=7.69s",
+    "S4 start:11040ms → t=10.99s",
+    "s4badge: 11390ms → t=11.34s",
+    "kc1a:    11740ms → t=11.69s",
+    "kc1b:    11920ms → t=11.87s",
+    "kc2a:    12100ms → t=12.05s",
+    "kc2b:    12280ms → t=12.23s",
+    "kc3a:    12460ms → t=12.41s",
+    "kc4a:    13260ms → t=13.21s",
+    "kc4atag: 13560ms → t=13.51s",
+    "s4cta:   14560ms → t=14.51s",
+    "S5 start:16960ms → t=16.91s",
+    "fb1:     17460ms → t=17.41s",
+    "fbl1:    17660ms → t=17.61s",
+    "fb2:     18310ms → t=18.26s",
+    "fbl2:    18510ms → t=18.46s",
+    "fb3:     19160ms → t=19.11s",
+    "S6 start:21860ms → t=21.81s",
+    "st1:     22210ms → t=22.16s",
+    "st2:     22810ms → t=22.76s",
+    "st3:     23410ms → t=23.36s",
+    "S7 start:27410ms → t=27.36s",
+    "s7l1:    28010ms → t=27.96s",
+    "s7l2:    28360ms → t=28.31s",
+    "s7div:   28860ms → t=28.81s",
+    "s7logo:  29260ms → t=29.21s",
+    "s7url:   29960ms → t=29.91s",
+    "READY:   33640ms"
+  ],
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.22,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.30,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.45,
+      "desc": "S1 — 'SUA EQUIPE' snaps in"
+    },
+    {
+      "t": 0.52,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.42,
+      "desc": "S1 — 'DE VENDAS' snaps in"
+    },
+    {
+      "t": 1.09,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.70,
+      "desc": "S1 — 'PLANILHAS?' impact big — impactIn animation"
+    },
+    {
+      "t": 1.79,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "desc": "S1 — badge 'deals perdidos'"
+    },
+    {
+      "t": 1.94,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.34,
+      "desc": "S1 — badge 'follow-up falhou'"
+    },
+    {
+      "t": 2.09,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.34,
+      "desc": "S1 — badge 'pipeline invisivel'"
+    },
+    {
+      "t": 3.14,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.70,
+      "desc": "S1→S2 — transição cenas (antecipa 50ms)"
+    },
+    {
+      "t": 3.49,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.36,
+      "desc": "S2 — deal card 1 (Empresa ABC) pops in"
+    },
+    {
+      "t": 3.65,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.34,
+      "desc": "S2 — deal card 2 (Tech Startup)"
+    },
+    {
+      "t": 3.81,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.36,
+      "desc": "S2 — deal card 3 (Varejo Sul)"
+    },
+    {
+      "t": 3.97,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.34,
+      "desc": "S2 — deal card 4 (Industrias MX)"
+    },
+    {
+      "t": 4.13,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.32,
+      "desc": "S2 — deal card 5 (Grupo Nacional)"
+    },
+    {
+      "t": 4.53,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.40,
+      "desc": "S2 — contador R$47.000 aparece"
+    },
+    {
+      "t": 6.54,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.75,
+      "desc": "S2→S3 — transição para reveal (woosh longo)"
+    },
+    {
+      "t": 6.59,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.90,
+      "desc": "S3 — circle burst verde explode (momento de virada)"
+    },
+    {
+      "t": 6.99,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.65,
+      "desc": "S3 — logo EXPX FLOW revela"
+    },
+    {
+      "t": 7.69,
+      "file": "audio/slide_up.mp3",
+      "volume": 0.35,
+      "desc": "S3 — tagline surge suave"
+    },
+    {
+      "t": 10.94,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.65,
+      "desc": "S3→S4 — transição para kanban"
+    },
+    {
+      "t": 11.34,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.50,
+      "desc": "S4 — badge 'Kanban em tempo real' pops"
+    },
+    {
+      "t": 11.69,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "desc": "S4 — kanban card kc1a"
+    },
+    {
+      "t": 11.87,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "desc": "S4 — kanban card kc1b"
+    },
+    {
+      "t": 12.05,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "desc": "S4 — kanban card kc2a"
+    },
+    {
+      "t": 12.23,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "desc": "S4 — kanban card kc2b"
+    },
+    {
+      "t": 12.41,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.38,
+      "desc": "S4 — kanban card kc3a"
+    },
+    {
+      "t": 13.21,
+      "file": "audio/impact_check.mp3",
+      "volume": 0.80,
+      "desc": "S4 — deal FECHADO! card won com bounce (momento satisfatório)"
+    },
+    {
+      "t": 13.51,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.60,
+      "desc": "S4 — tag GANHO pops em verde"
+    },
+    {
+      "t": 14.51,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.45,
+      "desc": "S4 — CTA 'ARRASTE. FECHE. COMEMORE.' surge"
+    },
+    {
+      "t": 16.86,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.65,
+      "desc": "S4→S5 — transição para automações"
+    },
+    {
+      "t": 17.41,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.55,
+      "desc": "S5 — feat block 1 (Follow-up automático) desliza"
+    },
+    {
+      "t": 18.26,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.55,
+      "desc": "S5 — feat block 2 (Relatório WhatsApp) — notificação"
+    },
+    {
+      "t": 19.11,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.60,
+      "desc": "S5 — feat block 3 (Lead notificado na hora)"
+    },
+    {
+      "t": 21.76,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.70,
+      "desc": "S5→S6 — transição para resultados (energia sobe)"
+    },
+    {
+      "t": 22.16,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.75,
+      "desc": "S6 — stat 1: '3× MAIS FECHAMENTOS' impacta"
+    },
+    {
+      "t": 22.76,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.70,
+      "desc": "S6 — stat 2: '↑67% CONVERSÃO'"
+    },
+    {
+      "t": 23.36,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.65,
+      "desc": "S6 — stat 3: '−40% TEMPO'"
+    },
+    {
+      "t": 27.31,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.65,
+      "desc": "S6→S7 — transição para CTA final"
+    },
+    {
+      "t": 27.96,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.80,
+      "desc": "S7 — 'FECHE MAIS.' spring in"
+    },
+    {
+      "t": 28.31,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.75,
+      "desc": "S7 — 'PERCA MENOS.' spring in"
+    },
+    {
+      "t": 28.81,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.40,
+      "desc": "S7 — divider verde expande"
+    },
+    {
+      "t": 29.21,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.50,
+      "desc": "S7 — logo EXPX FLOW revela"
+    },
+    {
+      "t": 29.91,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.30,
+      "desc": "S7 — URL aparece"
+    }
+  ]
+}

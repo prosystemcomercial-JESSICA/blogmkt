@@ -1,0 +1,39 @@
+{
+  "_scooby": "Audio map anim_18 — 25s. Vídeo em retângulo, fundo full, blobs, phone+bubbles. BGM: MASTER.wav. t=(JS_event_ms-50)/1000.",
+
+  "bgm": {
+    "file": "audio/Música de Fundo/MASTER.wav",
+    "volume": 0.50,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    { "t": 0.05, "file": "audio/Efeito Sonoro/Swishes 1.mp3",                   "volume": 0.45, "desc": "S1 — vídeo retângulo sobe" },
+    { "t": 0.55, "file": "audio/Efeito Sonoro/Pop Up 01.mp3",                   "volume": 0.40, "desc": "S1 — 'isso ainda é'" },
+    { "t": 1.05, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",                   "volume": 0.45, "desc": "S1 — 'o seu CRM?'" },
+    { "t": 1.57, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",             "volume": 0.85, "desc": "S1 — 'CHEGA.' impacto máximo" },
+
+    { "t": 6.67, "file": "audio/Efeito Sonoro/Woosh 2.mp3",                     "volume": 0.72, "desc": "S1→S2 — transição" },
+    { "t": 7.42, "file": "audio/Efeito Sonoro/Swishes 2.mp3",                   "volume": 0.36, "desc": "S2 — scroll WHATSAPP" },
+    { "t": 8.10, "file": "audio/Efeito Sonoro/Swishes 3.mp3",                   "volume": 0.34, "desc": "S2 — scroll ANOTAÇÕES" },
+    { "t": 8.78, "file": "audio/Efeito Sonoro/Swishes 4.mp3",                   "volume": 0.34, "desc": "S2 — scroll E-MAIL" },
+    { "t": 9.46, "file": "audio/Efeito Sonoro/Swishes 5.mp3",                   "volume": 0.55, "desc": "S2 — EXPX FLOW (destaque verde)" },
+
+    { "t":11.95, "file": "audio/Efeito Sonoro/Woosh 4.mp3",                     "volume": 0.70, "desc": "S2→S3 — transição" },
+    { "t":12.50, "file": "audio/Efeito Sonoro/Swishes 7.mp3",                   "volume": 0.45, "desc": "S3 — phone desliza" },
+    { "t":13.10, "file": "audio/Efeito Sonoro/Pop Up 03.mp3",                   "volume": 0.38, "desc": "S3 — deal card 1" },
+    { "t":13.30, "file": "audio/Efeito Sonoro/Pop Up 04.mp3",                   "volume": 0.36, "desc": "S3 — deal card 2" },
+    { "t":13.50, "file": "audio/Efeito Sonoro/Pop Up 05.mp3",                   "volume": 0.38, "desc": "S3 — deal card 3" },
+    { "t":14.10, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3",   "volume": 0.62, "desc": "S3 — bubble 1 (deal fechado)" },
+    { "t":14.42, "file": "audio/Efeito Sonoro/Pop Ping 1.mp3",                  "volume": 0.55, "desc": "S3 — bubble 2 (follow-up)" },
+    { "t":14.74, "file": "audio/Efeito Sonoro/Pop Ping 3.mp3",                  "volume": 0.60, "desc": "S3 — bubble 3 (lead)" },
+
+    { "t":18.45, "file": "audio/Efeito Sonoro/Swoosh_Swish_048.wav",            "volume": 0.72, "desc": "S3→S4 — transição longa para CTA com vídeo" },
+    { "t":18.95, "file": "audio/Efeito Sonoro/Pop Up 06.mp3",                   "volume": 0.50, "desc": "S4 — logo EXPX revela" },
+    { "t":19.45, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3",             "volume": 0.80, "desc": "S4 — '700+' stat impacta" },
+    { "t":20.55, "file": "audio/Efeito Sonoro/Swishes 8.mp3",                   "volume": 0.40, "desc": "S4 — divider expande" },
+    { "t":20.92, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3",   "volume": 0.72, "desc": "S4 — 'SEJA EXPONENCIAL.' spring in" },
+    { "t":22.22, "file": "audio/Efeito Sonoro/Pop Ping 2.mp3",                  "volume": 0.35, "desc": "S4 — URL aparece" }
+  ]
+}

@@ -1,0 +1,905 @@
+<!--
+  TEMPLATE: ANIM 15 EXPX FLOW
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}    — Nome da empresa (ex: EXPX, Acme, TechCorp)
+  {{PRODUTO}}    — Nome do produto/serviço (ex: FLOW, CRM Pro, Sales Suite)
+  {{SLOGAN}}     — Tagline do produto, 2 linhas curtas (ex: O CRM que fecha mais.\nSem complicação.)
+  {{URL}}        — URL de destino exibida no final (ex: expx.com.br/flow)
+  {{CTA_L1}}     — Primeira linha do CTA final (ex: FECHE MAIS.)
+  {{CTA_L2}}     — Segunda linha do CTA final (ex: PERCA MENOS.)
+  {{METRICA_1}}  — Primeiro número de impacto (ex: 3×)
+  {{LABEL_1}}    — Label da primeira métrica (ex: MAIS FECHAMENTOS)
+  {{METRICA_2}}  — Segundo número de impacto (ex: ↑67%)
+  {{LABEL_2}}    — Label da segunda métrica (ex: TAXA DE CONVERSÃO)
+  {{METRICA_3}}  — Terceiro número de impacto (ex: −40%)
+  {{LABEL_3}}    — Label da terceira métrica (ex: TEMPO POR DEAL)
+  {{VALOR_PERDIDO}} — Valor numérico inteiro para o contador de oportunidades perdidas (ex: 47000)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      width:1080px; height:1920px;
+      overflow:hidden; background:#0A0A0A;
+      font-family:'Inter',sans-serif;
+      position:relative;
+    }
+
+    /* ══ BASE SCENE ═════════════════════════════════════════════ */
+    .scene {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+    }
+    .scene.active { opacity:1; pointer-events:auto; }
+
+    .scene-bg {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover; object-position:center;
+      z-index:0;
+    }
+
+    .overlay {
+      position:absolute; inset:0;
+      z-index:1;
+    }
+    .ov-dark  { background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.60) 50%,rgba(0,0,0,.82) 100%); }
+    .ov-heavy { background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.80) 60%,rgba(0,0,0,.92) 100%); }
+
+    .content {
+      position:relative; z-index:2;
+      width:100%; min-height:100%;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      text-align:center;
+      padding:100px 64px;
+      gap:0;
+    }
+
+    /* ══ S1 ─ DOR ════════════════════════════════════════════════ */
+    #s1 {}
+
+    .s1-tag {
+      font-size:22px; font-weight:700;
+      color:rgba(255,255,255,.35);
+      letter-spacing:7px; text-transform:uppercase;
+      margin-bottom:32px;
+      opacity:0;
+    }
+    .s1-h1 {
+      font-size:128px; font-weight:900; color:#fff;
+      text-transform:uppercase; line-height:.95;
+      letter-spacing:-4px;
+      margin-bottom:32px;
+      opacity:0; transform:translateY(40px) scale(.92);
+    }
+    .s1-h1 span { color:#FF3B30; }
+    .s1-sub {
+      font-size:36px; font-weight:600;
+      color:rgba(255,255,255,.50);
+      text-transform:uppercase; letter-spacing:3px;
+      margin-bottom:64px;
+      opacity:0;
+    }
+    .s1-badges {
+      display:flex; flex-direction:column;
+      align-items:center; gap:16px;
+      opacity:0; transform:translateY(24px);
+    }
+    .badge-pill {
+      background:rgba(255,59,48,.15);
+      border:1.5px solid rgba(255,59,48,.45);
+      color:#FF6B6B;
+      font-size:22px; font-weight:700;
+      padding:12px 32px; border-radius:100px;
+      text-transform:uppercase; letter-spacing:2px;
+      white-space:nowrap;
+    }
+
+    /* ══ S2 ─ CAOS ═══════════════════════════════════════════════ */
+    #s2 { background:#0A0A0A; }
+
+    .chaos-wrap {
+      position:relative;
+      width:860px; height:580px;
+      margin-bottom:48px;
+      flex-shrink:0;
+    }
+    .tool {
+      position:absolute;
+      width:170px; height:170px;
+      border-radius:40px;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:10px;
+      opacity:0; transform:scale(.4);
+    }
+    .tool-letter {
+      font-size:52px; font-weight:900; color:#fff;
+      line-height:1;
+    }
+    .tool-name {
+      font-size:16px; font-weight:700; color:rgba(255,255,255,.7);
+      letter-spacing:2px;
+    }
+    #t1 { background:#1D6F42; top:20px;  left:60px;  transform:scale(.4) rotate(-7deg); }
+    #t2 { background:#25D366; top:10px;  left:680px; transform:scale(.4) rotate(5deg); }
+    #t3 { background:#0066CC; top:220px; left:20px;  transform:scale(.4) rotate(-4deg); }
+    #t4 { background:#FFC300; top:200px; left:690px; transform:scale(.4) rotate(9deg); }
+    #t5 { background:#EA4335; top:390px; left:345px; transform:scale(.4) rotate(-5deg); }
+    .tool.live { animation:toolWobble 2.4s ease-in-out infinite; }
+    #t1.live { animation-delay:0s; }
+    #t2.live { animation-delay:.3s; }
+    #t3.live { animation-delay:.6s; }
+    #t4.live { animation-delay:.2s; }
+    #t5.live { animation-delay:.5s; }
+
+    .s2-strike-wrap {
+      position:absolute; inset:0;
+      display:flex; align-items:center; justify-content:center;
+      pointer-events:none;
+      opacity:0;
+    }
+    .s2-strike {
+      width:0; height:8px;
+      background:#FF3B30; border-radius:4px;
+    }
+
+    .s2-h {
+      font-size:96px; font-weight:900; color:#fff;
+      text-transform:uppercase; line-height:1;
+      letter-spacing:-3px;
+      opacity:0; transform:translateY(30px);
+    }
+    .s2-h span { color:#FF3B30; }
+    .s2-counter {
+      margin-top:40px;
+      opacity:0;
+    }
+    .s2-ctr-lbl {
+      font-size:22px; font-weight:600;
+      color:rgba(255,255,255,.35);
+      text-transform:uppercase; letter-spacing:5px;
+      margin-bottom:8px;
+    }
+    .s2-ctr-val {
+      font-size:72px; font-weight:900; color:#FF3B30;
+      font-variant-numeric:tabular-nums;
+    }
+
+    /* ══ S3 ─ REVEAL ════════════════════════════════════════════ */
+    #s3 { background:#0A0A0A; }
+
+    .s3-burst {
+      position:absolute; inset:0;
+      background:#14FF00;
+      clip-path:circle(0px at 50% 50%);
+      z-index:1;
+    }
+
+    .s3-content {
+      position:relative; z-index:3;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap:0;
+    }
+    .s3-expx {
+      font-size:200px; font-weight:900;
+      color:#0A0A0A; text-transform:uppercase;
+      line-height:.9; letter-spacing:-8px;
+      opacity:0; transform:scale(.6);
+      display:block;
+    }
+    .s3-flow {
+      font-size:80px; font-weight:700;
+      color:#0A0A0A; text-transform:uppercase;
+      letter-spacing:32px;
+      opacity:0; transform:scale(.6);
+      display:block; margin-top:4px;
+    }
+    .s3-tag {
+      font-size:28px; font-weight:700;
+      color:#0A0A0A; text-transform:uppercase;
+      letter-spacing:3px; line-height:1.5;
+      margin-top:32px;
+      opacity:0;
+    }
+
+    /* ══ S4 ─ PIPELINE ══════════════════════════════════════════ */
+    #s4 { background:#F0F0F0; }
+
+    .s4-eyebrow {
+      font-size:20px; font-weight:700;
+      color:rgba(0,0,0,.28);
+      text-transform:uppercase; letter-spacing:7px;
+      margin-bottom:12px;
+      opacity:0;
+    }
+    .s4-title {
+      font-size:80px; font-weight:900; color:#0A0A0A;
+      text-transform:uppercase; line-height:.95;
+      letter-spacing:-2px;
+      margin-bottom:12px;
+      opacity:0; transform:translateY(-20px);
+    }
+    .s4-badge {
+      background:#14FF00; color:#000;
+      font-size:18px; font-weight:800;
+      padding:8px 28px; border-radius:100px;
+      text-transform:uppercase; letter-spacing:2px;
+      margin-bottom:48px;
+      opacity:0; transform:scale(.6);
+    }
+
+    /* ── Phone 3D ──────────────────────────────────────────────── */
+    .phone-wrap {
+      perspective:2400px;
+      opacity:0; transform:translateY(120px) scale(.85);
+    }
+    .phone {
+      width:390px; height:800px;
+      background:linear-gradient(160deg,#2c2c2c 0%,#101010 100%);
+      border-radius:56px;
+      position:relative;
+      box-shadow:
+        0 0 0 2px rgba(255,255,255,.09),
+        0 80px 160px rgba(0,0,0,.65),
+        0 24px 60px rgba(0,0,0,.45),
+        inset 0 1px 0 rgba(255,255,255,.12);
+      transform:perspective(2400px) rotateY(-14deg) rotateX(5deg);
+      transform-style:preserve-3d;
+    }
+    .phone::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:55%;
+      border-radius:56px 56px 0 0;
+      background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,transparent 100%);
+      pointer-events:none; z-index:30;
+    }
+    .phone-island {
+      position:absolute;
+      top:20px; left:50%; transform:translateX(-50%);
+      width:140px; height:38px;
+      background:#000; border-radius:22px;
+      z-index:40;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    .phone-screen {
+      position:absolute;
+      top:12px; left:10px; right:10px; bottom:12px;
+      border-radius:46px;
+      overflow:hidden;
+      background:#FAFBFF;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,.10);
+    }
+    .phone-indicator {
+      position:absolute;
+      bottom:14px; left:50%; transform:translateX(-50%);
+      width:138px; height:5px;
+      background:rgba(0,0,0,.28); border-radius:3px;
+      z-index:40;
+    }
+
+    /* ── CRM App inside phone ────────────────────────────────── */
+    .crm-app {
+      width:100%; height:100%;
+      display:flex; flex-direction:column;
+      background:#F6F7FB;
+    }
+    .crm-hdr {
+      background:#0A0A0A;
+      padding:64px 28px 22px;
+    }
+    .crm-hdr-logo { font-size:16px; font-weight:800; color:#14FF00; letter-spacing:1px; }
+    .crm-hdr-title { font-size:26px; font-weight:900; color:#fff; margin-top:4px; }
+    .crm-hdr-sub { font-size:14px; color:rgba(255,255,255,.35); margin-top:2px; }
+    .crm-deals { flex:1; padding:16px 14px 0; overflow:hidden; }
+    .crm-deal {
+      display:flex; align-items:center; gap:14px;
+      background:#fff; border-radius:18px;
+      padding:18px 18px;
+      margin-bottom:12px;
+      box-shadow:0 2px 12px rgba(0,0,0,.07);
+      border-left:4px solid #DDD;
+      opacity:0; transform:translateX(40px);
+    }
+    .crm-deal.won  { border-left-color:#14FF00; background:linear-gradient(135deg,#f0fff4,#eaffea); }
+    .crm-deal.late { border-left-color:#FF3B30; }
+    .dot { width:11px; height:11px; border-radius:50%; flex-shrink:0; }
+    .dot-g { background:#14FF00; box-shadow:0 0 8px rgba(20,255,0,.6); }
+    .dot-o { background:#FF9500; }
+    .dot-r { background:#FF3B30; }
+    .dn { font-size:17px; font-weight:700; color:#0A0A0A; line-height:1; }
+    .dv { font-size:14px; color:rgba(0,0,0,.4); margin-top:3px; }
+    .darr { margin-left:auto; color:rgba(0,0,0,.18); font-size:18px; }
+    .dcheck {
+      margin-left:auto; color:#14FF00; font-size:22px;
+      font-weight:900; opacity:0; transform:scale(0);
+    }
+    .crm-footer { padding:14px 14px 20px; }
+    .crm-add {
+      background:#0A0A0A; color:#14FF00;
+      font-size:15px; font-weight:800;
+      padding:16px; border-radius:16px;
+      text-align:center; letter-spacing:1px;
+    }
+
+    .s4-cta {
+      font-size:52px; font-weight:900; color:#0A0A0A;
+      text-transform:uppercase; letter-spacing:2px;
+      margin-top:48px;
+      opacity:0; transform:translateY(20px);
+    }
+
+    /* ══ S5 ─ AUTOMAÇÕES ════════════════════════════════════════ */
+    #s5 {}
+
+    .s5-eyebrow {
+      font-size:20px; font-weight:700; color:#14FF00;
+      letter-spacing:7px; text-transform:uppercase;
+      margin-bottom:16px;
+      opacity:0;
+    }
+    .s5-title {
+      font-size:84px; font-weight:900; color:#fff;
+      text-transform:uppercase; line-height:1;
+      letter-spacing:-2px;
+      margin-bottom:8px;
+      opacity:0; transform:translateY(-20px);
+    }
+    .s5-title span { color:#14FF00; }
+    .s5-sub {
+      font-size:28px; font-weight:600;
+      color:rgba(255,255,255,.4);
+      text-transform:uppercase; letter-spacing:4px;
+      margin-bottom:52px;
+      opacity:0;
+    }
+    .feat-list { display:flex; flex-direction:column; gap:18px; width:100%; }
+    .feat {
+      background:rgba(255,255,255,.07);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(255,255,255,.10);
+      border-left:5px solid #14FF00;
+      border-radius:24px;
+      padding:30px 36px;
+      display:flex; align-items:center; gap:28px;
+      text-align:left;
+      opacity:0; transform:translateX(-80px);
+    }
+    .feat-ico {
+      width:76px; height:76px;
+      background:#14FF00; border-radius:20px;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+    .feat-ico svg { width:40px; height:40px; }
+    .fb-title { font-size:22px; font-weight:800; color:#fff; margin-bottom:5px; }
+    .fb-desc  { font-size:17px; color:rgba(255,255,255,.45); }
+
+    /* ══ S6 ─ NÚMEROS ═══════════════════════════════════════════ */
+    #s6 { background:#14FF00; }
+
+    .s6-eyebrow {
+      font-size:20px; font-weight:700;
+      color:rgba(0,0,0,.4);
+      text-transform:uppercase; letter-spacing:8px;
+      margin-bottom:40px;
+      opacity:0;
+    }
+    .stat-block {
+      opacity:0; transform:scale(.7);
+      margin-bottom:0;
+    }
+    .stat-num {
+      font-size:160px; font-weight:900; color:#0A0A0A;
+      line-height:.9; letter-spacing:-6px;
+      display:block;
+    }
+    .stat-lbl {
+      font-size:30px; font-weight:800; color:#0A0A0A;
+      letter-spacing:4px; text-transform:uppercase;
+      display:block; margin-top:4px;
+    }
+    .stat-sep {
+      width:100px; height:4px;
+      background:rgba(0,0,0,.18); border-radius:2px;
+      margin:32px 0;
+      opacity:0; transform:scaleX(0);
+    }
+
+    /* ══ S7 ─ CTA ════════════════════════════════════════════════ */
+    #s7 { background:#0A0A0A; }
+
+    #ptcl { position:absolute; inset:0; pointer-events:none; z-index:1; }
+
+    .s7-l1 {
+      font-size:132px; font-weight:900; color:#fff;
+      text-transform:uppercase; line-height:1; letter-spacing:-4px;
+      opacity:0; transform:translateY(64px) scale(.86);
+    }
+    .s7-l2 {
+      font-size:132px; font-weight:900; color:#14FF00;
+      text-transform:uppercase; line-height:1; letter-spacing:-4px;
+      opacity:0; transform:translateY(64px) scale(.86);
+      margin-top:8px;
+    }
+    .s7-div {
+      width:160px; height:5px;
+      background:#14FF00; border-radius:3px;
+      transform:scaleX(0); transform-origin:center;
+      margin:40px 0 32px;
+    }
+    .s7-logo { opacity:0; }
+    .s7-expx { display:block; font-size:80px; font-weight:900; color:#fff; letter-spacing:-3px; }
+    .s7-flow { display:block; font-size:48px; font-weight:700; color:#14FF00; letter-spacing:18px; margin-top:-4px; }
+    .s7-url {
+      font-size:26px; font-weight:600;
+      color:rgba(255,255,255,.28); letter-spacing:4px;
+      text-transform:uppercase; margin-top:32px;
+      opacity:0;
+    }
+
+    /* ══ KEYFRAMES ══════════════════════════════════════════════ */
+    @keyframes fadeIn      { to { opacity:1; } }
+    @keyframes springUp    { to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes impactIn    { to { opacity:1; transform:scale(1); } }
+    @keyframes slideUp     { to { opacity:1; transform:translateY(0); } }
+    @keyframes slideRight  { to { opacity:1; transform:translateX(0); } }
+    @keyframes toolIn      { to { opacity:1; transform:scale(1) rotate(var(--rot,0deg)); } }
+    @keyframes divGrow     { to { transform:scaleX(1); } }
+    @keyframes sepGrow     { to { opacity:1; transform:scaleX(1); } }
+    @keyframes strikeGrow  { to { width:600px; } }
+    @keyframes circleOut   { to { clip-path:circle(1600px at 50% 50%); } }
+    @keyframes logoReveal  { to { opacity:1; transform:scale(1); } }
+    @keyframes checkPop    { to { opacity:1; transform:scale(1); } }
+    @keyframes toolWobble  {
+      0%,100% { transform:scale(1) rotate(var(--rot,0deg)); }
+      50%     { transform:scale(1.06) rotate(calc(var(--rot,0deg) * 1.4)) translateY(-4px); }
+    }
+    @keyframes glowPulse {
+      0%,100% { text-shadow:0 0 40px rgba(20,255,0,.5); }
+      50%     { text-shadow:0 0 100px rgba(20,255,0,1),0 0 180px rgba(20,255,0,.4); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ S1 ─ DOR ══════════════════════════════════════════════ -->
+  <div id="s1" class="scene">
+    <video class="scene-bg" id="v1" autoplay muted loop playsinline preload="auto">
+      <source src="assets/bg_s1_frustrated.mp4" type="video/mp4">
+    </video>
+    <div class="overlay ov-dark"></div>
+    <div class="content">
+      <div class="s1-tag"  id="s1tag">isso acontece todo dia</div>
+      <h1  class="s1-h1"  id="s1h1">VOCÊ<br>PERDE<br><span>VENDAS</span></h1>
+      <p   class="s1-sub" id="s1sub">sem nem saber</p>
+      <div class="s1-badges" id="s1bdg">
+        <span class="badge-pill">Deal esquecido</span>
+        <span class="badge-pill">Follow-up atrasado</span>
+        <span class="badge-pill">Pipeline invisível</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S2 ─ CAOS ═════════════════════════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="content" style="justify-content:center;gap:0">
+      <div class="chaos-wrap" id="cwrap">
+        <div class="tool" id="t1" style="--rot:-7deg">
+          <div class="tool-letter">X</div>
+          <div class="tool-name">EXCEL</div>
+        </div>
+        <div class="tool" id="t2" style="--rot:5deg">
+          <div class="tool-letter">W</div>
+          <div class="tool-name">WHATSAPP</div>
+        </div>
+        <div class="tool" id="t3" style="--rot:-4deg">
+          <div class="tool-letter">@</div>
+          <div class="tool-name">E-MAIL</div>
+        </div>
+        <div class="tool" id="t4" style="--rot:9deg">
+          <div class="tool-letter">N</div>
+          <div class="tool-name">NOTAS</div>
+        </div>
+        <div class="tool" id="t5" style="--rot:-5deg">
+          <div class="tool-letter">D</div>
+          <div class="tool-name">DRIVE</div>
+        </div>
+        <div class="s2-strike-wrap" id="strikewrap">
+          <div class="s2-strike" id="strike"></div>
+        </div>
+      </div>
+      <h2 class="s2-h" id="s2h">ISSO NÃO<br>É <span>CRM.</span></h2>
+      <div class="s2-counter" id="s2ctr">
+        <div class="s2-ctr-lbl">oportunidades perdidas por mês</div>
+        <div class="s2-ctr-val" id="ctrval">R$ 0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S3 ─ REVEAL ═══════════════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <div class="s3-burst" id="s3burst"></div>
+    <div class="s3-content" id="s3content">
+      <span class="s3-expx" id="s3expx">{{EMPRESA}}</span>
+      <span class="s3-flow" id="s3flow">{{PRODUTO}}</span>
+      <p    class="s3-tag"  id="s3tag">{{SLOGAN}}</p>
+    </div>
+  </div>
+
+  <!-- ══ S4 ─ PIPELINE ══════════════════════════════════════════ -->
+  <div id="s4" class="scene">
+    <div class="content" style="padding-top:80px;padding-bottom:60px">
+      <div class="s4-eyebrow" id="s4eye">feature 01</div>
+      <h2  class="s4-title"  id="s4ttl">PIPELINE<br>VISUAL</h2>
+      <div class="s4-badge"  id="s4bdg">Kanban em tempo real</div>
+
+      <!-- 3D Phone Mockup -->
+      <div class="phone-wrap" id="phonewrap">
+        <div class="phone">
+          <div class="phone-island"></div>
+          <div class="phone-screen">
+            <div class="crm-app">
+              <div class="crm-hdr">
+                <div class="crm-hdr-logo">{{EMPRESA}} {{PRODUTO}}</div>
+                <div class="crm-hdr-title">Seu Pipeline</div>
+                <div class="crm-hdr-sub">4 negociações ativas · hoje</div>
+              </div>
+              <div class="crm-deals">
+                <div class="crm-deal" id="d1">
+                  <div class="dot dot-o"></div>
+                  <div><div class="dn">Empresa ABC</div><div class="dv">R$ 8.400 · Proposta enviada</div></div>
+                  <span class="darr">›</span>
+                </div>
+                <div class="crm-deal" id="d2">
+                  <div class="dot dot-o"></div>
+                  <div><div class="dn">Tech Startup</div><div class="dv">R$ 22.000 · Negociação</div></div>
+                  <span class="darr">›</span>
+                </div>
+                <div class="crm-deal won" id="d3">
+                  <div class="dot dot-g"></div>
+                  <div><div class="dn">XYZ Corp</div><div class="dv">R$ 15.000 · Fechado</div></div>
+                  <span class="dcheck" id="d3chk">✓</span>
+                </div>
+                <div class="crm-deal late" id="d4">
+                  <div class="dot dot-r"></div>
+                  <div><div class="dn">Varejo Sul</div><div class="dv">R$ 6.200 · Follow-up atrasado</div></div>
+                  <span class="darr">›</span>
+                </div>
+              </div>
+              <div class="crm-footer">
+                <div class="crm-add">+ NOVO DEAL</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-indicator"></div>
+        </div>
+      </div>
+
+      <p class="s4-cta" id="s4cta">ARRASTE. FECHE.<br>COMEMORE.</p>
+    </div>
+  </div>
+
+  <!-- ══ S5 ─ AUTOMAÇÕES ════════════════════════════════════════ -->
+  <div id="s5" class="scene">
+    <video class="scene-bg" id="v5" autoplay muted loop playsinline preload="auto">
+      <source src="assets/bg_s3_sales.mp4" type="video/mp4">
+    </video>
+    <div class="overlay ov-heavy"></div>
+    <div class="content">
+      <div class="s5-eyebrow" id="s5eye">feature 02</div>
+      <h2  class="s5-title"  id="s5ttl">AUTOMAÇÕES<br><span>INTELIGENTES</span></h2>
+      <p   class="s5-sub"    id="s5sub">que trabalham enquanto você dorme</p>
+      <div class="feat-list">
+        <div class="feat" id="f1">
+          <div class="feat-ico">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="14" stroke="#000" stroke-width="3"/><path d="M20 12v8l5 5" stroke="#000" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div class="fb-title">Follow-up automático em 24h</div>
+            <div class="fb-desc">Nenhum lead esquecido, nunca mais</div>
+          </div>
+        </div>
+        <div class="feat" id="f2">
+          <div class="feat-ico">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="20" width="6" height="14" rx="2" fill="#000"/><rect x="17" y="12" width="6" height="22" rx="2" fill="#000"/><rect x="28" y="6" width="6" height="28" rx="2" fill="#000"/></svg>
+          </div>
+          <div>
+            <div class="fb-title">Relatório diário no WhatsApp</div>
+            <div class="fb-desc">Pipeline na palma da mão todo dia</div>
+          </div>
+        </div>
+        <div class="feat" id="f3">
+          <div class="feat-ico">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L24.5 14.5H36L27 21.5L30.5 32L20 25L9.5 32L13 21.5L4 14.5H15.5L20 4Z" fill="#000"/></svg>
+          </div>
+          <div>
+            <div class="fb-title">Lead qualificado → vendedor na hora</div>
+            <div class="fb-desc">Oportunidade não espera. Zero atraso.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S6 ─ NÚMEROS ═══════════════════════════════════════════ -->
+  <div id="s6" class="scene">
+    <div class="content" style="gap:0">
+      <div class="s6-eyebrow" id="s6eye">resultados reais</div>
+      <div class="stat-block" id="st1">
+        <span class="stat-num">{{METRICA_1}}</span>
+        <span class="stat-lbl">{{LABEL_1}}</span>
+      </div>
+      <div class="stat-sep" id="sp1"></div>
+      <div class="stat-block" id="st2">
+        <span class="stat-num">{{METRICA_2}}</span>
+        <span class="stat-lbl">{{LABEL_2}}</span>
+      </div>
+      <div class="stat-sep" id="sp2"></div>
+      <div class="stat-block" id="st3">
+        <span class="stat-num">{{METRICA_3}}</span>
+        <span class="stat-lbl">{{LABEL_3}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S7 ─ CTA ═══════════════════════════════════════════════ -->
+  <div id="s7" class="scene">
+    <canvas id="ptcl" width="1080" height="1920"></canvas>
+    <div class="content" style="z-index:2">
+      <h1 class="s7-l1"  id="s7l1">{{CTA_L1}}</h1>
+      <h1 class="s7-l2"  id="s7l2">{{CTA_L2}}</h1>
+      <div class="s7-div" id="s7div"></div>
+      <div class="s7-logo" id="s7logo">
+        <span class="s7-expx">{{EMPRESA}}</span>
+        <span class="s7-flow">{{PRODUTO}}</span>
+      </div>
+      <div class="s7-url" id="s7url">{{URL}}</div>
+    </div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+
+    // Preload vídeos
+    ['v1','v5'].forEach(id => {
+      const v = document.getElementById(id);
+      if (v) { v.load(); v.play().catch(()=>{}); }
+    });
+
+    /* ── helpers ─────────────────────────────────────────────── */
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
+    function fire(el, anim, ms, timing) {
+      if (!el) return;
+      const t = timing || 'ease';
+      el.style.animation = `${anim} ${ms}ms ${t} forwards`;
+    }
+
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => {
+        s.classList.remove('active');
+        s.style.animation = '';
+      });
+      const s = document.getElementById(id);
+      if (!s) return;
+      s.classList.add('active');
+      s.style.animation = 'fadeIn 100ms ease forwards';
+    }
+
+    function countUp(el, prefix, target, ms) {
+      const t0 = performance.now();
+      const tick = now => {
+        const p = Math.min((now - t0) / ms, 1);
+        const e = p < .5 ? 2*p*p : -1+(4-2*p)*p;
+        el.textContent = prefix + Math.round(e * target).toLocaleString('pt-BR');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = prefix + target.toLocaleString('pt-BR');
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function startParticles() {
+      const c = document.getElementById('ptcl');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const pts = Array.from({length:90}, () => ({
+        x: Math.random()*1080, y: Math.random()*1920,
+        r: 1.5 + Math.random()*5,
+        vx: (Math.random()-.5)*.9,
+        vy: -.4 - Math.random()*1.6,
+        a: .3 + Math.random()*.5,
+        da: .002 + Math.random()*.004
+      }));
+      const draw = () => {
+        ctx.clearRect(0,0,1080,1920);
+        pts.forEach(p => {
+          p.x+=p.vx; p.y+=p.vy; p.a-=p.da;
+          if (p.a<=0) { p.x=Math.random()*1080; p.y=1930; p.a=.3+Math.random()*.5; }
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(20,255,0,${p.a})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      };
+      draw();
+    }
+
+    /* ══ RUN ════════════════════════════════════════════════════ */
+    async function run() {
+      await wait(50); // audio pre-roll
+
+      /* ── S1: DOR (0–6s) ─────────────────────────────────────── */
+      // t=0.0s — s1_start / scene_reveal
+      showScene('s1');
+      fire(document.getElementById('s1tag'), 'fadeIn', 600, 'ease');
+      await wait(400);
+      // t=0.4s — h1 springUp
+      fire(document.getElementById('s1h1'), 'springUp', 700, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(800);
+      // t=1.2s — sub fade
+      fire(document.getElementById('s1sub'), 'fadeIn', 500, 'ease');
+      await wait(500);
+      // t=1.7s — badges slide
+      fire(document.getElementById('s1bdg'), 'slideUp', 600, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(3850); // hold S1
+
+      /* ── S2: CAOS (6–12s) ───────────────────────────────────── */
+      // t=6.05s — woosh / s2_start
+      showScene('s2');
+      const tools = ['t1','t2','t3','t4','t5'];
+      const toolRots = [-7,5,-4,9,-5];
+      for (let i=0; i<5; i++) {
+        const el = document.getElementById(tools[i]);
+        el.style.setProperty('--rot', toolRots[i]+'deg');
+        fire(el, 'toolIn', 400, 'cubic-bezier(0.34,1.56,0.64,1)');
+        await wait(130);
+        // t+0.13s — pop per tool
+      }
+      // add wobble class after all in
+      tools.forEach(id => document.getElementById(id).classList.add('live'));
+      await wait(400);
+      // t=7.1s — strike through
+      const sw = document.getElementById('strikewrap');
+      sw.style.animation = 'fadeIn 200ms ease forwards';
+      document.getElementById('strike').style.animation = 'strikeGrow 500ms cubic-bezier(0.76,0,0.24,1) forwards';
+      await wait(600);
+      // t=7.7s — h2
+      fire(document.getElementById('s2h'), 'slideUp', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(500);
+      // t=8.2s — counter
+      const ctrEl = document.getElementById('ctrval');
+      fire(document.getElementById('s2ctr'), 'fadeIn', 400, 'ease');
+      countUp(ctrEl, 'R$ ', {{VALOR_PERDIDO}}, 1600);
+      await wait(3600); // hold S2
+
+      /* ── S3: REVEAL (12–18s) ────────────────────────────────── */
+      // t=12.0s — woosh_long + impact_boom
+      showScene('s3');
+      const burst = document.getElementById('s3burst');
+      burst.style.animation = 'circleOut 650ms cubic-bezier(0.76,0,0.24,1) forwards';
+      await wait(350);
+      // t=12.35s — EXPX logo
+      fire(document.getElementById('s3expx'), 'logoReveal', 500, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      // t=12.55s — FLOW
+      fire(document.getElementById('s3flow'), 'logoReveal', 500, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(700);
+      // t=13.25s — tagline
+      fire(document.getElementById('s3tag'), 'fadeIn', 600, 'ease');
+      await wait(4500); // hold S3
+
+      /* ── S4: PIPELINE (18–27s) ──────────────────────────────── */
+      // t=18.0s — woosh / s4_start
+      showScene('s4');
+      fire(document.getElementById('s4eye'), 'fadeIn', 400, 'ease');
+      fire(document.getElementById('s4ttl'), 'slideUp', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(350);
+      // t=18.35s — badge pop
+      fire(document.getElementById('s4bdg'), 'impactIn', 400, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(400);
+      // t=18.75s — phone slides up
+      fire(document.getElementById('phonewrap'), 'springUp', 700, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(600);
+      // t=19.35s — deal cards pop in
+      fire(document.getElementById('d1'), 'slideRight', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      // t=19.55s
+      fire(document.getElementById('d2'), 'slideRight', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      // t=19.75s — won card
+      fire(document.getElementById('d3'), 'slideRight', 400, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(350);
+      // t=20.1s — checkmark pops
+      fire(document.getElementById('d3chk'), 'checkPop', 350, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(300);
+      // t=20.4s — late deal
+      fire(document.getElementById('d4'), 'slideRight', 380, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(1200);
+      // t=21.6s — CTA
+      fire(document.getElementById('s4cta'), 'slideUp', 500, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(5000); // hold S4
+
+      /* ── S5: AUTOMAÇÕES (27–33s) ────────────────────────────── */
+      // t=27.0s — woosh / s5_start
+      showScene('s5');
+      fire(document.getElementById('s5eye'), 'fadeIn', 400, 'ease');
+      fire(document.getElementById('s5ttl'), 'slideUp', 500, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(300);
+      // t=27.3s
+      fire(document.getElementById('s5sub'), 'fadeIn', 400, 'ease');
+      await wait(500);
+      // t=27.8s — feat1
+      fire(document.getElementById('f1'), 'slideRight', 500, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(300);
+      // t=28.1s — feat2
+      fire(document.getElementById('f2'), 'slideRight', 500, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(300);
+      // t=28.4s — feat3
+      fire(document.getElementById('f3'), 'slideRight', 500, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(4400); // hold S5
+
+      /* ── S6: NÚMEROS (33–39s) ───────────────────────────────── */
+      // t=33.0s — woosh_long / s6_start
+      showScene('s6');
+      fire(document.getElementById('s6eye'), 'fadeIn', 400, 'ease');
+      await wait(350);
+      // t=33.35s — stat1
+      fire(document.getElementById('st1'), 'impactIn', 550, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(400);
+      // t=33.75s — sep1
+      fire(document.getElementById('sp1'), 'sepGrow', 400, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      // t=33.95s — stat2
+      fire(document.getElementById('st2'), 'impactIn', 550, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(400);
+      // t=34.35s — sep2
+      fire(document.getElementById('sp2'), 'sepGrow', 400, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(200);
+      // t=34.55s — stat3
+      fire(document.getElementById('st3'), 'impactIn', 550, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(4200); // hold S6
+
+      /* ── S7: CTA (39–45s) ───────────────────────────────────── */
+      // t=39.0s — woosh / s7_start
+      showScene('s7');
+      startParticles();
+      await wait(700);
+      // t=39.7s — line1
+      fire(document.getElementById('s7l1'), 'springUp', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(350);
+      // t=40.05s — line2
+      fire(document.getElementById('s7l2'), 'springUp', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(500);
+      // t=40.55s — divider
+      document.getElementById('s7div').style.animation = 'divGrow 500ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(400);
+      // t=40.95s — logo
+      fire(document.getElementById('s7logo'), 'fadeIn', 600, 'ease');
+      await wait(700);
+      // t=41.65s — URL
+      fire(document.getElementById('s7url'), 'fadeIn', 500, 'ease');
+      // glow loop on s7l2
+      setTimeout(() => {
+        const el = document.getElementById('s7l2');
+        if (el) { el.style.opacity='1'; el.style.animation='glowPulse 2.2s ease-in-out infinite'; }
+      }, 41650);
+
+      await wait(3500);
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+squad:
+  code: squad-editor
+  setor: marketing
+  grupo: conteudo
+  sessao: video
+  name: Squad Editor de Vídeo
+  description: >
+    Squad universal de edição de vídeo para qualquer empresa, setor ou tema.
+    Dois caminhos de produção:
+    Caminho 1 — vídeo com texto (animação motion HTML→MP4, sem material gravado);
+    Caminho 2 — vídeo editado (edição de material gravado com legenda em motion, corte e áudio).
+    Transcrição 100% local via Whisper (gratuito, sem API paga).
+  icon: film
+  version: "2.0.0"
+
+  company: "_expxagents/_memory/company.md"
+  preferences: "_expxagents/_memory/preferences.md"
+  memory: "_memory/memories.md"
+
+  target_audience: Qualquer pessoa ou equipe que precise produzir ou editar vídeos para redes sociais
+  platform: nodejs + python
+  format: mp4
+
+  schedule:
+    enabled: false
+
+  skills:
+    - file_management
+
+  data: []
+
+  # ─────────────────────────────────────────────
+  # AGENTES
+  # ─────────────────────────────────────────────
+  agents:
+    - id: fred
+      name: "Fred"
+      icon: clipboard
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Fred"
+      description: "Diretor de produção — recebe o briefing, faz as perguntas certas e decide qual dos 2 caminhos seguir"
+      prompt: agents/fred.agent.md
+
+    - id: salsicha
+      name: "Salsicha"
+      icon: pen
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Salsicha"
+      description: "Especialista em copy e roteiro — escreve scripts para qualquer empresa, tom ou setor"
+      prompt: agents/salsicha.agent.md
+
+    - id: velma
+      name: "Velma"
+      icon: book
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Velma"
+      description: "Especialista técnica — guias de animação (GSAP, Motion, Three.js) e guia de edição de vídeo real"
+      prompt: agents/velma.agent.md
+
+    - id: dafne
+      name: "Dafne"
+      icon: video
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Dafne"
+      description: "Engine de renderização — converte HTML animado em MP4 via Puppeteer + FFmpeg (usado em ambos os caminhos)"
+      prompt: agents/dafne.agent.md
+      script: daphne.js
+      usage: "node daphne.js <arquivo.html> <duracao_segundos> [audio_map.json]"
+
+    - id: scooby
+      name: "Scooby"
+      icon: music
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Scooby"
+      description: "Engine de áudio — baixa e sincroniza BGM e SFX, gera audio_map.json para a Dafne (usado no Caminho 1)"
+      prompt: agents/scooby.agent.md
+      scripts:
+        - scooby_elements.js
+        - scooby_download.js
+      usage: "node scooby_elements.js [audio_map.json]"
+
+    - id: scrappy
+      name: "Scrappy"
+      icon: scissors
+      avatar: "https://api.dicebear.com/9.x/adventurer/svg?seed=Scrappy"
+      description: "Editor de vídeo — transcreve com Whisper local, corta silêncios, gera legenda em motion, monta e mixa"
+      prompt: agents/scrappy.agent.md
+      script: scrappy_editor.js
+      usage: "node scrappy_editor.js --input <pasta_ou_arquivo> [--bgm <audio.mp3>] [--legendas] [--output nome.mp4]"
+
+  # ─────────────────────────────────────────────
+  # CAMINHOS DE PRODUÇÃO
+  # ─────────────────────────────────────────────
+  caminhos:
+    - id: caminho-1
+      nome: "Vídeo com Texto"
+      descricao: >
+        Vídeo 100% animado com textos em motion design, música e efeitos sonoros.
+        Não requer material gravado. Fred coleta briefing, Salsicha escreve o roteiro
+        (se o usuário não tiver um), Velma define a técnica, o HTML é criado/ajustado,
+        Scooby sincroniza os áudios e Dafne renderiza o MP4 final.
+      agentes: [fred, salsicha, velma, scooby, dafne]
+
+    - id: caminho-2
+      nome: "Vídeo Editado"
+      descricao: >
+        Edição profissional de material gravado (celular, câmera, etc).
+        Scrappy transcreve os clipes com Whisper local, analisa ordem narrativa,
+        corta silêncios longos e trechos com erros, gera legenda em motion
+        (texto animado via GSAP renderizado por Dafne e sobreposto ao vídeo),
+        adiciona música de fundo opcional e entrega MP4 editado.
+      agentes: [fred, scrappy, dafne]
+      requisitos:
+        - "Pasta com arquivos gravados (MP4, MOV, AVI, MKV — todos aceitos)"
+        - "Python 3.8+ com openai-whisper (pip install openai-whisper)"
+        - "FFmpeg no PATH do sistema (winget install ffmpeg)"
+
+  # ─────────────────────────────────────────────
+  # PIPELINE
+  # ─────────────────────────────────────────────
+  pipeline:
+    steps:
+      - id: step-01
+        agent: fred
+        label: "Fred recebe o briefing — tipo de vídeo, objetivo, tom, empresa e caminho desejado"
+        execution: inline
+
+      - id: step-02-fork
+        type: fork
+        label: "Decisão de caminho"
+        branches:
+          - condition: "caminho-1"
+            goto: step-c1-01
+          - condition: "caminho-2"
+            goto: step-c2-01
+
+      # ── CAMINHO 1 — VÍDEO COM TEXTO ──────────────────────────
+      - id: step-c1-01
+        agent: salsicha
+        label: "Salsicha verifica se há roteiro — se não, cria um com base no briefing"
+        execution: inline
+
+      - id: step-c1-assets
+        agent: fred
+        label: "Fred pede Pexels API Key → cria get_assets_<projeto>.js → baixa vídeos de fundo via Pexels API"
+        execution: cli
+        note: |
+          OBRIGATÓRIO antes de Velma criar o HTML.
+          1. Pedir API Key ao usuário se não houver .env
+          2. Criar get_assets_<projeto>.js com queries por cena (portrait, HD)
+          3. Rodar de pasta local (se drive de rede, copiar scripts para temp local primeiro)
+          4. Copiar assets baixados para a pasta assets/ da squad
+
+      - id: step-c1-02
+        agent: velma
+        label: "Velma cria HTML com vídeos Pexels como background (padrão <video class='video-bg'>)"
+        execution: inline
+
+      - id: step-c1-03
+        type: checkpoint
+        label: "HTML da animação criado/ajustado — revisão antes de renderizar"
+        options: [aprovar, revisar]
+
+      - id: step-c1-04
+        agent: scooby
+        label: "Scooby sincroniza BGM e SFX — node scooby_elements.js [audio_map.json]"
+        execution: cli
+        condition: "se a animação requer áudio"
+
+      - id: step-c1-05
+        agent: dafne
+        label: "Dafne renderiza HTML em MP4 — node daphne.js <anim.html> <duracao> [audio_map.json]"
+        execution: cli
+
+      - id: checkpoint-c1
+        type: checkpoint
+        label: "Revisão do MP4 — aprovar para output final"
+        options: [aprovar, refazer]
+
+      - id: step-c1-06
+        label: "Mover MP4 aprovado para pasta output/"
+        execution: cli
+
+      # ── CAMINHO 2 — VÍDEO EDITADO ────────────────────────────
+      - id: step-c2-01
+        agent: fred
+        label: "Fred confirma pasta dos arquivos gravados e preferências (legenda, BGM, formato)"
+        execution: inline
+
+      - id: step-c2-02
+        agent: scrappy
+        label: "Scrappy analisa clipes — node scrappy_editor.js --input <pasta> --dry-run"
+        execution: cli
+
+      - id: step-c2-03
+        type: checkpoint
+        label: "Fred apresenta sugestão de ordem e plano de cortes — confirmar ou ajustar"
+        options: [confirmar, ajustar]
+
+      - id: step-c2-04
+        agent: scrappy
+        label: "Scrappy edita: corta silêncios, concatena, gera legenda motion via Dafne (se solicitada)"
+        execution: cli
+        note: "node scrappy_editor.js --input <pasta> [--legendas] [--bgm audio.mp3] [--output output/video.mp4]"
+
+      - id: checkpoint-c2
+        type: checkpoint
+        label: "Revisão do MP4 editado — aprovar para output final"
+        options: [aprovar, ajustar]
+
+      - id: step-c2-05
+        agent: scrappy
+        label: "MP4 aprovado disponível em pasta output/"
+        execution: cli
+
+  # ─────────────────────────────────────────────
+  # SETUP
+  # ─────────────────────────────────────────────
+  setup:
+    install_node: "cd squads/squad-editor && npm install"
+    install_python: "pip install openai-whisper"
+    node_version: ">=18"
+    python_version: ">=3.8"
+    ffmpeg: "winget install ffmpeg (necessário para overlay de legenda motion)"
+    dependencies_node:
+      - puppeteer: "^25.1.0"
+      - fluent-ffmpeg: "^2.1.3"
+      - "@ffmpeg-installer/ffmpeg": "^1.1.0"
+      - dotenv: "^17.4.2"
+    dependencies_python:
+      - openai-whisper: "gratuito, 100% local"

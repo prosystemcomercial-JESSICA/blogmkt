@@ -1,0 +1,17 @@
+{
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.35,
+    "loop": true
+  },
+  "sfx": [
+    { "file": "audio/shine_sweep.mp3",      "t": 0.1,  "volume": 0.55 },
+    { "file": "audio/impact_soft.mp3",       "t": 0.45, "volume": 0.50 },
+    { "file": "audio/woosh_transition.mp3",  "t": 5.7,  "volume": 0.45 },
+    { "file": "audio/woosh_transition.mp3",  "t": 11.7, "volume": 0.45 },
+    { "file": "audio/woosh_transition.mp3",  "t": 17.7, "volume": 0.45 },
+    { "file": "audio/impact_logo.mp3",       "t": 18.3, "volume": 0.70 },
+    { "file": "audio/woosh_transition.mp3",  "t": 23.7, "volume": 0.45 },
+    { "file": "audio/impact_soft.mp3",       "t": 24.7, "volume": 0.55 }
+  ]
+}

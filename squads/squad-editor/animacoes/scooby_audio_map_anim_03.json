@@ -1,0 +1,109 @@
+{
+  "_scooby": "Audio map anim_03 — t = (anim_event_ms - antecip_ms - 50) / 1000. O AUDIO_OFFSET_MS é medido em tempo real pela Daphne (~27ms). trimToOnset garante pico em 50ms do início do arquivo.",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.10,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.00,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.60,
+      "descricao": "Scan line — início da animação (anim_event=0ms)"
+    },
+    {
+      "t": 1.07,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.65,
+      "descricao": "c1big surge — anim_event=1120ms, pico sincronizado"
+    },
+    {
+      "t": 3.40,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.70,
+      "descricao": "Transição Cena 1→2 — anim_event=3500ms, 50ms antecip"
+    },
+    {
+      "t": 4.43,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.55,
+      "descricao": "Card desliza — anim_event=4480ms, pico sincronizado"
+    },
+    {
+      "t": 5.93,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.55,
+      "descricao": "Tag Sprint 4 — anim_event=5980ms"
+    },
+    {
+      "t": 6.21,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.45,
+      "descricao": "Tag Live — anim_event=6260ms"
+    },
+    {
+      "t": 6.49,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.35,
+      "descricao": "Tag tasks — anim_event=6540ms"
+    },
+    {
+      "t": 8.84,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.70,
+      "descricao": "Transição Cena 2→Smartphone — anim_event=8940ms, 50ms antecip"
+    },
+    {
+      "t": 9.52,
+      "file": "audio/slide_up.mp3",
+      "volume": 0.55,
+      "descricao": "Smartphone sobe — anim_event=9620ms, 100ms antecip"
+    },
+    {
+      "t": 11.91,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.72,
+      "descricao": "Popup notificação — anim_event=11960ms, pico sincronizado"
+    },
+    {
+      "t": 13.86,
+      "file": "audio/woosh_transition.mp3",
+      "volume": 0.70,
+      "descricao": "Transição Smartphone→Benefício — anim_event=13960ms, 50ms antecip"
+    },
+    {
+      "t": 14.29,
+      "file": "audio/impact_check.mp3",
+      "volume": 0.78,
+      "descricao": "Checkmark — anim_event=14340ms, pico sincronizado"
+    },
+    {
+      "t": 17.04,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.72,
+      "descricao": "Transição→CTA — anim_event=17190ms, 100ms antecip"
+    },
+    {
+      "t": 17.72,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.82,
+      "descricao": "Logo EXPX — anim_event=17770ms, pico sincronizado"
+    },
+    {
+      "t": 18.77,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.42,
+      "descricao": "CTA button reveal — anim_event=18820ms, pico sincronizado"
+    },
+    {
+      "t": 19.87,
+      "file": "audio/pulse_glow.mp3",
+      "volume": 0.35,
+      "descricao": "Pulse glow do botão — anim_event=19920ms, pico sincronizado"
+    }
+  ]
+}

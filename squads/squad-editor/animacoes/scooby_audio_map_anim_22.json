@@ -1,0 +1,20 @@
+{
+  "video": "anim_22_gsap",
+  "duracao_total_s": 12.57,
+  "bgm": {
+    "file": "audio/Música de Fundo/MP3_Uplifting Corporate.mp3",
+    "volume": 0.80,
+    "loop": true
+  },
+  "sfx": [
+    { "t": 0.05,  "file": "audio/Efeito Sonoro/Pop Up 01.mp3",    "volume": 0.45, "descricao": "S1 DARK — título EXPX bounce in" },
+    { "t": 2.05,  "file": "audio/Efeito Sonoro/Swishes 1.mp3",    "volume": 0.60, "descricao": "T1 Circle Reveal verde" },
+    { "t": 2.45,  "file": "audio/Efeito Sonoro/Pop Up 02.mp3",    "volume": 0.42, "descricao": "S2 LIGHT — ícone e título surgindo" },
+    { "t": 4.45,  "file": "audio/Efeito Sonoro/quick-woosh.mp3",  "volume": 0.62, "descricao": "T2 Slide Left verde" },
+    { "t": 5.10,  "file": "audio/Efeito Sonoro/Pop Up 03.mp3",    "volume": 0.44, "descricao": "S3 DARK — cards stagger in" },
+    { "t": 7.10,  "file": "audio/Efeito Sonoro/Woosh 1.mp3",      "volume": 0.65, "descricao": "T3 Curtain Down verde" },
+    { "t": 7.80,  "file": "audio/Efeito Sonoro/Pop Up 04.mp3",    "volume": 0.42, "descricao": "S4 LIGHT — stats 3x/90%/∞ stagger" },
+    { "t": 9.80,  "file": "audio/Efeito Sonoro/Swishes 3.mp3",    "volume": 0.58, "descricao": "T4 Scale Crossfade S4→S5" },
+    { "t": 10.57, "file": "audio/Efeito Sonoro/Pop Up 05.mp3",    "volume": 0.50, "descricao": "S5 DARK CTA — logo EXPX e CTA surgindo" }
+  ]
+}

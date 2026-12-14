@@ -1,0 +1,680 @@
+<!--
+  TEMPLATE: ANIM 22 GSAP
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}      — Nome da empresa (ex: EXPX, Triction, Acme)
+  {{SLOGAN}}       — Tagline/slogan da empresa (ex: Seja Exponencial)
+  {{URL}}          — URL do site da empresa (ex: expx.com.br)
+  {{NICHO}}        — Nicho/segmento do cliente (ex: Software House, Agência, Startup)
+  {{PROBLEMA}}     — Frase de problema do nicho (ex: Sua software house parou no tempo.)
+  {{SOLUCAO_TAG}}  — Tag de solução na cena S3 (ex: Solução EXPX)
+  {{SOLUCAO_SUB}}  — Subtítulo da cena de solução (ex: EXPX acelera com equipe especializada.)
+  {{METRICA_1_NUM}} — Número da métrica 1 (ex: 3)
+  {{METRICA_1_SFX}} — Sufixo da métrica 1 (ex: x)
+  {{METRICA_1_LABEL}} — Rótulo da métrica 1 (ex: mais rápido)
+  {{METRICA_2_NUM}} — Número da métrica 2 (ex: 90)
+  {{METRICA_2_SFX}} — Sufixo da métrica 2 (ex: %)
+  {{METRICA_2_LABEL}} — Rótulo da métrica 2 (ex: menos retrabalho)
+  {{METRICA_3_NUM}} — Número da métrica 3 (ex: ∞)
+  {{METRICA_3_LABEL}} — Rótulo da métrica 3 (ex: escalabilidade)
+  {{CTA}}          — Texto do botão call-to-action na cena final (ex: expx.com.br)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080">
+  <title>{{EMPRESA}} — anim_22</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.15.0/dist/motion.js"></script>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      width:1080px; height:1920px; overflow:hidden;
+      font-family:'Inter', sans-serif;
+      -webkit-font-smoothing:antialiased;
+      background:#0A0A0A;
+    }
+
+    /* ── Base scene ─────────────────────────────────────────── */
+    .scene {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+    }
+    .scene.active { opacity:1; pointer-events:auto; }
+
+    /* ── Rodapé ─────────────────────────────────────────────── */
+    .footer-url {
+      position:absolute; bottom:90px;
+      font-size:22px; font-weight:600;
+      letter-spacing:4px; text-transform:lowercase;
+      opacity:0.28;
+    }
+
+    /* ══ S1 — DARK ══════════════════════════════════════════ */
+    #s1 { background:#0A0A0A; }
+    #s1-canvas { position:absolute; inset:0; width:1080px; height:1920px; pointer-events:none; }
+    .s1-inner {
+      position:relative; z-index:2;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center; gap:0;
+    }
+    #s1-eyebrow {
+      font-size:22px; font-weight:700;
+      letter-spacing:6px; color:#14FF00;
+      text-transform:uppercase; margin-bottom:32px;
+    }
+    #s1-titulo {
+      font-size:148px; font-weight:900; color:#fff;
+      letter-spacing:-6px; line-height:0.92;
+      text-align:center;
+    }
+    #s1-titulo span { color:#14FF00; }
+    #s1-divider {
+      width:120px; height:5px; background:#14FF00;
+      border-radius:3px; margin:52px 0;
+    }
+    #s1-subtitulo {
+      font-size:46px; font-weight:600;
+      color:rgba(255,255,255,0.72);
+      text-align:center; line-height:1.3;
+      max-width:780px;
+    }
+    #s1-footer { color:rgba(255,255,255,0.28); }
+
+    /* ══ S2 — LIGHT ══════════════════════════════════════════ */
+    #s2 { background:#F2F2F2; }
+    #s2-dotgrid {
+      position:absolute; inset:0; width:1080px; height:1920px;
+      pointer-events:none;
+    }
+    .s2-inner {
+      position:relative; z-index:2;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    #s2-icon-wrap {
+      width:180px; height:180px; border-radius:50%;
+      background:#111; display:flex; align-items:center; justify-content:center;
+      margin-bottom:52px;
+    }
+    #s2-icon {
+      font-size:88px; line-height:1;
+    }
+    #s2-titulo {
+      font-size:136px; font-weight:900; color:#111;
+      letter-spacing:-5px; line-height:0.9;
+    }
+    #s2-titulo span { color:#14FF00; }
+    #s2-subtitulo {
+      font-size:44px; font-weight:500;
+      color:#666; line-height:1.35;
+      max-width:800px; margin-top:44px;
+    }
+    #s2-pill {
+      margin-top:72px;
+      display:inline-flex; align-items:center; gap:14px;
+      background:#111; color:#F2F2F2;
+      font-size:26px; font-weight:700;
+      letter-spacing:1.5px; padding:22px 56px;
+      border-radius:100px;
+    }
+    #s2-pill-dot {
+      width:14px; height:14px; border-radius:50%; background:#14FF00;
+    }
+    #s2-footer { color:rgba(17,17,17,0.28); }
+
+    /* ══ S3 — DARK ══════════════════════════════════════════ */
+    #s3 { background:#0A0A0A; }
+    #s3-canvas { position:absolute; inset:0; width:1080px; height:1920px; pointer-events:none; }
+    .s3-inner {
+      position:relative; z-index:2;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    #s3-tag {
+      display:inline-flex; align-items:center; gap:12px;
+      background:rgba(20,255,0,0.12); border:1.5px solid #14FF00;
+      color:#14FF00; font-size:22px; font-weight:700;
+      letter-spacing:4px; text-transform:uppercase;
+      padding:14px 40px; border-radius:100px;
+      margin-bottom:56px;
+    }
+    #s3-titulo {
+      font-size:144px; font-weight:900; color:#fff;
+      letter-spacing:-5px; line-height:0.9;
+    }
+    #s3-titulo span { color:#14FF00; }
+    #s3-subtitulo {
+      font-size:44px; font-weight:500;
+      color:rgba(255,255,255,0.68); line-height:1.35;
+      max-width:800px; margin-top:48px;
+    }
+    #s3-cards {
+      display:flex; gap:28px; margin-top:80px;
+    }
+    .s3-card {
+      width:220px; padding:36px 24px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(20,255,0,0.22);
+      border-radius:20px; text-align:center;
+    }
+    .s3-card-icon { font-size:52px; margin-bottom:16px; }
+    .s3-card-label {
+      font-size:22px; font-weight:700; color:#fff;
+      line-height:1.2;
+    }
+    #s3-footer { color:rgba(255,255,255,0.28); }
+
+    /* ══ S4 — LIGHT ══════════════════════════════════════════ */
+    #s4 { background:#F2F2F2; }
+    #s4-dotgrid {
+      position:absolute; inset:0; width:1080px; height:1920px;
+      pointer-events:none;
+    }
+    .s4-inner {
+      position:relative; z-index:2;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    #s4-titulo {
+      font-size:126px; font-weight:900; color:#111;
+      letter-spacing:-4px; line-height:0.92;
+    }
+    #s4-titulo span { color:#14FF00; }
+    #s4-divider {
+      width:160px; height:5px; background:#111;
+      border-radius:3px; margin:52px auto;
+    }
+    #s4-subtitulo {
+      font-size:46px; font-weight:500; color:#666;
+      line-height:1.35; max-width:800px;
+    }
+    #s4-stats {
+      display:flex; gap:60px; margin-top:88px;
+    }
+    .s4-stat { text-align:center; }
+    .s4-stat-num {
+      font-size:92px; font-weight:900; color:#111;
+      letter-spacing:-3px; line-height:1;
+    }
+    .s4-stat-num span { color:#14FF00; }
+    .s4-stat-label {
+      font-size:24px; font-weight:600; color:#666;
+      margin-top:8px; letter-spacing:1px;
+    }
+    #s4-footer { color:rgba(17,17,17,0.28); }
+
+    /* ══ S5 — DARK CTA ═══════════════════════════════════════ */
+    #s5 { background:#0A0A0A; }
+    #s5-canvas { position:absolute; inset:0; width:1080px; height:1920px; pointer-events:none; }
+    .s5-inner {
+      position:relative; z-index:2;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center;
+    }
+    #s5-logo {
+      font-size:200px; font-weight:900; color:#fff;
+      letter-spacing:-10px; line-height:1;
+      margin-bottom:8px;
+    }
+    #s5-logo span { color:#14FF00; }
+    #s5-tagline {
+      font-size:34px; font-weight:700;
+      letter-spacing:8px; color:#14FF00;
+      text-transform:uppercase; margin-bottom:60px;
+    }
+    #s5-titulo {
+      font-size:120px; font-weight:900; color:#fff;
+      letter-spacing:-4px; line-height:0.95;
+      max-width:900px;
+    }
+    #s5-subtitulo {
+      font-size:44px; font-weight:500;
+      color:rgba(255,255,255,0.65); line-height:1.35;
+      max-width:780px; margin-top:44px;
+    }
+    #s5-cta {
+      margin-top:88px;
+      display:inline-flex; align-items:center; gap:16px;
+      background:#14FF00; color:#000;
+      font-size:30px; font-weight:800;
+      letter-spacing:1px; padding:28px 72px;
+      border-radius:100px;
+    }
+    #s5-footer { color:rgba(255,255,255,0.28); }
+  </style>
+</head>
+<body>
+
+  <!-- ── OVERLAYS ─────────────────────────────────────────────── -->
+  <div id="ov-circle"  style="position:fixed;inset:0;z-index:100;background:#14FF00;clip-path:circle(0px at 50% 50%);pointer-events:none;"></div>
+  <div id="ov-slide"   style="position:fixed;inset:0;z-index:100;background:#14FF00;transform:translateX(110%);pointer-events:none;"></div>
+  <div id="ov-curtain" style="position:fixed;inset:0;z-index:100;background:#14FF00;transform:scaleY(0);transform-origin:top center;pointer-events:none;"></div>
+
+  <!-- ══ S1 ════════════════════════════════════════════════════ -->
+  <div id="s1" class="scene">
+    <canvas id="s1-canvas"></canvas>
+    <div class="s1-inner">
+      <div id="s1-eyebrow">{{NICHO}}</div>
+      <div id="s1-titulo">Crescer<br><span>Trava</span></div>
+      <div id="s1-divider"></div>
+      <div id="s1-subtitulo">{{PROBLEMA}}</div>
+    </div>
+    <div class="footer-url s1-footer" id="s1-url">{{URL}}</div>
+  </div>
+
+  <!-- ══ S2 ════════════════════════════════════════════════════ -->
+  <div id="s2" class="scene">
+    <svg id="s2-dotgrid" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dots2" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="20" cy="20" r="2.2" fill="#000" fill-opacity="0.18"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#dots2)"/>
+    </svg>
+    <div class="s2-inner">
+      <div id="s2-icon-wrap">
+        <div id="s2-icon">⚙️</div>
+      </div>
+      <div id="s2-titulo">Manual.<br><span>Lento.</span></div>
+      <div id="s2-subtitulo">Processo na mão, time sem rumo.</div>
+      <div id="s2-pill">
+        <div id="s2-pill-dot"></div>
+        Ineficiência real
+      </div>
+    </div>
+    <div class="footer-url s2-footer" id="s2-url" style="color:rgba(17,17,17,0.28);">{{URL}}</div>
+  </div>
+
+  <!-- ══ S3 ════════════════════════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <canvas id="s3-canvas"></canvas>
+    <div class="s3-inner">
+      <div id="s3-tag">{{SOLUCAO_TAG}}</div>
+      <div id="s3-titulo">IA +<br><span>Método</span></div>
+      <div id="s3-subtitulo">{{SOLUCAO_SUB}}</div>
+      <div id="s3-cards">
+        <div class="s3-card">
+          <div class="s3-card-icon">🤖</div>
+          <div class="s3-card-label">IA<br>Aplicada</div>
+        </div>
+        <div class="s3-card">
+          <div class="s3-card-icon">🎯</div>
+          <div class="s3-card-label">Método<br>Claro</div>
+        </div>
+        <div class="s3-card">
+          <div class="s3-card-icon">⚡</div>
+          <div class="s3-card-label">Time<br>Expert</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-url s3-footer" id="s3-url">{{URL}}</div>
+  </div>
+
+  <!-- ══ S4 ════════════════════════════════════════════════════ -->
+  <div id="s4" class="scene">
+    <svg id="s4-dotgrid" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="dots4" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="20" cy="20" r="2.2" fill="#000" fill-opacity="0.18"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#dots4)"/>
+    </svg>
+    <div class="s4-inner">
+      <div id="s4-titulo">Previsível.<br><span>Escalável.</span></div>
+      <div id="s4-divider"></div>
+      <div id="s4-subtitulo">Entrega consistente, margem real.</div>
+      <div id="s4-stats">
+        <div class="s4-stat">
+          <div class="s4-stat-num">{{METRICA_1_NUM}}<span>{{METRICA_1_SFX}}</span></div>
+          <div class="s4-stat-label">{{METRICA_1_LABEL}}</div>
+        </div>
+        <div class="s4-stat">
+          <div class="s4-stat-num">{{METRICA_2_NUM}}<span>{{METRICA_2_SFX}}</span></div>
+          <div class="s4-stat-label">{{METRICA_2_LABEL}}</div>
+        </div>
+        <div class="s4-stat">
+          <div class="s4-stat-num">{{METRICA_3_NUM}}</div>
+          <div class="s4-stat-label">{{METRICA_3_LABEL}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-url s4-footer" id="s4-url" style="color:rgba(17,17,17,0.28);">{{URL}}</div>
+  </div>
+
+  <!-- ══ S5 ════════════════════════════════════════════════════ -->
+  <div id="s5" class="scene">
+    <canvas id="s5-canvas"></canvas>
+    <div class="s5-inner">
+      <div id="s5-logo">{{EMPRESA}}</div>
+      <div id="s5-tagline">{{SLOGAN}}</div>
+      <div id="s5-titulo">Decida<br>Agora</div>
+      <div id="s5-subtitulo">Fale com a {{EMPRESA}} hoje.</div>
+      <div id="s5-cta">{{CTA}}</div>
+    </div>
+    <div class="footer-url s5-footer" id="s5-url">{{URL}}</div>
+  </div>
+
+<script>
+window._animStartPerf = performance.now();
+
+/* ── Motion Studio (motion.dev) ───────────────────────────────── */
+const { animate: motAnimate, spring, stagger: motStagger } = Motion;
+
+/* ── Partículas (dark scenes) ─────────────────────────────────── */
+function initParticles(canvasId) {
+  const canvas = document.getElementById(canvasId);
+  const ctx = canvas.getContext("2d");
+  canvas.width = 1080;
+  canvas.height = 1920;
+
+  const particles = [];
+  for (let i = 0; i < 40; i++) {
+    particles.push({
+      x:  (i * 127 + 50) % 1080,
+      y:  (i * 311 + 80) % 1920,
+      r:  (i % 4) + 1.5,
+      dx: Math.sin(i * 1.3) * 0.5,
+      dy: Math.cos(i * 0.9) * 0.5,
+      opacity: 0.15 + (i % 7) * 0.05
+    });
+  }
+
+  let active = true;
+  function draw() {
+    if (!active) return;
+    ctx.clearRect(0, 0, 1080, 1920);
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(20,255,0,${p.opacity})`;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.x < 0)    p.x = 1080;
+      if (p.x > 1080) p.x = 0;
+      if (p.y < 0)    p.y = 1920;
+      if (p.y > 1920) p.y = 0;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+  return () => { active = false; };
+}
+
+/* ── Helpers ──────────────────────────────────────────────────── */
+function wait(ms) {
+  return new Promise(res => setTimeout(res, ms));
+}
+
+function showScene(id) {
+  document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* ── Entrance animations per scene ───────────────────────────── */
+function enterS1() {
+  const tl = gsap.timeline();
+  tl.fromTo("#s1-eyebrow",
+      { y:-30, opacity:0 },
+      { y:0, opacity:1, duration:0.45, ease:"expo.out" })
+    .fromTo("#s1-titulo",
+      { scale:0.5, opacity:0 },
+      { scale:1, opacity:1, duration:0.65, ease:"back.out(2.6)" }, "-=0.1")
+    .fromTo("#s1-divider",
+      { scaleX:0, opacity:0 },
+      { scaleX:1, opacity:1, duration:0.45, ease:"expo.out", transformOrigin:"left center" }, "-=0.2")
+    .fromTo("#s1-subtitulo",
+      { y:32, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"expo.out" }, "-=0.1")
+    .fromTo("#s1-url",
+      { opacity:0 },
+      { opacity:0.28, duration:0.5, ease:"sine.inOut" }, "-=0.1");
+
+  gsap.to("#s1-titulo", {
+    textShadow:"0 0 80px rgba(20,255,0,0.5)",
+    duration:1.2, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.9
+  });
+  gsap.to("#s1-divider", {
+    scaleX:1.12, duration:1.4, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.6
+  });
+}
+
+function enterS2() {
+  const tl = gsap.timeline();
+  tl.fromTo("#s2-icon-wrap",
+      { scale:0.4, opacity:0 },
+      { scale:1, opacity:1, duration:0.55, ease:"back.out(2.4)" })
+    .fromTo("#s2-titulo",
+      { scale:0.5, opacity:0 },
+      { scale:1, opacity:1, duration:0.65, ease:"back.out(2.6)" }, "-=0.15")
+    .fromTo("#s2-subtitulo",
+      { y:32, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"expo.out" }, "-=0.1")
+    .fromTo("#s2-pill",
+      { y:40, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"back.out(1.8)" }, "-=0.1")
+    .fromTo("#s2-url",
+      { opacity:0 },
+      { opacity:0.28, duration:0.4, ease:"sine.inOut" }, "-=0.1");
+
+  gsap.to("#s2-pill", {
+    scale:1.04, duration:0.95, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.5
+  });
+  gsap.to("#s2-icon-wrap", {
+    y:-12, duration:1.5, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.3
+  });
+}
+
+function enterS3() {
+  const tl = gsap.timeline();
+  tl.fromTo("#s3-tag",
+      { y:-30, opacity:0 },
+      { y:0, opacity:1, duration:0.45, ease:"expo.out" })
+    .fromTo("#s3-titulo",
+      { scale:0.5, opacity:0 },
+      { scale:1, opacity:1, duration:0.65, ease:"back.out(2.6)" }, "-=0.1")
+    .fromTo("#s3-subtitulo",
+      { y:32, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"expo.out" }, "-=0.15")
+    .fromTo(".s3-card",
+      { y:60, opacity:0 },
+      { y:0, opacity:1, duration:0.55, ease:"back.out(1.5)", stagger:0.12 }, "-=0.1")
+    .fromTo("#s3-url",
+      { opacity:0 },
+      { opacity:0.28, duration:0.4, ease:"sine.inOut" }, "-=0.1");
+
+  gsap.to("#s3-titulo", {
+    textShadow:"0 0 70px rgba(20,255,0,0.5)",
+    duration:1.1, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.8
+  });
+  gsap.to(".s3-card", {
+    y:-10, duration:1.6, ease:"sine.inOut", yoyo:true, repeat:-1,
+    stagger:{ each:0.2, from:"start" }, delay:0.6
+  });
+}
+
+function enterS4() {
+  // Título, divider, subtítulo, URL via GSAP timeline
+  const tl = gsap.timeline();
+  tl.fromTo("#s4-titulo",
+      { scale:0.5, opacity:0 },
+      { scale:1, opacity:1, duration:0.65, ease:"back.out(2.6)" })
+    .fromTo("#s4-divider",
+      { scaleX:0, opacity:0 },
+      { scaleX:1, opacity:1, duration:0.45, ease:"expo.out", transformOrigin:"left center" }, "-=0.2")
+    .fromTo("#s4-subtitulo",
+      { y:32, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"expo.out" }, "-=0.1")
+    .fromTo("#s4-url",
+      { opacity:0 },
+      { opacity:0.28, duration:0.4, ease:"sine.inOut" }, "+=0.2");
+
+  // Stats via Motion animate — opacity+y com easing elástico nativo da Web Animations API
+  const stats = document.querySelectorAll(".s4-stat");
+  stats.forEach((el, i) => {
+    motAnimate(el,
+      { opacity: [0, 1], transform: [`translateY(60px)`, `translateY(0px)`] },
+      { duration: 0.7, delay: 0.55 + i * 0.14, easing: [0.34, 1.56, 0.64, 1] }
+    );
+  });
+
+  // Float contínuo nos números de stat — GSAP yoyo (seguro e validado)
+  gsap.to(".s4-stat-num", {
+    y: -8, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1,
+    stagger: { each: 0.18, from: "start" }, delay: 0.8
+  });
+}
+
+function enterS5() {
+  const tl = gsap.timeline();
+  tl.fromTo("#s5-logo",
+      { scale:0.5, opacity:0 },
+      { scale:1, opacity:1, duration:0.7, ease:"back.out(2.6)" })
+    .fromTo("#s5-tagline",
+      { y:28, opacity:0 },
+      { y:0, opacity:1, duration:0.45, ease:"expo.out" }, "-=0.1")
+    .fromTo("#s5-titulo",
+      { scale:0.6, opacity:0 },
+      { scale:1, opacity:1, duration:0.65, ease:"back.out(2.2)" }, "-=0.1")
+    .fromTo("#s5-subtitulo",
+      { y:32, opacity:0 },
+      { y:0, opacity:1, duration:0.5, ease:"expo.out" }, "-=0.1")
+    .fromTo("#s5-cta",
+      { scale:0.7, opacity:0 },
+      { scale:1, opacity:1, duration:0.55, ease:"back.out(2.4)" }, "-=0.1")
+    .fromTo("#s5-url",
+      { opacity:0 },
+      { opacity:0.28, duration:0.4, ease:"sine.inOut" }, "-=0.1");
+
+  gsap.to("#s5-logo", {
+    textShadow:"0 0 80px rgba(20,255,0,0.6)",
+    duration:1.1, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.8
+  });
+  gsap.to("#s5-cta", {
+    scale:1.04, duration:0.95, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.6
+  });
+  gsap.to("#s5-titulo", {
+    y:-12, duration:1.5, ease:"sine.inOut", yoyo:true, repeat:-1, delay:0.4
+  });
+}
+
+/* ── Transitions ──────────────────────────────────────────────── */
+
+// T1: Circle reveal verde (S1→S2)
+// Bug fix: esperar a duração completa (500ms) antes de resetar,
+// e usar killTweensOf para garantir que o tween não sobrescreva o reset.
+async function t1_circleReveal() {
+  gsap.killTweensOf("#ov-circle");
+  gsap.set("#ov-circle", { clipPath:"circle(0px at 50% 50%)" });
+  gsap.to("#ov-circle", { clipPath:"circle(1400px at 50% 50%)", duration:0.5, ease:"power3.inOut" });
+  await wait(520); // espera o tween terminar (500ms + folga)
+  showScene("s2");
+  gsap.killTweensOf("#ov-circle");
+  gsap.set("#ov-circle", { clipPath:"circle(0px at 50% 50%)" });
+  enterS2();
+}
+
+// T2: Slide left (S2→S3)
+// Bug fix: esperar duração completa de cada fase antes de iniciar a próxima.
+async function t2_slideLeft() {
+  gsap.killTweensOf("#ov-slide");
+  gsap.set("#ov-slide", { x:"110%" });
+  gsap.to("#ov-slide", { x:"0%", duration:0.38, ease:"power3.inOut" });
+  await wait(400); // espera slide-in terminar (380ms + folga)
+  showScene("s3");
+  gsap.to("#ov-slide", { x:"-110%", duration:0.38, ease:"power3.inOut" });
+  await wait(400); // espera slide-out terminar
+  gsap.killTweensOf("#ov-slide");
+  gsap.set("#ov-slide", { x:"110%" });
+  enterS3();
+}
+
+// T3: Curtain down (S3→S4)
+// Bug fix: esperar curtain-in terminar antes de animar curtain-out.
+async function t3_curtainDown() {
+  gsap.killTweensOf("#ov-curtain");
+  gsap.set("#ov-curtain", { scaleY:0, transformOrigin:"top center" });
+  gsap.to("#ov-curtain", { scaleY:1, duration:0.4, ease:"power3.inOut" });
+  await wait(420); // espera subida terminar (400ms + folga)
+  showScene("s4");
+  gsap.killTweensOf("#ov-curtain");
+  gsap.set("#ov-curtain", { transformOrigin:"bottom center" });
+  gsap.to("#ov-curtain", { scaleY:0, duration:0.4, ease:"power3.inOut" });
+  await wait(420); // espera descida terminar
+  enterS4();
+}
+
+// T4: Scale crossfade (S4→S5)
+// Bug fix: esperar fade-out terminar antes de manipular classes e resetar transforms.
+async function t4_scaleCrossfade() {
+  gsap.to("#s4", { scale:1.07, opacity:0, duration:0.4, ease:"power2.in" });
+  await wait(420); // espera tween terminar (400ms + folga)
+  gsap.killTweensOf("#s4");
+  document.getElementById("s4").classList.remove("active");
+  gsap.set("#s4", { scale:1, opacity:1 });
+  gsap.set("#s5", { scale:0.93, opacity:0 });
+  document.getElementById("s5").classList.add("active");
+  gsap.to("#s5", { scale:1, opacity:1, duration:0.45, ease:"power2.out" });
+  await wait(480); // espera fade-in terminar
+  enterS5();
+}
+
+/* ── Main run ─────────────────────────────────────────────────── */
+async function run() {
+  // PRÉ-ESCONDER todos os elementos animados de todas as cenas.
+  // Isso evita o flash "aparece→some→aparece": sem isso, showScene() torna a
+  // cena visível antes de gsap.fromTo() setar o estado inicial dos elementos.
+  gsap.set(["#s1-eyebrow","#s1-titulo","#s1-divider","#s1-subtitulo","#s1-url"], { opacity:0 });
+  gsap.set(["#s2-icon-wrap","#s2-titulo","#s2-subtitulo","#s2-pill","#s2-url"], { opacity:0 });
+  gsap.set(["#s3-tag","#s3-titulo","#s3-subtitulo",".s3-card","#s3-url"],        { opacity:0 });
+  gsap.set(["#s4-titulo","#s4-divider","#s4-subtitulo",".s4-stat","#s4-url"],    { opacity:0 });
+  gsap.set(["#s5-logo","#s5-tagline","#s5-titulo","#s5-subtitulo","#s5-cta","#s5-url"], { opacity:0 });
+
+  // Init particles on all dark canvases
+  initParticles("s1-canvas");
+  initParticles("s3-canvas");
+  initParticles("s5-canvas");
+
+  await wait(50);
+
+  // S1 — 2000ms hold
+  showScene("s1");
+  enterS1();
+  await wait(2000);
+
+  // T1: circle reveal → S2
+  await t1_circleReveal();
+  // S2 — 2000ms hold
+  await wait(2000);
+
+  // T2: slide left → S3
+  await t2_slideLeft();
+  // S3 — 2000ms hold
+  await wait(2000);
+
+  // T3: curtain down → S4
+  await t3_curtainDown();
+  // S4 — 2000ms hold
+  await wait(2000);
+
+  // T4: scale crossfade → S5
+  await t4_scaleCrossfade();
+  // S5 — 2000ms hold (final)
+  await wait(2000);
+
+  document.title = 'READY';
+}
+
+run();
+</script>
+</body>
+</html>

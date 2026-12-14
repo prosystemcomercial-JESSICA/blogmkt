@@ -1,0 +1,27 @@
+{
+  "bgm": {
+    "file": "audio/bgm_anim13.mp3",
+    "volume": 0.20,
+    "description": "Hip-hop instrumental energético — entra no início, sustenta até o fim"
+  },
+  "sfx": [
+    { "t": 0.05,  "file": "audio/impact_logo.mp3",     "volume": 0.85, "description": "Abertura: impacto na S1" },
+    { "t": 1.30,  "file": "audio/pop_tag.mp3",          "volume": 0.62, "description": "R$30k aparece" },
+    { "t": 3.50,  "file": "audio/woosh_long.mp3",       "volume": 0.72, "description": "Wipe S1→S2 branco" },
+    { "t": 4.30,  "file": "audio/impact_soft.mp3",      "volume": 0.60, "description": "Imagem CEO entra" },
+    { "t": 8.50,  "file": "audio/woosh_transition.mp3", "volume": 0.70, "description": "Circle reveal S2→S3 vídeo" },
+    { "t": 9.90,  "file": "audio/pop_tag.mp3",          "volume": 0.55, "description": "Sem processo." },
+    { "t": 10.80, "file": "audio/pop_tag.mp3",          "volume": 0.52, "description": "Sem previsibilidade." },
+    { "t": 11.70, "file": "audio/pop_tag.mp3",          "volume": 0.52, "description": "Sem escala." },
+    { "t": 13.30, "file": "audio/woosh_slide.mp3",      "volume": 0.68, "description": "Curtain S3→S4 preto" },
+    { "t": 14.30, "file": "audio/impact_soft.mp3",      "volume": 0.55, "description": "Imagem conferência entra" },
+    { "t": 14.50, "file": "audio/pop_tag.mp3",          "volume": 0.45, "description": "Tick counter início" },
+    { "t": 14.80, "file": "audio/pop_tag.mp3",          "volume": 0.45, "description": "Tick counter meio" },
+    { "t": 15.20, "file": "audio/impact_check.mp3",     "volume": 0.72, "description": "700+ atinge o final" },
+    { "t": 18.60, "file": "audio/woosh_transition.mp3", "volume": 0.68, "description": "Circle reveal S4→S5 flash" },
+    { "t": 19.10, "file": "audio/impact_logo.mp3",      "volume": 1.00, "description": "R$540.000.000 explode — impacto máximo" },
+    { "t": 22.60, "file": "audio/woosh_long.mp3",       "volume": 0.72, "description": "Wipe S5→S6 branco" },
+    { "t": 23.40, "file": "audio/shine_sweep.mp3",      "volume": 0.65, "description": "Logo EXPX shimmer" },
+    { "t": 24.80, "file": "audio/notif_ping.mp3",       "volume": 0.55, "description": "CTA aparece" }
+  ]
+}

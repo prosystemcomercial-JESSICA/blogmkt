@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px;
+      height: 1920px;
+      background: #000;
+      overflow: hidden;
+      font-family: 'Helvetica Neue', 'Arial Black', Arial, sans-serif;
+    }
+
+    /* ── Cena base ── */
+    .scene {
+      position: absolute;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scene.active { opacity: 1; }
+
+    /* ── Vídeo de fundo ── */
+    .video-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    /* ── Overlays (padrão obrigatório squad) ── */
+    .overlay-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.80) 0%, transparent 100%);
+      z-index: 1;
+    }
+    .overlay-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60%;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, transparent 100%);
+      z-index: 1;
+    }
+
+    /* ── Conteúdo ── */
+    .content {
+      position: absolute;
+      z-index: 2;
+      width: 100%;
+      padding: 0 90px;
+      text-align: center;
+    }
+    .content-center {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* ── Elementos de texto — estado inicial (ocultos) ── */
+    .label,
+    .big-number,
+    .headline,
+    .divider,
+    .subline,
+    .cta-badge,
+    .logo-area {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    /* ── Animações disparadas quando .active ── */
+    .scene.active .label      { animation: fadeUp 0.55s ease 0.10s forwards; }
+    .scene.active .big-number { animation: fadeUp 0.60s ease 0.10s forwards; }
+    .scene.active .headline   { animation: fadeUp 0.65s ease 0.25s forwards; }
+    .scene.active .divider    { animation: fadeUp 0.45s ease 0.35s forwards; }
+    .scene.active .subline    { animation: fadeUp 0.60s ease 0.45s forwards; }
+    .scene.active .cta-badge  { animation: popIn  0.55s ease 0.65s forwards; }
+    .scene.active .logo-area  { animation: fadeUp 0.50s ease 0.80s forwards; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1);    }
+    }
+
+    /* ── Tipografia ── */
+    .label {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #FF5500;
+      margin-bottom: 28px;
+    }
+
+    .big-number {
+      font-size: 170px;
+      font-weight: 900;
+      color: #FF5500;
+      line-height: 1;
+      letter-spacing: -4px;
+      margin-bottom: 12px;
+    }
+
+    .headline {
+      font-size: 80px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 10px;
+    }
+    .headline .accent { color: #FF5500; }
+
+    .divider {
+      width: 70px;
+      height: 5px;
+      background: #FF5500;
+      margin: 28px auto;
+      border-radius: 3px;
+    }
+
+    .subline {
+      font-size: 46px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.35;
+    }
+    .subline .accent { color: #FF5500; font-weight: 700; }
+
+    .big-proof {
+      font-size: 120px;
+      font-weight: 900;
+      color: #FF5500;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-top: 18px;
+    }
+
+    .cta-badge {
+      display: inline-block;
+      background: #FF5500;
+      color: #FFFFFF;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 24px 60px;
+      border-radius: 60px;
+      margin-top: 44px;
+    }
+
+    .logo-area {
+      margin-top: 50px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.40);
+    }
+
+    /* ── Transição entre cenas ── */
+    .scene { transition: opacity 0.45s ease; }
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CENA 1 — Gancho (0s – 6s)          ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="scene" id="scene1">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/bg_10x_s1_concorrencia.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="content content-center">
+      <div class="big-number">700</div>
+      <div class="headline">software houses<br>aceleraram com<br><span class="accent">a EXPX.</span></div>
+      <div class="divider"></div>
+      <div class="subline">Alguma é<br>concorrente sua.</div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CENA 2 — Tensão (6s – 12s)         ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="scene" id="scene2">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/bg_10x_s2_operacao.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="content content-center">
+      <div class="label">Enquanto você</div>
+      <div class="headline">resolve<br>operação,</div>
+      <div class="divider"></div>
+      <div class="subline">eles aprendem<br>a crescer<br><span class="accent">de verdade.</span></div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CENA 3 — Produto (12s – 18s)        ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="scene" id="scene3">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/bg_10x_s3_imersao.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="content content-center">
+      <div class="label">Imersão</div>
+      <div class="headline"><span class="accent">Software<br>House 10x</span></div>
+      <div class="divider"></div>
+      <div class="subline">2 dias presenciais.<br>6 pilares que escalam<br>sua software house.</div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CENA 4 — Prova (18s – 24s)          ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="scene" id="scene4">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/bg_10x_s4_resultado.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="content content-center">
+      <div class="label">Resultado real</div>
+      <div class="headline">Uma empresa<br>que passou aqui<br>foi adquirida por</div>
+      <div class="divider"></div>
+      <div class="big-proof">US$ 100M</div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════╗ -->
+  <!-- ║  CENA 5 — CTA (24s – 30s)            ║ -->
+  <!-- ╚══════════════════════════════════════╝ -->
+  <div class="scene" id="scene5">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="assets/bg_10x_s5_cta.mp4" type="video/mp4">
+    </video>
+    <div class="overlay-top"></div>
+    <div class="overlay-bottom"></div>
+    <div class="content content-center">
+      <div class="label">Próxima turma</div>
+      <div class="headline">Garanta<br>sua vaga.</div>
+      <div class="divider"></div>
+      <div class="subline">expx.com.br/imersao</div>
+      <div class="cta-badge">Acessar agora</div>
+      <div class="logo-area">EXPX</div>
+    </div>
+  </div>
+
+  <script>
+    var scenes  = ['scene1','scene2','scene3','scene4','scene5'];
+    var current = 0;
+    var SCENE_MS = 6000;   // 6s por cena = 30s total
+    var FADE_MS  = 450;    // deve bater com transition no CSS
+
+    function activate(index) {
+      for (var i = 0; i < scenes.length; i++) {
+        document.getElementById(scenes[i]).classList.remove('active');
+      }
+      document.getElementById(scenes[index]).classList.add('active');
+    }
+
+    function advance() {
+      current++;
+      if (current < scenes.length) {
+        activate(current);
+        if (current < scenes.length - 1) {
+          setTimeout(advance, SCENE_MS);
+        }
+      }
+    }
+
+    activate(0);
+    setTimeout(advance, SCENE_MS);
+  </script>
+
+</body>
+</html>

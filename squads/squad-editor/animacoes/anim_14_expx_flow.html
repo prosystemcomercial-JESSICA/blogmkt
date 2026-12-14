@@ -1,0 +1,1008 @@
+<!--
+  TEMPLATE: ANIM 14 EXPX FLOW
+  Substitua os placeholders abaixo antes de usar:
+
+  {{EMPRESA}}   — Nome da empresa/marca (ex: EXPX, Triction, Acme)
+  {{PRODUTO}}   — Nome do produto/serviço (ex: FLOW, CRM Pro, Suite)
+  {{SLOGAN}}    — Tagline ou proposta de valor (ex: O CRM QUE A SUA EQUIPE VAI USAR DE VERDADE)
+  {{URL}}       — URL de destino exibida no final (ex: expx.com.br/flow)
+  {{METRICA_1}} — Primeira métrica de resultado (ex: 3×, 2×, +150%)
+  {{METRICA_1_LABEL}} — Descrição da primeira métrica (ex: Mais fechamentos)
+  {{METRICA_2}} — Segunda métrica de resultado (ex: ↑67%, +40%)
+  {{METRICA_2_LABEL}} — Descrição da segunda métrica (ex: Taxa de conversão)
+  {{METRICA_3}} — Terceira métrica de resultado (ex: −40%, −30%)
+  {{METRICA_3_LABEL}} — Descrição da terceira métrica (ex: Tempo por deal)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px; height: 1920px;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      position: relative;
+      background: #0A0A0A;
+    }
+
+    /* ── Scene base ─────────────────────────────────────────────── */
+    .scene {
+      position: absolute; inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .scene.active { opacity: 1; pointer-events: auto; }
+
+    /* ══ S1 — HOOK / DOR ════════════════════════════════════════ */
+    #s1 { background: #0A0A0A; }
+
+    .s1-noise {                         /* diagonal X mark — deco */
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 600px; height: 600px;
+      opacity: 0.04;
+    }
+    .s1-noise svg { width: 100%; height: 100%; }
+
+    .s1-tag {
+      position: absolute;
+      top: 480px; left: 80px;
+      font-size: 20px; font-weight: 700;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 7px; text-transform: uppercase;
+      opacity: 0;
+    }
+    .s1-l1 {                            /* SUA EQUIPE */
+      position: absolute;
+      top: 530px; left: 80px;
+      font-size: 100px; font-weight: 900; color: #fff;
+      text-transform: uppercase; line-height: 1;
+      opacity: 0; transform: translateX(-50px);
+    }
+    .s1-l2 {                            /* DE VENDAS */
+      position: absolute;
+      top: 636px; left: 80px;
+      font-size: 100px; font-weight: 900; color: #fff;
+      text-transform: uppercase; line-height: 1;
+      opacity: 0; transform: translateX(-50px);
+    }
+    .s1-connector {
+      position: absolute;
+      top: 766px; left: 80px;
+      font-size: 38px; font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase; letter-spacing: 3px;
+      opacity: 0;
+    }
+    .s1-l3 {                            /* PLANILHAS? */
+      position: absolute;
+      top: 810px; left: 80px;
+      font-size: 116px; font-weight: 900; color: #FF3B30;
+      text-transform: uppercase; line-height: 1;
+      opacity: 0; transform: scale(0.8);
+    }
+
+    /* Spreadsheet flat icon */
+    .s1-icon {
+      position: absolute;
+      top: 180px; left: 50%;
+      transform: translateX(-50%);
+      width: 260px; height: 260px;
+      opacity: 0;
+    }
+    .s1-icon svg { width: 100%; height: 100%; }
+
+    /* Falling mini labels */
+    .s1-badge {
+      position: absolute;
+      background: rgba(255,59,48,0.15);
+      border: 2px solid rgba(255,59,48,0.5);
+      color: #FF3B30;
+      font-size: 18px; font-weight: 700;
+      padding: 8px 20px; border-radius: 100px;
+      text-transform: uppercase; letter-spacing: 1px;
+      opacity: 0; transform: translateY(-20px);
+    }
+    #b1 { top: 1100px; left: 80px; }
+    #b2 { top: 1100px; left: 380px; }
+    #b3 { top: 1165px; left: 200px; }
+
+    /* ══ S2 — PROBLEMA / CAOS ══════════════════════════════════ */
+    #s2 { background: #141414; }
+
+    .s2-header {
+      position: absolute;
+      top: 280px; left: 0; right: 0;
+      text-align: center;
+      opacity: 0; transform: translateY(-30px);
+    }
+    .s2-header-pre {
+      font-size: 26px; font-weight: 600;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase; letter-spacing: 5px;
+      margin-bottom: 8px;
+    }
+    .s2-header-main {
+      font-size: 86px; font-weight: 900; color: #FF3B30;
+      text-transform: uppercase; line-height: 1;
+    }
+
+    /* Chaotic deal cards */
+    .dc {
+      position: absolute;
+      width: 320px; border-radius: 18px;
+      padding: 22px 26px;
+      opacity: 0;
+    }
+    .dc-name { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; }
+    .dc-val  { font-size: 30px; font-weight: 900; color: #fff; margin: 4px 0; }
+    .dc-stage{ font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+    #dc1 { background: #1E1E2E; border-left: 5px solid #6B7FFF; top: 520px; left: 60px;  transform: rotate(-6deg); }
+    #dc2 { background: #1E2A1E; border-left: 5px solid #4CAF50; top: 580px; left: 460px; transform: rotate(4deg); }
+    #dc3 { background: #2A1E1E; border-left: 5px solid #FF9500; top: 780px; left: 100px; transform: rotate(-3deg); }
+    #dc4 { background: #2A1E2A; border-left: 5px solid #FF3B30; top: 720px; left: 590px; transform: rotate(7deg); }
+    #dc5 { background: #1E2A2A; border-left: 5px solid #00BCD4; top: 980px; left: 300px; transform: rotate(-5deg); }
+    #dc1 .dc-stage { color: #6B7FFF; }
+    #dc2 .dc-stage { color: #4CAF50; }
+    #dc3 .dc-stage { color: #FF9500; }
+    #dc4 .dc-stage { color: #FF3B30; }
+    #dc5 .dc-stage { color: #00BCD4; }
+
+    .s2-counter {
+      position: absolute;
+      bottom: 260px; left: 0; right: 0;
+      text-align: center;
+      opacity: 0;
+    }
+    .s2-counter-lbl {
+      font-size: 22px; font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase; letter-spacing: 4px;
+      margin-bottom: 6px;
+    }
+    .s2-counter-val {
+      font-size: 82px; font-weight: 900; color: #FF3B30;
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-counter-sub {
+      font-size: 22px; font-weight: 600;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase; letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    /* ══ S3 — REVEAL EXPX FLOW ══════════════════════════════════ */
+    #s3 { background: #0A0A0A; }
+
+    .s3-burst {
+      position: absolute; inset: 0;
+      background: #14FF00;
+      clip-path: circle(0px at 50% 50%);
+    }
+
+    .s3-logo-wrap {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.6);
+    }
+    .s3-expx {
+      font-size: 156px; font-weight: 900;
+      color: #0A0A0A;
+      text-transform: uppercase;
+      line-height: 1; letter-spacing: -6px;
+      display: block;
+    }
+    .s3-flow {
+      font-size: 80px; font-weight: 700;
+      color: #0A0A0A;
+      text-transform: uppercase;
+      letter-spacing: 28px;
+      display: block;
+      margin-top: -8px;
+    }
+    .s3-tagline {
+      position: absolute;
+      bottom: 380px; left: 60px; right: 60px;
+      text-align: center;
+      font-size: 30px; font-weight: 800;
+      color: #0A0A0A;
+      text-transform: uppercase; letter-spacing: 2px;
+      line-height: 1.4;
+      opacity: 0;
+    }
+
+    /* ══ S4 — PIPELINE KANBAN ═══════════════════════════════════ */
+    #s4 { background: #F7F7F7; }
+
+    .s4-eyebrow {
+      position: absolute;
+      top: 140px; left: 0; right: 0;
+      text-align: center;
+      font-size: 20px; font-weight: 700;
+      color: rgba(0,0,0,0.3);
+      text-transform: uppercase; letter-spacing: 6px;
+      opacity: 0;
+    }
+    .s4-title {
+      position: absolute;
+      top: 176px; left: 0; right: 0;
+      text-align: center;
+      font-size: 68px; font-weight: 900;
+      color: #0A0A0A;
+      text-transform: uppercase; letter-spacing: 2px;
+      opacity: 0; transform: translateY(-20px);
+    }
+    .s4-badge {
+      position: absolute;
+      top: 260px; left: 50%;
+      transform: translateX(-50%);
+      background: #14FF00; color: #000;
+      font-size: 18px; font-weight: 800;
+      padding: 7px 24px; border-radius: 100px;
+      text-transform: uppercase; letter-spacing: 2px;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* Kanban board — 4 cols in a 2×2 grid for portrait */
+    .kanban-grid {
+      position: absolute;
+      top: 330px; left: 40px; right: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .k-col {
+      background: rgba(0,0,0,0.04);
+      border-radius: 18px;
+      padding: 18px 14px;
+    }
+    .k-col-hdr {
+      font-size: 16px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: rgba(0,0,0,0.5);
+      padding-bottom: 10px;
+      border-bottom: 3px solid rgba(0,0,0,0.12);
+      margin-bottom: 12px;
+    }
+    .k-col:nth-child(4) .k-col-hdr { color: #0A0A0A; border-color: #14FF00; }
+
+    .k-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      border-left: 4px solid #CCC;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      opacity: 0; transform: translateY(16px);
+    }
+    .k-card.won { border-left-color: #14FF00; background: #f5fff5; }
+    .k-card-lbl { font-size: 13px; font-weight: 700; color: rgba(0,0,0,0.4); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+    .k-card-val { font-size: 20px; font-weight: 900; color: #0A0A0A; }
+    .k-card-tag {
+      display: inline-block;
+      background: #14FF00; color: #000;
+      font-size: 12px; font-weight: 800;
+      padding: 2px 10px; border-radius: 100px;
+      text-transform: uppercase; margin-top: 6px;
+      opacity: 0; transform: scale(0.5);
+    }
+
+    .s4-drag-label {
+      position: absolute;
+      top: 330px; right: 60px;
+      font-size: 13px; font-weight: 700;
+      color: rgba(0,0,0,0.25);
+      text-transform: uppercase; letter-spacing: 2px;
+      opacity: 0;
+    }
+
+    .s4-cta-wrap {
+      position: absolute;
+      bottom: 200px; left: 0; right: 0;
+      text-align: center;
+      opacity: 0;
+    }
+    .s4-cta-l1 {
+      font-size: 58px; font-weight: 900;
+      color: #0A0A0A; text-transform: uppercase; line-height: 1;
+    }
+    .s4-cta-l2 {
+      font-size: 58px; font-weight: 900;
+      color: #14FF00; text-transform: uppercase; line-height: 1;
+      -webkit-text-stroke: 2px #0A0A0A;
+    }
+    .s4-cta-l3 {
+      font-size: 58px; font-weight: 900;
+      color: #0A0A0A; text-transform: uppercase; line-height: 1;
+    }
+
+    /* ══ S5 — AUTOMAÇÕES ════════════════════════════════════════ */
+    #s5 { background: #0A0A0A; }
+
+    .s5-eyebrow {
+      position: absolute;
+      top: 220px; left: 0; right: 0;
+      text-align: center;
+      font-size: 20px; font-weight: 700;
+      color: #14FF00;
+      text-transform: uppercase; letter-spacing: 6px;
+      opacity: 0;
+    }
+    .s5-title {
+      position: absolute;
+      top: 258px; left: 0; right: 0;
+      text-align: center;
+      font-size: 68px; font-weight: 900; color: #fff;
+      text-transform: uppercase; letter-spacing: 2px;
+      opacity: 0; transform: translateY(-20px);
+    }
+
+    .fb {
+      position: absolute;
+      left: 60px; right: 60px;
+      background: #181818;
+      border-radius: 24px;
+      padding: 36px 40px;
+      display: flex; align-items: center; gap: 28px;
+      opacity: 0; transform: translateX(-60px);
+      border-left: 5px solid #14FF00;
+    }
+    #fb1 { top: 440px; }
+    #fb2 { top: 710px; }
+    #fb3 { top: 980px; }
+
+    .fb-icon {
+      width: 76px; height: 76px;
+      background: #14FF00;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .fb-icon svg { width: 40px; height: 40px; }
+
+    .fb-body {}
+    .fb-title {
+      font-size: 24px; font-weight: 800; color: #fff;
+      text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 5px;
+    }
+    .fb-desc {
+      font-size: 19px; font-weight: 500;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* connector lines */
+    .fb-line {
+      position: absolute;
+      left: 96px; width: 5px;
+      background: linear-gradient(to bottom, #14FF00, transparent);
+      transform-origin: top;
+      transform: scaleY(0);
+      border-radius: 2px;
+    }
+    #fbl1 { top: 556px; height: 154px; }
+    #fbl2 { top: 826px; height: 154px; }
+
+    /* ══ S6 — RESULTADOS ════════════════════════════════════════ */
+    #s6 { background: #14FF00; }
+
+    .s6-eyebrow {
+      position: absolute;
+      top: 200px; left: 0; right: 0;
+      text-align: center;
+      font-size: 20px; font-weight: 700;
+      color: rgba(0,0,0,0.4);
+      text-transform: uppercase; letter-spacing: 7px;
+      opacity: 0;
+    }
+
+    .s6-stat {
+      position: absolute;
+      left: 80px; right: 80px;
+      opacity: 0; transform: scale(0.82);
+    }
+    #st1 { top: 310px; }
+    #st2 { top: 700px; }
+    #st3 { top: 1090px; }
+
+    .s6-num {
+      font-size: 152px; font-weight: 900; color: #0A0A0A;
+      line-height: 1; text-transform: uppercase;
+      letter-spacing: -4px;
+    }
+    .s6-lbl {
+      font-size: 30px; font-weight: 800; color: #0A0A0A;
+      text-transform: uppercase; letter-spacing: 3px;
+      margin-top: -10px; line-height: 1.2;
+    }
+    .s6-divider {
+      position: absolute;
+      left: 80px; width: 120px; height: 6px;
+      background: rgba(0,0,0,0.25); border-radius: 3px;
+    }
+    #sdiv1 { top: 282px; }
+    #sdiv2 { top: 672px; }
+    #sdiv3 { top: 1062px; }
+
+    /* ══ S7 — CTA FINAL ══════════════════════════════════════════ */
+    #s7 { background: #0A0A0A; }
+
+    #particlesCanvas {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+
+    .s7-l1 {
+      position: absolute;
+      top: 660px; left: 0; right: 0;
+      text-align: center;
+      font-size: 130px; font-weight: 900; color: #fff;
+      text-transform: uppercase; line-height: 1;
+      opacity: 0; transform: translateY(50px) scale(0.88);
+    }
+    .s7-l2 {
+      position: absolute;
+      top: 800px; left: 0; right: 0;
+      text-align: center;
+      font-size: 130px; font-weight: 900; color: #14FF00;
+      text-transform: uppercase; line-height: 1;
+      opacity: 0; transform: translateY(50px) scale(0.88);
+    }
+    .s7-divider {
+      position: absolute;
+      top: 972px; left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 200px; height: 5px;
+      background: #14FF00; border-radius: 3px;
+      transform-origin: center;
+    }
+    .s7-logo {
+      position: absolute;
+      top: 1010px; left: 0; right: 0;
+      text-align: center;
+      opacity: 0;
+    }
+    .s7-logo-expx {
+      font-size: 80px; font-weight: 900; color: #fff;
+      letter-spacing: -2px; display: block;
+    }
+    .s7-logo-flow {
+      font-size: 56px; font-weight: 700; color: #14FF00;
+      letter-spacing: 14px; text-transform: uppercase;
+      display: block; margin-top: -8px;
+    }
+    .s7-url {
+      position: absolute;
+      top: 1190px; left: 0; right: 0;
+      text-align: center;
+      font-size: 28px; font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 4px; text-transform: uppercase;
+      opacity: 0;
+    }
+
+    /* ══ KEYFRAMES ══════════════════════════════════════════════ */
+    @keyframes fadeIn    { to { opacity: 1; } }
+    @keyframes snapLeft  { to { opacity: 1; transform: translateX(0); } }
+    @keyframes impactIn  { to { opacity: 1; transform: scale(1); } }
+    @keyframes dropIn    { to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideUp   { to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardReveal{ to { opacity: 1; transform: translateY(0); } }
+    @keyframes tagPop    { to { opacity: 1; transform: scale(1); } }
+    @keyframes slideIn   { to { opacity: 1; transform: translateX(0); } }
+    @keyframes statPop   { to { opacity: 1; transform: scale(1); } }
+    @keyframes springIn  { to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes lineGrow  { to { transform: scaleY(1); } }
+    @keyframes divGrow   { to { transform: translateX(-50%) scaleX(1); } }
+    @keyframes circleOut {
+      to { clip-path: circle(1500px at 50% 50%); }
+    }
+    @keyframes logoReveal{
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+    @keyframes glowGreen {
+      0%,100% { text-shadow: 0 0 50px rgba(20,255,0,0.5); }
+      50%      { text-shadow: 0 0 120px rgba(20,255,0,1), 0 0 220px rgba(20,255,0,0.4); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ SCENE 1 — HOOK / DOR ════════════════════════════════ -->
+  <div id="s1" class="scene">
+    <!-- Deco X top-right -->
+    <div class="s1-noise">
+      <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+        <polygon fill="white" points="0,0 192,0 600,600 408,600"/>
+        <polygon fill="white" points="408,0 600,0 192,600 0,600"/>
+      </svg>
+    </div>
+
+    <!-- Flat spreadsheet icon (SVG) -->
+    <div class="s1-icon" id="s1icon">
+      <svg viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="260" height="260" rx="32" fill="#1E1E1E"/>
+        <!-- grid lines -->
+        <rect x="30" y="70" width="200" height="160" rx="6" fill="#2A2A2A"/>
+        <line x1="30" y1="110" x2="230" y2="110" stroke="#3A3A3A" stroke-width="3"/>
+        <line x1="30" y1="150" x2="230" y2="150" stroke="#3A3A3A" stroke-width="3"/>
+        <line x1="30" y1="190" x2="230" y2="190" stroke="#3A3A3A" stroke-width="3"/>
+        <line x1="100" y1="70" x2="100" y2="230" stroke="#3A3A3A" stroke-width="3"/>
+        <line x1="165" y1="70" x2="165" y2="230" stroke="#3A3A3A" stroke-width="3"/>
+        <!-- header row green -->
+        <rect x="30" y="70" width="200" height="40" rx="6" fill="#14FF00" opacity="0.15"/>
+        <!-- header text bars -->
+        <rect x="42" y="84" width="44" height="12" rx="4" fill="#14FF00" opacity="0.6"/>
+        <rect x="112" y="84" width="38" height="12" rx="4" fill="white" opacity="0.2"/>
+        <rect x="177" y="84" width="36" height="12" rx="4" fill="white" opacity="0.2"/>
+        <!-- data bars -->
+        <rect x="42" y="122" width="34" height="10" rx="3" fill="white" opacity="0.15"/>
+        <rect x="42" y="162" width="40" height="10" rx="3" fill="white" opacity="0.15"/>
+        <rect x="42" y="202" width="28" height="10" rx="3" fill="white" opacity="0.15"/>
+        <!-- X mark (red) overlay -->
+        <circle cx="195" cy="65" r="36" fill="#FF3B30"/>
+        <line x1="177" y1="47" x2="213" y2="83" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <line x1="213" y1="47" x2="177" y2="83" stroke="white" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="s1-tag"  id="s1tag">realidade do time</div>
+    <div class="s1-l1"  id="s1l1">SUA EQUIPE</div>
+    <div class="s1-l2"  id="s1l2">DE VENDAS</div>
+    <div class="s1-connector" id="s1con">ainda usa</div>
+    <div class="s1-l3"  id="s1l3">PLANILHAS?</div>
+
+    <div class="s1-badge" id="b1">deals perdidos</div>
+    <div class="s1-badge" id="b2">follow-up falhou</div>
+    <div class="s1-badge" id="b3">pipeline invisivel</div>
+  </div>
+
+  <!-- ══ SCENE 2 — PROBLEMA / CAOS ════════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="s2-header" id="s2hdr">
+      <div class="s2-header-pre">todo mês</div>
+      <div class="s2-header-main">NEGOCIAÇÕES<br>PERDIDAS</div>
+    </div>
+
+    <!-- chaotic deal cards -->
+    <div class="dc" id="dc1">
+      <div class="dc-name">Empresa ABC</div>
+      <div class="dc-val">R$ 8.400</div>
+      <div class="dc-stage">● Proposta enviada</div>
+    </div>
+    <div class="dc" id="dc2">
+      <div class="dc-name">Tech Startup</div>
+      <div class="dc-val">R$ 12.000</div>
+      <div class="dc-stage">● Qualificado</div>
+    </div>
+    <div class="dc" id="dc3">
+      <div class="dc-name">Varejo Sul</div>
+      <div class="dc-val">R$ 5.700</div>
+      <div class="dc-stage">● Follow-up pendente</div>
+    </div>
+    <div class="dc" id="dc4">
+      <div class="dc-name">Industrias MX</div>
+      <div class="dc-val">R$ 21.000</div>
+      <div class="dc-stage">● Sem resposta</div>
+    </div>
+    <div class="dc" id="dc5">
+      <div class="dc-name">Grupo Nacional</div>
+      <div class="dc-val">R$ 9.800</div>
+      <div class="dc-stage">● Esquecido</div>
+    </div>
+
+    <div class="s2-counter" id="s2ctr">
+      <div class="s2-counter-lbl">oportunidades desperdicadas</div>
+      <div class="s2-counter-val" id="ctrval">R$ 0</div>
+      <div class="s2-counter-sub">por mês, sem perceber</div>
+    </div>
+  </div>
+
+  <!-- ══ SCENE 3 — REVEAL {{EMPRESA}} {{PRODUTO}} ═══════════════════════════ -->
+  <div id="s3" class="scene">
+    <div class="s3-burst" id="s3burst"></div>
+    <div class="s3-logo-wrap" id="s3logo">
+      <span class="s3-expx">{{EMPRESA}}</span>
+      <span class="s3-flow">{{PRODUTO}}</span>
+    </div>
+    <div class="s3-tagline" id="s3tag">{{SLOGAN}}</div>
+  </div>
+
+  <!-- ══ SCENE 4 — PIPELINE KANBAN ════════════════════════════ -->
+  <div id="s4" class="scene">
+    <div class="s4-eyebrow" id="s4eye">feature</div>
+    <div class="s4-title"   id="s4ttl">Pipeline Visual</div>
+    <div class="s4-badge"   id="s4bdg">Kanban em tempo real</div>
+
+    <div class="kanban-grid">
+      <!-- Col 1: Prospecção -->
+      <div class="k-col">
+        <div class="k-col-hdr">Prospecção</div>
+        <div class="k-card" id="kc1a">
+          <div class="k-card-lbl">Lead quente</div>
+          <div class="k-card-val">R$ 6.200</div>
+        </div>
+        <div class="k-card" id="kc1b">
+          <div class="k-card-lbl">Contato inicial</div>
+          <div class="k-card-val">R$ 3.800</div>
+        </div>
+      </div>
+      <!-- Col 2: Qualificação -->
+      <div class="k-col">
+        <div class="k-col-hdr">Qualificação</div>
+        <div class="k-card" id="kc2a">
+          <div class="k-card-lbl">Demo agendada</div>
+          <div class="k-card-val">R$ 14.500</div>
+        </div>
+        <div class="k-card" id="kc2b">
+          <div class="k-card-lbl">Reunião OK</div>
+          <div class="k-card-val">R$ 8.900</div>
+        </div>
+      </div>
+      <!-- Col 3: Proposta -->
+      <div class="k-col">
+        <div class="k-col-hdr">Proposta</div>
+        <div class="k-card" id="kc3a">
+          <div class="k-card-lbl">Aguardando</div>
+          <div class="k-card-val">R$ 22.000</div>
+        </div>
+        <div class="k-card" id="kc3b" style="opacity:0">
+          <div class="k-card-lbl">Em negociação</div>
+          <div class="k-card-val">R$ 11.000</div>
+        </div>
+      </div>
+      <!-- Col 4: Fechado -->
+      <div class="k-col">
+        <div class="k-col-hdr">Fechado</div>
+        <div class="k-card won" id="kc4a" style="opacity:0">
+          <div class="k-card-lbl">Contrato assinado</div>
+          <div class="k-card-val">R$ 22.000</div>
+          <div class="k-card-tag" id="kc4atag">GANHO</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s4-cta-wrap" id="s4cta">
+      <div class="s4-cta-l1">ARRASTE.</div>
+      <div class="s4-cta-l2">FECHE.</div>
+      <div class="s4-cta-l3">COMEMORE.</div>
+    </div>
+  </div>
+
+  <!-- ══ SCENE 5 — AUTOMAÇÕES ══════════════════════════════════ -->
+  <div id="s5" class="scene">
+    <div class="s5-eyebrow" id="s5eye">inteligência</div>
+    <div class="s5-title"   id="s5ttl">AUTOMAÇÕES</div>
+
+    <!-- Feature block 1: Follow-up -->
+    <div class="fb" id="fb1">
+      <div class="fb-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4C20 4 8 8 8 20C8 26.627 13.373 32 20 32C26.627 32 32 26.627 32 20C32 13.373 26.627 8 20 8" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+          <path d="M20 12V20L25 25" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="fb-body">
+        <div class="fb-title">Follow-up automático</div>
+        <div class="fb-desc">Lembrete em 24h sem digitar nada</div>
+      </div>
+    </div>
+    <div class="fb-line" id="fbl1"></div>
+
+    <!-- Feature block 2: Relatório WhatsApp -->
+    <div class="fb" id="fb2">
+      <div class="fb-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="18" width="6" height="16" rx="2" fill="#000"/>
+          <rect x="17" y="10" width="6" height="24" rx="2" fill="#000"/>
+          <rect x="28" y="4" width="6" height="30" rx="2" fill="#000"/>
+        </svg>
+      </div>
+      <div class="fb-body">
+        <div class="fb-title">Relatório diário</div>
+        <div class="fb-desc">Pipeline direto no WhatsApp todo dia</div>
+      </div>
+    </div>
+    <div class="fb-line" id="fbl2"></div>
+
+    <!-- Feature block 3: Lead notificado -->
+    <div class="fb" id="fb3">
+      <div class="fb-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4L24.5 14H35L26.5 21L30 31L20 24.5L10 31L13.5 21L5 14H15.5L20 4Z" fill="#000"/>
+        </svg>
+      </div>
+      <div class="fb-body">
+        <div class="fb-title">Lead notificado na hora</div>
+        <div class="fb-desc">Vendedor certo recebe o lead certo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCENE 6 — RESULTADOS ══════════════════════════════════ -->
+  <div id="s6" class="scene">
+    <div class="s6-eyebrow" id="s6eye">resultados reais</div>
+
+    <div class="s6-divider" id="sdiv1"></div>
+    <div class="s6-stat"    id="st1">
+      <div class="s6-num">{{METRICA_1}}</div>
+      <div class="s6-lbl">{{METRICA_1_LABEL}}</div>
+    </div>
+
+    <div class="s6-divider" id="sdiv2"></div>
+    <div class="s6-stat"    id="st2">
+      <div class="s6-num">{{METRICA_2}}</div>
+      <div class="s6-lbl">{{METRICA_2_LABEL}}</div>
+    </div>
+
+    <div class="s6-divider" id="sdiv3"></div>
+    <div class="s6-stat"    id="st3">
+      <div class="s6-num">{{METRICA_3}}</div>
+      <div class="s6-lbl">{{METRICA_3_LABEL}}</div>
+    </div>
+  </div>
+
+  <!-- ══ SCENE 7 — CTA FINAL ══════════════════════════════════ -->
+  <div id="s7" class="scene">
+    <canvas id="particlesCanvas" width="1080" height="1920"></canvas>
+
+    <div class="s7-l1"     id="s7l1">FECHE MAIS.</div>
+    <div class="s7-l2"     id="s7l2">PERCA MENOS.</div>
+    <div class="s7-divider" id="s7div"></div>
+    <div class="s7-logo"   id="s7logo">
+      <span class="s7-logo-expx">{{EMPRESA}}</span>
+      <span class="s7-logo-flow">{{PRODUTO}}</span>
+    </div>
+    <div class="s7-url"    id="s7url">{{URL}}</div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+
+    /* ── helpers ──────────────────────────────────────────── */
+    function wait(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    function fire(el, anim, ms, waitMs, timing) {
+      if (!el) return;
+      el.style.animation = `${anim} ${ms}ms ${timing || 'ease'} forwards`;
+      return waitMs ? wait(waitMs) : Promise.resolve();
+    }
+
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => {
+        s.classList.remove('active');
+        s.style.animation = '';
+      });
+      const s = document.getElementById(id);
+      if (s) {
+        s.classList.add('active');
+        s.style.animation = 'fadeIn 80ms ease forwards';
+      }
+    }
+
+    /* ── counter helper ─────────────────────────────────── */
+    function countUp(el, prefix, target, ms) {
+      const t0 = performance.now();
+      function tick(now) {
+        const p = Math.min((now - t0) / ms, 1);
+        const ease = p < 0.5 ? 2 * p * p : -1 + (4 - 2 * p) * p;
+        const val = Math.round(ease * target);
+        el.textContent = prefix + val.toLocaleString('pt-BR');
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = prefix + target.toLocaleString('pt-BR');
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* ── particles ──────────────────────────────────────── */
+    function startParticles() {
+      const canvas = document.getElementById('particlesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      const pts = Array.from({length: 80}, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 2 + Math.random() * 5,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -0.5 - Math.random() * 1.8,
+        a: 0.4 + Math.random() * 0.5,
+        da: 0.003 + Math.random() * 0.004
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        pts.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.a -= p.da;
+          if (p.a <= 0) { p.x = Math.random() * W; p.y = H + 10; p.a = 0.4 + Math.random() * 0.5; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(20,255,0,${p.a})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /* ══ RUN ════════════════════════════════════════════════ */
+    async function run() {
+      await wait(50); // audio pre-roll
+
+      /* ── S1: 0ms → 4000ms ──────────────────────────────── */
+      // t=0.0s ← scene_start / s1_begin
+      showScene('s1');
+      fire(document.getElementById('s1icon'),  'fadeIn',   500, 0,  'ease');
+      fire(document.getElementById('s1tag'),   'fadeIn',   400, 0,  'ease');
+      await wait(300);
+      // t=0.35s ← snap word 1
+      fire(document.getElementById('s1l1'),    'snapLeft', 420, 0,  'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(220);
+      // t=0.57s ← snap word 2
+      fire(document.getElementById('s1l2'),    'snapLeft', 420, 0,  'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(320);
+      // t=0.89s ← connector
+      fire(document.getElementById('s1con'),   'fadeIn',   300, 0,  'ease');
+      await wait(250);
+      // t=1.14s ← PLANILHAS impact
+      fire(document.getElementById('s1l3'),    'impactIn', 550, 0,  'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(700);
+      // t=1.84s ← badges fall in
+      fire(document.getElementById('b1'),      'dropIn',   400, 0,  'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(150);
+      fire(document.getElementById('b2'),      'dropIn',   400, 0,  'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(150);
+      fire(document.getElementById('b3'),      'dropIn',   400, 0,  'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(1100); // hold
+      // total S1: ~4200ms
+
+      /* ── S2: 4200ms → 8200ms ────────────────────────────── */
+      // t≈4.15s ← woosh / s2_begin
+      showScene('s2');
+      fire(document.getElementById('s2hdr'),  'slideUp',  450, 0,  'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(300);
+      // t≈4.45s ← deal cards chaotic pop
+      const cards = ['dc1','dc2','dc3','dc4','dc5'];
+      for (let i = 0; i < cards.length; i++) {
+        fire(document.getElementById(cards[i]), 'impactIn', 400, 0, 'cubic-bezier(0.34,1.4,0.64,1)');
+        await wait(160);
+        // t+0.16s ← pop per card
+      }
+      await wait(400);
+      // t≈5.85s ← counter start
+      const ctrEl = document.getElementById('ctrval');
+      fire(document.getElementById('s2ctr'), 'fadeIn', 400, 0, 'ease');
+      countUp(ctrEl, 'R$ ', 47000, 1400);
+      await wait(1900);
+      // total S2: ~8100ms
+
+      /* ── S3: 8100ms → 13100ms ───────────────────────────── */
+      // t≈8.05s ← woosh + impact boom
+      showScene('s3');
+      const burst = document.getElementById('s3burst');
+      burst.style.animation = 'circleOut 650ms cubic-bezier(0.76,0,0.24,1) forwards';
+      await wait(400);
+      // t≈8.45s ← logo reveal
+      const logoWrap = document.getElementById('s3logo');
+      logoWrap.style.animation = 'logoReveal 500ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(700);
+      // t≈9.15s ← tagline
+      fire(document.getElementById('s3tag'), 'fadeIn', 600, 0, 'ease');
+      await wait(3300);
+      // total S3: ~13100ms
+
+      /* ── S4: 13100ms → 20100ms ──────────────────────────── */
+      // t≈13.05s ← woosh / s4_begin
+      showScene('s4');
+      fire(document.getElementById('s4eye'),  'fadeIn',  300, 0, 'ease');
+      fire(document.getElementById('s4ttl'),  'slideUp', 450, 0, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(350);
+      // t≈13.4s ← badge pop
+      fire(document.getElementById('s4bdg'),  'impactIn', 400, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(350);
+      // t≈13.75s ← kanban cards appear col by col
+      const kcards = ['kc1a','kc1b','kc2a','kc2b','kc3a'];
+      for (let i = 0; i < kcards.length; i++) {
+        fire(document.getElementById(kcards[i]), 'cardReveal', 350, 0, 'cubic-bezier(0.34,1.2,0.64,1)');
+        await wait(180);
+        // t+0.18s ← pop card
+      }
+      await wait(800);
+      // t≈16.15s ← "deal won" card slides in
+      fire(document.getElementById('kc4a'), 'cardReveal', 450, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(300);
+      // t≈16.45s ← GANHO tag pops
+      fire(document.getElementById('kc4atag'), 'tagPop', 350, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(1000);
+      // t≈17.45s ← cta text
+      fire(document.getElementById('s4cta'), 'slideUp', 500, 0, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(2400);
+      // total S4: ~20100ms
+
+      /* ── S5: 20100ms → 26100ms ──────────────────────────── */
+      // t≈20.05s ← woosh / s5_begin
+      showScene('s5');
+      fire(document.getElementById('s5eye'),  'fadeIn',  300, 0, 'ease');
+      fire(document.getElementById('s5ttl'),  'slideUp', 450, 0, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(500);
+      // t≈20.55s ← fb1
+      fire(document.getElementById('fb1'),    'slideIn', 450, 0, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(200);
+      // t≈20.75s ← line1
+      document.getElementById('fbl1').style.animation = 'lineGrow 350ms ease forwards';
+      await wait(650);
+      // t≈21.4s ← fb2
+      fire(document.getElementById('fb2'),    'slideIn', 450, 0, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(200);
+      // t≈21.6s ← line2
+      document.getElementById('fbl2').style.animation = 'lineGrow 350ms ease forwards';
+      await wait(650);
+      // t≈22.25s ← fb3
+      fire(document.getElementById('fb3'),    'slideIn', 450, 0, 'cubic-bezier(0.34,1.2,0.64,1)');
+      await wait(2700);
+      // total S5: ~26100ms
+
+      /* ── S6: 26100ms → 32100ms ──────────────────────────── */
+      // t≈26.05s ← woosh / s6_begin
+      showScene('s6');
+      fire(document.getElementById('s6eye'),  'fadeIn',  400, 0, 'ease');
+      await wait(350);
+      // t≈26.4s ← stat1
+      fire(document.getElementById('sdiv1'),  'fadeIn',  300, 0, 'ease');
+      fire(document.getElementById('st1'),    'statPop', 500, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(600);
+      // t≈27.0s ← stat2
+      fire(document.getElementById('sdiv2'),  'fadeIn',  300, 0, 'ease');
+      fire(document.getElementById('st2'),    'statPop', 500, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(600);
+      // t≈27.6s ← stat3
+      fire(document.getElementById('sdiv3'),  'fadeIn',  300, 0, 'ease');
+      fire(document.getElementById('st3'),    'statPop', 500, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(4000);
+      // total S6: ~32100ms
+
+      /* ── S7: 32100ms → 38100ms ──────────────────────────── */
+      // t≈32.05s ← woosh / s7_begin + particles
+      showScene('s7');
+      startParticles();
+      await wait(600);
+      // t≈32.65s ← line1 spring in
+      fire(document.getElementById('s7l1'), 'springIn', 550, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(350);
+      // t≈33.0s ← line2 spring in
+      fire(document.getElementById('s7l2'), 'springIn', 550, 0, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(500);
+      // t≈33.5s ← divider
+      document.getElementById('s7div').style.animation = 'divGrow 400ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(400);
+      // t≈33.9s ← logo
+      fire(document.getElementById('s7logo'), 'fadeIn', 500, 0, 'ease');
+      await wait(700);
+      // t≈34.6s ← url
+      fire(document.getElementById('s7url'),  'fadeIn', 500, 0, 'ease');
+      // glow loop on s7l2
+      setTimeout(() => {
+        const el = document.getElementById('s7l2');
+        if (el) { el.style.opacity = '1'; el.style.animation = 'glowGreen 2s ease-in-out infinite'; }
+      }, 34600);
+
+      await wait(3500);
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

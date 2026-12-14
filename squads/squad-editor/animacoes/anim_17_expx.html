@@ -1,0 +1,287 @@
+<!--
+  TEMPLATE: ANIM 17 EXPX
+  Substitua os placeholders abaixo antes de usar:
+  {{EMPRESA}}       — Nome da empresa (ex: EXPX, Triction, Acme)
+  {{SLOGAN}}        — Tagline/slogan da empresa (ex: aceleração para software houses)
+  {{METRICA_NUM}}   — Número da métrica principal (ex: 700+, 1.200, R$ 54M)
+  {{METRICA_DESC}}  — Descrição da métrica (ex: software houses aceleradas, clientes ativos)
+  {{CTA_LINHA_1}}   — Primeira linha do call-to-action (ex: SEJA, TORNE-SE, JUNTE-SE)
+  {{CTA_LINHA_2}}   — Segunda linha do call-to-action com destaque (ex: EXPONENCIAL., IMPARÁVEL., MAIOR.)
+  {{URL}}           — URL do site da empresa (ex: expx.com.br, triction.com.br)
+  {{LABEL_S2}}      — Rótulo da cena 2 descrevendo a empresa (ex: o que a EXPX faz por você)
+  {{INTRO_LINHA_1}} — Primeira linha da intro (ex: sua software house, seu negócio)
+  {{INTRO_LINHA_2}} — Segunda linha da intro (ex: pode ir muito, pode crescer)
+  {{INTRO_LINHA_3}} — Terceira linha da intro em destaque (ex: MAIS LONGE, MAIS ALTO)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      width:1080px; height:1920px; overflow:hidden;
+      font-family:'Sora',sans-serif; background:#fff;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .scene {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      opacity:0; pointer-events:none;
+    }
+    .scene.active { opacity:1; pointer-events:auto; }
+
+    /* ══ S1 — PROGRESSIVE TYPE ══════════════════════════════ */
+    #s1 { background:#fff; }
+
+    .s1-b1,.s1-b2,.s1-b3 { position:absolute; border-radius:50%; pointer-events:none; }
+    .s1-b1 { width:700px; height:700px; background:radial-gradient(circle,rgba(20,255,0,.06) 0%,transparent 70%); top:-200px; left:-150px; animation:bA 10s ease-in-out infinite alternate; }
+    .s1-b2 { width:500px; height:500px; background:radial-gradient(circle,rgba(0,0,0,.03) 0%,transparent 70%); bottom:50px; right:-80px; animation:bB 13s ease-in-out infinite alternate; }
+    .s1-b3 { width:300px; height:300px; background:radial-gradient(circle,rgba(20,255,0,.04) 0%,transparent 70%); top:800px; right:200px; animation:bC 8s ease-in-out infinite alternate; }
+
+    .pt-wrap { display:flex; flex-direction:column; align-items:center; text-align:center; padding:60px; gap:12px; position:relative; z-index:2; }
+    .pw { font-weight:900; color:#111; line-height:1; opacity:0; transform:translateY(28px); }
+    .pw1 { font-size:40px; font-weight:400; color:#aaa; }
+    .pw2 { font-size:80px; font-weight:700; color:#333; }
+    .pw3 { font-size:120px; font-weight:800; color:#111; letter-spacing:-3px; }
+    .pw4 { font-size:168px; font-weight:900; color:#0A0A0A; letter-spacing:-6px; }
+
+    /* ══ S2 — BLURRED SCROLL (pilares empresa) ════════════════ */
+    #s2 { background:#0A0A0A; }
+
+    .s2-scan { position:absolute; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,rgba(20,255,0,.12),transparent); animation:scanDown 3.5s linear infinite; pointer-events:none; }
+    .s2-label { position:absolute; top:240px; left:0; right:0; text-align:center; font-size:20px; font-weight:600; color:rgba(255,255,255,.22); letter-spacing:7px; text-transform:uppercase; opacity:0; z-index:5; }
+
+    .wl-wrap { position:relative; width:100%; height:760px; overflow:hidden; display:flex; align-items:center; z-index:4; }
+    .wl-wrap::before { content:''; position:absolute; top:0; left:0; right:0; height:260px; background:linear-gradient(to bottom,#0A0A0A,transparent); z-index:10; }
+    .wl-wrap::after  { content:''; position:absolute; bottom:0; left:0; right:0; height:260px; background:linear-gradient(to top,#0A0A0A,transparent); z-index:10; }
+
+    .wl { width:100%; display:flex; flex-direction:column; align-items:flex-start; padding:0 120px; transition:transform 450ms cubic-bezier(.76,0,.24,1); }
+    .wl-row { width:100%; display:flex; align-items:center; gap:26px; padding:14px 0; transition:all 450ms cubic-bezier(.76,0,.24,1); }
+    .wl-arr  { font-size:50px; color:rgba(255,255,255,0); font-weight:900; flex-shrink:0; width:64px; transition:all 450ms ease; }
+    .wl-txt  { font-size:56px; font-weight:700; color:rgba(255,255,255,.10); filter:blur(6px); transition:all 450ms cubic-bezier(.76,0,.24,1); white-space:nowrap; }
+    .wl-row.n2 .wl-txt  { font-size:60px; color:rgba(255,255,255,.18); filter:blur(4px); }
+    .wl-row.n1 .wl-txt  { font-size:72px; color:rgba(255,255,255,.38); filter:blur(2px); }
+    .wl-row.on .wl-arr  { color:#fff; }
+    .wl-row.on .wl-txt  { font-size:92px; font-weight:900; color:#fff; filter:blur(0); animation:breatheTxt 2.5s ease-in-out infinite; }
+    .wl-row.on.hi .wl-txt { color:#14FF00; }
+
+    /* ══ S3 — EMPRESA REVEAL ════════════════════════════════════ */
+    #s3 { background:#0A0A0A; }
+
+    .burst { position:absolute; inset:0; background:#14FF00; clip-path:circle(0px at 50% 50%); }
+
+    .s3-content { position:relative; z-index:3; display:flex; flex-direction:column; align-items:center; gap:0; }
+    .s3-expx { font-size:210px; font-weight:900; color:#0A0A0A; letter-spacing:-8px; line-height:.9; opacity:0; transform:scale(.55); }
+    .s3-tag  { font-size:30px; font-weight:600; color:#0A0A0A; letter-spacing:3px; text-transform:uppercase; margin-top:20px; opacity:0; }
+
+    /* ══ S4 — STATS + CTA ════════════════════════════════════ */
+    #s4 { background:#0A0A0A; }
+    #ptcl { position:absolute; inset:0; pointer-events:none; z-index:1; }
+
+    .s4-stat { position:relative; z-index:2; text-align:center; margin-bottom:60px; opacity:0; transform:scale(.7); }
+    .s4-num  { font-size:160px; font-weight:900; color:#14FF00; letter-spacing:-6px; line-height:1; }
+    .s4-lbl  { font-size:30px; font-weight:600; color:rgba(255,255,255,.6); letter-spacing:3px; text-transform:uppercase; margin-top:-4px; }
+
+    .s4-div  { width:140px; height:5px; background:#14FF00; border-radius:3px; transform:scaleX(0); transform-origin:center; position:relative; z-index:2; margin:0 auto 40px; }
+
+    .s4-cta  { position:relative; z-index:2; text-align:center; opacity:0; transform:translateY(50px) scale(.88); }
+    .s4-l1   { font-size:128px; font-weight:900; color:#fff; text-transform:uppercase; line-height:1; letter-spacing:-5px; }
+    .s4-l2   { font-size:128px; font-weight:900; color:#14FF00; text-transform:uppercase; line-height:1; letter-spacing:-5px; }
+    .s4-l2.glow { animation:glowG 2s ease-in-out infinite; }
+
+    .s4-logo { position:relative; z-index:2; text-align:center; margin-top:40px; opacity:0; }
+    .s4-expx { display:block; font-size:70px; font-weight:900; color:#fff; letter-spacing:-2px; }
+    .s4-url  { display:block; font-size:26px; font-weight:500; color:rgba(255,255,255,.3); letter-spacing:4px; margin-top:16px; }
+
+    /* ══ KEYFRAMES ════════════════════════════════════════════ */
+    @keyframes bA { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(280px,240px) scale(1.2)} }
+    @keyframes bB { 0%{transform:translate(0,0)} 100%{transform:translate(-160px,-220px) scale(.85)} }
+    @keyframes bC { 0%{transform:translate(0,0)} 100%{transform:translate(-100px,180px)} }
+    @keyframes scanDown { 0%{top:-4px;opacity:0} 8%{opacity:1} 92%{opacity:.5} 100%{top:1924px;opacity:0} }
+    @keyframes breatheTxt { 0%,100%{transform:scale(1)} 50%{transform:scale(1.025)} }
+    @keyframes fadeIn    { to{opacity:1} }
+    @keyframes wordBuild { to{opacity:1;transform:translateY(0)} }
+    @keyframes springIn  { to{opacity:1;transform:scale(1)} }
+    @keyframes slideUp   { to{opacity:1;transform:translateY(0)} }
+    @keyframes statIn    { to{opacity:1;transform:scale(1)} }
+    @keyframes ctaIn     { to{opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes divGrow   { to{transform:scaleX(1)} }
+    @keyframes burstOut  { to{clip-path:circle(1600px at 50% 50%)} }
+    @keyframes glowG     { 0%,100%{text-shadow:0 0 40px rgba(20,255,0,.4)} 50%{text-shadow:0 0 100px rgba(20,255,0,1),0 0 180px rgba(20,255,0,.4)} }
+  </style>
+</head>
+<body>
+
+  <!-- ══ S1 — PROGRESSIVE TYPE ════════════════════════════ -->
+  <div id="s1" class="scene">
+    <div class="s1-b1"></div><div class="s1-b2"></div><div class="s1-b3"></div>
+    <div class="pt-wrap">
+      <span class="pw pw1" id="pw1">{{INTRO_LINHA_1}}</span>
+      <span class="pw pw2" id="pw2">{{INTRO_LINHA_2}}</span>
+      <span class="pw pw3" id="pw3">{{INTRO_LINHA_3}}</span>
+      <span class="pw pw4" id="pw4">{{EMPRESA}}.</span>
+    </div>
+  </div>
+
+  <!-- ══ S2 — BLURRED SCROLL ══════════════════════════════ -->
+  <div id="s2" class="scene">
+    <div class="s2-scan"></div>
+    <div class="s2-label" id="s2lbl">{{LABEL_S2}}</div>
+    <div class="wl-wrap">
+      <div class="wl" id="wl">
+        <div class="wl-row"    id="r0"><span class="wl-arr">→</span><span class="wl-txt">Metodologia</span></div>
+        <div class="wl-row"    id="r1"><span class="wl-arr">→</span><span class="wl-txt">Processos</span></div>
+        <div class="wl-row"    id="r2"><span class="wl-arr">→</span><span class="wl-txt">Tecnologia</span></div>
+        <div class="wl-row"    id="r3"><span class="wl-arr">→</span><span class="wl-txt">Previsibilidade</span></div>
+        <div class="wl-row"    id="r4"><span class="wl-arr">→</span><span class="wl-txt">Escalabilidade</span></div>
+        <div class="wl-row hi" id="r5"><span class="wl-arr">→</span><span class="wl-txt">{{EMPRESA}}</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ S3 — EMPRESA REVEAL ══════════════════════════════════ -->
+  <div id="s3" class="scene">
+    <div class="burst" id="burst"></div>
+    <div class="s3-content">
+      <span class="s3-expx" id="s3expx">{{EMPRESA}}</span>
+      <span class="s3-tag"  id="s3tag">{{SLOGAN}}</span>
+    </div>
+  </div>
+
+  <!-- ══ S4 — STATS + CTA ══════════════════════════════════ -->
+  <div id="s4" class="scene">
+    <canvas id="ptcl" width="1080" height="1920"></canvas>
+    <div class="s4-stat" id="stat">
+      <div class="s4-num">{{METRICA_NUM}}</div>
+      <div class="s4-lbl">{{METRICA_DESC}}</div>
+    </div>
+    <div class="s4-div" id="s4div"></div>
+    <div class="s4-cta" id="cta">
+      <div class="s4-l1">{{CTA_LINHA_1}}</div>
+      <div class="s4-l2" id="l2">{{CTA_LINHA_2}}</div>
+    </div>
+    <div class="s4-logo" id="s4logo">
+      <span class="s4-expx">{{EMPRESA}}</span>
+      <span class="s4-url">{{URL}}</span>
+    </div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    function fire(el, anim, ms, ease) {
+      if (el) el.style.animation = `${anim} ${ms}ms ${ease||'ease'} forwards`;
+    }
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => { s.classList.remove('active'); s.style.animation=''; });
+      const s = document.getElementById(id);
+      if (s) { s.classList.add('active'); s.style.animation='fadeIn 80ms ease forwards'; }
+    }
+    function setWL(idx) {
+      document.querySelectorAll('.wl-row').forEach((r,i) => {
+        r.classList.remove('on','n1','n2');
+        const d = Math.abs(i-idx);
+        if (d===0) r.classList.add('on');
+        else if (d===1) r.classList.add('n1');
+        else if (d===2) r.classList.add('n2');
+      });
+      document.getElementById('wl').style.transform = `translateY(${360-idx*130}px)`;
+    }
+    function startPtcl() {
+      const c = document.getElementById('ptcl'), ctx = c.getContext('2d');
+      const pts = Array.from({length:90}, () => ({
+        x:Math.random()*1080, y:Math.random()*1920, r:1.5+Math.random()*4.5,
+        vx:(Math.random()-.5)*.7, vy:-.3-Math.random()*1.4,
+        a:.3+Math.random()*.5, da:.002+Math.random()*.003
+      }));
+      const draw = () => {
+        ctx.clearRect(0,0,1080,1920);
+        pts.forEach(p => {
+          p.x+=p.vx; p.y+=p.vy; p.a-=p.da;
+          if (p.a<=0) { p.x=Math.random()*1080; p.y=1930; p.a=.3+Math.random()*.5; }
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(20,255,0,${p.a})`; ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      };
+      draw();
+    }
+
+    async function run() {
+      await wait(50);
+
+      /* ── S1: 0–5s ─────────────────────────────────────── */
+      // t=0.0s
+      showScene('s1');
+      fire(document.getElementById('pw1'), 'wordBuild', 480, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(520);
+      // t=0.57s
+      fire(document.getElementById('pw2'), 'wordBuild', 520, 'cubic-bezier(0.34,1.1,0.64,1)');
+      await wait(520);
+      // t=1.09s
+      fire(document.getElementById('pw3'), 'wordBuild', 560, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(520);
+      // t=1.61s
+      fire(document.getElementById('pw4'), 'wordBuild', 700, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(3200);
+
+      /* ── S2: 5–11s ────────────────────────────────────── */
+      // t=5.45s — woosh
+      showScene('s2');
+      fire(document.getElementById('s2lbl'), 'fadeIn', 500, 'ease');
+      document.querySelectorAll('.wl-row').forEach(r => r.style.opacity='1');
+      setWL(0);
+      await wait(700);
+      // scroll: 0→1→2→3→4→5(EMPRESA)
+      for (let i=1; i<=5; i++) {
+        setWL(i);
+        await wait(i===5 ? 1400 : 650);
+      }
+      await wait(1400);
+
+      /* ── S3: 11–16s ───────────────────────────────────── */
+      // t=11.1s — swoosh + burst
+      showScene('s3');
+      document.getElementById('burst').style.animation = 'burstOut 600ms cubic-bezier(0.76,0,0.24,1) forwards';
+      await wait(350);
+      // t=11.45s — empresa logo
+      fire(document.getElementById('s3expx'), 'springIn', 550, 'cubic-bezier(0.34,1.3,0.64,1)');
+      await wait(600);
+      // t=12.05s — tagline
+      fire(document.getElementById('s3tag'), 'fadeIn', 600, 'ease');
+      await wait(3500);
+
+      /* ── S4: 16–23s ───────────────────────────────────── */
+      // t=15.6s — woosh
+      showScene('s4');
+      startPtcl();
+      await wait(500);
+      // t=16.1s — stat impact
+      fire(document.getElementById('stat'), 'statIn', 600, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(1200);
+      // t=17.3s — divider
+      document.getElementById('s4div').style.animation = 'divGrow 400ms cubic-bezier(0.34,1.3,0.64,1) forwards';
+      await wait(380);
+      // t=17.68s — CTA
+      fire(document.getElementById('cta'), 'ctaIn', 650, 'cubic-bezier(0.34,1.56,0.64,1)');
+      await wait(800);
+      // t=18.48s — glow loop
+      document.getElementById('l2').classList.add('glow');
+      await wait(600);
+      // t=19.08s — logo + url
+      fire(document.getElementById('s4logo'), 'fadeIn', 600, 'ease');
+      await wait(3500);
+
+      document.title = 'READY';
+    }
+
+    run();
+  </script>
+</body>
+</html>

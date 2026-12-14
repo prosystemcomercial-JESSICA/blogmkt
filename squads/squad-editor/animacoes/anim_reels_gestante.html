@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  width:1080px;
+  height:1920px;
+  background:#000000;
+  font-family:'Segoe UI','Arial',sans-serif;
+  overflow:hidden;
+  position:relative;
+  color:#fff;
+}
+
+/* ── CENAS ──────────────────────────────────────────────── */
+.scene{
+  position:absolute;
+  top:0;left:0;
+  width:100%;height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:100px 72px;
+  opacity:0;
+  pointer-events:none;
+}
+.scene.active{ opacity:1; }
+
+/* ── TIPOGRAFIA ─────────────────────────────────────────── */
+.tag{
+  display:inline-block;
+  background:#C9A84C;
+  color:#0a0400;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  padding:10px 32px;
+  border-radius:3px;
+  margin-bottom:52px;
+  opacity:0;
+  transform:translateY(-12px);
+  transition:opacity .35s ease .08s, transform .35s ease .08s;
+}
+.scene.active .tag{ opacity:1; transform:translateY(0); }
+
+.title{
+  font-size:88px;
+  font-weight:900;
+  line-height:1.1;
+  text-align:center;
+  color:#ffffff;
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .4s ease .22s, transform .4s ease .22s;
+}
+.scene.active .title{ opacity:1; transform:translateY(0); }
+
+.gold{ color:#C9A84C; }
+
+.divider{
+  width:72px;
+  height:3px;
+  background:#C9A84C;
+  margin:44px auto;
+  opacity:0;
+  transform:scaleX(0);
+  transition:opacity .3s ease .38s, transform .4s ease .38s;
+  transform-origin:left;
+}
+.scene.active .divider{ opacity:1; transform:scaleX(1); }
+
+.subtitle{
+  font-size:52px;
+  font-weight:400;
+  line-height:1.4;
+  text-align:center;
+  color:rgba(255,255,255,.78);
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .4s ease .48s, transform .4s ease .48s;
+}
+.scene.active .subtitle{ opacity:1; transform:translateY(0); }
+
+/* ── CAIXA DE ALERTA ────────────────────────────────────── */
+.alert{
+  border:2px solid #C9A84C;
+  border-radius:14px;
+  padding:36px 60px;
+  margin-top:40px;
+  text-align:center;
+  background:rgba(201,168,76,.08);
+  opacity:0;
+  transform:scale(.94);
+  transition:opacity .4s ease .55s, transform .4s ease .55s;
+}
+.scene.active .alert{ opacity:1; transform:scale(1); }
+
+.alert p{
+  color:#C9A84C;
+  font-size:48px;
+  font-weight:700;
+  line-height:1.5;
+}
+
+.ref{
+  margin-top:28px;
+  font-size:36px;
+  font-weight:600;
+  color:#C9A84C;
+  text-align:center;
+  letter-spacing:2px;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+  opacity:0;
+  transition:opacity .4s ease .72s;
+}
+.scene.active .ref{ opacity:1; }
+
+/* ── LISTA DE ALTERNATIVAS ──────────────────────────────── */
+.list{
+  margin-top:40px;
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+  width:100%;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .45s ease .5s, transform .45s ease .5s;
+}
+.scene.active .list{ opacity:1; transform:translateY(0); }
+
+.list-item{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  background:rgba(255,255,255,.05);
+  border-left:4px solid #C9A84C;
+  border-radius:0 10px 10px 0;
+  padding:22px 36px;
+}
+.list-item span{
+  font-size:44px;
+  font-weight:600;
+  color:#ffffff;
+  line-height:1.2;
+}
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#C9A84C;
+  flex-shrink:0;
+}
+
+/* ── ASSINATURA ─────────────────────────────────────────── */
+.logo-img{
+  width:300px;
+  height:300px;
+  object-fit:contain;
+  margin-bottom:40px;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.75));
+  opacity:0;
+  transform:scale(.8);
+  transition:opacity .5s ease .15s, transform .5s ease .15s;
+  flex-shrink:0;
+}
+.scene.active .logo-img{ opacity:1; transform:scale(1); }
+
+.monogram{
+  width:210px;
+  height:210px;
+  border-radius:50%;
+  border:5px solid #C9A84C;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  margin-bottom:44px;
+  opacity:0;
+  transform:scale(.8);
+  transition:opacity .5s ease .15s, transform .5s ease .15s;
+  flex-shrink:0;
+}
+.scene.active .monogram{ opacity:1; transform:scale(1); }
+
+.monogram::before{
+  content:'';
+  position:absolute;
+  inset:8px;
+  border-radius:50%;
+  border:1px solid rgba(201,168,76,.35);
+}
+
+.monogram-inner{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+}
+
+.monogram-scale{
+  font-size:38px;
+  line-height:1;
+  color:#C9A84C;
+}
+
+.monogram-lb{
+  font-size:56px;
+  font-weight:900;
+  color:#C9A84C;
+  letter-spacing:-2px;
+  line-height:1;
+}
+
+.sig-name{
+  font-size:38px;
+  font-weight:700;
+  letter-spacing:4px;
+  color:#C9A84C;
+  text-align:center;
+  opacity:0;
+  transition:opacity .45s ease .45s;
+}
+.scene.active .sig-name{ opacity:1; }
+
+.sig-oab{
+  font-size:30px;
+  font-weight:600;
+  letter-spacing:4px;
+  color:rgba(255,255,255,.85);
+  text-align:center;
+  margin-top:8px;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+  opacity:0;
+  transition:opacity .4s ease .6s;
+}
+.scene.active .sig-oab{ opacity:1; }
+
+.sig-tagline{
+  font-size:30px;
+  font-weight:500;
+  color:#C9A84C;
+  text-align:center;
+  margin-top:28px;
+  letter-spacing:1px;
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
+  opacity:0;
+  transition:opacity .4s ease .75s;
+}
+.scene.active .sig-tagline{ opacity:1; }
+
+/* ── ELEMENTOS DECORATIVOS (não-pretos → sobrevivem ao colorkey) ── */
+.bar-top{
+  position:absolute;
+  top:0;left:0;right:0;
+  height:5px;
+  background:linear-gradient(90deg,#2B1608,#C9A84C 50%,#2B1608);
+}
+.bar-bottom{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:5px;
+  background:linear-gradient(90deg,#2B1608,#C9A84C 50%,#2B1608);
+}
+
+.corner{
+  position:absolute;
+  width:56px;height:56px;
+  border-color:rgba(201,168,76,.5);
+  border-style:solid;
+}
+.c-tl{top:28px;left:28px;border-width:3px 0 0 3px}
+.c-tr{top:28px;right:28px;border-width:3px 3px 0 0}
+.c-bl{bottom:28px;left:28px;border-width:0 0 3px 3px}
+.c-br{bottom:28px;right:28px;border-width:0 3px 3px 0}
+
+/* numero da cena */
+.scene-num{
+  position:absolute;
+  bottom:80px;
+  right:60px;
+  font-size:24px;
+  font-weight:700;
+  color:rgba(201,168,76,.35);
+  letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- ELEMENTOS FIXOS -->
+<div class="bar-top"></div>
+<div class="bar-bottom"></div>
+<div class="corner c-tl"></div>
+<div class="corner c-tr"></div>
+<div class="corner c-bl"></div>
+<div class="corner c-br"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 1 — GANCHO
+════════════════════════════════════════════════════════ -->
+<div class="scene active" id="s1">
+  <div class="tag">DIREITO TRABALHISTA</div>
+  <div class="title">
+    Foi <span class="gold">demitida</span><br>grávida?
+  </div>
+  <div class="divider"></div>
+  <div class="subtitle">
+    A lei está<br>do seu lado.
+  </div>
+  <div class="scene-num">01 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 2 — ESTABILIDADE
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s2">
+  <div class="tag">O QUE DIZ A LEI</div>
+  <div class="title">
+    A gestante tem<br><span class="gold">estabilidade</span><br>no emprego
+  </div>
+  <div class="divider"></div>
+  <div class="subtitle">
+    garantida pela<br>Constituição
+  </div>
+  <div class="scene-num">02 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 3 — PERÍODO (alert)
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s3">
+  <div class="tag">ATÉ QUANDO</div>
+  <div class="title">
+    O período <span class="gold">protegido</span>
+  </div>
+  <div class="alert">
+    <p>Da confirmação da gravidez<br>até 5 meses após o parto</p>
+  </div>
+  <div class="ref">ADCT art. 10 · Súmula 244 TST</div>
+  <div class="scene-num">03 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 4 — IMPORTANTE
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s4">
+  <div class="tag">IMPORTANTE</div>
+  <div class="title">
+    Vale mesmo se a<br>empresa <span class="gold">não sabia</span>
+  </div>
+  <div class="divider"></div>
+  <div class="subtitle">
+    e também no<br>contrato de experiência
+  </div>
+  <div class="scene-num">04 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 5 — DIREITOS (list)
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s5">
+  <div class="tag">SEUS DIREITOS</div>
+  <div class="title">Você pode<br>ter direito a:</div>
+  <div class="list">
+    <div class="list-item">
+      <div class="dot"></div>
+      <span>Reintegração ao emprego</span>
+    </div>
+    <div class="list-item">
+      <div class="dot"></div>
+      <span>Salários do período</span>
+    </div>
+    <div class="list-item">
+      <div class="dot"></div>
+      <span>13º, férias e FGTS</span>
+    </div>
+  </div>
+  <div class="scene-num">05 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 6 — O QUE FAZER
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s6">
+  <div class="tag">O QUE FAZER</div>
+  <div class="title">
+    <span class="gold">Guarde</span> todos<br>os documentos
+  </div>
+  <div class="divider"></div>
+  <div class="subtitle">
+    Holerites, rescisão<br>e exame de gravidez
+  </div>
+  <div class="scene-num">06 / 07</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     CENA 7 — ASSINATURA
+════════════════════════════════════════════════════════ -->
+<div class="scene" id="s7">
+  <img class="logo-img" src="__LOGO_DATA__" alt="logo">
+  <div class="sig-name">ADVOCACIA & CONSULTORIA</div>
+  <div class="divider"></div>
+  <div class="sig-oab">OAB/ES 39.948</div>
+  <div class="sig-tagline">Informação jurídica para o trabalhador</div>
+  <div class="scene-num">07 / 07</div>
+</div>
+
+<script>
+// Timing: [id, startMs, endMs]
+const SCENES = [
+  ['s1',     0,  5000],
+  ['s2',  5000, 10000],
+  ['s3', 10000, 15000],
+  ['s4', 15000, 19000],
+  ['s5', 19000, 25000],
+  ['s6', 25000, 29000],
+  ['s7', 29000, 33000],
+];
+
+let t0 = null;
+let cur = 's1';   // cena 1 já nasce ativa (class="scene active") — evita tempo morto no page load
+
+function activate(id) {
+  if (cur === id) return;
+  document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('active'); cur = id; }
+}
+
+function tick(ts) {
+  if (!t0) t0 = ts;
+  const elapsed = ts - t0;
+  for (const [id, start, end] of SCENES) {
+    if (elapsed >= start && elapsed < end) { activate(id); break; }
+  }
+  if (elapsed < 33000) requestAnimationFrame(tick);
+}
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

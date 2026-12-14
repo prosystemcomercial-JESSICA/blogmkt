@@ -1,0 +1,649 @@
+<!--
+  TEMPLATE: ANIM 12 EXPX WA
+  Substitua os placeholders abaixo antes de usar:
+
+  {{LOGO_CLARO}}   — Caminho do logo da empresa para fundo branco (ex: assets/logo_empresa_preto.png)
+  {{LOGO_ESCURO}}  — Caminho do logo da empresa para fundo escuro/topbar (ex: assets/logo_empresa_branco.png)
+  {{NOME_EMPRESA}} — Nome curto da empresa (ex: EXPX, Acme, TechCo)
+  {{EMPRESA_ALT}}  — Texto alternativo do logo (atributo alt da tag img)
+  {{CLIENTE_NOME}} — Nome do cliente exibido no CRM (ex: Expo Capital)
+  {{CLIENTE_EMAIL}}— Email do cliente exibido no CRM (ex: comercial@cliente.com.br)
+  {{CLIENTE_VALOR}}— Valor em destaque no CRM (ex: R$ 31.999.590)
+  {{EMPRESA_CRM}}  — Nome de empresa no card do kanban — coluna Fechamento (ex: SH Exponencial)
+  {{ATIVIDADE_CRM}}— Texto da atividade no log do CRM (ex: Reunião marcada — Expo Capital — Hoje 14h)
+  {{BUBBLE_MSG}}   — Mensagem de bolha flutuante específica da empresa (ex: Nova SH na base 🚀)
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 1080px; height: 1920px;
+      background: #ffffff;
+      overflow: hidden;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      position: relative;
+    }
+
+    /* ══ Brand Green ══ #14FF00 ══════════════════════════════════ */
+
+    /* ── Green blob (bottom-right, atrás das telas) ─────────── */
+    .blob-green {
+      position: absolute;
+      bottom: -100px; right: -90px;
+      width: 620px; height: 700px;
+      background: #14FF00;
+      border-radius: 48% 34% 60% 38% / 42% 55% 38% 58%;
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.65) translate(40px,40px);
+      animation: greenIn 900ms cubic-bezier(0.34,1.1,0.64,1) 0.25s forwards;
+    }
+
+    /* ── Black blobs ────────────────────────────────────────── */
+    .blob-tr {
+      position: absolute;
+      width: 250px; height: 345px;
+      background: #000;
+      border-radius: 55px;
+      top: -148px; right: -85px;
+      transform: rotate(12deg);
+      z-index: 5;
+      opacity: 0;
+      animation: blobTR 600ms ease 0.05s forwards;
+    }
+    .blob-bl {
+      position: absolute;
+      width: 215px; height: 205px;
+      background: #000;
+      border-radius: 50px;
+      bottom: -102px; left: -68px;
+      transform: rotate(-11deg);
+      z-index: 5;
+      opacity: 0;
+      animation: blobBL 600ms ease 0.08s forwards;
+    }
+
+    /* ── Logo ────────────────────────────────────────── */
+    .logo-wrap {
+      position: absolute;
+      top: 62px; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 20;
+      opacity: 0;
+      transform: translateY(-18px);
+      animation: fadeDown 520ms ease 0.32s forwards;
+    }
+
+    .expx-logo-img {
+      height: 72px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ── Headline ──────────────────────────────────────────── */
+    .headline {
+      position: absolute;
+      top: 162px; left: 42px; right: 42px;
+      text-align: center; z-index: 20;
+      font-size: 74px; font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      color: #111;
+      white-space: nowrap;
+    }
+    .headline .g { color: #14FF00; }
+
+    .hl1, .hl2, .hl3 { display: block; opacity: 0; transform: translateX(-35px); }
+    .hl1 { animation: slideR 500ms cubic-bezier(0.34,1.1,0.64,1) 0.52s forwards; }
+    .hl2 { animation: slideR 500ms cubic-bezier(0.34,1.1,0.64,1) 0.68s forwards; }
+    .hl3 { animation: slideR 500ms cubic-bezier(0.34,1.1,0.64,1) 0.84s forwards; }
+
+    /* ── Subtitle ─────────────────────────────────────────── */
+    .subtitle {
+      position: absolute;
+      top: 446px; left: 80px; right: 80px;
+      text-align: center; z-index: 20;
+      font-size: 38px; font-weight: 500;
+      line-height: 1.38; color: #555;
+      opacity: 0; transform: translateY(18px);
+      animation: fadeUp 480ms ease 1.05s forwards;
+    }
+
+    /* ── CTA button ───────────────────────────────────────── */
+    .cta-wrap {
+      position: absolute;
+      top: 612px; left: 0; right: 0;
+      text-align: center; z-index: 20;
+      opacity: 0; transform: scale(0.82);
+      animation: btnIn 600ms cubic-bezier(0.34,1.45,0.64,1) 1.25s forwards;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center; justify-content: space-between;
+      gap: 28px;
+      background: #111;
+      color: #fff;
+      font-size: 46px; font-weight: 900;
+      letter-spacing: 2px;
+      padding: 22px 28px 22px 52px;
+      border-radius: 18px;
+      width: 720px;
+      animation: ctaPulse 2.8s ease-in-out 2.5s infinite;
+    }
+    .cta-icon {
+      width: 70px; height: 70px;
+      background: #14FF00;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; color: #000; font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════════════════════════
+       PHONE MOCKUP
+    ════════════════════════════════════════════════════════ */
+    .phone-outer {
+      position: absolute;
+      left: 14px; top: 752px;
+      width: 362px; height: 810px;
+      z-index: 10;
+      opacity: 0; transform: translateX(-45px);
+      animation: fromLeft 620ms cubic-bezier(0.34,1.1,0.64,1) 1.35s forwards;
+    }
+    .phone-frame {
+      width: 100%; height: 100%;
+      background: #1a1a1a;
+      border-radius: 40px;
+      padding: 13px;
+      box-shadow: 0 24px 72px rgba(0,0,0,0.32), 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .phone-screen {
+      width: 100%; height: 100%;
+      background: #fff;
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .wa-header {
+      background: #128C7E;
+      padding: 16px 14px 0; flex-shrink: 0;
+    }
+    .wa-title-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .wa-app-name { color: #fff; font-size: 24px; font-weight: 700; }
+    .wa-icons { color: rgba(255,255,255,0.8); font-size: 18px; display: flex; gap: 14px; }
+    .wa-tabs { display: flex; }
+    .wa-tab {
+      flex: 1; text-align: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 13px; font-weight: 700;
+      padding: 9px 0; letter-spacing: 1px;
+      border-bottom: 2px solid transparent;
+    }
+    .wa-tab.active { color: #fff; border-bottom-color: #25D366; }
+    .wa-search {
+      background: #f0f2f5;
+      padding: 7px 12px; flex-shrink: 0;
+    }
+    .wa-search-inner {
+      background: #fff;
+      border-radius: 20px; padding: 7px 14px;
+      font-size: 15px; color: #999;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .wa-list { flex: 1; overflow: hidden; }
+    .wa-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid #f2f2f2;
+      opacity: 0; transform: translateY(-18px);
+    }
+    .wa-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 700; color: #fff; flex-shrink: 0;
+    }
+    .wa-info { flex: 1; min-width: 0; }
+    .wa-name { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 1px; }
+    .wa-msg  { font-size: 13px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-meta { flex-shrink: 0; text-align: right; }
+    .wa-time { font-size: 11px; color: #999; }
+    .wa-badge {
+      background: #25D366; color: #fff;
+      font-size: 11px; font-weight: 700;
+      border-radius: 50%; min-width: 18px; height: 18px;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-top: 3px; margin-left: auto;
+    }
+
+    /* ── Floating chat bubbles ────────────────────────────── */
+    .float-bubble {
+      position: absolute;
+      background: #fff;
+      border-radius: 16px;
+      padding: 9px 14px;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.18);
+      z-index: 15;
+      display: flex; align-items: center; gap: 9px;
+      max-width: 230px;
+    }
+    .fb-wa-icon {
+      width: 32px; height: 32px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 16px; flex-shrink: 0;
+    }
+    .fb-text { font-size: 17px; color: #222; font-weight: 500; white-space: nowrap; }
+
+    /* ════════════════════════════════════════════════════════
+       CRM DASHBOARD
+    ════════════════════════════════════════════════════════ */
+    .crm-panel {
+      position: absolute;
+      left: 394px; top: 828px;
+      width: 662px; height: 648px;
+      z-index: 10;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 14px 55px rgba(0,0,0,0.14);
+      overflow: hidden;
+      opacity: 0; transform: translateX(45px);
+      animation: fromRight 620ms cubic-bezier(0.34,1.1,0.64,1) 1.45s forwards;
+    }
+    .crm-topbar {
+      background: #0a0a0a;
+      padding: 11px 18px;
+      display: flex; align-items: center; gap: 14px;
+      flex-shrink: 0;
+    }
+    .crm-logo-svg { height: 26px; width: auto; }
+    .crm-breadcrumb { font-size: 13px; color: rgba(255,255,255,0.4); margin-left: 4px; }
+    .crm-breadcrumb b { color: #14FF00; font-weight: 700; }
+
+    .crm-body { display: flex; height: calc(100% - 50px); overflow: hidden; }
+    .crm-sidebar {
+      width: 138px; background: #111;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      padding: 10px 0; flex-shrink: 0;
+    }
+    .crm-nav {
+      padding: 7px 14px;
+      font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 500;
+      display: flex; align-items: center; gap: 7px;
+    }
+    .crm-nav.active { color: #14FF00; font-weight: 700; background: rgba(20,255,0,0.07); }
+    .crm-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .crm-main { flex: 1; padding: 13px 14px; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+
+    .crm-contact-row {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 10px; padding-bottom: 10px;
+      border-bottom: 1px solid #eee; flex-shrink: 0;
+    }
+    .crm-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #14FF00; color: #000;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .crm-cname { font-size: 14px; font-weight: 700; color: #111; }
+    .crm-cemail { font-size: 11px; color: #999; }
+    .crm-value { font-size: 20px; font-weight: 800; color: #111; margin-left: auto; }
+
+    .crm-stats { display: flex; gap: 7px; margin-bottom: 11px; flex-shrink: 0; }
+    .crm-stat {
+      flex: 1; background: #f7f8fa;
+      border-radius: 8px; padding: 6px 8px;
+      font-size: 10px; color: #888; line-height: 1.3;
+    }
+    .crm-stat strong { display: block; font-size: 13px; color: #111; font-weight: 700; }
+
+    .crm-kanban { display: flex; gap: 8px; flex: 1; overflow: hidden; }
+    .crm-col { flex: 1; display: flex; flex-direction: column; }
+    .crm-col-hdr {
+      font-size: 10px; font-weight: 700; color: #aaa;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      margin-bottom: 5px; padding: 0 2px;
+    }
+    .crm-card {
+      background: #f8f9fa;
+      border: 1px solid #e8e8e8;
+      border-left: 3px solid #ddd;
+      border-radius: 7px; padding: 8px;
+      margin-bottom: 5px;
+      transition: all 0.4s ease;
+    }
+    .crm-card.active {
+      border-left-color: #14FF00;
+      background: rgba(20,255,0,0.04);
+      box-shadow: 0 2px 12px rgba(20,255,0,0.2);
+    }
+    .crm-card.blue { border-left-color: #5b67f8; }
+    .crm-card.purple { border-left-color: #9c59ff; }
+    .crm-card-name { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 2px; }
+    .crm-card-val  { font-size: 11px; color: #888; }
+
+    .crm-activity {
+      margin-top: 8px; padding-top: 8px;
+      border-top: 1px solid #eee; flex-shrink: 0;
+    }
+    .crm-act {
+      font-size: 11px; color: #999; padding: 3px 0;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .crm-act-dot { width: 5px; height: 5px; border-radius: 50%; background: #14FF00; flex-shrink: 0; }
+
+    /* ════════════════════════════════════════════════════════
+       KEYFRAMES
+    ════════════════════════════════════════════════════════ */
+    @keyframes greenIn {
+      from { opacity:0; transform:scale(0.65) translate(40px,40px); }
+      to   { opacity:1; transform:scale(1) translate(0,0); }
+    }
+    @keyframes blobTR {
+      from { opacity:0; transform:rotate(12deg) scale(0.6) translate(30px,-30px); }
+      to   { opacity:1; transform:rotate(12deg) scale(1) translate(0,0); }
+    }
+    @keyframes blobBL {
+      from { opacity:0; transform:rotate(-11deg) scale(0.6) translate(-30px,30px); }
+      to   { opacity:1; transform:rotate(-11deg) scale(1) translate(0,0); }
+    }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeUp   { from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes slideR   { from{opacity:0;transform:translateX(-35px);}to{opacity:1;transform:translateX(0);} }
+    @keyframes btnIn    { from{opacity:0;transform:scale(0.82);}to{opacity:1;transform:scale(1);} }
+    @keyframes fromLeft { from{opacity:0;transform:translateX(-45px);}to{opacity:1;transform:translateX(0);} }
+    @keyframes fromRight{ from{opacity:0;transform:translateX(45px);}to{opacity:1;transform:translateX(0);} }
+
+    @keyframes waItemSlide {
+      from { opacity:0; transform:translateY(-18px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes bubbleRise {
+      0%   { opacity:0; transform:translateY(0) scale(0.85); }
+      12%  { opacity:1; transform:translateY(-8px) scale(1); }
+      78%  { opacity:0.9; transform:translateY(-75px); }
+      100% { opacity:0; transform:translateY(-100px); }
+    }
+    @keyframes ctaPulse {
+      0%,100% { box-shadow:0 6px 24px rgba(0,0,0,0.22); }
+      50%     { box-shadow:0 8px 44px rgba(0,0,0,0.38), 0 0 60px rgba(20,255,0,0.08); }
+    }
+    @keyframes xGlow {
+      0%,100% { filter: drop-shadow(0 0 0px rgba(20,255,0,0)); }
+      50%     { filter: drop-shadow(0 0 18px rgba(20,255,0,0.7)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Decorative ──────────────────────────── -->
+  <div class="blob-green"></div>
+  <div class="blob-tr"></div>
+  <div class="blob-bl"></div>
+
+  <!-- ── Logo ────────────────────────────── -->
+  <div class="logo-wrap">
+    <!-- Substituir {{LOGO_CLARO}} pelo caminho do logo da empresa para fundo branco -->
+    <img
+      class="expx-logo-img"
+      src="{{LOGO_CLARO}}"
+      alt="{{NOME_EMPRESA}}"
+      style="animation: xGlow 2.5s ease-in-out 2s infinite;"
+    />
+  </div>
+
+  <!-- ── Headline ─────────────────────────────── -->
+  <div class="headline">
+    <span class="hl1 g">O WHATSAPP DOS SEUS</span>
+    <span class="hl2"><span class="g">CLIENTES</span> ESTÁ FAZENDO</span>
+    <span class="hl3">O PAPEL DO CRM.</span>
+  </div>
+
+  <!-- ── Subtitle ─────────────────────────────── -->
+  <div class="subtitle">
+    O problema com isso aparece só quando<br>a operação precisa crescer.
+  </div>
+
+  <!-- ── CTA ──────────────────────────────────── -->
+  <div class="cta-wrap">
+    <div class="cta-btn">
+      SAIBA MAIS
+      <div class="cta-icon">↓</div>
+    </div>
+  </div>
+
+  <!-- ── Phone mockup ─────────────────────────── -->
+  <div class="phone-outer">
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="wa-header">
+          <div class="wa-title-row">
+            <span class="wa-app-name">WhatsApp</span>
+            <div class="wa-icons"><span>📷</span><span>⋮</span></div>
+          </div>
+          <div class="wa-tabs">
+            <div class="wa-tab active">CHATS</div>
+            <div class="wa-tab">STATUS</div>
+            <div class="wa-tab">CALLS</div>
+          </div>
+        </div>
+        <div class="wa-search">
+          <div class="wa-search-inner">🔍 Pesquisar</div>
+        </div>
+        <div class="wa-list" id="waList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Floating bubbles ──────────────────────── -->
+  <div id="bubbleWrap" style="position:absolute;left:0;top:750px;width:395px;height:850px;z-index:15;pointer-events:none;overflow:hidden;"></div>
+
+  <!-- ── CRM Dashboard ─────────── -->
+  <div class="crm-panel">
+    <!-- Substituir {{LOGO_ESCURO}} pelo caminho do logo da empresa para fundo escuro/topbar -->
+    <div class="crm-topbar">
+      <img class="crm-logo-svg" src="{{LOGO_ESCURO}}" alt="{{NOME_EMPRESA}}">
+      <span class="crm-breadcrumb">▸ <b>Dashboard</b></span>
+    </div>
+    <div class="crm-body">
+      <!-- Sidebar dark -->
+      <div class="crm-sidebar">
+        <div class="crm-nav active"><div class="crm-dot"></div> Dashboard</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Oportunidades</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Tickets</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Contatos</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Empresas</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Pipelines</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Relatórios</div>
+        <div class="crm-nav"><div class="crm-dot"></div> Configurações</div>
+      </div>
+      <!-- Main -->
+      <div class="crm-main">
+        <div class="crm-contact-row">
+          <div class="crm-avatar">{{CLIENTE_INICIAIS}}</div>
+          <div>
+            <div class="crm-cname">{{CLIENTE_NOME}}</div>
+            <div class="crm-cemail">{{CLIENTE_EMAIL}}</div>
+          </div>
+          <div class="crm-value">{{CLIENTE_VALOR}}</div>
+        </div>
+        <div class="crm-stats">
+          <div class="crm-stat"><strong>31</strong>Itens</div>
+          <div class="crm-stat"><strong>R$ 263k</strong>Vendido</div>
+          <div class="crm-stat"><strong>97%</strong>SLA</div>
+          <div class="crm-stat"><strong>+18</strong>Novos</div>
+        </div>
+        <div class="crm-kanban">
+          <div class="crm-col">
+            <div class="crm-col-hdr">Prospecção</div>
+            <div class="crm-card" id="card1">
+              <div class="crm-card-name">Liana Goma</div>
+              <div class="crm-card-val">R$ 37.513</div>
+            </div>
+            <div class="crm-card blue">
+              <div class="crm-card-name">Felipe SH</div>
+              <div class="crm-card-val">R$ 41.140</div>
+            </div>
+          </div>
+          <div class="crm-col">
+            <div class="crm-col-hdr">Proposta</div>
+            <div class="crm-card" id="card2">
+              <div class="crm-card-name">Ana Fiorvante</div>
+              <div class="crm-card-val">R$ 34.500</div>
+            </div>
+            <div class="crm-card purple">
+              <div class="crm-card-name">Marcos Tech</div>
+              <div class="crm-card-val">R$ 29.991</div>
+            </div>
+          </div>
+          <div class="crm-col">
+            <div class="crm-col-hdr">Fechamento</div>
+            <div class="crm-card" id="card3">
+              <div class="crm-card-name">{{EMPRESA_CRM}}</div>
+              <div class="crm-card-val">R$ 85.000</div>
+            </div>
+            <div class="crm-card" id="card4">
+              <div class="crm-card-name">Delta Systems</div>
+              <div class="crm-card-val">R$ 52.400</div>
+            </div>
+          </div>
+        </div>
+        <div class="crm-activity">
+          <div class="crm-act"><div class="crm-act-dot"></div>{{ATIVIDADE_CRM}}</div>
+          <div class="crm-act"><div class="crm-act-dot"></div>Proposta enviada — R$ 85.000 ✅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window._animStartPerf = performance.now();
+    const delay = ms => new Promise(r => setTimeout(r, ms));
+
+    /* ── WhatsApp chat data ─────────────────────── */
+    const CHATS = [
+      { name:'Densin Maer',       msg:'mstaps hoe-contrasoneo tg...',    time:'10:13', badge:2, color:'#FF6B6B' },
+      { name:'Música Estrqs',     msg:'Camo mat so con complota da...',   time:'09:41', badge:0, color:'#4ECDC4' },
+      { name:'Distrito Caneros',  msg:'Selanpral entrpro, am names...',   time:'10/1',  badge:1, color:'#45B7D1' },
+      { name:'Senan & Ncoa',      msg:'Veme anporque nos segcos oi...',   time:'6/5',   badge:0, color:'#96CEB4' },
+      { name:'Klovtin Jax',       msg:'Damescado de encsive-tnjo 201...', time:'6/6',   badge:3, color:'#FFEAA7' },
+      { name:'Sanen Saterios',    msg:'Got pao pubbticbano',              time:'10/4',  badge:0, color:'#DDB5E3' },
+      { name:'Rtivlis Dehes',     msg:'Mestina bop',                      time:'5/6',   badge:0, color:'#F8C8B4' },
+      { name:'Miroia Ecterties',  msg:'Cons fore worpoe segrethe mi...', time:'8/6',   badge:2, color:'#85C1E9' },
+      { name:'Goon Nánzin chero', msg:'Algum resultado novo hoje 🚀',    time:'agora', badge:1, color:'#14FF00' },
+      { name:'Felipe Corretor',   msg:'Precisamos fechar esse cliente!',  time:'agora', badge:4, color:'#FF9F43' },
+      { name:'Ana Marketing',     msg:'Campanha rodando bem ✅',          time:'agora', badge:0, color:'#A29BFE' },
+    ];
+
+    function makeWaItem(chat) {
+      const el = document.createElement('div');
+      el.className = 'wa-item';
+      el.innerHTML = `
+        <div class="wa-avatar" style="background:${chat.color};color:${chat.color === '#14FF00' || chat.color === '#FFEAA7' ? '#000' : '#fff'}">${chat.name.charAt(0)}</div>
+        <div class="wa-info">
+          <div class="wa-name">${chat.name}</div>
+          <div class="wa-msg">${chat.msg}</div>
+        </div>
+        <div class="wa-meta">
+          <div class="wa-time">${chat.time}</div>
+          ${chat.badge ? `<div class="wa-badge">${chat.badge}</div>` : ''}
+        </div>`;
+      return el;
+    }
+
+    async function runWhatsApp() {
+      const list = document.getElementById('waList');
+      await delay(1500);
+      for (let i = 0; i < 6; i++) {
+        const item = makeWaItem(CHATS[i]);
+        list.appendChild(item);
+        await new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => {
+          item.style.animation = 'waItemSlide 360ms cubic-bezier(0.34,1.1,0.64,1) forwards';
+          res();
+        })));
+        await delay(95);
+      }
+      let idx = 6;
+      while (true) {
+        await delay(2200);
+        const chat = CHATS[idx % CHATS.length]; idx++;
+        const item = makeWaItem(chat);
+        item.style.cssText = 'opacity:0;transform:translateY(-20px);transition:opacity 380ms ease,transform 380ms cubic-bezier(0.34,1.1,0.64,1);';
+        list.insertBefore(item, list.firstChild);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }));
+        while (list.children.length > 7) {
+          const last = list.lastChild;
+          last.style.transition = 'opacity 260ms ease';
+          last.style.opacity = '0';
+          await delay(270);
+          if (last.parentNode) last.parentNode.removeChild(last);
+        }
+      }
+    }
+
+    /* ── Floating bubbles ───────────────────────── */
+    const BUBBLE_MSGS = [
+      'Oi! Tudo certo? 😊',
+      'Quando fecha? 🤔',
+      'Me manda a proposta 📄',
+      'Perfeito! ✅ Fechado!',
+      'Obrigado!! 🙏',
+      '{{BUBBLE_MSG}}',
+      'Cliente confirmou 💰',
+    ];
+
+    async function runBubbles() {
+      await delay(2200);
+      const wrap = document.getElementById('bubbleWrap');
+      let bIdx = 0;
+      while (true) {
+        const msg = BUBBLE_MSGS[bIdx % BUBBLE_MSGS.length]; bIdx++;
+        const b = document.createElement('div');
+        b.className = 'float-bubble';
+        const xPos = 10 + Math.floor(Math.random() * 100);
+        const yPos = 60 + Math.floor(Math.random() * 580);
+        b.style.cssText = `left:${xPos}px;top:${yPos}px;animation:bubbleRise 2.8s ease forwards;`;
+        b.innerHTML = `<div class="fb-wa-icon">💬</div><div class="fb-text">${msg}</div>`;
+        wrap.appendChild(b);
+        setTimeout(() => { if (b.parentNode) b.parentNode.removeChild(b); }, 2900);
+        await delay(1600);
+      }
+    }
+
+    /* ── CRM card cycle ─────────────────────────── */
+    async function runCRM() {
+      await delay(2100);
+      const cardIds = ['card1','card2','card3','card4'];
+      let idx = 0;
+      while (true) {
+        const card = document.getElementById(cardIds[idx % cardIds.length]); idx++;
+        if (!card) { await delay(100); continue; }
+        card.classList.add('active');
+        await delay(2200);
+        card.classList.remove('active');
+        await delay(400);
+      }
+    }
+
+    runWhatsApp();
+    runBubbles();
+    runCRM();
+  </script>
+</body>
+</html>

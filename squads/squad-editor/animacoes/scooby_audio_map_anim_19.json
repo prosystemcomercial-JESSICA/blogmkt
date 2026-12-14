@@ -1,0 +1,34 @@
+{
+  "_scooby": "Audio map anim_19_pin952 — 9s, estilo Pinterest minimalista. Som suave por palavra. BGM baixo, SFX leve. Arquivos 100% locais.",
+
+  "bgm": {
+    "file": "audio/Música de Fundo/MP3_Uplifting Corporate.mp3",
+    "volume": 0.80,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    { "t": 0.10, "file": "audio/Efeito Sonoro/Pop Up 01.mp3",   "volume": 0.38, "desc": "S1 — 'Sofrendo' revela" },
+    { "t": 0.60, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",   "volume": 0.35, "desc": "S1 — 'com' aparece" },
+    { "t": 1.25, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.42, "desc": "Corte S1→S2 roxo" },
+    { "t": 1.28, "file": "audio/Efeito Sonoro/Pop Up 03.mp3",   "volume": 0.36, "desc": "S2 — 'seu'" },
+    { "t": 1.90, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.40, "desc": "Corte S2→S3" },
+    { "t": 1.93, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3","volume":0.55,"desc": "S3 — 'CRM?' impacto" },
+    { "t": 2.10, "file": "audio/Efeito Sonoro/Swishes 1.mp3",   "volume": 0.30, "desc": "S3 — ícones entram" },
+    { "t": 3.32, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.40, "desc": "Corte S3→S4" },
+    { "t": 3.35, "file": "audio/Efeito Sonoro/Pop Up 04.mp3",   "volume": 0.42, "desc": "S4 — 'EXPX'" },
+    { "t": 3.67, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3","volume":0.60,"desc":"S4 — 'FLOW!' gradiente" },
+    { "t": 4.66, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.38, "desc": "Corte S4→S5" },
+    { "t": 4.69, "file": "audio/Efeito Sonoro/Pop Up 05.mp3",   "volume": 0.34, "desc": "S5 — 'a solução'" },
+    { "t": 5.36, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.38, "desc": "Corte S5→S6" },
+    { "t": 5.39, "file": "audio/Efeito Sonoro/Pop Up 06.mp3",   "volume": 0.36, "desc": "S6 — 'enquanto você'" },
+    { "t": 5.77, "file": "audio/Efeito Sonoro/Metallic Pop Up.mp3","volume":0.50,"desc":"S6 — 'Fecha' + lupa" },
+    { "t": 6.64, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.36, "desc": "Corte S6→S7" },
+    { "t": 6.67, "file": "audio/Efeito Sonoro/Pop Up 01.mp3",   "volume": 0.32, "desc": "S7 — 'mais'" },
+    { "t": 7.14, "file": "audio/Efeito Sonoro/quick-woosh.mp3", "volume": 0.38, "desc": "Corte S7→S8" },
+    { "t": 7.17, "file": "audio/Efeito Sonoro/Pop Up 02.mp3",   "volume": 0.35, "desc": "S8 — 'mais'" },
+    { "t": 7.37, "file": "audio/Efeito Sonoro/Animation Pop Up - OhmLab.mp3","volume":0.55,"desc":"S8 — 'negócios'" },
+    { "t": 7.57, "file": "audio/Efeito Sonoro/Swishes 3.mp3",   "volume": 0.45, "desc": "S8 — setas sobem" }
+  ]
+}

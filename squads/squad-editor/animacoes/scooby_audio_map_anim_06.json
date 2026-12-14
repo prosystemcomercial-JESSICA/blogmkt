@@ -1,0 +1,79 @@
+{
+  "_scooby": "Audio map anim_06_software — t = (JS_event_ms - 50) / 1000. Duração ~13.2s. 2 cenas: hero photo (texto sobre foto real) → dark brand (ExponencIA + CTA) via slide-right. BGM 0.25.",
+
+  "bgm": {
+    "file": "audio/bgm_tech_loop.mp3",
+    "volume": 0.25,
+    "loop": true,
+    "start": 0.0
+  },
+
+  "sfx": [
+    {
+      "t": 0.38,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.42,
+      "descricao": "Label 'Software House Exponencial' aparece (pill arredondada) — JS+430ms"
+    },
+    {
+      "t": 0.88,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.38,
+      "descricao": "Headline linha 1 'Seu time tem' desliza — JS+930ms"
+    },
+    {
+      "t": 1.28,
+      "file": "audio/woosh_slide.mp3",
+      "volume": 0.33,
+      "descricao": "Headline 'potencial.' completa — JS+1330ms"
+    },
+    {
+      "t": 1.82,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.30,
+      "descricao": "Linha 2 'Falta a ferramenta certa.' — JS+1870ms"
+    },
+    {
+      "t": 2.62,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.52,
+      "descricao": "Chips de stats surgem — JS+2670ms"
+    },
+    {
+      "t": 7.80,
+      "file": "audio/woosh_long.mp3",
+      "volume": 0.62,
+      "descricao": "Slide transition: cena escura entra da direita — JS+7850ms"
+    },
+    {
+      "t": 8.20,
+      "file": "audio/impact_soft.mp3",
+      "volume": 0.28,
+      "descricao": "Label 'imersão' surge — JS+8250ms"
+    },
+    {
+      "t": 8.68,
+      "file": "audio/impact_logo.mp3",
+      "volume": 0.74,
+      "descricao": "ExponencIA brand reveal — JS+8730ms"
+    },
+    {
+      "t": 9.44,
+      "file": "audio/shine_sweep.mp3",
+      "volume": 0.38,
+      "descricao": "Linha divisória expande — JS+9490ms"
+    },
+    {
+      "t": 10.08,
+      "file": "audio/notif_ping.mp3",
+      "volume": 0.52,
+      "descricao": "Data '23 e 24 de Outubro' aparece — JS+10130ms"
+    },
+    {
+      "t": 11.40,
+      "file": "audio/pop_tag.mp3",
+      "volume": 0.75,
+      "descricao": "Botão GARANTIR VAGA revela (retângulo arredondado) — JS+11450ms"
+    }
+  ]
+}
