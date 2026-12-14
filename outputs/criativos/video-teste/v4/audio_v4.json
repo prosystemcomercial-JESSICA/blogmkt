@@ -1,0 +1,159 @@
+{
+ "voz": "../narracao_v4.mp3",
+ "sfx": [
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 0.3,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 0.74,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 1.2,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-impact-impactsoft-heavy-000.ogg",
+   "t": 1.5,
+   "pico": -13
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/pop.ogg",
+   "t": 2.2,
+   "pico": -16
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/whoosh.ogg",
+   "t": 2.5,
+   "pico": -16,
+   "dur": 0.5
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-interface-drop-001.ogg",
+   "t": 3.1,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/click.ogg",
+   "t": 3.74,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/click.ogg",
+   "t": 3.91,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/click.ogg",
+   "t": 4.08,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-447910-plop.ogg",
+   "t": 4.82,
+   "pico": -19
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-447910-plop.ogg",
+   "t": 5.42,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-447910-plop.ogg",
+   "t": 6.02,
+   "pico": -21
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-169867-swoosh.ogg",
+   "t": 6.95,
+   "pico": -15,
+   "dur": 0.5
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-interface-drop-002.ogg",
+   "t": 7.7,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 8.62,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 8.8,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/tick.ogg",
+   "t": 8.98,
+   "pico": -20
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/click.ogg",
+   "t": 9.18,
+   "pico": -17
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-interface-maximize-001.ogg",
+   "t": 10.46,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-digital-powerup1.ogg",
+   "t": 11.36,
+   "pico": -17
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/whoosh.ogg",
+   "t": 11.66,
+   "pico": -16,
+   "dur": 0.5
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-impact-impactsoft-heavy-001.ogg",
+   "t": 13.1,
+   "pico": -14
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/pop.ogg",
+   "t": 14.3,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-824189-pop-in-sfx.ogg",
+   "t": 15.06,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/pop.ogg",
+   "t": 15.5,
+   "pico": -18
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-interface-drop-003.ogg",
+   "t": 16.5,
+   "pico": -16
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-169867-swoosh.ogg",
+   "t": 16.9,
+   "pico": -15,
+   "dur": 0.5
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/kenney-impact-impactsoft-heavy-000.ogg",
+   "t": 17.34,
+   "pico": -14
+  },
+  {
+   "file": "../../../../squads/squad-editor/sfx/fs-824189-pop-in-sfx.ogg",
+   "t": 19.5,
+   "pico": -16
+  }
+ ]
+}

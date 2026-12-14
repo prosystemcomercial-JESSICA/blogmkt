@@ -9,14 +9,14 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;background:#2E6DB4;font-family:Montserrat,sans-serif;color:var(--noite)}
 .cena,.cam,.cheio{position:absolute;inset:0}
-.cena{visibility:hidden;overflow:hidden}
+.cena{visibility:hidden;overflow:hidden}#s1{visibility:visible}
 .abs{position:absolute}
 .claro{background:#fff}
 .mancha{position:absolute;border-radius:50%;filter:blur(90px)}
 .los{position:absolute;border:3px solid rgba(255,255,255,.4);border-radius:46px}
 /* frase digitada: uma linha que corre para a esquerda */
 .frase{position:absolute;left:120px;width:820px;height:130px}
-.linha{position:absolute;left:0;top:0;white-space:nowrap;font-size:72px;line-height:130px;font-weight:300}
+.linha{isolation:isolate;position:absolute;left:0;top:0;white-space:nowrap;font-size:72px;line-height:130px;font-weight:300}
 .p{display:inline-block;position:relative;margin-right:20px}
 .p.f{font-weight:800}
 .p.h{font-weight:800;color:var(--noite);padding:0 20px}
@@ -59,7 +59,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#2E6DB4;font-family:M
   <div class="los deco" id="l3" style="width:520px;height:520px;left:-300px;top:1250px"></div><div class="los deco" id="l4" style="width:300px;height:300px;right:-150px;top:120px"></div>
   <div class="frase branco" id="f3" style="top:270px"></div>
   <div class="cheio" style="perspective:1600px">
-    <div class="cart" id="tela" style="left:130px;top:490px;width:800px;height:215px;padding:40px"><img src="assets/tela-prioridade-recorte.png" data-textura style="width:720px;display:block;border-radius:8px"><div class="abs deco" id="foco" style="left:34px;top:74px;width:732px;height:38px;border:5px solid #F88818;border-radius:10px"></div></div>
+    <div class="cart" id="tela" style="left:130px;top:490px;width:800px;height:215px;padding:40px"><img src="assets/tela-prioridade-recorte.png" data-textura style="width:720px;display:block;border-radius:8px"><div class="abs deco" id="foco" style="left:34px;top:98px;width:732px;height:42px;border:5px solid #F88818;border-radius:10px"></div></div>
     <div class="cart" id="prio" style="left:130px;top:760px;width:800px;height:420px">
       <div class="abs" style="left:40px;top:44px;font-size:50px;font-weight:300;line-height:60px">Prioridade de venda</div>
       <div class="abs" id="dias" style="left:40px;top:120px;font-size:190px;font-weight:800;line-height:210px;color:var(--prof)">90</div>
@@ -125,7 +125,7 @@ function monta() {
   gsap.set('.los', { rotation: 45 });
 
   // 1 · prateleira e calendário
-  mostra('#s1', 0, 3.0);
+  tl.set('#s1', { visibility: 'hidden' }, 3.0);
   tl.fromTo('#foto', { scale: 1.18 }, { scale: 1, duration: 3, ease: 'power1.out' }, 0);
   tl.fromTo('#l1', { rotation: 30 }, { rotation: 52, duration: 3, ease: 'none' }, 0);
   tl.fromTo('#cal', { y: 70, scale: .9, rotation: -7 }, { y: 0, scale: 1, rotation: -3, duration: .4, ease: 'back.out(1.6)' }, 0);
@@ -177,12 +177,12 @@ function monta() {
   tl.fromTo('#fila', { opacity: 0, y: 240, rotationX: 26, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationX: 0, filter: 'blur(0px)', duration: .42, ease: 'back.out(1.2)' }, 9.8);
   tl.fromTo('#q3f', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: .22 }, 10.2);
   tl.to('#q3', { y: -260, duration: .46, ease: 'back.inOut(1.3)' }, 10.44);
-  tl.to(['#q1', '#q2'], { y: 130, duration: .42, ease: 'power3.inOut' }, 10.46);
+  tl.to('#q1', { y: 260, duration: .42, ease: 'power3.inOut' }, 10.46);
   entra('#primeiro', 10.96, { y: 0, scale: .4 }, .34);
   frase('#f3', [['O', 7.54], ['ProSystem', 7.74, 'f'], ['avisa', 8.24, 'h'], ['antes', 8.62, 'f'], ['do', 8.92], ['vencimento', 9.1], ['e', 9.64], ['gira', 9.76, 'h'], ['seu', 9.96], ['estoque', 10.16, 'f'], ['no', 10.58], ['tempo', 10.7], ['certo.', 10.96, 'h']]);
   tl.to(['#f3', '#primeiro'], { opacity: 0, duration: .14 }, 11.62);
   tl.to('#fila > *', { opacity: 0, duration: .14 }, 11.62);
-  tl.to('#fila', { scale: 6, duration: .46, ease: 'power3.in' }, 11.64);
+  tl.to('#fila', { scale: 9, duration: .46, ease: 'power3.in' }, 11.64);
 
   // 4 · +600 clientes e funções que entram no mesmo cartão
   mostra('#s4', 12.06, 17.3);
@@ -191,10 +191,11 @@ function monta() {
   entra('#num', 12.24, { y: 60, scale: 1 }, .36);
   tl.to(c, { v: 600, duration: .82, ease: 'power2.out', onUpdate: () => { $('#num').textContent = '+' + Math.round(c.v); } }, 12.3);
   tl.fromTo('#cli', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 13.08);
-  tl.to('#num', { scale: 1.05, transformOrigin: 'left center', duration: 2.4, ease: 'sine.inOut' }, 13.2);
+  tl.to('#num', { scale: 1.03, transformOrigin: 'left center', duration: 2.4, ease: 'sine.inOut' }, 13.2);
   [['#k1', 14.28, 0, -5], ['#k2', 15.06, 340, 4], ['#k3', 15.48, 120, -3]].forEach(([k, t, x, r]) =>
     tl.fromTo(k, { opacity: 0, scale: .4, x, y: 90, rotation: r * 4, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x, y: 0, rotation: r, filter: 'blur(0px)', duration: .34, ease: 'back.out(1.7)' }, t));
-  tl.fromTo('#lugar', { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .36, ease: 'back.out(1.4)' }, 15.9);
+  tl.fromTo('#lugar', { opacity: 0, y: 240, scale: .8, filter: 'blur(14px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .42, ease: 'back.out(1.3)' }, 13.6);
+  tl.to('#lugar', { scale: 1.04, duration: .14, yoyo: true, repeat: 1 }, 16.24);
   tl.to(['#k1', '#k2', '#k3'], { x: 210, rotation: 0, duration: .36, ease: 'back.out(1.4)', stagger: .04 }, 15.94);
   frase('#f4', [['Mais', 12.3], ['de', 12.56], ['600', 12.72, 'h'], ['clientes', 13.08, 'f'], ['já', 13.72], ['controlam', 13.84], ['validade,', 14.28, 'f'], ['estoque', 15.06, 'f'], ['e', 15.4], ['compras', 15.48, 'f'], ['num', 15.88], ['lugar', 15.98], ['só.', 16.26, 'h']]);
   tl.to(['#f4', '#num', '#cli', '.ch'], { opacity: 0, duration: .15 }, 16.86);
@@ -216,6 +217,11 @@ function monta() {
 Promise.all(['300', '700', '800'].map(p => document.fonts.load(p + ' 72px Montserrat'))).then(() => {
   monta();
   tl.time(0);
-  if (location.hash === '#play') tl.play();
+  // Prévia no navegador: abrir com #play e clicar para ver com som.
+  if (location.hash === '#play') {
+    document.documentElement.style.cssText = `zoom:${innerHeight / 1920};width:1080px;margin:auto`;
+    const som = new Audio('audio_v4.mp3');
+    onclick = () => { som.currentTime = 0; som.play(); tl.restart(); };
+  }
 });
 </script></body></html>
