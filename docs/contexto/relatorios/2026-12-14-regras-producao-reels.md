@@ -19,8 +19,20 @@ guia de uso.
 
 ## Guias publicados (Claude, privados)
 
-- Produção de Reels: https://claude.ai/artifact/L6yUZXxLAVjL9vhq7hq7pf
-- Motion da ProSystem (cores, elementos, fotos, som, storyboard v4): https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
+- **Guia de Reels da ProSystem** (os dois guias juntos: produção de Reels + motion, cores, elementos, fotos, som,
+  storyboard v4): https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72. As regras apontam só para ele.
+- O guia antigo (https://claude.ai/artifact/L6yUZXxLAVjL9vhq7hq7pf) continua existindo; apagar só se a Jessica pedir.
+
+## Skill para assistir referências do Instagram
+
+- Instalada em `~/.claude/skills/instagram-reel-extractor` (skills.sh, `jaycebatallones/instagram-reel-extractor`), fora
+  do git. Baixa o reel (yt-dlp), transcreve com Whisper no computador, tira quadros (ffmpeg) e traz legenda, comentários
+  e números. Sem chave de API.
+- Corrigido no script local: arquivos abertos em UTF-8 (no Windows, legenda em português quebrava).
+- O ShazamAPI (identificar música, manda o áudio ao Shazam) não foi instalado; o script pula essa parte.
+- Testada em 14/12 com `DgAQSKPMtDp`: transcrição em português com tempos, certa.
+- Uso: `PYTHONIOENCODING=utf-8 python <skill>/scripts/extract_reel.py "<link>" --output-dir <pasta>`. Reel que pede
+  login precisa de `--cookies-from <navegador>`.
 
 ## Pontos de atenção
 

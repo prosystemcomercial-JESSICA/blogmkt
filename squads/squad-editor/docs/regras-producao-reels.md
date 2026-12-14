@@ -9,8 +9,7 @@ som (fontes no guia publicado), caderno de marca e as reprovações da Jessica n
 
 Verificação automática: `node tools/checar_margens.js <animacao.html> [duracao]` antes de qualquer render.
 
-Guias para leitura (Claude, privados da Jessica): produção de Reels https://claude.ai/artifact/L6yUZXxLAVjL9vhq7hq7pf ·
-motion da ProSystem (cores, elementos, fotos, som, storyboard) https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
+Guia para leitura (Claude, privado da Jessica), com tudo destas regras ilustrado: https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
 
 ---
 
