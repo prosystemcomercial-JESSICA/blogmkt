@@ -1,10 +1,10 @@
 # Reels: xampu e antibiótico pagam CBS diferente em 2027
 
 - **Público:** dono ou gerente de farmácia. **Nível:** C1, quebra argumentativa (mesmo caixa, imposto diferente).
-- **Estilo:** Objetos Metáfora. **Duração:** 31 s. **Copy:** Isabela Moura (squad blog-para-social).
+- **Estilo:** Objetos Metáfora. **Duração:** 34 s. **Copy:** Isabela Moura (squad blog-para-social).
 - **Headline:** Mesmo caixa, imposto diferente
 - **Subheadline:** Em 2027, o cadastro do produto define quanto de CBS cada item paga
-- **CTA:** Fale com um especialista
+- **CTA:** "O seu cadastro está pronto para 2027?", botão "Fale com um especialista" e "Link na bio"
 
 ## Objeto de cada frase
 | Frase | Objeto | O que ele diz |
@@ -15,6 +15,7 @@
 | quem separa é o cadastro | etiqueta | a classificação do item |
 | cadastrado errado, nota com imposto cheio | nota fiscal | onde o erro aparece |
 | conferir com o contador | lupa | a revisão do cadastro |
+| o seu cadastro está pronto para 2027? | frasco e caixa de volta | a história fecha com a pergunta |
 
 ## Legenda
 CBS na farmácia em 2027: o xampu e o antibiótico que saem na mesma compra vão pagar alíquotas diferentes. No regime regular, o xampu fica na alíquota padrão, de 10,4%, e o antibiótico com registro na Anvisa tem redução de 60%, o que leva a CBS a 4,16%.

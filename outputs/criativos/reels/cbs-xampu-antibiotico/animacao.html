@@ -2,7 +2,7 @@
 <!-- Intenção: mostrar ao dono de farmácia que, em 2027, o cadastro do produto decide quanto de CBS cada item paga.
      Estilo: Objetos Metáfora (squads/squad-editor/docs/estilos-reels.md). Fontes dos números em briefing.md. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reels CBS: xampu e antibiótico</title>
-<meta name="claude:search" content="Prévia animada de um vídeo vertical de 31 segundos para farmácias sobre a CBS em 2027. Um botão toca a animação com narração e efeitos. Objetos reais (carrinho, balança, etiqueta, nota e lupa) sobre parede clara com luz de janela, em azul e ciano.">
+<meta name="claude:search" content="Prévia animada de um vídeo vertical de 34 segundos para farmácias sobre a CBS em 2027. Um botão toca a animação com narração e efeitos. Objetos reais (carrinho, balança, etiqueta, nota e lupa) sobre parede clara com luz de janela, em azul e ciano.">
 <style>
 @font-face{font-family:Montserrat;src:url(assets/montserrat.woff2);font-weight:300 800}
 :root{--prof:#2E6DB4;--ciano:#38C8F8;--noite:#081330;--alerta:#C8202C;--grad:linear-gradient(155deg,#2E6DB4,#417ABC 35%,#3898D8 70%,#38C8F8)}
@@ -83,10 +83,15 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4;font-family:M
   <img class="obj" id="lupa" src="assets/lupa.png" width="560" style="left:0;top:0"></section>
 
 <section class="cena" id="s8" style="background:var(--grad)">
-  <div class="los deco" id="l5" style="width:900px;height:900px;left:90px;top:410px"></div><div class="los deco" id="l6" style="width:420px;height:420px;right:-180px;top:-60px"></div><div class="los deco" id="l7" style="width:420px;height:420px;left:-200px;top:1500px"></div>
-  <img id="logo" data-check src="assets/logo-light.png" style="position:absolute;left:220px;top:640px;width:640px">
-  <div class="abs" id="cta" style="left:170px;width:740px;top:810px;text-align:center;color:#fff;font-size:76px;line-height:88px;font-weight:300">Fale com um<br><b style="font-weight:800">especialista</b></div>
-  <div class="selo" id="site" style="left:210px;top:1070px;width:660px;height:128px;background:#F88818;font-size:54px">prosystemnet.com</div></section>
+  <div class="los deco" id="l5" style="width:760px;height:760px;left:160px;top:560px;border-color:rgba(255,255,255,.16)"></div><div class="los deco" id="l6" style="width:420px;height:420px;right:-180px;top:-60px"></div><div class="los deco" id="l7" style="width:300px;height:300px;left:-150px;top:700px"></div>
+  <img id="logo" data-check src="assets/logo-light.png" style="position:absolute;left:290px;top:240px;width:500px">
+  <div class="sub" id="t8a" style="top:378px;color:#fff">O seu cadastro está</div><div class="tit" id="t8" style="top:446px;color:#fff"></div><div class="sub" id="t8b" style="top:632px;color:#fff;font-size:72px;line-height:84px;font-weight:800">para 2027?</div>
+  <div class="abs deco" id="balcao" style="left:-40px;right:-40px;top:1130px;height:900px;background:linear-gradient(180deg,#fff,#e6edf5 45%,#d3deea);box-shadow:0 -12px 50px rgba(8,19,48,.22)"></div>
+  <div class="abs deco chao" id="ch1" style="left:300px;top:1150px;width:240px;height:44px;opacity:.4"></div><div class="abs deco chao" id="ch2" style="left:500px;top:1150px;width:320px;height:48px;opacity:.4"></div>
+  <div class="obj" id="fX" style="left:330px;top:742px;width:152px"><img src="assets/frasco.png" width="152"><div class="rot" data-textura style="top:225px;font-size:34px">xampu</div></div>
+  <div class="obj" id="fC" style="left:505px;top:840px;width:290px"><img src="assets/caixa.png" width="290"></div>
+  <div class="selo" id="site" style="left:160px;top:1222px;width:760px;height:128px;background:#F88818;font-size:51px;box-shadow:0 22px 44px rgba(8,19,48,.26);overflow:hidden">Fale com um especialista<i class="abs deco" id="brilho" style="left:-160px;top:-20px;width:90px;height:170px;background:rgba(255,255,255,.45);filter:blur(14px);transform:rotate(18deg)"></i></div>
+  <div class="sub" id="bio" style="top:1368px;font-size:52px;line-height:62px"><b style="font-weight:800">Link na bio</b></div></section>
 
 <script src="assets/gsap.min.js"></script>
 <script>
@@ -129,8 +134,8 @@ function monta() {
   gsap.set('.los', { rotation: 45 });
   $('#folha').innerHTML = $('#amp').innerHTML = `<div class="abs" style="left:44px;top:36px;font-size:50px;font-weight:300">Cadastro de produtos</div>` +
     [['Xampu', '10,4%'], ['Antibiótico', '4,16%'], ['Sabonete', '4,16%'], ['Fralda', '4,16%']].map(([a, b], i) => `<div class="lin" style="top:${130 + i * 118}px">${a}<em style="font-weight:600;color:var(--prof)">${b}</em></div>`).join('');
-  tl.fromTo('#janela', { x: -50 }, { x: 70, duration: 31.2, ease: 'none' }, 0);
-  tl.fromTo('#p1', { rotation: 30 }, { rotation: 150, duration: 31.2, ease: 'none' }, 0).fromTo('#p2', { rotation: 70 }, { rotation: -40, duration: 31.2, ease: 'none' }, 0);
+  tl.fromTo('#janela', { x: -50 }, { x: 70, duration: 34.2, ease: 'none' }, 0);
+  tl.fromTo('#p1', { rotation: 30 }, { rotation: 150, duration: 34.2, ease: 'none' }, 0).fromTo('#p2', { rotation: 70 }, { rotation: -40, duration: 34.2, ease: 'none' }, 0);
 
   // 1 · carrinho no balcão
   gsap.set('#piso', { y: 1195 });
@@ -212,15 +217,22 @@ function monta() {
   // a lente cresce e vira o fundo azul do encerramento
   mostra('#s8', 26.5);
   tl.fromTo('#s8', { clipPath: 'circle(0px at 811px 864px)' }, { clipPath: 'circle(1500px at 811px 864px)', duration: .5, ease: 'power3.in' }, 26.5);
-  tl.fromTo('#l5', { scale: .3, rotation: 0, opacity: 0 }, { scale: 1, rotation: 45, opacity: 1, duration: .8, ease: 'power3.out' }, 26.8).to('#l5', { rotation: 53, duration: 3.6, ease: 'none' }, 27.6);
-  tl.fromTo('#l6', { rotation: 20 }, { rotation: 65, duration: 4.4, ease: 'none' }, 26.8).fromTo('#l7', { rotation: 70 }, { rotation: 25, duration: 4.4, ease: 'none' }, 26.8);
-  entra('#logo', 26.84, { y: 50 }); entra('#cta', 27.06, { y: 60 }); entra('#site', 28.26, { y: 40, scale: .5 }, .4);
-  tl.to('#site', { scale: 1.05, duration: .4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 29);
-  tl.to({}, { duration: .2 }, 31);
+  tl.fromTo('#l5', { scale: .3, rotation: 0, opacity: 0 }, { scale: 1, rotation: 45, opacity: 1, duration: .8, ease: 'power3.out' }, 26.8).to('#l5', { rotation: 58, duration: 6.6, ease: 'none' }, 27.6);
+  tl.fromTo('#l6', { rotation: 20 }, { rotation: 80, duration: 7.6, ease: 'none' }, 26.6).fromTo('#l7', { rotation: 70 }, { rotation: 10, duration: 7.6, ease: 'none' }, 26.6);
+  // pergunta na voz da narração; os dois produtos voltam para fechar a história
+  entra('#logo', 26.72, { y: 30 }, .4); entra('#t8a', 26.84, { y: 40 }, .34); queda('#t8', 'PRONTO', 27.5, { max: 190, ref: false }); entra('#t8b', 28.04, { y: 40 }, .34);
+  tl.fromTo('#balcao', { y: 820 }, { y: 0, duration: .55, ease: 'power3.out' }, 26.9);
+  cai('#fX', 27.1, -3, -500); cai('#fC', 27.34, 3, -500); tl.fromTo(['#ch1', '#ch2'], { opacity: 0, scale: .4 }, { opacity: .4, scale: 1, duration: .3, stagger: .2 }, 27.32);
+  entra('#site', 29.12, { y: 70, scale: .5 }, .45);
+  tl.to('#fX', { rotation: -8, y: -14, duration: .2, yoyo: true, repeat: 1, ease: 'sine.out' }, 29.2).to('#fC', { rotation: 8, y: -14, duration: .2, yoyo: true, repeat: 1, ease: 'sine.out' }, 29.26);
+  tl.fromTo('#brilho', { x: 0 }, { x: 1150, duration: .8, ease: 'power2.inOut' }, 30.2);
+  entra('#bio', 31.84, { y: 30 }, .35);
+  tl.to('#site', { scale: 1.035, duration: .38, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 31.2).fromTo('#brilho', { x: 0 }, { x: 1150, duration: .8, ease: 'power2.inOut', immediateRender: false }, 32.6);
+  tl.to({}, { duration: .2 }, 34);
 }
 // A medida das letras depende da fonte: só monta depois que ela carrega.
 Promise.all(['300', '600', '800'].map(p => document.fonts.load(p + ' 72px Montserrat'))).then(() => {
-  monta(); tl.time(31).time(0);
+  monta(); tl.time(34).time(0);
   // Prévia no navegador: botão toca com som. No render (puppeteer) navigator.webdriver é true e nada disto aparece.
   if (!navigator.webdriver) {
     document.documentElement.style.cssText = `zoom:${Math.min(innerHeight / 1920, innerWidth / 1080)};width:1080px;margin:auto;background:#081330`;

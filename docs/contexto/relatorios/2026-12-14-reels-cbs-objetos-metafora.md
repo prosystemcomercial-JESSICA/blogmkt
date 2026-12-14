@@ -8,13 +8,14 @@
 - Pasta `outputs/criativos/reels/cbs-xampu-antibiotico/`: `animacao.html`, `audio.mp3` (mapa em `audio.json`), `narracao.mp3`, `roteiro.txt`, `briefing.md` (legenda, texto alternativo, fontes, créditos) e `assets/`.
 - Prévia privada com botão de som: https://claude.ai/artifact/NU7kFccisBBLBgyQb9JVzJ
 - Ajuste pedido pela Jessica ("a faixa azul está cortando os primeiros elementos"): carrinho recortado de novo, inteiro e com rodas, na frente da faixa e com sombra de contato; borda da faixa com luz e sombra suaves; nota saindo de uma boca de impressora.
+- CTA final refeita ("vamos melhorar a CTA final"): pergunta sobre o cadastro, os dois produtos de volta no balcão branco, botão "Fale com um especialista" e "Link na bio". Fim da narração regravado; o vídeo passou de 31,2 para 34,2 s. O endereço do site saiu da tela, porque não é clicável no Reels.
 - Pesquisa de 30/10 recebeu aviso de que a CBS de 11,3% está desatualizada.
 
 ## 3. Verificado
 - Alíquotas: 10,5% de referência e 10,4% em 2027 em duas fontes; LC 214, art. 133, 146 e Anexo VIII lidos no Planalto.
-- Áudio: −14,5 LUFS, pico −1,7 dB. Animação: 31,2 s.
+- Áudio: −14,4 LUFS, pico −1,8 dB. Animação: 34,2 s.
 - Quadros conferidos em prancha e seis em tamanho grande.
-- `checar_margens.js` acusa 32 avisos. Pelos quadros e horários, são textos entrando, saindo ou assentando; parados, ficam na zona segura.
+- `checar_margens.js` acusa cerca de 30 avisos. Pelos quadros e horários, são textos entrando, saindo ou assentando; parados, ficam na zona segura.
 - Nenhuma legenda de nov-dez cita 11,3% como texto de post.
 - **Não verificado:** o botão de som na página publicada e o MP4, que não foi gerado.
 
@@ -26,6 +27,7 @@
 - Vermelho só na tarja da caixa e no erro.
 
 ## 5. Pendente
+- Conferir se o link da bio leva ao contato com um especialista.
 - Jessica: aprovar o vídeo e dar o "pode" para o MP4.
 - Contador: confirmar a condição da CMED (art. 133, §2º) e o texto antes de publicar.
 - Reels de validade v4: continua esperando o "pode" e a resposta sobre o aviso antes do vencimento.
