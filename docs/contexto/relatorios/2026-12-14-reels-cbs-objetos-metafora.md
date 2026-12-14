@@ -9,6 +9,7 @@
 - Prévia privada com botão de som: https://claude.ai/artifact/NU7kFccisBBLBgyQb9JVzJ
 - Ajuste pedido pela Jessica ("a faixa azul está cortando os primeiros elementos"): carrinho recortado de novo, inteiro e com rodas, na frente da faixa e com sombra de contato; borda da faixa com luz e sombra suaves; nota saindo de uma boca de impressora.
 - CTA final refeita ("vamos melhorar a CTA final"): pergunta sobre o cadastro, os dois produtos de volta no balcão branco, botão "Fale com um especialista" e "Link na bio". Fim da narração regravado; o vídeo passou de 31,2 para 34,2 s. O endereço do site saiu da tela, porque não é clicável no Reels.
+- Nome "xampu" piscava no encerramento (texto por cima da foto). Agora está gravado na imagem (`frasco-xampu.png` e `frasco-carrinho.png`); medido quadro a quadro, o frasco fica parado. A Jessica disse que o resto "está perfeito".
 - Pesquisa de 30/10 recebeu aviso de que a CBS de 11,3% está desatualizada.
 
 ## 3. Verificado
