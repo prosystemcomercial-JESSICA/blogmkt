@@ -16,6 +16,8 @@ squad:
   company: "_expxagents/_memory/company.md"
   preferences: "_expxagents/_memory/preferences.md"
   memory: "_memory/memories.md"
+  brand: "brand/prosystem.brand.md"
+  style_guide: "docs/prosystem-video-style.md"
 
   target_audience: Qualquer pessoa ou equipe que precise produzir ou editar vídeos para redes sociais
   platform: nodejs + python
@@ -156,9 +158,17 @@ squad:
         label: "HTML da animação criado/ajustado — revisão antes de renderizar"
         options: [aprovar, revisar]
 
+      - id: step-c1-tts
+        label: "Gerar narração com edge-tts (pt-BR) — python narrar.py <roteiro.txt> <saida.mp3>"
+        execution: cli
+        note: |
+          edge-tts com voz pt-BR-AntonioNeural (ou FranciscaNeural).
+          O script lê o roteiro cena a cena, gera áudio por cena e concatena.
+          Saída: narration.mp3 + timestamps.json (início/fim de cada frase).
+
       - id: step-c1-04
         agent: scooby
-        label: "Scooby sincroniza BGM e SFX — node scooby_elements.js [audio_map.json]"
+        label: "Scooby sincroniza BGM, SFX e narração — node scooby_elements.js [audio_map.json]"
         execution: cli
         condition: "se a animação requer áudio"
 
