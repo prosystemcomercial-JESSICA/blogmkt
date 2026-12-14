@@ -32,7 +32,7 @@
 | Tamanho e posição do logo | A regra pede 200px de altura. O feed usa de 30% a 40% da largura, no centro | Centro, 324px de largura | 30% da largura, no centro |
 | Tom de laranja | O laranja do site, `#F9A01B`, é próximo do amarelo proibido | `#F88818` | Usar o `#F88818` e ajustar o site depois |
 | Memes e marcas | O feed usa cena de série e embalagens de terceiros | Espaço reservado | Só imagem própria ou licenciada, sem marca de terceiros |
-| Textura | A V1 das canetas tem textura fina, a pedido. O feed não tem | Sem textura | Seguir o feed |
+| Textura | A V1 das canetas tem textura fina, a pedido. O feed não tem | Estáticos sem textura. **Vídeo: decidido em 14/12/2026**, a Jessica pediu texturas finas (receitas em `squads/squad-editor/docs/regras-producao-reels.md`, seção 5) | Estáticos: seguir o feed |
 | Hero com Modelo | Foi aprovado em agosto com azul-escuro. O feed passou a ser o padrão | Fora dos modelos novos | Manter nos anúncios já definidos |
 | Endereço do site | `prosystemnet.com.br` redireciona para `prosystemnet.com`. O briefing de agosto usa `.com` | `prosystemnet.com.br` | A confirmar |
 

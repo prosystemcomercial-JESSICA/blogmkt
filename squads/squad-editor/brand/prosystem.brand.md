@@ -51,7 +51,8 @@ Fonte da verdade de cor, fonte, foto e elementos: o caderno de marca, `docs/desi
 
 - `#0A1628` e `#00D4FF` (cores das referências usadas nos vídeos-teste, fora do caderno)
 - Amarelo e âmbar; verde-limão
-- Grade ou textura de fundo, neon, partículas genéricas
+- Grade quadriculada, neon, partículas genéricas. Textura forte ou animada (textura fina parada é permitida: ver a
+  seção 5 de `docs/regras-producao-reels.md`)
 - Emoji; ícones desenhados sem aprovação
 - Celular e tablet em qualquer imagem
 - Tela do sistema desenhada por código: só tela real de `banco imagens/telas-para-mockup/`

@@ -84,8 +84,26 @@ Estilos de Reels com nome (pedir "faz no estilo X"): `docs/estilos-reels.md` e h
 
 ## 5. Cor e elementos da marca no vídeo
 
-Cores sempre do caderno (`tokens.json`). **Não usar** `#0A1628`, `#00D4FF`, grade, neon nem partículas genéricas: eram
-das referências, não da marca.
+Cores sempre do caderno (`tokens.json`). **Não usar** `#0A1628`, `#00D4FF`, grade quadriculada, neon nem partículas
+genéricas: eram das referências, não da marca. Texturas finas são permitidas, nas regras abaixo.
+
+**Texturas finas (pedido da Jessica, 14/12/2026)**: textura dá acabamento, mas não pode aparecer como desenho. Quem
+assiste no celular deve sentir o fundo "menos chapado", não ver um padrão. O ponto de partida é a V1 das canetas
+(`outputs/criativos/farmacia/tendencia/canetas-emagrecedoras-v1.html`).
+
+| Textura | Receita | Onde |
+|---|---|---|
+| **Grão** | SVG `feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"` + `feColorMatrix saturate 0`, em `mix-blend-mode:overlay`, opacidade .06–.10 | Degradê azul, degradê laranja, azul-noite |
+| **Linhas diagonais** | `pattern` 9×9 px girado 45°, risco de 1 px branco com opacidade .03–.05 | Degradê e azul-noite. Eco da diagonal do losango |
+| **Losangos finos** | `pattern` de losangos de 60–90 px só com contorno de 1 px, opacidade .04–.06 | Uma cena por vídeo, no máximo; nunca atrás de título |
+| **Papel** | o mesmo grão em `multiply`, opacidade .03–.05 | Fundo branco |
+
+- No máximo duas camadas por cena (grão + uma das outras) e sempre atrás de tudo, com a classe `deco`.
+- **Textura parada.** Grão que muda a cada quadro estoura o tamanho do arquivo e vira borrão na compressão do
+  Instagram. Ela pode acompanhar o empurrão da câmera (1,00 → 1,06), mas nunca tremer.
+- Nunca sobre a tela do sistema, sobre a foto (a foto já tem grão) nem dentro da caixa ciano ou da pílula do CTA.
+- O contraste do texto é medido com a textura ligada.
+- Para conferir, pause o vídeo num quadro e olhe a 100%: a textura tem que aparecer só de perto.
 
 **Rodízio de fundos (farmácia e demais segmentos)** — nunca o mesmo em duas cenas seguidas:
 
@@ -171,7 +189,8 @@ Ordem fixa: **voz > efeitos > música**.
 - [ ] `tools/checar_margens.js` sem erro (zona segura e tamanho mínimo)
 - [ ] Um eixo por cena; espaços na régua de 24 px
 - [ ] Cada frase com objeto; nenhuma pausa acima de 2 s
-- [ ] Fundos em rodízio, cores do caderno, sem grade, neon, emoji, amarelo
+- [ ] Fundos em rodízio, cores do caderno, sem grade quadriculada, neon, emoji, amarelo
+- [ ] Textura fina parada, atrás de tudo, só perceptível de perto (seção 5)
 - [ ] Tela do sistema real (banco de mockups), nunca desenhada
 - [ ] Fotos conferidas (assunto, brasileiros, sem inglês, sem celular)
 - [ ] Efeitos em eventos visuais, abaixo da voz, sem sons proibidos

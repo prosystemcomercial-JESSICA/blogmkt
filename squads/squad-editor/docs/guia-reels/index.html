@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de Reels da ProSystem</title>
+<meta name="claude:search" content="Guia completo de produção de Reels em motion graphics da ProSystem: zonas seguras da tela 1080×1920, posição e tamanho de texto, ritmo, cores e elementos da marca em movimento, fotos de banco, efeitos sonoros com narração, exportação e checklist. Traz um diagrama interativo da tela, demonstrações animadas, uma linha do tempo de som e um storyboard em quadros verticais. Parecido com um manual de estilo de vídeo ou bíblia de motion design.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFFFF,#081330);--ink:light-dark(#081330,#E8F0FA);--soft:light-dark(#4A5A73,#A9BBD3);
+--line:light-dark(#DCE6F1,#1C2D52);--panel:light-dark(#EEF4FB,#0E1C42);--title:light-dark(#2E6DB4,#7FC4F2);
+--ok:light-dark(#0B8A5A,#2FD08F);
+--deg:linear-gradient(155deg,#2E6DB4 0%,#417ABC 48%,#3898D8 78%,#38C8F8 100%);
+--noite:#081330;--ciano:#38C8F8;--laranja:#F88818;--perda:#E5484D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+h1,h2,h3{margin:0;line-height:1.08}
+h1{font-size:clamp(34px,5vw,52px);font-weight:300}
+h1 b,h2 b{font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:300;color:var(--title);margin-bottom:14px}
+h3{font-size:18px;font-weight:800;margin:0 0 6px}
+p,li{max-width:70ch}
+a{color:var(--title)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);border-left:3px solid var(--ciano);padding-left:12px;margin:16px 0}
+code{font-size:14px;background:var(--panel);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+/* hero */
+.hero{background:var(--deg);color:#fff;padding:44px 0 52px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+.hero .lead{color:#EAF4FF}
+.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--ciano);color:var(--noite);padding:0 10px;font-weight:800}
+.rules{list-style:none;padding:0;margin:22px 0 0}
+.rules li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.3);max-width:none}
+.rules b{display:block}
+.rules .n{font-weight:800;font-size:24px;line-height:1}
+.phoneBox{display:grid;justify-items:center;gap:12px}
+.phone{position:relative;width:min(290px,76vw);aspect-ratio:9/16;border-radius:28px;background:#081330;border:3px solid rgba(255,255,255,.6);overflow:hidden;box-shadow:0 30px 60px rgba(8,19,48,.4)}
+.ui{position:absolute;background:rgba(255,255,255,.2);border-radius:6px}
+.icon{position:absolute;right:4%;width:7%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.3)}
+.zone{position:absolute;border:2px dashed #fff;background:rgba(56,200,248,.18);transition:all .35s ease}
+.zone i{position:absolute;left:6px;top:4px;font-style:normal;font-size:11px;font-weight:700;color:#fff}
+.danger{position:absolute;background:rgba(248,136,24,.35);transition:all .35s ease}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tabs button{font:700 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--noite)}
+.tabs button:focus-visible,button.ctl:focus-visible{outline:3px solid var(--ciano);outline-offset:2px}
+.zoneNote{font-size:14px;color:#EAF4FF;text-align:center;max-width:330px;min-height:66px;margin:0}
+/* nav */
+nav.scroll{display:flex;gap:4px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{font-weight:700;font-size:14px;text-decoration:none;color:var(--ink);padding:8px 11px;border-radius:18px}
+nav.scroll a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+/* blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:18px}
+.card{background:var(--panel);border-radius:22px;padding:20px 22px}
+.card ul,.card ol{padding-left:20px;margin:6px 0 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:800;font-size:14px;color:var(--soft)}
+.no{color:var(--perda);font-weight:800}.yes{color:var(--ok);font-weight:800}
+.scale{display:grid;gap:10px;margin:18px 0}
+.scale div{display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:14px;align-items:center}
+.scale .bar{height:26px;border-radius:99px;background:var(--deg);display:flex;align-items:center;padding-left:12px;font-size:13px;font-weight:800;color:#fff}
+.scale .bar.min{background:var(--laranja);color:var(--noite)}
+.time{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:16px 0 6px}
+.time span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;border-right:2px solid var(--bg)}
+.tlab{display:flex;justify-content:space-between;font-size:12px;color:var(--soft)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:20px 0}
+.sw div{border-radius:22px;padding:18px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.sw b{font-size:17px}
+.tx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:16px 0}
+.tx figure{margin:0}
+.tx .am{position:relative;height:190px;border-radius:22px;overflow:hidden}
+.tx .am svg{position:absolute;inset:0;width:100%;height:100%}
+.tx figcaption{font-size:14px;margin-top:8px}
+.tx figcaption b{display:block;font-size:16px}
+.txl{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.txl input{width:20px;height:20px}
+.tb:has(#forte:checked) .lin{opacity:.22}
+.tb:has(#forte:checked) .los1{opacity:.3}
+.tb:has(#forte:checked) .gr{opacity:.4}
+.tb:has(#forte:checked) .pa{opacity:.22}
+.lin{opacity:.04}.los1{opacity:.05}.gr{opacity:.08;mix-blend-mode:overlay}.pa{opacity:.04;mix-blend-mode:multiply}
+/* storyboard frames */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:24px 0 8px}
+@media(max-width:760px){.strip{grid-template-columns:repeat(5,150px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.strip>*{scroll-snap-align:start}}
+.fr{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;box-shadow:0 14px 30px rgba(8,19,48,.25);border:1px solid var(--line)}
+.fr .t{position:absolute;left:11%;right:13%;top:13%;font-size:clamp(11px,1.35vw,16px);line-height:1.15;font-weight:300}
+.fr .t b{font-weight:800}
+.cap{font-size:13px;margin-top:8px;color:var(--soft);line-height:1.35}
+.cap b{display:block;color:var(--ink)}
+.los{position:absolute;aspect-ratio:1;border-radius:22%;transform:rotate(45deg)}
+.f1{background:#081330 url(prateleiras.jpg) center 20%/cover}
+.f1::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(180deg,rgba(46,109,180,0) 0%,#2E6DB4 45%,#417ABC)}
+.f1 .t{top:auto;bottom:16%;z-index:2;color:#fff}
+.tag{position:absolute;background:var(--perda);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:99px;z-index:2}
+.f2{background:#081330;color:#fff}
+.f2 .num{position:absolute;left:11%;top:40%;font-size:clamp(20px,2.6vw,34px);font-weight:800;color:var(--perda)}
+.bill{position:absolute;width:30%;height:9%;border-radius:4px;background:#2F7D55;border:1px solid rgba(255,255,255,.3)}
+.f3{background:var(--deg);color:#fff}
+.nb{position:absolute;left:9%;right:9%;top:42%;border-radius:8px 8px 0 0;background:#0d1b3d;padding:4px;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.nb img{display:block;width:100%;border-radius:3px}
+.nb::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-7px;height:7px;background:#C9D3E0;border-radius:0 0 6px 6px}
+.zoomcard{position:absolute;left:11%;right:13%;top:72%;background:#fff;color:var(--noite);font-size:clamp(9px,1vw,12px);font-weight:800;padding:6px 8px;border-radius:10px}
+.f4{background:#fff;color:var(--noite)}
+.f4 .t b{color:#2E6DB4}
+.pc{position:absolute;width:44%;aspect-ratio:3/4;border-radius:12px;background:#ddd url(prateleiras.jpg) center/cover;box-shadow:0 8px 16px rgba(8,19,48,.25);border:3px solid #fff}
+.f4 .big{position:absolute;left:11%;top:30%;font-size:clamp(22px,3vw,38px);font-weight:800;color:#2E6DB4}
+.f5{background:var(--deg);color:#fff;display:grid;place-items:center}
+.f5 .in{display:grid;justify-items:center;gap:10%;width:80%}
+.f5 img{width:100%}
+.pill{background:var(--laranja);color:var(--noite);font-weight:800;border-radius:99px;padding:5px 10px;font-size:clamp(8px,.95vw,12px);white-space:nowrap}
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:20px}
+.demo{background:var(--panel);border-radius:22px;padding:14px}
+.stage{position:relative;height:200px;border-radius:14px;overflow:hidden;background:var(--deg);margin-bottom:12px}
+.stage.w{background:#fff;border:1px solid var(--line)}
+.d1 .los{width:90px;border:3px solid rgba(255,255,255,.85);right:-20px;top:-20px;animation:enter 2.6s cubic-bezier(.34,1.4,.64,1) infinite}
+@keyframes enter{0%{transform:translate(80px,-80px) rotate(37deg);opacity:0}35%,100%{transform:translate(0,0) rotate(45deg);opacity:1}}
+.d2 .los{width:40px;left:50%;top:50%;margin:-20px;background:var(--deg);animation:grow 2.6s cubic-bezier(.7,0,.3,1) infinite}
+@keyframes grow{0%,15%{transform:rotate(45deg) scale(1)}70%,100%{transform:rotate(45deg) scale(14)}}
+.d2 .lbl{position:absolute;inset:0;display:grid;place-items:center;color:var(--noite);font-weight:800;font-size:15px}
+.d3 .fx{position:absolute;left:16px;top:58%;height:44px;border-radius:22px;background:#2E6DB4;color:#fff;font-weight:300;display:flex;align-items:center;padding:0 16px;white-space:nowrap;animation:slide 2.6s cubic-bezier(.22,1,.36,1) infinite;clip-path:inset(0 100% 0 0)}
+.d3 .tt{position:absolute;left:16px;top:24%;color:#fff;font-size:22px;font-weight:300}
+.d3 .tt b{font-weight:800}
+@keyframes slide{0%,20%{clip-path:inset(0 100% 0 0)}55%,100%{clip-path:inset(0 0 0 0)}}
+.d4 .pill{position:absolute;left:50%;top:50%;font-size:15px;padding:12px 22px;transform:translate(-50%,-50%) scale(0);animation:spring 2.6s infinite}
+@keyframes spring{0%,15%{transform:translate(-50%,-50%) scale(0)}40%{transform:translate(-50%,-50%) scale(1.12)}52%{transform:translate(-50%,-50%) scale(.96)}62%,100%{transform:translate(-50%,-50%) scale(1)}}
+.d5 .pc{width:42%;left:29%;top:12%;animation:floaty 2.6s ease-in-out infinite alternate}
+@keyframes floaty{from{transform:rotate(-6deg) translateY(10px)}to{transform:rotate(-2deg) translateY(-6px)}}
+.d6 .ph{position:absolute;inset:0;background:url(prateleiras.jpg) center/cover;animation:kb 5s linear infinite alternate}
+.d6 .ph::after{content:"";position:absolute;inset:0;background:var(--deg);mix-blend-mode:multiply;opacity:.75}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-3%,-2%)}}
+.demo p{font-size:14px;margin:4px 0 0;color:var(--soft)}
+.paused .stage *{animation-play-state:paused!important}
+button.ctl{font:700 14px Montserrat,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--title);background:transparent;color:var(--title);cursor:pointer}
+@media(prefers-reduced-motion:reduce){.stage *{animation:none!important;clip-path:none!important}.d4 .pill{transform:translate(-50%,-50%)}.zone,.danger{transition:none}}
+/* sound timeline */
+.tl{position:relative;margin:26px 0 8px}
+.scn{display:flex;height:40px;border-radius:10px;overflow:hidden}
+.scn span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border-right:2px solid var(--bg);color:#fff;overflow:hidden;white-space:nowrap}
+.cues{position:relative;height:150px;margin-top:6px}
+.cue{position:absolute;top:0;width:2px;bottom:0;background:var(--line)}
+.cue i{position:absolute;left:-6px;width:14px;height:14px;border-radius:50%;border:3px solid var(--bg)}
+.cue em{position:absolute;z-index:2;background:var(--bg);padding:0 4px;border-radius:4px;left:8px;font-style:normal;font-size:11px;font-weight:700;white-space:nowrap;color:var(--soft)}
+.riser{position:absolute;height:8px;border-radius:4px;background:linear-gradient(90deg,transparent,#8E6CEF)}
+.silence{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,transparent 0 6px,rgba(229,72,77,.18) 6px 12px)}
+.ax{position:relative;height:18px;font-size:12px;color:var(--soft)}.ax span{position:absolute;transform:translateX(-50%)}.ax span:first-child{transform:none}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:10px 0}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@media(max-width:700px){.tl{min-width:640px}.tlbox{overflow-x:auto}}
+/* steps, checklist */
+.steps{list-style:none;padding:0;margin:20px 0}
+.steps li{display:grid;grid-template-columns:minmax(0,140px) 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);max-width:none}
+.steps b{color:var(--title)}
+.check{list-style:none;padding:0;columns:2 300px;column-gap:32px}
+.check li{break-inside:avoid;padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+.check li::before{content:"";position:absolute;left:0;top:12px;width:16px;height:16px;border:2px solid var(--title);border-radius:4px}
+.src{font-size:14px;color:var(--soft)}
+footer{background:var(--noite);color:#A9BBD3;padding:28px 0;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--soft)}.stack td:empty{display:none}.steps li{grid-template-columns:1fr;gap:4px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="hero"><div class="wrap grid">
+ <div>
+  <h1>Reels da ProSystem: tudo que se lê cabe em <b>820 × 1220 px</b>, o fundo troca a cada cena e <span class="hl">cada som cai num acontecimento</span></h1>
+  <p class="lead">Este guia junta a pesquisa sobre produção de Reels e a de motion graphics, aplicadas às cores e aos elementos do caderno de marca. É a regra de produção da squad de vídeo.</p>
+  <ol class="rules">
+   <li><span class="n">1</span><div><b>Área útil: x 120–940, y 220–1440</b>Fora dela, a interface do Instagram cobre o vídeo.</div></li>
+   <li><span class="n">2</span><div><b>Um eixo por cena, nada abaixo de 45 px</b>Tudo à esquerda (x 120) ou tudo no centro (x 540).</div></li>
+   <li><span class="n">3</span><div><b>Gancho em 1,5 s, troca a cada 2–3 s</b>Cada frase vira um objeto; texto sozinho é reprovado.</div></li>
+   <li><span class="n">4</span><div><b>Cores e elementos do caderno, fundos em rodízio</b>Degradê azul, branco, foto com degradê, azul-noite só na ênfase.</div></li>
+   <li><span class="n">5</span><div><b>Voz > efeitos > música</b>Voz a −14 LUFS, estéreo 48 kHz; efeito só em acontecimento visual.</div></li>
+  </ol>
+ </div>
+ <div class="phoneBox">
+  <div class="phone" aria-label="Tela de Reels 1080 por 1920 com as zonas seguras">
+   <div class="ui" style="left:6%;top:3%;width:30%;height:2.6%"></div>
+   <div class="ui" style="right:6%;top:3%;width:8%;height:2.6%"></div>
+   <div class="icon" style="top:58%"></div><div class="icon" style="top:64%"></div>
+   <div class="icon" style="top:70%"></div><div class="icon" style="top:76%"></div>
+   <div class="ui" style="left:5%;top:83%;width:40%;height:2.4%"></div>
+   <div class="ui" style="left:5%;top:87.5%;width:68%;height:2%"></div>
+   <div class="ui" style="left:5%;top:91%;width:52%;height:2%"></div>
+   <div class="danger" id="dTop"></div><div class="danger" id="dBot"></div>
+   <div class="zone" id="zone"><i id="zlab"></i></div>
+  </div>
+  <div class="tabs" role="group" aria-label="Padrão de zona segura">
+   <button data-z="reels" aria-pressed="true">Reels</button>
+   <button data-z="ads">Anúncio Meta</button>
+   <button data-z="story">Story</button>
+   <button data-z="capa">Capa no perfil</button>
+  </div>
+  <p class="zoneNote" id="znote"></p>
+ </div>
+</div></header>
+
+<nav class="scroll" aria-label="Seções">
+ <a href="#margens">Margens</a><a href="#texto">Texto</a><a href="#tamanhos">Tamanhos</a><a href="#ritmo">Ritmo</a>
+ <a href="#cores">Cores</a><a href="#elementos">Elementos</a><a href="#dinamismo">Dinamismo</a><a href="#fotos">Fotos</a>
+ <a href="#som">Som</a><a href="#exportar">Exportar</a><a href="#algoritmo">Algoritmo</a><a href="#storyboard">Storyboard v4</a>
+ <a href="#revisao-v3">Revisão do v3</a><a href="#checklist">Checklist</a><a href="#squad">Na squad</a><a href="#fontes">Fontes</a>
+</nav>
+
+<main>
+<section id="margens"><div class="wrap">
+ <h2>As margens existem porque <b>a interface do app cobre a borda</b> do vídeo</h2>
+ <p class="lead">O Instagram desenha por cima do Reels a barra de cima, a coluna de botões à direita (curtir, comentar, enviar, áudio) e o bloco de baixo com nome, legenda e música. O que cair ali some ou fica ilegível.</p>
+ <p>A Meta só publica margens oficiais para <b>anúncios</b>. Para o orgânico, os guias de mercado divergem, então a squad usa a caixa do Playbook, mais conservadora e já validada em produção.</p>
+ <table class="stack">
+  <thead><tr><th>Padrão</th><th>Topo livre</th><th>Base livre</th><th>Laterais</th><th>Área útil (1080×1920)</th></tr></thead>
+  <tbody>
+   <tr><td><b>Reels orgânico</b></td><td>220 px</td><td>480 px</td><td>120 esq. · 140 dir.</td><td>x 120–940 · y 220–1440</td></tr>
+   <tr><td><b>Anúncio Reels (Meta)</b></td><td>14% ≈ 269 px</td><td>35% ≈ 672 px</td><td>6% ≈ 65 px</td><td>x 65–1015 · y 269–1248</td></tr>
+   <tr><td><b>Anúncio com aviso legal</b></td><td>14%</td><td>40% ≈ 768 px</td><td>6%</td><td>y 269–1152</td></tr>
+   <tr><td><b>Story</b></td><td>250 px</td><td>420 px</td><td>120 px</td><td>x 120–960 · y 250–1500</td></tr>
+   <tr><td><b>Capa na grade do perfil</b></td><td>240 px</td><td>240 px</td><td>0</td><td>recorte 3:4 central, y 240–1680</td></tr>
+  </tbody>
+ </table>
+ <ul>
+  <li><b>A área útil vale durante o movimento:</b> zoom ou deslize não podem levar nada para fora no meio do caminho.</li>
+  <li><b>À direita sobram 140 px</b> por causa da coluna de botões.</li>
+  <li><b>Decoração pode vazar</b> (losangos, luz); só o que se lê ou se reconhece fica dentro.</li>
+  <li><b>A capa tem duas leituras:</b> tela cheia e recorte 3:4 no perfil. Título e rosto no centro.</li>
+  <li><b>Encerramento no centro exato</b> da tela (540 × 960).</li>
+ </ul>
+ <p class="note">Confira sempre no celular, com o vídeo postado como teste privado. As medidas dos guias são aproximações e mudam com o aparelho e a versão do app.</p>
+</div></section>
+
+<section id="texto"><div class="wrap">
+ <h2>Texto bem posicionado tem <b>um eixo, uma hierarquia</b> e nunca disputa com rosto ou objeto</h2>
+ <div class="cols">
+  <div class="card"><h3>Alinhamento</h3><ul>
+   <li><b>Um eixo por cena:</b> esquerda em x 120 ou centro em x 540. Misturar é o que dá a sensação de bagunça.</li>
+   <li><b>Esquerda</b> para frases de 2 linhas ou mais.</li>
+   <li><b>Centro</b> para 1 a 3 palavras, números, selos e CTA.</li>
+   <li><b>Objetos seguem o eixo do texto:</b> cartão, gráfico e pílula começam onde o título começa.</li>
+  </ul></div>
+  <div class="card"><h3>Espaçamento</h3><ul>
+   <li><b>Régua de 24 px:</b> todo espaço é 24, 48, 72 ou 96.</li>
+   <li><b>Título → objeto:</b> no mínimo 48 px.</li>
+   <li><b>Entrelinha:</b> 1,05–1,15 em título; 1,2–1,3 em frase.</li>
+   <li><b>Linha:</b> até ~32 caracteres; no máximo 2 linhas de legenda por vez.</li>
+  </ul></div>
+  <div class="card"><h3>Onde o texto fica</h3><ul>
+   <li><b>Pessoa falando:</b> legenda na altura do peito, nunca no rosto; olhos em y ≈ 640.</li>
+   <li><b>Motion:</b> a fala aparece dentro da composição, ao lado do objeto que descreve.</li>
+   <li><b>Gancho:</b> 2 linhas no terço de cima da área útil, sai em ~2,6 s.</li>
+   <li><b>Story:</b> bloco no terço inferior (y ≈ 1285–1547).</li>
+  </ul></div>
+ </div>
+ <div class="cols">
+  <div class="card"><h3>Hierarquia</h3><ul>
+   <li>Montserrat 300 conduz, 800 marca a palavra que importa, na mesma frase: a assinatura da marca.</li>
+   <li>Uma palavra destacada por frase, em caixa ciano com texto azul-noite.</li>
+  </ul></div>
+  <div class="card"><h3>Contraste e proibições</h3><ul>
+   <li>Texto sobre foto sempre com tratamento: degradê da marca por baixo, faixa ou sombra.</li>
+   <li class="no">Fonte fina, manuscrita, caixa alta gigante tipo Anton, legenda espalhada pelo quadro.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="tamanhos"><div class="wrap">
+ <h2>Na tela de 1080 px, quase tudo que se lê fica <b>entre 56 e 96 px</b></h2>
+ <p class="lead">O celular mostra o vídeo a cerca de 40% do tamanho do arquivo: 45 px no arquivo viram letras de 18 px na mão.</p>
+ <div class="scale" id="scale"></div>
+ <table class="stack">
+  <thead><tr><th>Elemento</th><th>Tamanho</th><th>Peso</th><th>Quantidade</th></tr></thead>
+  <tbody>
+   <tr><td><b>Palavra de impacto / número</b></td><td>96–160 px</td><td>800</td><td>1 a 2 palavras</td></tr>
+   <tr><td><b>Gancho na tela</b></td><td>70–90 px</td><td>300 + 800</td><td>3 a 7 palavras, 2 linhas</td></tr>
+   <tr><td><b>Frase cinética</b></td><td>56–72 px</td><td>300 + 800</td><td>até 2 linhas</td></tr>
+   <tr><td><b>Legenda de fala</b></td><td>56–72 px</td><td>700–800</td><td>até 3 palavras por cartão</td></tr>
+   <tr><td><b>Rótulo, pílula, selo</b></td><td>45–52 px</td><td>700</td><td>1 a 3 palavras</td></tr>
+   <tr><td><b>Texto da tela do sistema</b></td><td>livre</td><td>—</td><td>só textura; o que importa é repetido ampliado, com as mesmas palavras</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="ritmo"><div class="wrap">
+ <h2>Retenção vem do ritmo: <b>o gancho abre, o meio segura</b></h2>
+ <p class="lead">A janela de decisão é de cerca de 1,5 s. Depois, cada trecho precisa dar um motivo para continuar.</p>
+ <table class="stack">
+  <thead><tr><th>Camada do gancho</th><th>O que é</th><th>Regra</th></tr></thead>
+  <tbody>
+   <tr><td><b>Texto na tela</b></td><td>O que quem assiste sem som lê primeiro</td><td>3 a 7 palavras que afiam a promessa</td></tr>
+   <tr><td><b>Primeira fala</b></td><td>A frase de abertura</td><td>5 a 10 palavras com tensão; nunca "oi gente" nem contexto</td></tr>
+   <tr><td><b>Visual</b></td><td>O que se mexe</td><td>Movimento nos primeiros 1 a 2 s</td></tr>
+   <tr><td><b>Emoção</b></td><td>O que a pessoa sente</td><td>Curiosidade, surpresa, medo de perder</td></tr>
+  </tbody>
+ </table>
+ <div class="time" aria-label="Linha do tempo de um Reels de 25 segundos">
+  <span style="width:8%;background:#2E6DB4">Gancho</span><span style="width:20%;background:#081330">Tensão</span>
+  <span style="width:32%;background:#3898D8">Solução com objeto</span><span style="width:24%;background:#417ABC">Prova</span>
+  <span style="width:16%;background:#F88818;color:#081330">CTA</span>
+ </div>
+ <div class="tlab"><span>0 s</span><span>2 s</span><span>7 s</span><span>15 s</span><span>21 s</span><span>25 s</span></div>
+ <ul>
+  <li><b>Trocas por minuto:</b> 26 a 32 no motion; nunca mais de 3 s parado, nenhuma pausa acima de 2 s, exceto CTA e número.</li>
+  <li><b>Duração:</b> peças de motion de produto entre 20 e 35 s.</li>
+  <li><b>Um CTA só</b>, no fim; o último quadro mostra o CTA, nunca tela preta.</li>
+ </ul>
+</div></section>
+
+<section id="cores"><div class="wrap">
+ <h2>As cores saem do caderno de marca e <b>giram</b> a cada cena</h2>
+ <p class="lead">Os vídeos-teste usaram o azul-marinho e o ciano neon das referências (<code>#0A1628</code>, <code>#00D4FF</code>), que não existem no caderno. Agora o vídeo usa os tokens medidos no feed, e o movimento vem de trocar o fundo, nunca de repetir o mesmo.</p>
+ <div class="sw">
+  <div style="background:var(--deg);color:#fff"><b>Degradê azul</b>Gancho, solução e CTA. Texto na parte escura, no alto à esquerda.</div>
+  <div style="background:#fff;color:#081330;border:1px solid var(--line)"><b style="color:#2E6DB4">Branco</b>Pergunta, dado, comparação. Título em azul-profundo.</div>
+  <div style="background:linear-gradient(180deg,rgba(46,109,180,0) 20%,#2E6DB4 75%),url(prateleiras.jpg) center 30%/cover;color:#fff"><b>Foto com degradê</b>Formato aprovado em 04/11. Assunto no terço de cima.</div>
+  <div style="background:#081330;color:#fff"><b>Azul-noite</b>Só ênfase: perda, alerta. No máximo uma cena por vídeo.</div>
+ </div>
+ <div class="cols">
+  <div class="card"><h3>Destaques</h3><ul>
+   <li>Palavra destacada: caixa ciano <code>#38C8F8</code> com texto azul-noite.</li>
+   <li>Laranja <code>#F88818</code> só na pílula do CTA.</li>
+   <li>Vermelho só em número ou selo de perda, nunca como fundo.</li>
+  </ul></div>
+  <div class="card"><h3>Padaria</h3><ul>
+   <li>Mesmo rodízio com degradê laranja, branco, foto com degradê laranja e <code>#2B1408</code> na ênfase.</li>
+   <li>Nunca azul, nem na moldura do mockup.</li>
+  </ul></div>
+  <div class="card"><h3>Saem dos vídeos</h3><ul>
+   <li class="no">Grade quadriculada, neon e partículas genéricas</li>
+   <li class="no">Textura forte ou que treme</li>
+   <li class="no">Emoji nas pílulas</li>
+   <li class="no">Amarelo, âmbar, verde-limão</li>
+  </ul></div>
+ </div>
+ <div class="tb">
+  <h3>Texturas finas tiram o aspecto chapado do fundo</h3>
+  <p>Quem assiste sente o acabamento, mas não vê um desenho. As amostras estão na força real do vídeo; marque a caixa para enxergar cada padrão.</p>
+  <label class="txl"><input type="checkbox" id="forte"> Reforçar as texturas (só para ver)</label>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+   <filter id="grao" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+   <pattern id="plin" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="1" height="9" fill="#fff"/></pattern>
+   <pattern id="plos" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M36 4 68 36 36 68 4 36Z" fill="none" stroke="#fff" stroke-linejoin="round"/></pattern>
+  </defs></svg>
+  <div class="tx">
+  <figure><div class="am" style="background:var(--deg)"><svg aria-hidden="true"><rect width="100%" height="100%" class="gr" filter="url(#grao)"/></svg></div><figcaption><b>Grão</b>Degradê e azul-noite. Força de 6 a 10%.</figcaption></figure>
+  <figure><div class="am" style="background:var(--deg)"><svg aria-hidden="true"><rect width="100%" height="100%" class="lin" fill="url(#plin)"/></svg></div><figcaption><b>Linhas diagonais</b>Riscos de 1 px a cada 9 px, 3 a 5%. Repetem a diagonal do losango.</figcaption></figure>
+  <figure><div class="am" style="background:#081330"><svg aria-hidden="true"><rect width="100%" height="100%" class="los1" fill="url(#plos)"/></svg></div><figcaption><b>Losangos finos</b>Contorno de 1 px, 4 a 6%. No máximo uma cena, nunca atrás de título.</figcaption></figure>
+  <figure><div class="am" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><svg aria-hidden="true"><rect width="100%" height="100%" class="pa" filter="url(#grao)"/></svg></div><figcaption><b>Papel</b>O mesmo grão no fundo branco, de 3 a 5%.</figcaption></figure>
+  </div>
+  <ul>
+   <li>No máximo duas por cena: o grão e mais uma, sempre atrás de tudo.</li>
+   <li>A textura fica parada ou acompanha a câmera. Grão que treme pesa no arquivo e borra na compressão do Instagram.</li>
+   <li>Nunca sobre foto, tela do sistema, caixa ciano ou pílula do CTA.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section id="elementos"><div class="wrap">
+ <h2>Os <b>elementos do design system</b> viram o movimento do vídeo</h2>
+ <p class="lead">O que se mexe é o que já identifica a marca no feed, com os raios e cores do caderno.</p>
+ <button class="ctl" id="pause" aria-pressed="false">Pausar animações</button>
+ <div class="demos" id="demos">
+  <div class="demo d1"><div class="stage"><span class="los"></span></div><h3>Losango entrando</h3><p>Pelo canto, com leve passada do ponto e giro de 8°. Decoração: pode vazar a borda.</p></div>
+  <div class="demo d2"><div class="stage w"><span class="los"></span><span class="lbl">próxima cena</span></div><h3>Losango como transição</h3><p>Cresce até cobrir a tela e vira o fundo da cena seguinte, no lugar do corte seco.</p></div>
+  <div class="demo d3"><div class="stage"><div class="tt">A <b>gestão</b> da sua</div><div class="fx">farmácia em ordem</div></div><h3>Faixa revelando</h3><p>Bloco azul-profundo, raio 22 px, desliza por baixo do complemento.</p></div>
+  <div class="demo d4"><div class="stage"><span class="pill">Fale com um especialista</span></div><h3>Pílula com mola</h3><p>Cresce, passa 12% e assenta. Só no CTA e em rótulos.</p></div>
+  <div class="demo d5"><div class="stage w"><span class="pc"></span></div><h3>Cartão de foto inclinado</h3><p>Raio 34 px, borda branca, sombra e flutuação lenta.</p></div>
+  <div class="demo d6"><div class="stage"><div class="ph"></div></div><h3>Foto tingida + Ken Burns</h3><p>Degradê azul em multiply sobre a foto, zoom de 1,00 a 1,12.</p></div>
+ </div>
+</div></section>
+
+<section id="dinamismo"><div class="wrap">
+ <h2>Dinamismo vem de <b>física, camadas e continuidade</b>, não de mais coisa na tela</h2>
+ <table class="stack">
+  <thead><tr><th>Recurso</th><th>O que é</th><th>Como usamos</th></tr></thead>
+  <tbody>
+   <tr><td><b>Cada frase, um objeto</b></td><td>A imagem conta, o texto apoia</td><td>Foto do banco, tela real, nota de dinheiro, caixa de remédio</td></tr>
+   <tr><td><b>Easing</b></td><td>Nada começa nem para de uma vez</td><td>Entradas <code>power3.out</code>, saídas <code>power2.in</code>; nunca <code>linear</code> em objeto</td></tr>
+   <tr><td><b>Antecipação</b></td><td>Um recuo curto antes da ação</td><td>Objeto encolhe 4% por 0,08 s antes de saltar</td></tr>
+   <tr><td><b>Passar do ponto</b></td><td>Chega, passa um pouco e assenta</td><td><code>back.out(1.4–1.8)</code>; sóbrio, sem quique de desenho animado</td></tr>
+   <tr><td><b>Continuidade de movimento</b></td><td>Partes secundárias chegam depois</td><td>Sombra e rótulo do cartão atrasam 0,06 s</td></tr>
+   <tr><td><b>Camadas em sequência</b></td><td>Fundo, objeto, texto e detalhe não entram juntos</td><td>Intervalo de 0,08–0,15 s entre camadas</td></tr>
+   <tr><td><b>Câmera viva</b></td><td>A cena nunca está parada</td><td>Push-in de 1,00 a 1,06 em toda cena; desfoque de 0→12 px nas entradas rápidas</td></tr>
+   <tr><td><b>Corte por correspondência</b></td><td>Um elemento atravessa a troca de cena</td><td>A nota que cai na cena 1 continua na 2; o cartão da tela vira o 1º cartão da prova</td></tr>
+   <tr><td><b>Transformação</b></td><td>Uma forma vira a outra</td><td>Losango cresce e vira fundo; contador vira selo</td></tr>
+   <tr><td><b>Texto por frase curta</b></td><td>Revelar em unidades curtas</td><td>Blocos de 2–4 palavras; destaque em números e verbos de resultado</td></tr>
+  </tbody>
+ </table>
+ <p class="note">Os guias divergem sobre texto palavra por palavra: alguns acham que fica frenético. A squad revela por frase curta e reserva o palavra por palavra para o gancho.</p>
+</div></section>
+
+<section id="fotos"><div class="wrap">
+ <h2>A foto do banco <b>sempre se mexe</b> e sempre recebe a cor da marca</h2>
+ <p class="lead">Ordem de busca: <code>banco imagens/farma/</code> ou <code>/padaria/</code>, depois o caderno, depois Pexels com crédito. Foto ligada à frase, de brasileiros, sem inglês, sem celular e sem marca de terceiros.</p>
+ <table class="stack">
+  <thead><tr><th>Tratamento</th><th>Como é</th><th>Quando</th></tr></thead>
+  <tbody>
+   <tr><td><b>Ken Burns</b></td><td>Zoom ou deslize lento, 1,00 → 1,08</td><td>Qualquer foto em tela cheia</td></tr>
+   <tr><td><b>Foto com degradê</b></td><td>Foto no alto, degradê azul cobrindo a metade de baixo</td><td>Gancho e cenas do dia a dia</td></tr>
+   <tr><td><b>Recorte 2.5D</b></td><td>Sujeito recortado; fundo anda mais devagar que ele</td><td>Foto com primeiro plano nítido e fundo desfocado</td></tr>
+   <tr><td><b>Cartão inclinado</b></td><td>Foto em cartão com raio 34 px, borda branca e sombra</td><td>Listas, provas, comparação sobre branco</td></tr>
+   <tr><td><b>Losango-máscara</b></td><td>Foto dentro do losango, que cresce até a cena inteira</td><td>Transição e foto de pessoa</td></tr>
+   <tr><td><b>Tingimento da marca</b></td><td>Foto em preto e branco + degradê azul em multiply</td><td>Foto boa com cores que brigam com a paleta</td></tr>
+  </tbody>
+ </table>
+ <p class="note">Tela do sistema não é foto: vem só de <code>banco imagens/telas-para-mockup/</code>, em notebook ou desktop, com nome de remédio e CPF cobertos. Nunca desenhada por código.</p>
+</div></section>
+
+<section id="som"><div class="wrap">
+ <h2>O som <b>segue a imagem</b> e abre caminho para a voz</h2>
+ <p class="lead">Ordem fixa: voz, efeitos, música. Cada efeito nasce de um acontecimento na timeline, cai na pausa entre frases e fica abaixo da narração. Abaixo, os efeitos do vídeo de validade sobre a narração real.</p>
+ <div class="tlbox"><div class="tl">
+  <div class="scn" id="scn"></div>
+  <div class="cues" id="cues"></div>
+  <div class="ax" id="ax"></div>
+ </div></div>
+ <div class="legend" id="legend"></div>
+ <table class="stack">
+  <thead><tr><th>Efeito</th><th>Nível</th><th>Duração</th><th>Entra quando</th></tr></thead>
+  <tbody>
+   <tr><td><b>Whoosh</b></td><td>−18 a −12 dB</td><td>400–500 ms</td><td>2 quadros antes de uma troca com movimento; no máximo 1 a cada 2 trocas</td></tr>
+   <tr><td><b>Pop / drop</b></td><td>−15 a −12 dB</td><td>&lt; 200 ms</td><td>No quadro em que o objeto aparece ou assenta</td></tr>
+   <tr><td><b>Clique / tique</b></td><td>bem baixo</td><td>curto</td><td>Linha da tela acendendo, cursor</td></tr>
+   <tr><td><b>Riser</b></td><td>−18 a −12 dB</td><td>1–3 s</td><td>Termina exatamente no impacto</td></tr>
+   <tr><td><b>Impacto</b></td><td>o mais alto dos efeitos</td><td>curto</td><td>Número final, revelação</td></tr>
+   <tr><td><b>Ding</b></td><td>−15 dB</td><td>curto</td><td>Alerta resolvido, sucesso</td></tr>
+  </tbody>
+ </table>
+ <div class="cols">
+  <div class="card"><h3>Com a narração</h3><ul>
+   <li>Voz a −14 LUFS, estéreo 48 kHz, pico abaixo de −1,5 dBTP.</li>
+   <li>Efeito nunca em cima da palavra que o narrador enfatiza.</li>
+   <li>Música baixa 8 a 12 dB onde há voz.</li>
+   <li>Silêncio também é efeito: em "sem fazer barulho", tudo para.</li>
+  </ul></div>
+  <div class="card"><h3>Família de som</h3><ul>
+   <li>Sons limpos de interface, variando arquivos da mesma categoria. Biblioteca de 47 efeitos CC0 em <code>squads/squad-editor/sfx/</code>.</li>
+   <li class="no">Proibidos: micheal-bay-hit, dramatic-hit, scary-hits-risers, lowfrequency-explosion.</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section id="exportar"><div class="wrap">
+ <h2>A exportação certa evita que o Instagram <b>estrague a imagem</b> na recompressão</h2>
+ <table class="stack">
+  <thead><tr><th>Item</th><th>Valor</th><th>Por quê</th></tr></thead>
+  <tbody>
+   <tr><td><b>Resolução</b></td><td>1080 × 1920 (9:16)</td><td>O app exibe no máximo 1080p</td></tr>
+   <tr><td><b>Quadros</b></td><td>30 fps</td><td>Material em 60 fps converte para 30</td></tr>
+   <tr><td><b>Vídeo</b></td><td>H.264 em MP4, CRF 18 ou 8–10 Mbps</td><td>Taxa baixa é a causa principal de imagem borrada</td></tr>
+   <tr><td><b>Áudio</b></td><td>AAC 48 kHz estéreo, 192 kbps, −14 LUFS</td><td>Mono e 24 kHz soam abafados no celular</td></tr>
+   <tr><td><b>Último quadro</b></td><td>CTA ou assinatura</td><td>Nunca terminar em preto</td></tr>
+  </tbody>
+ </table>
+ <p>Não julgue a qualidade pela versão de 720p que a API devolve. Suba um teste privado e confira no celular.</p>
+</div></section>
+
+<section id="algoritmo"><div class="wrap">
+ <h2>O Instagram mede <b>tempo assistido, curtidas e envios</b> por alcance</h2>
+ <p class="lead">Adam Mosseri, chefe do Instagram, confirmou esses três sinais em janeiro de 2025. Tudo neste guia serve a eles.</p>
+ <div class="cols">
+  <div class="card"><h3>Tempo assistido</h3><p>O sinal mais forte, com a taxa de conclusão no topo. Gancho, ritmo e duração enxuta trabalham aqui.</p></div>
+  <div class="card"><h3>Curtidas por alcance</h3><p>Pesa mais entre quem já segue. Conteúdo útil e bem acabado puxa esse número.</p></div>
+  <div class="card"><h3>Envios por alcance</h3><p>Pesa mais para chegar em quem não segue. Dado surpreendente e frase de identificação fazem mandar para alguém.</p></div>
+ </div>
+ <p class="note">Os "Reels de teste" mostram o vídeo primeiro para quem não segue e medem tempo assistido e conclusão. Bom para testar ganchos diferentes com o mesmo corpo.</p>
+</div></section>
+
+<section id="storyboard"><div class="wrap">
+ <h2>O vídeo de validade na <b>versão 4</b>, cena a cena</h2>
+ <p class="lead">Mesmo roteiro e narração, com uma correção: o caderno só confirma "+600 clientes", então a frase da cena 4 ("600 farmácias") precisa ser regravada.</p>
+ <div class="strip">
+  <div><div class="fr f1"><span class="tag" style="left:20%;top:34%">VENCE 12/26</span><span class="tag" style="left:55%;top:24%">VENCIDO</span><div class="t">Tem <b>dinheiro vencendo</b> na sua prateleira</div><span class="los" style="width:34%;border:2px solid rgba(255,255,255,.7);right:-12%;top:-6%"></span></div><p class="cap"><b>Gancho · foto com degradê</b>Prateleira real, Ken Burns, etiquetas de validade</p></div>
+  <div><div class="fr f2"><div class="t">Cada produto perdido é <b>lucro saindo</b></div><div class="num">−R$ 4.700</div><span class="bill" style="left:14%;top:62%;transform:rotate(-14deg)"></span><span class="bill" style="left:52%;top:70%;transform:rotate(10deg)"></span></div><p class="cap"><b>Tensão · azul-noite</b>Contador em vermelho, notas caindo, depois silêncio</p></div>
+  <div><div class="fr f3"><div class="t">O ProSystem <b>avisa antes</b></div><div class="nb"><img src="tela-venda-bloqueada.png" alt="Tela real do ProSystem: venda impossibilitada por falta de lote com vencimento válido"></div><div class="zoomcard">Venda impossibilitada</div></div><p class="cap"><b>Solução · degradê azul</b>Tela real em notebook e o texto dela ampliado</p></div>
+  <div><div class="fr f4"><div class="t">Validade, estoque e <b>compras</b></div><div class="big">+600</div><span class="pc" style="left:8%;top:55%;transform:rotate(-6deg)"></span><span class="pc" style="left:48%;top:58%;transform:rotate(5deg)"></span></div><p class="cap"><b>Prova · branco</b>Contador e cartões de foto inclinados</p></div>
+  <div><div class="fr f5"><div class="in"><img src="logo-light.png" alt="Logo ProSystem"><span class="pill">Fale com um especialista</span></div><span class="los" style="width:30%;border:2px solid rgba(255,255,255,.7);left:-10%;bottom:-5%"></span></div><p class="cap"><b>CTA · degradê azul</b>Logo centralizado, pílula laranja com mola</p></div>
+ </div>
+ <table class="stack">
+  <thead><tr><th>Tempo</th><th>Fala</th><th>Fundo</th><th>Objeto e marca</th><th>Som</th><th>Entra na próxima por</th></tr></thead>
+  <tbody id="sb"></tbody>
+ </table>
+</div></section>
+
+<section id="revisao-v3"><div class="wrap">
+ <h2>O v3 passou no ritmo, mas falhou em <b>margem, tamanho, fundos, cor e áudio</b></h2>
+ <p class="lead">Revisão de prosystem_farmacia_validade_v3.mp4 com as regras acima. O verificador automático da squad achou 51 problemas nele.</p>
+ <table class="stack">
+  <thead><tr><th>Ponto</th><th>Situação</th><th>Correção no v4</th></tr></thead>
+  <tbody>
+   <tr><td><b>Pílulas Validade / Estoque / Compras</b></td><td class="no">Fora da área</td><td>Estavam em y ≈ 1580–1640, embaixo da legenda do app</td></tr>
+   <tr><td><b>Notebook</b></td><td class="no">Vaza nas laterais</td><td>Ia de x 60 a x 980; agora cabe entre 120 e 940</td></tr>
+   <tr><td><b>Textos pequenos</b></td><td class="no">14–25 px</td><td>Etiquetas, eixos e tela abaixo de 45 px; o que importa vai ampliado</td></tr>
+   <tr><td><b>Tela do sistema</b></td><td class="no">Desenhada por código</td><td>Tela real do banco de mockups, nome do remédio coberto</td></tr>
+   <tr><td><b>Fundos e cores</b></td><td class="no">Tudo escuro, cores das referências</td><td>Rodízio com cores do caderno; texturas finas; sem grade quadriculada, neon e emoji</td></tr>
+   <tr><td><b>Áudio</b></td><td class="no">Mono, 24 kHz, sem efeitos</td><td>Estéreo 48 kHz, −14 LUFS, efeitos da biblioteca</td></tr>
+   <tr><td><b>Ritmo e objeto por frase</b></td><td class="yes">Passa</td><td>Manter: algo muda a cada 1 a 2 s</td></tr>
+   <tr><td><b>Final</b></td><td class="yes">Passa</td><td>Termina no CTA, sem tela preta</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+ <h2>Antes de mostrar qualquer vídeo, <b>passe por esta lista</b></h2>
+ <ul class="check">
+  <li>Intenção e papel do vídeo escritos em uma linha</li>
+  <li>Gancho com as quatro camadas no primeiro 1,5 s</li>
+  <li>Um CTA só; último quadro sem preto</li>
+  <li><code>checar_margens.js</code> sem erro: zona segura e mínimo de 45 px</li>
+  <li>Um eixo por cena; espaços na régua de 24 px</li>
+  <li>Texto nunca sobre rosto</li>
+  <li>Cada frase com objeto; nenhuma pausa acima de 2 s</li>
+  <li>Fundos em rodízio, cores do caderno</li>
+  <li>Sem grade quadriculada, neon, emoji, amarelo</li>
+  <li>Textura fina parada, atrás de tudo, só perceptível de perto</li>
+  <li>Tela do sistema real, dados sensíveis cobertos</li>
+  <li>Fotos conferidas: assunto, brasileiros, sem inglês, sem celular</li>
+  <li>Efeitos em eventos visuais, abaixo da voz</li>
+  <li>Áudio estéreo 48 kHz a −14 LUFS; vídeo 1080×1920 a 30 fps</li>
+  <li>Capa conferida no recorte 3:4 do perfil</li>
+  <li>Assistido no celular, com e sem som</li>
+ </ul>
+</div></section>
+
+<section id="squad"><div class="wrap">
+ <h2>Na squad, as regras viraram <b>arquivo, verificação e passo obrigatório</b></h2>
+ <ol class="steps">
+  <li><b>Regras</b><span><code>squads/squad-editor/docs/regras-producao-reels.md</code> reúne tudo deste guia. Prevalece sobre os outros guias da squad; o caderno de marca continua mandando em cor e foto.</span></li>
+  <li><b>Marca</b><span><code>brand/prosystem.brand.md</code> refeito com os tokens do caderno.</span></li>
+  <li><b>Agentes</b><span>Fred, Salsicha, Velma, Scooby, Dafne e Scrappy abrem com a regra obrigatória da parte que cabe a cada um.</span></li>
+  <li><b>Verificação</b><span><code>node tools/checar_margens.js anim.html 22</code> mede texto e objetos a cada 0,25 s e reprova o que sai da zona ou fica abaixo de 45 px.</span></li>
+  <li><b>Fluxo</b><span>Passo obrigatório <code>step-c1-check</code> no <code>squad.yaml</code>; fotos começam pelo banco local; tela vem do banco de mockups.</span></li>
+  <li><b>Render</b><span><code>daphne.js</code> exporta áudio 48 kHz estéreo a −14 LUFS. Um render por vez, com o "pode" da Jessica.</span></li>
+ </ol>
+</div></section>
+
+<section id="fontes"><div class="wrap">
+ <h2>De onde vêm os números</h2>
+ <p>A Meta não publica margens para Reels orgânico, e os guias de mercado se contradizem em detalhes. Os níveis e durações de efeitos vêm de uma única referência técnica e devem ser confirmados medindo o vídeo final. Regras de motion, legenda, ritmo e som vêm também do Playbook de Vídeo da squad; cores, fotos e elementos, do caderno de marca.</p>
+ <ul class="src">
+  <li><a href="https://www.inro.social/tools/instagram-reels-safe-zone-checker">Inro: margens de anúncio Reels</a> · <a href="https://www.sirency.com/blog/instagram-reels-safe-zone">Sirency: zona segura</a> · <a href="https://madgicx.com/answers/meta-ad-creative-safe-zone">Madgicx: criativos Meta</a></li>
+  <li><a href="https://www.hopperhq.com/blog/instagram-reel-size/">Hopper: tamanho e zonas</a> · <a href="https://www.socialync.io/tools/safe-zones/instagram-reels">Socialync: zonas em %</a> · <a href="https://www.trymypost.com/blog/instagram-reels-safe-zones-text-placement-2026">TryMyPost: posição de texto</a></li>
+  <li><a href="https://postfa.st/blog/instagram-reel-cover-size-safe-zones">Postfast: capa 3:4</a> · <a href="https://www.oktopost.com/blog/instagram-grid-size-guide/">Oktopost: grade do perfil</a></li>
+  <li><a href="https://blitzcutai.com/blog/best-caption-size-instagram-reels-2026">Blitzcut: tamanho de legenda</a> · <a href="https://www.opus.pro/blog/instagram-reels-caption-subtitle-best-practices">Opus: legendas</a> · <a href="https://www.rev.com/blog/best-open-caption-font-sizes-for-videos-on-social-media">Rev: tamanhos de legenda</a></li>
+  <li><a href="https://www.eclincher.com/articles/how-the-instagram-algorithm-works-in-2026">eClincher: sinais do algoritmo</a> · <a href="https://www.socialpilot.co/blog/instagram-reels-algorithm">SocialPilot: Reels de teste</a> · <a href="https://blog.hootsuite.com/instagram-algorithm/">Hootsuite: algoritmo</a></li>
+  <li><a href="https://www.capcut.com/resource/best-bitrate-for-instagram-reels">CapCut: taxa de bits</a> · <a href="https://visnalize.com/blog/instagram-media-specs-compression-guide">Visnalize: compressão</a></li>
+  <li><a href="https://www.figma.com/blog/principles-in-motion/">Figma: princípios de motion</a> · <a href="https://www.premiumbeat.com/blog/animation-easing-anticipation-follow-through/">PremiumBeat: easing e antecipação</a> · <a href="https://www.memodo.de/m/motion-design-guide/">Memodo: guia de motion</a> · <a href="https://design.morningstar.com/foundations/motion">Morningstar: moderação</a></li>
+  <li><a href="https://www.schoolofmotion.com/tutorials/six-essential-motion-design-transitions-tutorial">School of Motion: transições</a> · <a href="https://www.studiobinder.com/blog/match-cut/">StudioBinder: match cut</a> · <a href="https://www.adobe.com/creativecloud/video/discover/match-cut.html">Adobe: match cut</a></li>
+  <li><a href="https://www.premiumbeat.com/blog/make-still-images-dynamic-in-after-effects">PremiumBeat: fotos dinâmicas</a> · <a href="https://www.adobe.com/learn/after-effects/web/animate-picture">Adobe: parallax 2.5D</a> · <a href="https://blog.adobe.com/en/publish/2020/01/30/add-motion-to-still-images-with-adobe-stock-and-photoshop">Adobe: fotos de banco em movimento</a> · <a href="https://digitalproduction.com/2024/09/08/animating-images-with-resolve.md">Digital Production: Ken Burns</a></li>
+  <li><a href="https://unpkg.com/@kolbo/mcp@1.153.1/skills/sound-design/SKILL.md">Níveis e durações de efeitos</a> · <a href="https://www.motiontheagency.com/blog/sound-design-for-explainer-videos">Motion The Agency: som</a> · <a href="https://www.overseeros.com/blog/youtube-sound-design">Overseeros: ducking</a> · <a href="https://nobledesktop.com/blog/the-role-of-sound-design-in-motion-design">Noble Desktop: som no motion</a> · <a href="https://pixflow.net/blog/enhancing-motion-graphics-with-cinematic-transition-sounds/">Pixflow: transições</a></li>
+  <li><a href="https://www.influencers-time.com/boost-short-form-video-retention-with-kinetic-typography-tips/">Influencers Time: tipografia cinética</a></li>
+ </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">ProSystem Sistemas · guia de Reels e motion da squad de vídeo · dezembro de 2026. Base: pesquisa, Playbook de Vídeo e caderno de marca.</div></footer>
+
+<script>
+{
+ const $=id=>document.getElementById(id);
+ const Z={
+  reels:{x:[120,940],y:[220,1440],lab:'Reels: x 120–940 · y 220–1440',note:'Área útil da squad. A faixa laranja embaixo é onde ficam nome, legenda e música; à direita, a coluna de botões.'},
+  ads:{x:[65,1015],y:[269,1248],lab:'Anúncio: 14% · 35% · 6%',note:'Régua da Meta para anúncios em Reels. Com aviso legal, a base livre sobe para 40%.'},
+  story:{x:[120,960],y:[250,1500],lab:'Story: x 120–960 · y 250–1500',note:'O bloco principal pode descer até cerca de 1550; o CTA pequeno fica acima de 1500.'},
+  capa:{x:[0,1080],y:[240,1680],lab:'Capa 3:4: y 240–1680',note:'Recorte da grade do perfil. Título e rosto no centro; topo e base somem na grade.'}
+ };
+ const pct=(v,t)=>(v/t*100)+'%';
+ function show(k){
+  const z=Z[k],s=$('zone').style;
+  s.left=pct(z.x[0],1080);s.width=pct(z.x[1]-z.x[0],1080);s.top=pct(z.y[0],1920);s.height=pct(z.y[1]-z.y[0],1920);
+  Object.assign($('dTop').style,{left:0,right:0,top:0,height:pct(z.y[0],1920)});
+  Object.assign($('dBot').style,{left:0,right:0,top:pct(z.y[1],1920),bottom:0});
+  $('zlab').textContent=z.lab;$('znote').textContent=z.note;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===k));
+ }
+ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.z)));
+ show('reels');
+
+ const S=[['Palavra de impacto',160],['Número grande',120],['Gancho na tela',80],['Frase / legenda',64],['Rótulo, pílula',48],['Mínimo legível',45,1]];
+ $('scale').innerHTML=S.map(([n,v,m])=>`<div><span>${n}</span><span class="bar${m?' min':''}" style="width:${v/160*100}%">${v} px</span></div>`).join('');
+
+ const T=22.08;
+ const scenes=[[0,3.02,'Gancho','#3898D8'],[3.02,7.51,'Tensão','#081330'],[7.51,12.22,'Solução','#2E6DB4'],[12.22,17.42,'Prova','#7C8DA6'],[17.42,22.08,'CTA','#417ABC']];
+ $('scn').innerHTML=scenes.map(([a,b,n,c])=>`<span style="width:${(b-a)/T*100}%;background:${c}">${n}</span>`).join('');
+ const cat={whoosh:['Whoosh','#38C8F8'],pop:['Pop / drop','#F88818'],tick:['Clique / tique','#9AA8BC'],impact:['Impacto','#E5484D'],ding:['Ding','#2FB37A']};
+ const cues=[[0.35,'pop','etiqueta'],[1.4,'tick','VENCE'],[1.9,'tick','VENCIDO'],[2.95,'whoosh','troca'],[4.3,'pop','contador'],[5.6,'impact','−R$ 4.700'],[7.45,'whoosh','losango'],[8.6,'pop','notebook assenta'],[9.5,'ding','aviso na tela'],[12.15,'tick','zoom no cartão'],[13.9,'impact','+600'],[14.6,'pop','cartão 1'],[15.0,'pop','cartão 2'],[15.4,'pop','cartão 3'],[17.35,'whoosh','losango'],[18.3,'pop','pílula']];
+ let row=0;
+ $('cues').innerHTML=`<span class="riser" style="left:${4.2/T*100}%;width:${(5.6-4.2)/T*100}%;top:128px"></span><span class="silence" style="left:${6.0/T*100}%;width:${(7.4-6.0)/T*100}%"></span>`+
+  cues.map(([t,c,l])=>{const y=(row++%4)*28;return `<span class="cue" style="left:${t/T*100}%"><i style="top:${y}px;background:${cat[c][1]}"></i><em style="top:${y-2}px">${l}</em></span>`}).join('');
+ $('ax').innerHTML=[0,5,10,15,20].map(s=>`<span style="left:${s/T*100}%">${s} s</span>`).join('');
+ $('legend').innerHTML=Object.values(cat).map(([n,c])=>`<span style="--c:${c}">${n}</span>`).join('')+'<span style="--c:#8E6CEF">Riser (barra)</span><span style="--c:rgba(229,72,77,.35)">Silêncio proposital</span>';
+
+ const sb=[
+  ['0–3,0 s','Tem dinheiro vencendo na sua prateleira agora.','Foto com degradê','Prateleira real com Ken Burns; etiquetas "VENCE 12/26" e "VENCIDO" surgem sobre os produtos; losango entra pelo canto','pop na 1ª etiqueta, tiques nas outras, whoosh na troca','Nota de dinheiro cai da prateleira e continua na cena 2'],
+  ['3,0–7,5 s','Cada produto perdido é lucro que sai do seu bolso sem fazer barulho.','Azul-noite (ênfase)','Contador vermelho até −R$ 4.700; notas caindo; selo de perda','pop no contador, riser até o impacto no valor final, silêncio em "sem fazer barulho"','Losango cresce do canto e vira o degradê azul'],
+  ['7,5–12,2 s','O ProSystem avisa antes do vencimento e gira seu estoque no tempo certo.','Degradê azul','Notebook entra com perspectiva; tela real "Venda impossibilitada"; o texto da tela aparece ampliado em cartão branco','pop quando o notebook assenta, ding no aviso','Câmera entra no cartão ampliado, que vira o 1º cartão da prova'],
+  ['12,2–17,4 s','Mais de 600 clientes já controlam validade, estoque e compras num lugar só.','Branco','"+600" em azul-profundo; três cartões de foto inclinados (validade, estoque, compras) com faixa de rótulo','impacto suave no +600, pops variados nos cartões','Cartões se abrem em leque e o losango cobre a tela'],
+  ['17,4–22,1 s','Fale com um especialista. prosystemnet.com','Degradê azul','Logo claro centralizado; pílula laranja com mola; endereço do site em 45 px','whoosh na entrada, pop na pílula','Último quadro fica no CTA (sem preto)']
+ ];
+ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ $('sb').innerHTML=sb.map(r=>`<tr>${r.map((c,i)=>`<td>${i==1?'<b>'+esc(c)+'</b>':esc(c)}</td>`).join('')}</tr>`).join('');
+
+ $('pause').addEventListener('click',e=>{const p=$('demos').classList.toggle('paused');e.currentTarget.setAttribute('aria-pressed',p);e.currentTarget.textContent=p?'Retomar animações':'Pausar animações'});
+}
+</script>
+</body>
+</html>

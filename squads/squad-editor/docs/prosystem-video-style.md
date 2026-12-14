@@ -54,8 +54,8 @@ e adaptados para a identidade visual da ProSystem.
 ### Fundo e textura
 
 - **Referência:** grid sutil sobre fundo escuro (#1a1a1a), linhas muito finas (#333)
-- **ProSystem:** fundo `azul-profundo` (#0A1628) liso, SEM grid (caderno de marca proíbe textura).
-  Alternativa: degradê suave `azul-profundo` → `azul-marca` para profundidade.
+- **ProSystem:** sem grid. Desde 14/12/2026 entram texturas finas paradas (grão, linhas diagonais, losangos finos,
+  papel), com as receitas da seção 5 de `regras-producao-reels.md`.
 
 ### Transições
 
