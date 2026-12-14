@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,700;0,800;0,900;1,700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  background: #0A1628;
+}
+
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+
+/* SAFE ZONE: x 120-940, y 220-1440 */
+.safe { position: absolute; left: 120px; top: 220px; width: 820px; height: 1220px; }
+
+/* GRID BG */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.grid-bg-light {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,80,140,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,80,140,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* PARTICLES */
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.p {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.5), transparent 70%);
+}
+
+/* LOSANGO (decorativo marca ProSystem) */
+.losango {
+  position: absolute; border: 1.5px solid rgba(0,212,255,0.08);
+  transform: rotate(45deg); border-radius: 16px;
+}
+
+/* BLUR OVERLAY para transições */
+#blur-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10,22,40,0.6);
+  opacity: 0; pointer-events: none;
+}
+
+/* ========== SCENE 1: HOOK — PRATELEIRA ========== */
+#s1 { background: #0A1628; }
+
+/* Prateleira de farmácia */
+.shelf {
+  position: absolute; left: 120px; top: 500px;
+  width: 840px; height: 500px;
+}
+.shelf-board {
+  position: absolute; left: 0; width: 100%; height: 8px;
+  background: linear-gradient(90deg, rgba(0,212,255,0.15), rgba(0,212,255,0.3), rgba(0,212,255,0.15));
+  border-radius: 4px;
+  box-shadow: 0 2px 20px rgba(0,212,255,0.1);
+}
+.shelf-board-1 { top: 0; }
+.shelf-board-2 { top: 160px; }
+.shelf-board-3 { top: 320px; }
+
+/* Produtos na prateleira */
+.product {
+  position: absolute; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.product-ok { border: 1px solid rgba(0,212,255,0.2); }
+.product-danger {
+  border: 2px solid rgba(255,80,80,0.6);
+  box-shadow: 0 0 20px rgba(255,80,80,0.3);
+}
+
+/* Etiqueta de validade */
+.expiry-tag {
+  position: absolute; padding: 4px 10px; border-radius: 6px;
+  font-size: 16px; font-weight: 700; white-space: nowrap;
+}
+.expiry-ok { background: rgba(0,200,120,0.2); color: #00C878; }
+.expiry-danger { background: rgba(255,80,80,0.25); color: #FF5050; }
+
+/* Nota de dinheiro */
+.money {
+  position: absolute; width: 100px; height: 48px;
+  background: linear-gradient(135deg, #2D8B4E, #1E6B3A);
+  border-radius: 6px; border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: rgba(255,255,255,0.7);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+/* Hook text */
+#s1 .hook-text {
+  position: absolute; left: 120px; top: 280px; right: 140px;
+  z-index: 10;
+}
+.word-block {
+  display: inline-block; font-size: 56px; line-height: 1.3;
+  margin-right: 12px; opacity: 0;
+}
+.w-thin { font-weight: 300; color: rgba(255,255,255,0.85); }
+.w-bold { font-weight: 900; color: #fff; }
+.w-highlight {
+  font-weight: 900; color: #0A1628;
+  background: #00D4FF; padding: 2px 14px;
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+.w-glow {
+  font-weight: 900; color: #00D4FF;
+  text-shadow: 0 0 20px rgba(0,212,255,0.6), 0 0 40px rgba(0,212,255,0.3);
+}
+
+/* ========== SCENE 2: TENSÃO — DINHEIRO SAINDO ========== */
+#s2 { background: linear-gradient(180deg, #0A1628, #0D1A30); }
+
+.tension-text {
+  position: absolute; left: 120px; top: 260px; right: 140px; z-index: 10;
+}
+
+/* Bolso/carteira */
+.wallet {
+  position: absolute; left: 300px; top: 650px;
+  width: 460px; height: 300px;
+  background: linear-gradient(145deg, #1a2a44, #0f1d33);
+  border-radius: 20px;
+  border: 1px solid rgba(0,212,255,0.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  overflow: hidden;
+}
+.wallet-label {
+  position: absolute; top: 20px; left: 24px;
+  font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.4);
+  letter-spacing: 2px;
+}
+.wallet-amount {
+  position: absolute; top: 60px; left: 24px;
+  font-size: 56px; font-weight: 900; color: #FF5050;
+}
+.wallet-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 6px;
+  background: linear-gradient(90deg, #FF5050, #FF8040);
+}
+
+/* Gráfico descendente */
+.chart-wrap {
+  position: absolute; left: 120px; top: 1020px; width: 820px; height: 360px;
+  z-index: 5;
+}
+.chart-glass {
+  width: 100%; height: 100%; border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0,212,255,0.08);
+  position: relative; overflow: hidden; padding: 20px;
+}
+.chart-title {
+  font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.4);
+  letter-spacing: 1px; margin-bottom: 12px;
+}
+
+/* Red alert pulse */
+.red-pulse {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,60,60,0.4), transparent 70%);
+  animation: rpulse 2s ease-in-out infinite;
+}
+@keyframes rpulse {
+  0%,100% { transform: scale(0.8); opacity: 0.3; }
+  50% { transform: scale(1.3); opacity: 0.6; }
+}
+
+/* ========== SCENE 3: SOLUÇÃO — NOTEBOOK ========== */
+#s3 { background: #0A1628; }
+
+.solution-text {
+  position: absolute; left: 120px; top: 260px; right: 140px; z-index: 10;
+}
+
+/* Notebook 3D */
+.notebook-wrap {
+  position: absolute; left: 90px; top: 580px; width: 900px;
+  perspective: 1200px; z-index: 5;
+}
+.notebook-3d {
+  transform: rotateX(8deg) rotateY(-2deg);
+  transform-style: preserve-3d;
+}
+.nb-screen {
+  width: 860px; height: 520px; border-radius: 16px 16px 0 0;
+  background: linear-gradient(180deg, #0d2040, #0A1628);
+  border: 2px solid rgba(0,212,255,0.2);
+  box-shadow: 0 0 60px rgba(0,212,255,0.08), inset 0 0 40px rgba(0,212,255,0.03);
+  overflow: hidden; padding: 20px;
+  position: relative;
+}
+.nb-topbar {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.nb-dot { width: 10px; height: 10px; border-radius: 50%; }
+.nb-title-bar {
+  flex: 1; height: 10px; background: rgba(0,212,255,0.08); border-radius: 5px;
+  margin-left: 12px;
+}
+/* Interface rows */
+.nb-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; margin-bottom: 6px;
+  border-radius: 10px; background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(0,212,255,0.04);
+}
+.nb-status {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.nb-name {
+  font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.6);
+  flex: 1;
+}
+.nb-date {
+  font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+}
+.nb-bar {
+  height: 6px; border-radius: 3px; flex: 2;
+}
+.nb-base {
+  width: 920px; height: 16px; margin-left: -30px;
+  background: linear-gradient(to bottom, #2a3a50, #1a2535);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+}
+
+/* Notification bell */
+.bell-notif {
+  position: absolute; right: 160px; top: 500px;
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #00D4FF, #0080FF);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4);
+  z-index: 10;
+}
+.bell-notif svg { width: 36px; height: 36px; fill: #fff; }
+.bell-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #FF5050; color: #fff;
+  font-size: 14px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Feature pills */
+.feature-pills {
+  position: absolute; left: 120px; bottom: 280px; right: 140px;
+  display: flex; flex-wrap: wrap; gap: 12px; z-index: 10;
+}
+.feat-pill {
+  padding: 14px 28px; border-radius: 40px;
+  background: rgba(0,212,255,0.08);
+  border: 1px solid rgba(0,212,255,0.2);
+  font-size: 22px; font-weight: 700; color: #fff;
+  opacity: 0;
+}
+
+/* ========== SCENE 4: PROVA — CONTADOR + MAPA ========== */
+#s4 { background: linear-gradient(180deg, #0A1628, #0D1D35); }
+
+.proof-text {
+  position: absolute; left: 120px; top: 260px; right: 140px; z-index: 10;
+}
+
+/* Counter big */
+.counter-block {
+  position: absolute; left: 120px; top: 480px; width: 820px;
+  text-align: center; z-index: 10;
+}
+.counter-num {
+  font-size: 200px; font-weight: 900; color: #00D4FF; line-height: 1;
+  text-shadow: 0 0 30px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.25);
+}
+.counter-sub {
+  font-size: 36px; font-weight: 300; color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+/* Progress ring */
+.ring-wrap {
+  position: absolute; left: 50%; top: 380px; transform: translateX(-50%);
+  width: 160px; height: 160px; z-index: 5;
+}
+
+/* Card cascade (proof cards) */
+.proof-cards {
+  position: absolute; left: 120px; top: 900px; width: 820px; z-index: 10;
+}
+.proof-card {
+  position: absolute; width: 380px; padding: 24px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0,212,255,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  opacity: 0;
+}
+.pc-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, #00D4FF, #0060D0);
+  margin-bottom: 10px;
+}
+.pc-title {
+  font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px;
+}
+.pc-desc {
+  font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.5);
+}
+
+/* ========== SCENE 5: CTA ========== */
+#s5 { background: #0A1628; }
+
+.cta-logo {
+  position: absolute; left: 50%; top: 580px; transform: translateX(-50%);
+  text-align: center; z-index: 10;
+}
+.cta-logo-text {
+  font-size: 76px; font-weight: 900; color: #fff; letter-spacing: 6px;
+}
+.cta-logo-sub {
+  font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.5);
+  letter-spacing: 3px; margin-top: 4px;
+}
+.cta-btn {
+  position: absolute; left: 50%; top: 840px; transform: translateX(-50%);
+  padding: 28px 64px; border-radius: 50px;
+  background: linear-gradient(135deg, #00D4FF, #0060FF);
+  color: #fff; font-size: 30px; font-weight: 800;
+  box-shadow: 0 0 40px rgba(0,212,255,0.35), 0 12px 40px rgba(0,0,0,0.3);
+  white-space: nowrap; z-index: 10;
+}
+.cta-glow {
+  position: absolute; left: 50%; top: 825px; transform: translateX(-50%);
+  width: 520px; height: 110px; border-radius: 60px;
+  border: 1px solid rgba(0,212,255,0.15);
+  animation: cta-pulse 2.5s ease-in-out infinite;
+}
+@keyframes cta-pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(0,212,255,0.08); transform: translateX(-50%) scale(1); }
+  50% { box-shadow: 0 0 50px rgba(0,212,255,0.2); transform: translateX(-50%) scale(1.03); }
+}
+.cta-url {
+  position: absolute; left: 50%; top: 960px; transform: translateX(-50%);
+  font-size: 26px; font-weight: 300; color: rgba(255,255,255,0.35);
+  letter-spacing: 1px; z-index: 10;
+}
+
+/* Orbiting dots */
+.orbit-ring {
+  position: absolute; left: 50%; top: 760px; transform: translateX(-50%);
+  width: 600px; height: 300px; z-index: 5;
+}
+.orbit-dot {
+  position: absolute; width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(0,212,255,0.4);
+}
+</style>
+</head>
+<body>
+
+<div id="blur-overlay"></div>
+
+<!-- ===== SCENE 1: HOOK — PRATELEIRA ===== -->
+<div id="s1" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="p" style="width:5px;height:5px;top:12%;left:18%"></div>
+    <div class="p" style="width:7px;height:7px;top:35%;left:75%"></div>
+    <div class="p" style="width:4px;height:4px;top:65%;left:40%"></div>
+    <div class="p" style="width:6px;height:6px;top:82%;left:88%"></div>
+  </div>
+  <div class="losango" style="width:140px;height:140px;top:-30px;right:-30px"></div>
+  <div class="losango" style="width:100px;height:100px;bottom:120px;left:-20px"></div>
+
+  <!-- Hook text word by word -->
+  <div class="hook-text">
+    <div class="word-block w-thin" id="w1_1">Tem</div>
+    <div class="word-block w-highlight" id="w1_2">dinheiro</div>
+    <div class="word-block w-thin" id="w1_3">vencendo</div><br>
+    <div class="word-block w-thin" id="w1_4">na</div>
+    <div class="word-block w-thin" id="w1_5">sua</div>
+    <div class="word-block w-glow" id="w1_6">prateleira</div><br>
+    <div class="word-block w-bold" id="w1_7">agora.</div>
+  </div>
+
+  <!-- Prateleira com produtos -->
+  <div class="shelf" id="shelf">
+    <div class="shelf-board shelf-board-1"></div>
+    <div class="shelf-board shelf-board-2"></div>
+    <div class="shelf-board shelf-board-3"></div>
+
+    <!-- Fila 1 -->
+    <div class="product product-ok" id="prod1" style="left:20px;top:16px;width:70px;height:130px;background:linear-gradient(180deg,#1a3a5a,#0d2040)"></div>
+    <div class="product product-danger" id="prod2" style="left:110px;top:30px;width:60px;height:116px;background:linear-gradient(180deg,#4a1a1a,#2a0d0d)"></div>
+    <div class="product product-ok" id="prod3" style="left:190px;top:20px;width:80px;height:126px;background:linear-gradient(180deg,#1a3a4a,#0d2535)"></div>
+    <div class="product product-danger" id="prod4" style="left:290px;top:36px;width:55px;height:110px;background:linear-gradient(180deg,#4a2a1a,#2a150d)"></div>
+    <div class="product product-ok" id="prod5" style="left:365px;top:22px;width:75px;height:124px;background:linear-gradient(180deg,#1a4a3a,#0d2520)"></div>
+    <div class="product product-ok" id="prod6" style="left:460px;top:18px;width:65px;height:128px;background:linear-gradient(180deg,#2a3a5a,#152040)"></div>
+    <div class="product product-danger" id="prod7" style="left:545px;top:32px;width:70px;height:114px;background:linear-gradient(180deg,#5a1a2a,#2a0d15)"></div>
+    <div class="product product-ok" id="prod8" style="left:635px;top:24px;width:60px;height:122px;background:linear-gradient(180deg,#1a3a50,#0d2030)"></div>
+    <div class="product product-ok" id="prod9" style="left:715px;top:20px;width:80px;height:126px;background:linear-gradient(180deg,#203a4a,#102535)"></div>
+
+    <!-- Fila 2 -->
+    <div class="product product-ok" style="left:30px;top:176px;width:75px;height:120px;background:linear-gradient(180deg,#1a4050,#0d2530)"></div>
+    <div class="product product-ok" style="left:125px;top:180px;width:65px;height:116px;background:linear-gradient(180deg,#2a3a4a,#152025)"></div>
+    <div class="product product-danger" id="prod12" style="left:210px;top:186px;width:70px;height:110px;background:linear-gradient(180deg,#4a1a2a,#2a0d15)"></div>
+    <div class="product product-ok" style="left:300px;top:178px;width:80px;height:118px;background:linear-gradient(180deg,#1a3a5a,#0d2040)"></div>
+    <div class="product product-ok" style="left:400px;top:174px;width:60px;height:122px;background:linear-gradient(180deg,#1a4a3a,#0d2520)"></div>
+    <div class="product product-danger" id="prod15" style="left:480px;top:184px;width:75px;height:112px;background:linear-gradient(180deg,#5a2a1a,#2a150d)"></div>
+    <div class="product product-ok" style="left:575px;top:176px;width:65px;height:120px;background:linear-gradient(180deg,#2a4050,#152530)"></div>
+    <div class="product product-ok" style="left:660px;top:180px;width:70px;height:116px;background:linear-gradient(180deg,#1a3a4a,#0d2025)"></div>
+
+    <!-- Etiquetas de validade -->
+    <div class="expiry-tag expiry-danger" id="tag1" style="left:95px;top:60px;opacity:0">VENC 12/26</div>
+    <div class="expiry-tag expiry-danger" id="tag2" style="left:275px;top:72px;opacity:0">VENC 11/26</div>
+    <div class="expiry-tag expiry-danger" id="tag3" style="left:530px;top:66px;opacity:0">VENC 12/26</div>
+    <div class="expiry-tag expiry-danger" id="tag4" style="left:195px;top:220px;opacity:0">VENCIDO</div>
+    <div class="expiry-tag expiry-danger" id="tag5" style="left:465px;top:226px;opacity:0">VENC 01/27</div>
+  </div>
+
+  <!-- Notas de dinheiro voando -->
+  <div class="money" id="m1" style="left:200px;top:1100px;opacity:0">R$</div>
+  <div class="money" id="m2" style="left:500px;top:1050px;opacity:0;width:80px;height:40px;font-size:18px">R$</div>
+  <div class="money" id="m3" style="left:700px;top:1130px;opacity:0;width:90px;height:44px;font-size:20px">R$</div>
+</div>
+
+<!-- ===== SCENE 2: TENSÃO — DINHEIRO SAINDO ===== -->
+<div id="s2" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="p" style="width:6px;height:6px;top:20%;left:25%"></div>
+    <div class="p" style="width:4px;height:4px;top:55%;left:80%"></div>
+    <div class="p" style="width:5px;height:5px;top:78%;left:35%"></div>
+  </div>
+
+  <!-- Red glow alerts -->
+  <div class="red-pulse" style="width:160px;height:160px;top:120px;right:80px"></div>
+  <div class="red-pulse" style="width:100px;height:100px;bottom:350px;left:60px;animation-delay:0.6s"></div>
+  <div class="red-pulse" style="width:80px;height:80px;top:400px;left:150px;animation-delay:1.2s"></div>
+
+  <div class="tension-text">
+    <div class="word-block w-thin" id="w2_1">Cada</div>
+    <div class="word-block w-thin" id="w2_2">produto</div>
+    <div class="word-block w-bold" id="w2_3">perdido</div><br>
+    <div class="word-block w-thin" id="w2_4">é</div>
+    <div class="word-block w-highlight" id="w2_5" style="background:#FF5050;box-shadow:0 0 20px rgba(255,80,80,0.4)">lucro</div>
+    <div class="word-block w-thin" id="w2_6">que</div>
+    <div class="word-block w-thin" id="w2_7">sai</div><br>
+    <div class="word-block w-thin" id="w2_8">do</div>
+    <div class="word-block w-thin" id="w2_9">seu</div>
+    <div class="word-block w-bold" id="w2_10">bolso.</div>
+  </div>
+
+  <!-- Wallet/bolso visual -->
+  <div class="wallet" id="wallet">
+    <div class="wallet-label">PERDA MENSAL</div>
+    <div class="wallet-amount" id="walletAmount">-R$ 0</div>
+    <div class="wallet-bar" id="walletBar" style="transform:scaleX(0);transform-origin:left"></div>
+  </div>
+
+  <!-- Money flying out -->
+  <div class="money" id="m4" style="left:420px;top:620px;opacity:0">R$</div>
+  <div class="money" id="m5" style="left:540px;top:580px;opacity:0;width:80px;height:38px;font-size:18px">R$</div>
+  <div class="money" id="m6" style="left:360px;top:560px;opacity:0;width:110px;height:50px;font-size:24px">R$</div>
+
+  <!-- Chart descendente -->
+  <div class="chart-wrap" id="chartWrap">
+    <div class="chart-glass">
+      <div class="chart-title">PERDA POR VENCIMENTO</div>
+      <svg viewBox="0 0 760 260" width="760" height="260" style="display:block">
+        <defs>
+          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(255,80,80,0.3)"/>
+            <stop offset="100%" stop-color="rgba(255,80,80,0)"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <path d="M0,20 C120,25 180,50 280,100 S450,200 560,235 S680,255 760,260" fill="url(#chartGrad)" opacity="0.5" id="chartArea"/>
+        <path d="M0,20 C120,25 180,50 280,100 S450,200 560,235 S680,255 760,260" fill="none" stroke="#FF5050" stroke-width="3" stroke-linecap="round" filter="url(#glow)" id="chartLine"/>
+        <!-- Month labels -->
+        <text x="0" y="258" font-size="14" fill="rgba(255,255,255,0.3)" font-family="Montserrat">Jan</text>
+        <text x="180" y="258" font-size="14" fill="rgba(255,255,255,0.3)" font-family="Montserrat">Abr</text>
+        <text x="380" y="258" font-size="14" fill="rgba(255,255,255,0.3)" font-family="Montserrat">Jul</text>
+        <text x="560" y="258" font-size="14" fill="rgba(255,255,255,0.3)" font-family="Montserrat">Out</text>
+        <text x="720" y="258" font-size="14" fill="rgba(255,255,255,0.3)" font-family="Montserrat">Dez</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Loss label -->
+  <div id="lossLabel" style="position:absolute;right:180px;top:1180px;font-size:40px;font-weight:900;color:#FF5050;text-shadow:0 0 20px rgba(255,80,80,0.4);opacity:0;z-index:10">-R$ 4.700/mês</div>
+</div>
+
+<!-- ===== SCENE 3: SOLUÇÃO — NOTEBOOK ===== -->
+<div id="s3" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="p" style="width:6px;height:6px;top:15%;left:30%"></div>
+    <div class="p" style="width:5px;height:5px;top:50%;left:70%"></div>
+    <div class="p" style="width:4px;height:4px;top:75%;left:20%"></div>
+  </div>
+  <div class="losango" style="width:120px;height:120px;bottom:-20px;left:-30px"></div>
+  <div class="losango" style="width:160px;height:160px;top:100px;right:-40px"></div>
+
+  <div class="solution-text">
+    <div class="word-block w-thin" id="w3_1">O</div>
+    <div class="word-block w-bold" id="w3_2" style="font-size:64px">ProSystem</div>
+    <div class="word-block w-thin" id="w3_3">avisa</div><br>
+    <div class="word-block w-thin" id="w3_4">antes</div>
+    <div class="word-block w-thin" id="w3_5">do</div>
+    <div class="word-block w-highlight" id="w3_6">vencimento</div>
+  </div>
+
+  <!-- Bell notification -->
+  <div class="bell-notif" id="bellNotif">
+    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/></svg>
+    <div class="bell-badge">3</div>
+  </div>
+
+  <!-- Notebook mockup -->
+  <div class="notebook-wrap" id="nbWrap">
+    <div class="notebook-3d">
+      <div class="nb-screen" id="nbScreen">
+        <div class="nb-topbar">
+          <div class="nb-dot" style="background:#FF5F57"></div>
+          <div class="nb-dot" style="background:#FFBD2E"></div>
+          <div class="nb-dot" style="background:#28CA41"></div>
+          <div class="nb-title-bar"></div>
+        </div>
+        <div style="font-size:16px;font-weight:700;color:#00D4FF;margin-bottom:14px;letter-spacing:1px">CONTROLE DE VALIDADE</div>
+        <div class="nb-row" id="nbRow1">
+          <div class="nb-status" style="background:#FF5050"></div>
+          <div class="nb-name">Dipirona 500mg</div>
+          <div class="nb-date" style="background:rgba(255,80,80,0.15);color:#FF5050">Vence 3 dias</div>
+        </div>
+        <div class="nb-row" id="nbRow2">
+          <div class="nb-status" style="background:#FFAA00"></div>
+          <div class="nb-name">Ibuprofeno 600mg</div>
+          <div class="nb-date" style="background:rgba(255,170,0,0.15);color:#FFAA00">Vence 12 dias</div>
+        </div>
+        <div class="nb-row" id="nbRow3">
+          <div class="nb-status" style="background:#00D4FF"></div>
+          <div class="nb-name">Amoxicilina 500mg</div>
+          <div class="nb-date" style="background:rgba(0,212,255,0.1);color:#00D4FF">Vence 28 dias</div>
+        </div>
+        <div class="nb-row" id="nbRow4">
+          <div class="nb-status" style="background:#00C878"></div>
+          <div class="nb-name">Losartana 50mg</div>
+          <div class="nb-date" style="background:rgba(0,200,120,0.1);color:#00C878">Vence 45 dias</div>
+        </div>
+        <div class="nb-row" id="nbRow5">
+          <div class="nb-status" style="background:#00C878"></div>
+          <div class="nb-name">Metformina 850mg</div>
+          <div class="nb-date" style="background:rgba(0,200,120,0.1);color:#00C878">Vence 60 dias</div>
+        </div>
+      </div>
+      <div class="nb-base"></div>
+    </div>
+  </div>
+
+  <!-- Feature pills -->
+  <div class="feature-pills" id="featPills">
+    <div class="feat-pill" id="fp1">📋 Validade</div>
+    <div class="feat-pill" id="fp2">📦 Estoque</div>
+    <div class="feat-pill" id="fp3">🛒 Compras</div>
+  </div>
+</div>
+
+<!-- ===== SCENE 4: PROVA — CONTADOR ===== -->
+<div id="s4" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="p" style="width:8px;height:8px;top:12%;left:35%"></div>
+    <div class="p" style="width:5px;height:5px;top:48%;left:65%"></div>
+    <div class="p" style="width:6px;height:6px;top:72%;left:22%"></div>
+    <div class="p" style="width:4px;height:4px;top:30%;left:85%"></div>
+  </div>
+  <div class="losango" style="width:120px;height:120px;top:140px;right:-30px"></div>
+
+  <div class="proof-text">
+    <div class="word-block w-thin" id="w4_1">Mais</div>
+    <div class="word-block w-thin" id="w4_2">de</div>
+    <div class="word-block w-glow" id="w4_3" style="font-size:64px">600</div>
+    <div class="word-block w-thin" id="w4_4">farmácias</div><br>
+    <div class="word-block w-thin" id="w4_5">já</div>
+    <div class="word-block w-bold" id="w4_6">controlam</div>
+  </div>
+
+  <!-- Progress ring -->
+  <div class="ring-wrap" id="ringWrap">
+    <svg viewBox="0 0 160 160" width="160" height="160">
+      <circle cx="80" cy="80" r="72" fill="none" stroke="rgba(0,212,255,0.08)" stroke-width="4"/>
+      <circle cx="80" cy="80" r="72" fill="none" stroke="#00D4FF" stroke-width="4"
+              stroke-dasharray="452" stroke-dashoffset="452" stroke-linecap="round"
+              id="progressArc" transform="rotate(-90 80 80)"
+              filter="url(#glow)"/>
+    </svg>
+  </div>
+
+  <!-- Big counter -->
+  <div class="counter-block" id="counterBlock">
+    <div class="counter-num" id="counterNum">0</div>
+    <div class="counter-sub" id="counterSub">farmácias já usam</div>
+  </div>
+
+  <!-- Proof cards cascade -->
+  <div class="proof-cards" id="proofCards">
+    <div class="proof-card" id="pc1" style="left:0;top:0;transform:rotate(-2deg)">
+      <div class="pc-icon"></div>
+      <div class="pc-title">Validade</div>
+      <div class="pc-desc">Alertas automáticos antes do vencimento</div>
+    </div>
+    <div class="proof-card" id="pc2" style="left:220px;top:50px;transform:rotate(1deg)">
+      <div class="pc-icon" style="background:linear-gradient(135deg,#00C878,#008850)"></div>
+      <div class="pc-title">Estoque</div>
+      <div class="pc-desc">Controle em tempo real com mínimo e máximo</div>
+    </div>
+    <div class="proof-card" id="pc3" style="left:440px;top:10px;transform:rotate(-1deg)">
+      <div class="pc-icon" style="background:linear-gradient(135deg,#FF8C40,#FF6B20)"></div>
+      <div class="pc-title">Compras</div>
+      <div class="pc-desc">Sugestão automática de pedido por consumo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SCENE 5: CTA ===== -->
+<div id="s5" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="p" style="width:5px;height:5px;top:18%;left:28%"></div>
+    <div class="p" style="width:7px;height:7px;top:42%;left:72%"></div>
+    <div class="p" style="width:4px;height:4px;top:68%;left:40%"></div>
+    <div class="p" style="width:6px;height:6px;top:85%;left:15%"></div>
+  </div>
+  <div class="losango" style="width:180px;height:180px;top:-40px;left:-40px"></div>
+  <div class="losango" style="width:140px;height:140px;bottom:80px;right:-50px"></div>
+
+  <div class="cta-logo" id="ctaLogo">
+    <div class="cta-logo-text" id="ctaLogoText">PROSYSTEM</div>
+    <div class="cta-logo-sub" id="ctaLogoSub">Desenvolvimento de Sistemas</div>
+  </div>
+
+  <div class="cta-glow" id="ctaGlow"></div>
+  <div class="cta-btn" id="ctaBtn">Fale com um especialista</div>
+  <div class="cta-url" id="ctaUrl">prosystemnet.com</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true });
+const ov = document.getElementById('blur-overlay');
+
+function blurTrans(outId, inId, t) {
+  tl.to(ov, { opacity: 1, duration: 0.12 }, t)
+    .set(outId, { opacity: 0 }, t + 0.08)
+    .set(inId, { opacity: 1 }, t + 0.08)
+    .to(ov, { opacity: 0, duration: 0.15 }, t + 0.1);
+}
+
+function wordReveal(id, t, opts = {}) {
+  const dur = opts.dur || 0.2;
+  const y = opts.y || 20;
+  tl.fromTo(id, { opacity: 0, y: y, scale: opts.scale || 1 },
+    { opacity: 1, y: 0, scale: 1, duration: dur, ease: opts.ease || 'power2.out' }, t);
+}
+
+// Particle float
+document.querySelectorAll('.p').forEach((p, i) => {
+  gsap.to(p, {
+    y: -30 - Math.random() * 30, x: Math.random() * 20 - 10,
+    opacity: 0.15 + Math.random() * 0.4,
+    duration: 3 + Math.random() * 3, repeat: -1, yoyo: true,
+    ease: 'sine.inOut', delay: i * 0.4
+  });
+});
+
+// ===== S1: HOOK 0 → 3.02s =====
+tl.set('#s1', { opacity: 1 });
+
+// Shelf slides up
+tl.fromTo('#shelf', { y: 200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+
+// Products appear with stagger
+tl.fromTo('#s1 .product', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.04, ease: 'back.out(1.5)' }, 0.2);
+
+// Words appear synced
+wordReveal('#w1_1', 0.1);
+wordReveal('#w1_2', 0.25, { scale: 0.6, ease: 'back.out(2)' });
+wordReveal('#w1_3', 0.5);
+wordReveal('#w1_4', 0.7);
+wordReveal('#w1_5', 0.8);
+wordReveal('#w1_6', 0.95, { dur: 0.3 });
+wordReveal('#w1_7', 1.2, { scale: 0.7, ease: 'back.out(2)', dur: 0.3 });
+
+// Expiry tags pop in
+tl.fromTo('#tag1', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' }, 1.3)
+  .fromTo('#tag2', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' }, 1.5)
+  .fromTo('#tag3', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' }, 1.7)
+  .fromTo('#tag4', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' }, 1.9)
+  .fromTo('#tag5', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2)' }, 2.1);
+
+// Danger products pulse red
+tl.to('.product-danger', { boxShadow: '0 0 30px rgba(255,80,80,0.5)', duration: 0.3, stagger: 0.1, yoyo: true, repeat: 1 }, 1.4);
+
+// Money flies UP from shelf (dinheiro voando)
+tl.fromTo('#m1', { opacity: 0, y: 0 }, { opacity: 1, y: -60, duration: 0.4 }, 2.2)
+  .to('#m1', { y: -300, opacity: 0, rotation: -20, duration: 0.5 }, 2.5)
+  .fromTo('#m2', { opacity: 0, y: 0 }, { opacity: 0.8, y: -40, duration: 0.3 }, 2.4)
+  .to('#m2', { y: -250, opacity: 0, rotation: 15, duration: 0.5 }, 2.6)
+  .fromTo('#m3', { opacity: 0, y: 0 }, { opacity: 0.7, y: -50, duration: 0.3 }, 2.5)
+  .to('#m3', { y: -280, opacity: 0, rotation: -10, duration: 0.5 }, 2.7);
+
+// Camera zoom in on shelf
+tl.to('#shelf', { scale: 1.08, y: -20, duration: 1.5, ease: 'power1.inOut' }, 1.0);
+
+// ===== S2: TENSÃO 3.02 → 7.51s =====
+blurTrans('#s1', '#s2', 2.87);
+
+// Words
+wordReveal('#w2_1', 3.1);
+wordReveal('#w2_2', 3.25);
+wordReveal('#w2_3', 3.4, { scale: 0.7, ease: 'back.out(2)' });
+wordReveal('#w2_4', 3.6);
+wordReveal('#w2_5', 3.7, { scale: 0.5, ease: 'back.out(2.5)' });
+wordReveal('#w2_6', 3.9);
+wordReveal('#w2_7', 4.0);
+wordReveal('#w2_8', 4.15);
+wordReveal('#w2_9', 4.25);
+wordReveal('#w2_10', 4.4, { scale: 0.7, ease: 'back.out(2)' });
+
+// Wallet appears
+tl.fromTo('#wallet', { opacity: 0, y: 60, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.5)' }, 4.5);
+
+// Wallet amount counts down
+const walletEl = document.getElementById('walletAmount');
+let walletObj = { val: 0 };
+tl.to(walletObj, { val: 4700, duration: 1.8, ease: 'power2.out',
+  onUpdate: () => { walletEl.textContent = '-R$ ' + Math.round(walletObj.val).toLocaleString('pt-BR'); }
+}, 4.8);
+tl.to('#walletBar', { scaleX: 1, duration: 1.8, ease: 'power2.out' }, 4.8);
+
+// Money flies out of wallet
+tl.fromTo('#m4', { opacity: 0 }, { opacity: 1, y: -120, x: 60, rotation: 25, duration: 0.6 }, 5.0)
+  .to('#m4', { opacity: 0, y: -300, duration: 0.4 }, 5.5)
+  .fromTo('#m5', { opacity: 0 }, { opacity: 0.8, y: -100, x: -40, rotation: -15, duration: 0.5 }, 5.2)
+  .to('#m5', { opacity: 0, y: -260, duration: 0.4 }, 5.6)
+  .fromTo('#m6', { opacity: 0 }, { opacity: 0.9, y: -80, x: 30, rotation: 10, duration: 0.5 }, 5.4)
+  .to('#m6', { opacity: 0, y: -280, duration: 0.4 }, 5.8);
+
+// Chart draws in
+tl.fromTo('#chartWrap', { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 5.8);
+
+// Chart line draws
+const chartLine = document.getElementById('chartLine');
+const chartArea = document.getElementById('chartArea');
+if (chartLine) {
+  const len = chartLine.getTotalLength ? chartLine.getTotalLength() : 1200;
+  chartLine.style.strokeDasharray = len;
+  chartLine.style.strokeDashoffset = len;
+  tl.to(chartLine, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 6.0);
+}
+if (chartArea) {
+  tl.fromTo(chartArea, { opacity: 0 }, { opacity: 0.5, duration: 0.6 }, 6.6);
+}
+
+// Loss label
+tl.fromTo('#lossLabel', { opacity: 0, scale: 0.5, x: 20 }, { opacity: 1, scale: 1, x: 0, duration: 0.3, ease: 'back.out(2)' }, 7.0);
+
+// ===== S3: SOLUÇÃO 7.51 → 12.22s =====
+blurTrans('#s2', '#s3', 7.36);
+
+// Words
+wordReveal('#w3_1', 7.55);
+wordReveal('#w3_2', 7.65, { scale: 0.7, ease: 'back.out(2)', dur: 0.3 });
+wordReveal('#w3_3', 7.9);
+wordReveal('#w3_4', 8.1);
+wordReveal('#w3_5', 8.2);
+wordReveal('#w3_6', 8.35, { scale: 0.6, ease: 'back.out(2)', dur: 0.3 });
+
+// Bell notification bounces in
+tl.fromTo('#bellNotif', { opacity: 0, scale: 0, rotation: -30 },
+  { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(2.5)' }, 8.0)
+  .to('#bellNotif', { rotation: 15, duration: 0.1, yoyo: true, repeat: 3 }, 8.4);
+
+// Notebook slides up with 3D tilt
+tl.fromTo('#nbWrap', { opacity: 0, y: 200, rotateX: 20 },
+  { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 8.6);
+
+// Rows stagger in
+tl.fromTo('#nbRow1', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 9.0)
+  .fromTo('#nbRow2', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 9.2)
+  .fromTo('#nbRow3', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 9.4)
+  .fromTo('#nbRow4', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 9.6)
+  .fromTo('#nbRow5', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25 }, 9.8);
+
+// First row pulses (urgent)
+tl.to('#nbRow1', { boxShadow: '0 0 20px rgba(255,80,80,0.3)', duration: 0.3, yoyo: true, repeat: 2 }, 10.2);
+
+// Camera slow push into notebook
+tl.to('#nbWrap', { scale: 1.06, y: -15, duration: 2, ease: 'power1.inOut' }, 9.5);
+
+// Feature pills pop in with stagger
+tl.fromTo('#fp1', { opacity: 0, scale: 0, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)' }, 10.8)
+  .fromTo('#fp2', { opacity: 0, scale: 0, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)' }, 11.1)
+  .fromTo('#fp3', { opacity: 0, scale: 0, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.25, ease: 'back.out(2)' }, 11.4);
+
+// ===== S4: PROVA 12.22 → 17.42s =====
+blurTrans('#s3', '#s4', 12.07);
+
+// Words
+wordReveal('#w4_1', 12.3);
+wordReveal('#w4_2', 12.4);
+wordReveal('#w4_3', 12.5, { scale: 0.4, ease: 'back.out(2.5)', dur: 0.35 });
+wordReveal('#w4_4', 12.8);
+wordReveal('#w4_5', 13.0);
+wordReveal('#w4_6', 13.1, { dur: 0.3 });
+
+// Progress ring
+tl.to('#progressArc', { strokeDashoffset: 0, duration: 3, ease: 'power2.inOut' }, 12.5);
+
+// Counter block
+tl.fromTo('#counterBlock', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.5)' }, 12.8);
+
+// Counter animates
+const counterEl = document.getElementById('counterNum');
+let cObj = { val: 0 };
+tl.to(cObj, { val: 600, duration: 2.5, ease: 'power2.out',
+  onUpdate: () => { counterEl.textContent = '+' + Math.round(cObj.val); }
+}, 13.0);
+
+tl.fromTo('#counterSub', { opacity: 0, y: 15 }, { opacity: 0.6, y: 0, duration: 0.3 }, 14.0);
+
+// Proof cards cascade in with rotation
+tl.fromTo('#pc1', { opacity: 0, y: 80, rotation: -8 },
+  { opacity: 1, y: 0, rotation: -2, duration: 0.4, ease: 'back.out(1.5)' }, 14.5)
+  .fromTo('#pc2', { opacity: 0, y: 80, rotation: 6 },
+  { opacity: 1, y: 0, rotation: 1, duration: 0.4, ease: 'back.out(1.5)' }, 14.9)
+  .fromTo('#pc3', { opacity: 0, y: 80, rotation: -4 },
+  { opacity: 1, y: 0, rotation: -1, duration: 0.4, ease: 'back.out(1.5)' }, 15.3);
+
+// Cards hover float
+tl.to('#pc1', { y: -8, duration: 1.5, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 15.0)
+  .to('#pc2', { y: -6, duration: 1.5, yoyo: true, repeat: 1, ease: 'sine.inOut', delay: 0.2 }, 15.0)
+  .to('#pc3', { y: -10, duration: 1.5, yoyo: true, repeat: 1, ease: 'sine.inOut', delay: 0.4 }, 15.0);
+
+// Camera zoom on counter
+tl.to('#counterBlock', { scale: 1.05, duration: 2, ease: 'power1.inOut' }, 14.0);
+
+// ===== S5: CTA 17.42 → 22.08s =====
+blurTrans('#s4', '#s5', 17.27);
+
+// Logo animates in
+tl.fromTo('#ctaLogoText', { opacity: 0, scale: 0.4, y: 30 },
+  { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.8)' }, 17.5);
+tl.fromTo('#ctaLogoSub', { opacity: 0, y: 15 },
+  { opacity: 0.5, y: 0, duration: 0.3 }, 17.8);
+
+// CTA button bounces
+tl.fromTo('#ctaBtn', { opacity: 0, scale: 0, y: 30 },
+  { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(2.5)' }, 18.2);
+
+// Glow ring
+tl.fromTo('#ctaGlow', { opacity: 0, scale: 0.6 },
+  { opacity: 1, scale: 1, duration: 0.5 }, 18.4);
+
+// URL
+tl.fromTo('#ctaUrl', { opacity: 0 }, { opacity: 0.35, duration: 0.3 }, 18.8);
+
+// CTA button subtle pulse
+tl.to('#ctaBtn', { scale: 1.04, boxShadow: '0 0 60px rgba(0,212,255,0.5), 0 16px 50px rgba(0,0,0,0.4)',
+  duration: 0.8, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 19.0);
+
+// Logo glow
+tl.to('#ctaLogoText', { textShadow: '0 0 30px rgba(255,255,255,0.2)', duration: 1, yoyo: true, repeat: 1 }, 19.5);
+
+// End padding
+tl.to({}, { duration: 0.5 }, 23.5);
+</script>
+</body>
+</html>
