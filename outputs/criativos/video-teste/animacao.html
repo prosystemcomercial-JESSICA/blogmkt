@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<title>ProSystem — Controle de Validade</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  width: 1080px; height: 1920px;
+  overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  background: #0A1628;
+  color: #fff;
+}
+.scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; padding: 80px; }
+
+/* Losangos decorativos */
+.losango {
+  position: absolute;
+  width: 280px; height: 280px;
+  border: 3px solid rgba(0, 212, 255, 0.25);
+  border-radius: 32px;
+  transform: rotate(45deg);
+  opacity: 0;
+}
+.losango-1 { top: -80px; right: -80px; }
+.losango-2 { bottom: -60px; left: -60px; width: 220px; height: 220px; }
+.losango-3 { top: 200px; left: -100px; width: 180px; height: 180px; border-color: rgba(0, 212, 255, 0.15); }
+.losango-4 { bottom: 300px; right: -120px; width: 350px; height: 350px; border-color: rgba(0, 212, 255, 0.12); }
+
+/* Degradê de fundo */
+.bg-gradient {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, #0A1628 0%, #0F2440 50%, #0A1628 100%);
+  z-index: 0;
+}
+
+.scene > * { position: relative; z-index: 2; }
+
+/* Tipografia */
+.title { font-size: 82px; font-weight: 300; line-height: 1.15; text-align: left; width: 100%; }
+.title strong { font-weight: 800; }
+.highlight {
+  display: inline;
+  background: #00D4FF;
+  color: #0A1628;
+  padding: 4px 20px;
+  font-weight: 800;
+}
+.subtitle { font-size: 44px; font-weight: 300; line-height: 1.4; text-align: left; width: 100%; margin-top: 40px; opacity: 0.85; }
+
+/* Cena 1 — Hook */
+#scene1 .pill-icon {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00D4FF, #2563EB);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 60px;
+  box-shadow: 0 0 60px rgba(0, 212, 255, 0.4);
+}
+#scene1 .pill-icon svg { width: 80px; height: 80px; fill: #0A1628; }
+
+/* Cena 2 — Gráfico */
+#scene2 .chart-area {
+  width: 800px; height: 400px; position: relative;
+  margin-top: 60px;
+}
+#scene2 .chart-line {
+  stroke: #00D4FF; stroke-width: 5; fill: none;
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.6));
+}
+#scene2 .chart-area-fill {
+  fill: url(#cyanGradient); opacity: 0.3;
+}
+#scene2 .chart-label {
+  font-size: 36px; font-weight: 700; fill: #FF4444;
+  opacity: 0;
+}
+#scene2 .axis { stroke: rgba(255,255,255,0.15); stroke-width: 1; }
+
+/* Cena 3 — Tela do sistema */
+#scene3 .notebook {
+  width: 760px; height: 480px;
+  background: #1A3A5C;
+  border-radius: 16px;
+  border: 3px solid rgba(0, 212, 255, 0.4);
+  margin-top: 50px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+}
+#scene3 .notebook-screen {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #0F2440 0%, #1A3A5C 100%);
+  display: flex; flex-direction: column; padding: 30px; gap: 16px;
+}
+#scene3 .nb-row {
+  height: 44px; border-radius: 8px; opacity: 0;
+}
+#scene3 .nb-row:nth-child(1) { background: linear-gradient(90deg, #00D4FF 70%, transparent); }
+#scene3 .nb-row:nth-child(2) { background: linear-gradient(90deg, #2563EB 55%, transparent); }
+#scene3 .nb-row:nth-child(3) { background: linear-gradient(90deg, #00D4FF 40%, transparent); }
+#scene3 .nb-row:nth-child(4) { background: linear-gradient(90deg, #2563EB 85%, transparent); }
+#scene3 .nb-row:nth-child(5) { background: linear-gradient(90deg, #00D4FF 60%, transparent); }
+#scene3 .nb-header {
+  font-size: 28px; font-weight: 700; color: #00D4FF;
+  margin-bottom: 10px; opacity: 0;
+}
+#scene3 .notebook-base {
+  width: 860px; height: 20px;
+  background: #1A3A5C;
+  border-radius: 0 0 12px 12px;
+  margin-top: -2px;
+}
+
+/* Cena 4 — Contador */
+#scene4 .counter {
+  font-size: 180px; font-weight: 800;
+  color: #00D4FF;
+  text-shadow: 0 0 40px rgba(0, 212, 255, 0.5);
+  line-height: 1;
+}
+#scene4 .counter-label {
+  font-size: 44px; font-weight: 300;
+  margin-top: 20px; opacity: 0.9;
+}
+
+/* Cena 5 — CTA */
+#scene5 .logo { height: 200px; margin-bottom: 60px; }
+#scene5 .cta-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #00D4FF, #2563EB);
+  color: #fff;
+  font-size: 40px; font-weight: 800;
+  padding: 28px 64px;
+  border-radius: 60px;
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+}
+#scene5 .url {
+  font-size: 36px; font-weight: 400;
+  margin-top: 30px; opacity: 0.7;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="losango losango-1" id="los1"></div>
+<div class="losango losango-2" id="los2"></div>
+<div class="losango losango-3" id="los3"></div>
+<div class="losango losango-4" id="los4"></div>
+
+<!-- CENA 1 — HOOK (0s–3s) -->
+<div class="scene" id="scene1">
+  <div class="pill-icon">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+  </div>
+  <div class="title">
+    Tem <span class="highlight">dinheiro</span><br>vencendo na sua<br>prateleira <strong>agora.</strong>
+  </div>
+</div>
+
+<!-- CENA 2 — TENSÃO (3s–7.5s) -->
+<div class="scene" id="scene2">
+  <div class="title">
+    Cada produto perdido<br>é <span class="highlight">lucro</span> que sai<br>do seu bolso.
+  </div>
+  <div class="chart-area">
+    <svg width="800" height="400" viewBox="0 0 800 400">
+      <defs>
+        <linearGradient id="cyanGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line class="axis" x1="60" y1="20" x2="60" y2="360"/>
+      <line class="axis" x1="60" y1="360" x2="780" y2="360"/>
+      <path class="chart-area-fill" d="M60,100 Q200,120 350,180 Q500,240 650,330 L650,360 L60,360 Z" id="chartFill"/>
+      <path class="chart-line" d="M60,100 Q200,120 350,180 Q500,240 650,330" id="chartLine"/>
+      <text class="chart-label" x="500" y="200" id="lossLabel">-R$ 4.700/mês</text>
+      <text fill="rgba(255,255,255,0.4)" font-size="24" x="100" y="390">Jan</text>
+      <text fill="rgba(255,255,255,0.4)" font-size="24" x="250" y="390">Mar</text>
+      <text fill="rgba(255,255,255,0.4)" font-size="24" x="420" y="390">Jun</text>
+      <text fill="rgba(255,255,255,0.4)" font-size="24" x="600" y="390">Set</text>
+    </svg>
+  </div>
+</div>
+
+<!-- CENA 3 — SOLUÇÃO (7.5s–12.2s) -->
+<div class="scene" id="scene3">
+  <div class="title">
+    O <strong>ProSystem</strong> avisa<br>antes do <span class="highlight">vencimento</span>
+  </div>
+  <div class="notebook">
+    <div class="notebook-screen">
+      <div class="nb-header">Controle de Validade</div>
+      <div class="nb-row"></div>
+      <div class="nb-row"></div>
+      <div class="nb-row"></div>
+      <div class="nb-row"></div>
+      <div class="nb-row"></div>
+    </div>
+  </div>
+  <div class="notebook-base"></div>
+</div>
+
+<!-- CENA 4 — PROVA (12.2s–17.4s) -->
+<div class="scene" id="scene4">
+  <div class="counter" id="counterNum">0</div>
+  <div class="counter-label">farmácias já usam</div>
+  <div class="title" style="margin-top:60px; font-size:52px;">
+    Validade, estoque e compras<br><span class="highlight">num lugar só.</span>
+  </div>
+</div>
+
+<!-- CENA 5 — CTA (17.4s–22s) -->
+<div class="scene" id="scene5">
+  <img class="logo" src="logo-light.png" alt="ProSystem">
+  <div class="cta-pill">Fale com um especialista</div>
+  <div class="url">prosystemnet.com</div>
+</div>
+
+<script>
+gsap.defaults({ ease: "power2.out" });
+
+const tl = gsap.timeline();
+
+// Losangos entram suavemente no fundo
+tl.to("#los1", { opacity: 0.6, duration: 1, ease: "power1.in" }, 0)
+  .to("#los2", { opacity: 0.5, duration: 1.2, ease: "power1.in" }, 0.3)
+  .to("#los3", { opacity: 0.3, duration: 1.5 }, 0.5)
+  .to("#los4", { opacity: 0.2, duration: 2 }, 0.8);
+
+// Losangos flutuam lentamente durante todo o vídeo
+gsap.to("#los1", { y: -20, x: 10, duration: 8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+gsap.to("#los2", { y: 15, x: -8, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
+gsap.to("#los3", { y: -12, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" });
+gsap.to("#los4", { y: 10, x: 15, duration: 9, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+// ── CENA 1: HOOK (0s–3s) ──
+tl.to("#scene1", { opacity: 1, duration: 0.3 }, 0)
+  .from("#scene1 .pill-icon", { scale: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.1)
+  .from("#scene1 .title", { y: 60, opacity: 0, duration: 0.5 }, 0.4)
+  .from("#scene1 .highlight", { scaleX: 0, transformOrigin: "left", duration: 0.4 }, 0.7)
+  .to("#scene1", { opacity: 0, duration: 0.25 }, 2.7);
+
+// ── CENA 2: TENSÃO (3s–7.5s) ──
+tl.to("#scene2", { opacity: 1, duration: 0.3 }, 3)
+  .from("#scene2 .title", { y: 50, opacity: 0, duration: 0.5 }, 3.1)
+  .from("#scene2 .highlight", { scaleX: 0, transformOrigin: "left", duration: 0.4 }, 3.4)
+  .from("#chartLine", { strokeDashoffset: 1200, strokeDasharray: 1200, duration: 2, ease: "power1.inOut" }, 3.8)
+  .from("#chartFill", { opacity: 0, duration: 1.5 }, 4.5)
+  .to("#lossLabel", { opacity: 1, duration: 0.5 }, 5.5)
+  .from("#lossLabel", { y: 20, duration: 0.5 }, 5.5)
+  .to("#scene2", { opacity: 0, duration: 0.25 }, 7.2);
+
+// ── CENA 3: SOLUÇÃO (7.5s–12.2s) ──
+tl.to("#scene3", { opacity: 1, duration: 0.3 }, 7.5)
+  .from("#scene3 .title", { y: 50, opacity: 0, duration: 0.5 }, 7.6)
+  .from("#scene3 .highlight", { scaleX: 0, transformOrigin: "left", duration: 0.4 }, 7.9)
+  .from("#scene3 .notebook", { y: 80, opacity: 0, scale: 0.9, duration: 0.6, ease: "back.out(1.4)" }, 8.2)
+  .to("#scene3 .nb-header", { opacity: 1, duration: 0.3 }, 8.6)
+  .to("#scene3 .nb-row", { opacity: 0.8, duration: 0.3, stagger: 0.15 }, 8.8)
+  .to("#scene3", { opacity: 0, duration: 0.25 }, 11.9);
+
+// ── CENA 4: PROVA (12.2s–17.4s) ──
+const counterObj = { val: 0 };
+tl.to("#scene4", { opacity: 1, duration: 0.3 }, 12.2)
+  .to(counterObj, {
+    val: 600, duration: 2, ease: "power2.out",
+    onUpdate: () => { document.getElementById("counterNum").textContent = "+" + Math.round(counterObj.val); }
+  }, 12.5)
+  .from("#scene4 .counter-label", { y: 30, opacity: 0, duration: 0.5 }, 13.5)
+  .from("#scene4 .title", { y: 40, opacity: 0, duration: 0.5 }, 14)
+  .from("#scene4 .highlight", { scaleX: 0, transformOrigin: "left", duration: 0.4 }, 14.3)
+  .to("#scene4", { opacity: 0, duration: 0.25 }, 17.1);
+
+// ── CENA 5: CTA (17.4s–22s) ──
+tl.to("#scene5", { opacity: 1, duration: 0.4 }, 17.4)
+  .from("#scene5 .logo", { scale: 0.5, opacity: 0, duration: 0.6, ease: "back.out(1.5)" }, 17.5)
+  .from("#scene5 .cta-pill", { y: 60, opacity: 0, scale: 0.8, duration: 0.5, ease: "back.out(1.7)" }, 18.2)
+  .from("#scene5 .url", { y: 20, opacity: 0, duration: 0.5 }, 18.8);
+
+// Glow pulsante na pílula CTA
+gsap.to("#scene5 .cta-pill", {
+  boxShadow: "0 0 60px rgba(0, 212, 255, 0.7), 0 0 100px rgba(0, 212, 255, 0.3)",
+  duration: 1.2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 19
+});
+</script>
+</body>
+</html>

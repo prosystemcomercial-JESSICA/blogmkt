@@ -1,0 +1,32 @@
+[
+  {
+    "cena": 1,
+    "texto": "Tem dinheiro vencendo na sua prateleira agora.",
+    "inicio": 0.0,
+    "fim": 3.02
+  },
+  {
+    "cena": 2,
+    "texto": "Cada produto perdido é lucro que sai do seu bolso sem fazer barulho.",
+    "inicio": 3.02,
+    "fim": 7.51
+  },
+  {
+    "cena": 3,
+    "texto": "O ProSystem avisa antes do vencimento e gira seu estoque no tempo certo.",
+    "inicio": 7.51,
+    "fim": 12.22
+  },
+  {
+    "cena": 4,
+    "texto": "Mais de 600 farmácias já controlam validade, estoque e compras num lugar só.",
+    "inicio": 12.22,
+    "fim": 17.42
+  },
+  {
+    "cena": 5,
+    "texto": "Fale com um especialista. prosystemnet.com",
+    "inicio": 17.42,
+    "fim": 22.08
+  }
+]
