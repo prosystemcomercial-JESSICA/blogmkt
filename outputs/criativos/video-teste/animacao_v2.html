@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;800;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  font-family: 'Montserrat', sans-serif;
+  background: #0A1628;
+}
+
+.scene { position: absolute; inset: 0; opacity: 0; }
+
+/* === GRID BACKGROUND === */
+.grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* === PARTICLES === */
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.6), transparent);
+  animation: float-particle 6s ease-in-out infinite;
+}
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-40px) scale(1.3); opacity: 0.7; }
+}
+
+/* === GLASS CARD === */
+.glass-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0,212,255,0.15);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* === GLOW TEXT === */
+.glow-text {
+  text-shadow: 0 0 20px rgba(0,212,255,0.5), 0 0 40px rgba(0,212,255,0.3), 0 0 80px rgba(0,212,255,0.15);
+}
+.glow-text-strong {
+  text-shadow: 0 0 10px rgba(0,212,255,0.8), 0 0 30px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.3), 0 0 100px rgba(0,212,255,0.15);
+}
+
+/* === HIGHLIGHT === */
+.highlight {
+  background: #00D4FF; color: #0A1628;
+  display: inline; padding: 4px 16px; font-weight: 900;
+  box-shadow: 0 0 20px rgba(0,212,255,0.4);
+}
+
+/* === PILL BADGE === */
+.pill {
+  display: inline-block;
+  background: rgba(0,212,255,0.12);
+  border: 1px solid rgba(0,212,255,0.3);
+  border-radius: 40px; padding: 16px 40px;
+  color: #fff; font-weight: 700;
+}
+
+/* === NEON SPHERE === */
+.sphere {
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(0,212,255,0.9), rgba(0,100,180,0.6), rgba(10,22,40,0.8));
+  box-shadow: 0 0 40px rgba(0,212,255,0.5), 0 0 80px rgba(0,212,255,0.25), inset 0 -4px 12px rgba(0,0,0,0.4);
+}
+
+/* === SCENE 1: HOOK (DARK) === */
+#scene1 { background: #0A1628; }
+#scene1 .alert-icon {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: radial-gradient(circle, #00D4FF, #0080B0);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(0,212,255,0.5), 0 0 80px rgba(0,212,255,0.2);
+  position: absolute; top: 320px; left: 490px;
+}
+#scene1 .alert-icon svg { width: 50px; height: 50px; fill: #0A1628; }
+#scene1 .hook-text {
+  position: absolute; top: 520px; left: 60px; right: 60px;
+  font-size: 72px; line-height: 1.15; color: #fff;
+}
+#scene1 .hook-text .thin { font-weight: 300; opacity: 0.85; }
+#scene1 .hook-text .bold { font-weight: 900; }
+#scene1 .losango {
+  position: absolute; width: 160px; height: 160px;
+  border: 1.5px solid rgba(0,212,255,0.12);
+  transform: rotate(45deg); border-radius: 20px;
+}
+#scene1 .losango-1 { top: -40px; right: -40px; }
+#scene1 .losango-2 { bottom: 100px; left: -50px; }
+#scene1 .losango-3 { bottom: -30px; right: 80px; width: 100px; height: 100px; }
+
+/* === SCENE 2: LIGHT MODE — TRANSITION === */
+#scene2 { background: #E8F4FD; }
+#scene2 .grid-bg-light {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,100,180,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,100,180,0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+#scene2 .question-card {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: #fff; border-radius: 28px; padding: 60px 50px;
+  box-shadow: 0 20px 60px rgba(0,80,120,0.12), 0 0 0 1px rgba(0,100,180,0.08);
+  text-align: center;
+}
+#scene2 .question-card .q-text {
+  font-size: 56px; font-weight: 300; color: #1a1a1a; line-height: 1.3;
+}
+#scene2 .question-card .q-bold {
+  font-weight: 900; font-size: 64px; color: #0A1628;
+}
+
+/* === SCENE 3: TENSION (DARK) === */
+#scene3 { background: #0A1628; }
+#scene3 .tension-text {
+  position: absolute; top: 240px; left: 60px; right: 60px;
+  font-size: 60px; line-height: 1.2; color: rgba(255,255,255,0.85); font-weight: 300;
+}
+#scene3 .chart-container {
+  position: absolute; top: 580px; left: 80px; right: 80px; height: 440px;
+}
+#scene3 .chart-box {
+  width: 100%; height: 100%; border-radius: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(0,212,255,0.08);
+  position: relative; overflow: hidden;
+}
+#scene3 .chart-line {
+  position: absolute; top: 40px; left: 40px; right: 40px; bottom: 60px;
+}
+#scene3 .loss-label {
+  position: absolute; right: 60px; top: 50%;
+  font-size: 36px; font-weight: 800; color: #FF4444;
+  text-shadow: 0 0 20px rgba(255,68,68,0.4);
+}
+#scene3 .chart-months {
+  position: absolute; bottom: 10px; left: 40px; right: 40px;
+  display: flex; justify-content: space-between;
+  font-size: 22px; color: rgba(255,255,255,0.3); font-weight: 300;
+}
+/* red alert particles */
+#scene3 .alert-particles { position: absolute; inset: 0; }
+#scene3 .red-glow {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,50,50,0.4), transparent);
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+@keyframes pulse-red {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
+
+/* === SCENE 4: SOLUTION (LIGHT → DARK) === */
+#scene4 { background: #0A1628; }
+#scene4 .solution-text {
+  position: absolute; top: 200px; left: 60px; right: 60px;
+  font-size: 64px; line-height: 1.2;
+}
+#scene4 .solution-text .thin { font-weight: 300; color: rgba(255,255,255,0.85); }
+#scene4 .solution-text .brand { font-weight: 900; color: #fff; }
+#scene4 .mockup-container {
+  position: absolute; top: 560px; left: 80px; right: 80px;
+  perspective: 800px;
+}
+#scene4 .notebook {
+  width: 100%; height: 480px; position: relative;
+  transform: rotateX(5deg);
+}
+#scene4 .notebook-screen {
+  width: 100%; height: 380px; border-radius: 16px;
+  background: linear-gradient(135deg, #0d2040, #0A1628);
+  border: 2px solid rgba(0,212,255,0.2);
+  box-shadow: 0 0 40px rgba(0,212,255,0.1), inset 0 0 60px rgba(0,212,255,0.05);
+  overflow: hidden; padding: 24px;
+}
+#scene4 .screen-header {
+  font-size: 22px; font-weight: 700; color: #00D4FF; margin-bottom: 20px;
+}
+#scene4 .screen-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+#scene4 .screen-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+#scene4 .screen-bar {
+  height: 20px; border-radius: 10px; flex: 1;
+}
+#scene4 .notebook-base {
+  width: 110%; height: 20px; margin-left: -5%;
+  background: linear-gradient(to bottom, #2a3a50, #1a2535);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+/* progressive list */
+#scene4 .feature-list {
+  position: absolute; bottom: 200px; left: 80px; right: 80px;
+}
+#scene4 .feature-item {
+  font-size: 32px; font-weight: 300; color: rgba(255,255,255,0.7);
+  margin-bottom: 8px; opacity: 0;
+}
+
+/* === SCENE 5: PROOF (DARK) === */
+#scene5 { background: #0A1628; }
+#scene5 .counter-container {
+  position: absolute; top: 380px; left: 50%; transform: translateX(-50%);
+  text-align: center;
+}
+#scene5 .counter-number {
+  font-size: 180px; font-weight: 900; color: #00D4FF;
+  line-height: 1;
+}
+#scene5 .counter-label {
+  font-size: 36px; font-weight: 300; color: rgba(255,255,255,0.7);
+  margin-top: 10px;
+}
+#scene5 .proof-text {
+  position: absolute; top: 780px; left: 60px; right: 60px;
+  font-size: 52px; font-weight: 300; color: rgba(255,255,255,0.85);
+  line-height: 1.3;
+}
+/* radial progress */
+#scene5 .progress-ring {
+  position: absolute; top: 200px; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 200px;
+}
+
+/* === SCENE 6: CTA (DARK) === */
+#scene6 { background: #0A1628; }
+#scene6 .logo-container {
+  position: absolute; top: 580px; left: 50%; transform: translateX(-50%);
+  text-align: center;
+}
+#scene6 .logo-text {
+  font-size: 80px; font-weight: 900; color: #fff; letter-spacing: 4px;
+  text-shadow: 0 0 30px rgba(255,255,255,0.15);
+}
+#scene6 .logo-subtitle {
+  font-size: 26px; font-weight: 300; color: rgba(255,255,255,0.6);
+  margin-top: 8px; letter-spacing: 2px;
+}
+#scene6 .cta-button {
+  position: absolute; top: 880px; left: 50%; transform: translateX(-50%);
+  padding: 24px 60px; border-radius: 50px;
+  background: linear-gradient(135deg, #00D4FF, #0080FF);
+  color: #fff; font-size: 32px; font-weight: 700;
+  box-shadow: 0 0 30px rgba(0,212,255,0.4), 0 8px 30px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+#scene6 .cta-orbit {
+  position: absolute; top: 820px; left: 50%; transform: translateX(-50%);
+  width: 440px; height: 220px;
+}
+#scene6 .orbit-text {
+  position: absolute; white-space: nowrap;
+  font-size: 14px; font-weight: 700; letter-spacing: 3px;
+  color: rgba(0,212,255,0.5);
+  animation: orbit-spin 8s linear infinite;
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+#scene6 .site-url {
+  position: absolute; top: 980px; left: 50%; transform: translateX(-50%);
+  font-size: 28px; font-weight: 300; color: rgba(255,255,255,0.4);
+}
+/* pulsing glow ring around CTA */
+#scene6 .glow-ring {
+  position: absolute; top: 860px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 100px; border-radius: 60px;
+  border: 1px solid rgba(0,212,255,0.2);
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.1); }
+  50% { box-shadow: 0 0 40px rgba(0,212,255,0.25); }
+}
+
+/* === BLUR TRANSITION OVERLAY === */
+#blur-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(10,22,40,0.5);
+  backdrop-filter: blur(0px);
+  opacity: 0; pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<!-- BLUR TRANSITION OVERLAY -->
+<div id="blur-overlay"></div>
+
+<!-- SCENE 1: HOOK (DARK) -->
+<div id="scene1" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="particle" style="width:6px;height:6px;top:15%;left:20%;animation-delay:0s"></div>
+    <div class="particle" style="width:4px;height:4px;top:30%;left:70%;animation-delay:1s"></div>
+    <div class="particle" style="width:8px;height:8px;top:60%;left:40%;animation-delay:2s"></div>
+    <div class="particle" style="width:5px;height:5px;top:80%;left:85%;animation-delay:3s"></div>
+    <div class="particle" style="width:3px;height:3px;top:45%;left:15%;animation-delay:0.5s"></div>
+    <div class="particle" style="width:7px;height:7px;top:70%;left:60%;animation-delay:1.5s"></div>
+    <div class="particle" style="width:4px;height:4px;top:25%;left:90%;animation-delay:2.5s"></div>
+  </div>
+  <div class="losango losango-1"></div>
+  <div class="losango losango-2"></div>
+  <div class="losango losango-3"></div>
+  <div class="alert-icon" id="alertIcon">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+  </div>
+  <div class="hook-text" id="hookText">
+    <span class="thin" id="hookLine1">Tem </span><span class="highlight" id="hookHighlight">dinheiro</span><br>
+    <span class="thin" id="hookLine2">vencendo na sua</span><br>
+    <span class="thin" id="hookLine3">prateleira </span><span class="bold glow-text" id="hookBold">agora.</span>
+  </div>
+</div>
+
+<!-- SCENE 2: LIGHT MODE QUESTION -->
+<div id="scene2" class="scene">
+  <div class="grid-bg-light"></div>
+  <div class="question-card" id="questionCard">
+    <div class="q-text" id="qText">E quanto isso</div>
+    <div class="q-bold glow-text" id="qBold" style="color:#00D4FF;text-shadow:none">custa por mês?</div>
+  </div>
+</div>
+
+<!-- SCENE 3: TENSION (DARK) -->
+<div id="scene3" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="particle" style="width:5px;height:5px;top:10%;left:30%;animation-delay:0.3s"></div>
+    <div class="particle" style="width:7px;height:7px;top:50%;left:80%;animation-delay:1.2s"></div>
+    <div class="particle" style="width:4px;height:4px;top:85%;left:20%;animation-delay:2.1s"></div>
+  </div>
+  <div class="alert-particles" id="alertParticles">
+    <div class="red-glow" style="width:120px;height:120px;top:100px;right:60px;animation-delay:0s"></div>
+    <div class="red-glow" style="width:80px;height:80px;top:300px;left:40px;animation-delay:0.5s"></div>
+    <div class="red-glow" style="width:100px;height:100px;bottom:400px;right:120px;animation-delay:1s"></div>
+    <div class="red-glow" style="width:60px;height:60px;bottom:200px;left:100px;animation-delay:0.3s"></div>
+  </div>
+  <div class="tension-text" id="tensionText">
+    <span id="tensionLine1">Cada produto perdido</span><br>
+    <span id="tensionLine2">é </span><span class="highlight" id="tensionHighlight">lucro</span><span id="tensionLine3"> que sai</span><br>
+    <span id="tensionLine4">do seu bolso.</span>
+  </div>
+  <div class="chart-container" id="chartContainer">
+    <div class="chart-box">
+      <svg class="chart-line" id="chartLine" viewBox="0 0 800 300" preserveAspectRatio="none">
+        <path d="M0,30 C100,30 150,40 250,80 S400,180 500,230 S650,280 800,290"
+              fill="none" stroke="#00D4FF" stroke-width="4" stroke-linecap="round"
+              id="chartPath"
+              filter="url(#glowFilter)"/>
+        <defs>
+          <filter id="glowFilter"><feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+      <div class="loss-label" id="lossLabel">-R$ 4.700/mês</div>
+      <div class="chart-months">
+        <span>Jan</span><span>Mar</span><span>Jun</span><span>Set</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENE 4: SOLUTION (DARK) -->
+<div id="scene4" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="particle" style="width:6px;height:6px;top:20%;left:25%;animation-delay:0.5s"></div>
+    <div class="particle" style="width:4px;height:4px;top:60%;left:75%;animation-delay:1.8s"></div>
+    <div class="particle" style="width:5px;height:5px;top:40%;left:50%;animation-delay:0.8s"></div>
+  </div>
+  <div class="losango" style="bottom:-20px;left:-30px;width:140px;height:140px"></div>
+  <div class="losango" style="top:80px;right:-50px;width:180px;height:180px"></div>
+  <div class="solution-text" id="solutionText">
+    <span class="thin" id="solLine1">O </span><span class="brand" id="solBrand">ProSystem</span><span class="thin" id="solLine2"> avisa</span><br>
+    <span class="thin" id="solLine3">antes do</span><br>
+    <span class="highlight" id="solHighlight" style="font-size:72px">vencimento</span>
+  </div>
+  <div class="mockup-container" id="mockupContainer">
+    <div class="notebook">
+      <div class="notebook-screen" id="notebookScreen">
+        <div class="screen-header">Controle de Validade</div>
+        <div class="screen-row" id="screenRow1">
+          <div class="screen-dot" style="background:#FF6B35"></div>
+          <div class="screen-bar" style="background:linear-gradient(90deg,#FF6B35,#FF8C5A);width:85%"></div>
+        </div>
+        <div class="screen-row" id="screenRow2">
+          <div class="screen-dot" style="background:#00D4FF"></div>
+          <div class="screen-bar" style="background:linear-gradient(90deg,#00D4FF,#0080FF);width:92%"></div>
+        </div>
+        <div class="screen-row" id="screenRow3">
+          <div class="screen-dot" style="background:#0060D0"></div>
+          <div class="screen-bar" style="background:linear-gradient(90deg,#0060D0,#0040A0);width:78%"></div>
+        </div>
+        <div class="screen-row" id="screenRow4">
+          <div class="screen-dot" style="background:#00B890"></div>
+          <div class="screen-bar" style="background:linear-gradient(90deg,#00B890,#00D4A0);width:65%"></div>
+        </div>
+      </div>
+      <div class="notebook-base"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SCENE 5: PROOF (DARK) -->
+<div id="scene5" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="particle" style="width:8px;height:8px;top:15%;left:35%;animation-delay:0.2s"></div>
+    <div class="particle" style="width:5px;height:5px;top:55%;left:65%;animation-delay:1.4s"></div>
+    <div class="particle" style="width:6px;height:6px;top:75%;left:25%;animation-delay:2.6s"></div>
+    <div class="particle" style="width:4px;height:4px;top:35%;left:85%;animation-delay:0.9s"></div>
+  </div>
+  <div class="losango" style="top:120px;right:-30px;width:120px;height:120px"></div>
+  <!-- radial progress ring -->
+  <div class="progress-ring" id="progressRing">
+    <svg viewBox="0 0 200 200" width="200" height="200">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(0,212,255,0.1)" stroke-width="4"/>
+      <circle cx="100" cy="100" r="90" fill="none" stroke="#00D4FF" stroke-width="4"
+              stroke-dasharray="565" stroke-dashoffset="565" stroke-linecap="round"
+              id="progressCircle" transform="rotate(-90 100 100)"
+              filter="url(#glowFilter2)"/>
+      <defs>
+        <filter id="glowFilter2"><feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+    </svg>
+  </div>
+  <div class="counter-container" id="counterContainer">
+    <div class="counter-number glow-text-strong" id="counterNumber">0</div>
+    <div class="counter-label" id="counterLabel">farmácias já usam</div>
+  </div>
+  <div class="proof-text" id="proofText">
+    <span id="proofLine1">Validade, estoque e compras</span><br>
+    <span class="highlight" id="proofHighlight">num lugar só.</span>
+  </div>
+</div>
+
+<!-- SCENE 6: CTA (DARK) -->
+<div id="scene6" class="scene">
+  <div class="grid-bg"></div>
+  <div class="particles">
+    <div class="particle" style="width:6px;height:6px;top:20%;left:30%;animation-delay:0.4s"></div>
+    <div class="particle" style="width:4px;height:4px;top:40%;left:70%;animation-delay:1.2s"></div>
+    <div class="particle" style="width:7px;height:7px;top:65%;left:45%;animation-delay:2s"></div>
+    <div class="particle" style="width:5px;height:5px;top:80%;left:15%;animation-delay:0.8s"></div>
+  </div>
+  <div class="losango" style="top:-30px;left:-40px;width:200px;height:200px"></div>
+  <div class="losango" style="bottom:60px;right:-60px;width:160px;height:160px"></div>
+  <div class="logo-container" id="logoContainer">
+    <div class="logo-text" id="logoText">PROSYSTEM</div>
+    <div class="logo-subtitle" id="logoSub">Desenvolvimento de Sistemas</div>
+  </div>
+  <div class="glow-ring" id="glowRing"></div>
+  <div class="cta-button" id="ctaButton">Fale com um especialista</div>
+  <div class="site-url" id="siteUrl">prosystemnet.com</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+// Narration timestamps (from edge-tts)
+const TS = {
+  s1_start: 0,     s1_end: 3.02,
+  s2_start: 3.02,  s2_end: 7.51,
+  s3_start: 7.51,  s3_end: 12.22,
+  s4_start: 12.22, s4_end: 17.42,
+  s5_start: 17.42, s5_end: 22.08
+};
+
+const tl = gsap.timeline({ paused: true });
+const blurOverlay = document.getElementById('blur-overlay');
+
+function blurTransition(outScene, inScene, startTime) {
+  tl.to(blurOverlay, { opacity: 1, backdropFilter: 'blur(30px)', duration: 0.15 }, startTime)
+    .set(outScene, { opacity: 0 }, startTime + 0.1)
+    .set(inScene, { opacity: 1 }, startTime + 0.1)
+    .to(blurOverlay, { opacity: 0, backdropFilter: 'blur(0px)', duration: 0.2 }, startTime + 0.15);
+}
+
+// === SCENE 1: HOOK (0 → 3.02s) ===
+tl.set('#scene1', { opacity: 1 })
+  // Alert icon drops in with bounce
+  .fromTo('#alertIcon', { scale: 0, y: -100 }, { scale: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, 0.1)
+  // Text reveals word by word
+  .fromTo('#hookLine1', { opacity: 0, y: 30 }, { opacity: 0.85, y: 0, duration: 0.3 }, 0.3)
+  .fromTo('#hookHighlight', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.25, ease: 'power2.out' }, 0.4)
+  .fromTo('#hookLine2', { opacity: 0, y: 20 }, { opacity: 0.85, y: 0, duration: 0.3 }, 0.6)
+  .fromTo('#hookLine3', { opacity: 0, y: 20 }, { opacity: 0.85, y: 0, duration: 0.2 }, 0.8)
+  .fromTo('#hookBold', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.5)' }, 0.9)
+  // losangos float in
+  .fromTo('.losango-1', { opacity: 0, x: 60, y: -60 }, { opacity: 1, x: 0, y: 0, duration: 0.6 }, 0.2)
+  .fromTo('.losango-2', { opacity: 0, x: -60, y: 60 }, { opacity: 1, x: 0, y: 0, duration: 0.6 }, 0.4)
+  .fromTo('.losango-3', { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+
+// === SCENE 2: LIGHT QUESTION (3.02 → 4.5s) — brief light flash ===
+blurTransition('#scene1', '#scene2', TS.s2_start - 0.15);
+tl.fromTo('#questionCard', { scale: 0.3, opacity: 0, rotation: -5 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.4, ease: 'back.out(1.8)' }, TS.s2_start + 0.1)
+  .fromTo('#qText', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, TS.s2_start + 0.3)
+  .fromTo('#qBold', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, TS.s2_start + 0.5);
+
+// === SCENE 3: TENSION (4.5 → 7.51s) ===
+blurTransition('#scene2', '#scene3', 4.3);
+// text stagger
+tl.fromTo('#tensionLine1', { opacity: 0, x: -40 }, { opacity: 0.85, x: 0, duration: 0.3 }, 4.5)
+  .fromTo('#tensionLine2', { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, 4.7)
+  .fromTo('#tensionHighlight', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.25 }, 4.8)
+  .fromTo('#tensionLine3', { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, 5.0)
+  .fromTo('#tensionLine4', { opacity: 0, y: 20 }, { opacity: 0.85, y: 0, duration: 0.3 }, 5.1)
+  // chart draws
+  .fromTo('#chartContainer', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, 5.3);
+
+// Animate chart SVG path drawing
+const chartPath = document.getElementById('chartPath');
+if (chartPath) {
+  const pathLength = chartPath.getTotalLength ? chartPath.getTotalLength() : 1200;
+  chartPath.style.strokeDasharray = pathLength;
+  chartPath.style.strokeDashoffset = pathLength;
+  tl.to(chartPath, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 5.5);
+}
+// loss label appears
+tl.fromTo('#lossLabel', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 6.5)
+  // red alert particles fade in
+  .fromTo('#alertParticles', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 6.8);
+
+// === SCENE 4: SOLUTION (7.51 → 12.22s) ===
+blurTransition('#scene3', '#scene4', TS.s3_start - 0.15);
+tl.fromTo('#solLine1', { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, TS.s3_start + 0.1)
+  .fromTo('#solBrand', { opacity: 0, scale: 0.8, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(1.5)' }, TS.s3_start + 0.2)
+  .fromTo('#solLine2', { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, TS.s3_start + 0.4)
+  .fromTo('#solLine3', { opacity: 0, y: 20 }, { opacity: 0.85, y: 0, duration: 0.3 }, TS.s3_start + 0.5)
+  .fromTo('#solHighlight', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3 }, TS.s3_start + 0.7)
+  // mockup slides up
+  .fromTo('#mockupContainer', { opacity: 0, y: 100 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, TS.s3_start + 1.0)
+  // screen bars animate in with stagger
+  .fromTo('#screenRow1 .screen-bar', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.4 }, TS.s3_start + 1.4)
+  .fromTo('#screenRow2 .screen-bar', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.4 }, TS.s3_start + 1.6)
+  .fromTo('#screenRow3 .screen-bar', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.4 }, TS.s3_start + 1.8)
+  .fromTo('#screenRow4 .screen-bar', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: 0.4 }, TS.s3_start + 2.0);
+
+// === SCENE 5: PROOF (12.22 → 17.42s) ===
+blurTransition('#scene4', '#scene5', TS.s4_start - 0.15);
+// progress ring
+tl.to('#progressCircle', { strokeDashoffset: 0, duration: 2.5, ease: 'power2.inOut' }, TS.s4_start + 0.3)
+  // counter up from 0 to 600
+  .fromTo('#counterContainer', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.5)' }, TS.s4_start + 0.2);
+
+// Counter animation
+const counterEl = document.getElementById('counterNumber');
+let counterObj = { val: 0 };
+tl.to(counterObj, {
+  val: 600, duration: 2.5, ease: 'power2.out',
+  onUpdate: () => { counterEl.textContent = '+' + Math.round(counterObj.val); }
+}, TS.s4_start + 0.5);
+
+tl.fromTo('#counterLabel', { opacity: 0, y: 20 }, { opacity: 0.7, y: 0, duration: 0.3 }, TS.s4_start + 1.5)
+  .fromTo('#proofLine1', { opacity: 0, y: 30 }, { opacity: 0.85, y: 0, duration: 0.4 }, TS.s4_start + 2.0)
+  .fromTo('#proofHighlight', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3 }, TS.s4_start + 2.5);
+
+// === SCENE 6: CTA (17.42 → 24s) ===
+blurTransition('#scene5', '#scene6', TS.s5_start - 0.15);
+tl.fromTo('#logoText', { opacity: 0, scale: 0.5, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.5)' }, TS.s5_start + 0.2)
+  .fromTo('#logoSub', { opacity: 0, y: 15 }, { opacity: 0.6, y: 0, duration: 0.3 }, TS.s5_start + 0.5)
+  .fromTo('#ctaButton', { opacity: 0, scale: 0, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, TS.s5_start + 0.8)
+  .fromTo('#glowRing', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5 }, TS.s5_start + 1.0)
+  .fromTo('#siteUrl', { opacity: 0 }, { opacity: 0.4, duration: 0.3 }, TS.s5_start + 1.2);
+
+// Total duration padding
+tl.to({}, { duration: 0.5 }, 23.5);
+</script>
+</body>
+</html>
