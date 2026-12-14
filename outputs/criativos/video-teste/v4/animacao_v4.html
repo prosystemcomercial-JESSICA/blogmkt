@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- Intenção: fazer o dono de farmácia perceber que o lote vencido é lucro perdido e que o ProSystem prioriza o que vence antes.
      Estilo: Frase Digitada (docs/estilos-reels.md). Produtos e datas são fictícios. -->
-<html lang="pt-BR"><head><meta charset="utf-8">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Vídeo validade v4</title>
+<meta name="claude:search" content="Prévia animada de um vídeo vertical de 22 segundos sobre controle de validade em farmácia. Um botão toca a animação com narração e efeitos sonoros. Visual azul, branco e ciano, com texto que aparece palavra a palavra.">
 
 <style>
 @font-face{font-family:Montserrat;src:url(assets/montserrat.woff2);font-weight:300 800}
@@ -178,7 +179,7 @@ function monta() {
   tl.fromTo('#q3f', { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: .22 }, 10.2);
   tl.to('#q3', { y: -260, duration: .46, ease: 'back.inOut(1.3)' }, 10.44);
   tl.to('#q1', { y: 260, duration: .42, ease: 'power3.inOut' }, 10.46);
-  entra('#primeiro', 10.96, { y: 0, scale: .4 }, .34);
+  entra('#primeiro', 10.96, { y: 60, scale: .9 }, .34);
   frase('#f3', [['O', 7.54], ['ProSystem', 7.74, 'f'], ['avisa', 8.24, 'h'], ['antes', 8.62, 'f'], ['do', 8.92], ['vencimento', 9.1], ['e', 9.64], ['gira', 9.76, 'h'], ['seu', 9.96], ['estoque', 10.16, 'f'], ['no', 10.58], ['tempo', 10.7], ['certo.', 10.96, 'h']]);
   tl.to(['#f3', '#primeiro'], { opacity: 0, duration: .14 }, 11.62);
   tl.to('#fila > *', { opacity: 0, duration: .14 }, 11.62);
@@ -191,9 +192,9 @@ function monta() {
   entra('#num', 12.24, { y: 60, scale: 1 }, .36);
   tl.to(c, { v: 600, duration: .82, ease: 'power2.out', onUpdate: () => { $('#num').textContent = '+' + Math.round(c.v); } }, 12.3);
   tl.fromTo('#cli', { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .28, ease: 'power3.out' }, 13.08);
-  tl.to('#num', { scale: 1.03, transformOrigin: 'left center', duration: 2.4, ease: 'sine.inOut' }, 13.2);
+  tl.to('#num', { scale: 1.02, transformOrigin: 'left center', duration: 2.4, ease: 'sine.inOut' }, 13.2);
   [['#k1', 14.28, 0, -5], ['#k2', 15.06, 340, 4], ['#k3', 15.48, 120, -3]].forEach(([k, t, x, r]) =>
-    tl.fromTo(k, { opacity: 0, scale: .4, x, y: 90, rotation: r * 4, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x, y: 0, rotation: r, filter: 'blur(0px)', duration: .34, ease: 'back.out(1.7)' }, t));
+    tl.fromTo(k, { opacity: 0, scale: .9, x, y: 90, rotation: r * 4, filter: 'blur(10px)' }, { opacity: 1, scale: 1, x, y: 0, rotation: r, filter: 'blur(0px)', duration: .34, ease: 'back.out(1.7)' }, t));
   tl.fromTo('#lugar', { opacity: 0, y: 240, scale: .8, filter: 'blur(14px)' }, { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: .42, ease: 'back.out(1.3)' }, 13.6);
   tl.to('#lugar', { scale: 1.04, duration: .14, yoyo: true, repeat: 1 }, 16.24);
   tl.to(['#k1', '#k2', '#k3'], { x: 210, rotation: 0, duration: .36, ease: 'back.out(1.4)', stagger: .04 }, 15.94);
@@ -217,11 +218,17 @@ function monta() {
 Promise.all(['300', '700', '800'].map(p => document.fonts.load(p + ' 72px Montserrat'))).then(() => {
   monta();
   tl.time(0);
-  // Prévia no navegador: abrir com #play e clicar para ver com som.
-  if (location.hash === '#play') {
-    document.documentElement.style.cssText = `zoom:${innerHeight / 1920};width:1080px;margin:auto`;
-    const som = new Audio('audio_v4.mp3');
-    onclick = () => { som.currentTime = 0; som.play(); tl.restart(); };
+  // Prévia no navegador: botão toca com som. No render (puppeteer) navigator.webdriver é true e nada disto aparece.
+  if (!navigator.webdriver) {
+    document.documentElement.style.cssText = `zoom:${Math.min(innerHeight / 1920, innerWidth / 1080)};width:1080px;margin:auto;background:#081330`;
+    document.body.style.position = 'relative';
+    const som = new Audio('audio_v4.mp3'), b = document.createElement('button');
+    b.textContent = 'Tocar com som';
+    b.style.cssText = 'position:absolute;z-index:99;left:240px;top:1500px;width:600px;height:150px;border:0;border-radius:99px;background:#F88818;color:#081330;font:800 56px Montserrat,sans-serif;cursor:pointer';
+    document.body.append(b);
+    tl.time(2.2);
+    b.onclick = () => { b.hidden = true; som.currentTime = 0; som.play().catch(() => {}); tl.restart(); };
+    tl.eventCallback('onComplete', () => { b.textContent = 'Ver de novo'; b.hidden = false; });
   }
 });
 </script></body></html>

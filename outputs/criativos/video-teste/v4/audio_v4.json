@@ -68,7 +68,7 @@
    "pico": -21
   },
   {
-   "file": "../../../../squads/squad-editor/sfx/fs-169867-swoosh.ogg",
+   "file": "../../../../squads/squad-editor/sfx/whoosh.ogg",
    "t": 6.95,
    "pico": -15,
    "dur": 0.5
@@ -140,7 +140,7 @@
    "pico": -16
   },
   {
-   "file": "../../../../squads/squad-editor/sfx/fs-169867-swoosh.ogg",
+   "file": "../../../../squads/squad-editor/sfx/whoosh.ogg",
    "t": 16.9,
    "pico": -15,
    "dur": 0.5
