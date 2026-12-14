@@ -45,6 +45,7 @@ Os demais temas (serviços clínicos, supermercados, CMED, grandes redes, PBM e 
 
 **O que está acontecendo**
 
+- **Atualização de 14/12/2026:** o Senado fixou a CBS de referência em 10,5% (Resolução 61/2026); em 2027 cobra-se 10,4%. Medicamento com redução de 60%: 4,16%. Os 11,3% e os 4,5% abaixo estão desatualizados.
 - **CBS de 11,3% em 2027:** o [TCU calculou o número em 28/10/2026](https://www12.senado.leg.br/noticias/materias/2026/10/28/reforma-tributaria-tcu-calcula-aliquota-da-cbs-em-11-3-para-2027). Quem fixa é o Senado. Se o Senado não votar, os 11,3% valem automaticamente em 1º/01/2027. A Agência Senado cita prazo até 22/12; [outra fonte cita 15/12](https://anrbrasil.org.br/cbs-em-2027-tcu-calcula-aliquota-de-referencia-de-113-fixacao-compete-ao-senado/).
 - **PIS e Cofins acabam em 2027:** a [cartilha do Ministério da Fazenda](https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/arquivos/perguntas-e-respostas-reforma-tributaria_.pdf) prevê a CBS cheia e a extinção dos dois em 2027. O IBS fica em [0,1% de teste em 2027 e 2028](https://anrbrasil.org.br/cbs-em-2027-tcu-calcula-aliquota-de-referencia-de-113-fixacao-compete-ao-senado/).
 - **Remédio paga menos:** a [LC 214/2025, art. 133](https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm), reduz em 60% a alíquota de medicamentos registrados na Anvisa e dos **produzidos por farmácias de manipulação**. Conta nossa, sem ajustes: 40% de 11,3% dá perto de 4,5% de CBS.
