@@ -3,7 +3,7 @@
 Catálogo dos 12 Reels de referência que a Jessica mandou em 14/12/2026 ("quero esse dinamismo").
 Para pedir uma edição, basta dizer o nome: **"faz no estilo Frase Digitada"**.
 
-Página ilustrada, com prévia em vídeo de cada estilo (Claude, privada): https://claude.ai/artifact/FqUQ2fFiNX8wKdxmqiA8qR
+Página ilustrada, com prévia em vídeo de cada estilo (Claude, privada): https://claude.ai/artifact/7X2fKX7u5QJtJ1gxbSFxif
 Vídeos originais e pranchas de quadros ficam **só neste computador**, fora do git (repositório público e
 conteúdo de terceiros): `C:\Users\prosy\Documents\referencias-reels\` (`videos/<id>.mp4`, `pranchas/<id>.jpg`).
 

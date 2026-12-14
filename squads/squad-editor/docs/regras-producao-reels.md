@@ -11,7 +11,7 @@ Verificação automática: `node tools/checar_margens.js <animacao.html> [duraca
 
 Guia para leitura (Claude, privado da Jessica), com tudo destas regras ilustrado: https://claude.ai/artifact/Ssbdw6tYRdY86aKHZLJY72
 
-Estilos de Reels com nome (pedir "faz no estilo X"): `docs/estilos-reels.md` e https://claude.ai/artifact/FqUQ2fFiNX8wKdxmqiA8qR
+Estilos de Reels com nome (pedir "faz no estilo X"): `docs/estilos-reels.md` e https://claude.ai/artifact/7X2fKX7u5QJtJ1gxbSFxif
 
 ---
 
@@ -159,7 +159,7 @@ Ordem fixa: **voz > efeitos > música**.
 
 | Acontecimento | Categoria | Arquivos | Tempo |
 |---|---|---|---|
-| Troca de cena com movimento | whoosh | `whoosh.ogg`, `fs-169867-swoosh.ogg` | começa 2 quadros antes do corte, 400–500 ms |
+| Troca de cena com movimento | whoosh | `whoosh.ogg` | começa 2 quadros antes do corte, 400–500 ms |
 | Objeto/cartão/pílula aparece | pop | `pop.ogg`, `fs-824189-pop-in-sfx.ogg`, `fs-447910-plop.ogg` | no quadro, < 200 ms |
 | Objeto assenta no lugar | drop | `kenney-interface-drop-001..003.ogg` | no quadro do assentamento |
 | Clique, linha da tela acende | click / tick | `click.ogg`, `fs-467951-ui-button-click.ogg`, `tick.ogg` | no quadro, bem baixo |
@@ -181,6 +181,13 @@ Ordem fixa: **voz > efeitos > música**.
   reprovados.
 - Não julgar a qualidade pela versão 720p que a API devolve. Conferir no celular.
 - Um render por vez, só com o "pode" da Jessica.
+
+**Ferramentas (desde o v4, 14/12/2026)**
+- `tools/mixar_audio.js <mapa.json> <saida.mp3>`: narração + efeitos, já em 48 kHz estéreo perto de −14 LUFS.
+- `tools/render_quadros.js <animacao.html> --prancha <saida.jpg> [passo_s]`: prancha de quadros para conferir antes do render.
+- `tools/render_quadros.js <animacao.html> <saida.mp4> [audio.mp3]`: MP4 quadro a quadro, sem perder quadro em desfoque e 3D.
+- GSAP e fonte sempre em cópia local ao lado do HTML. Exemplo: `outputs/criativos/video-teste/v4/`.
+- Sons vazios na biblioteca (0 byte, não usar): `fs-169867-swoosh`, `fs-127197-fast-simple-chop-5-aif`, `fs393811`.
 
 ## 9. Checklist antes de mostrar
 
