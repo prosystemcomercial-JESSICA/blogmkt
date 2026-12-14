@@ -47,7 +47,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#e9eef4;font-family:M
 <section class="cena" id="s1">
   <div class="abs" id="carro" style="left:130px;top:545px;width:800px;height:861px">
     <div class="abs deco chao" style="left:70px;top:690px;width:230px;height:60px"></div><div class="abs deco chao" style="left:440px;top:805px;width:260px;height:66px"></div><div class="abs deco chao" style="left:120px;top:720px;width:540px;height:90px;opacity:.45"></div>
-    <div class="obj" id="aX" style="left:225px;top:-58px;width:168px"><img src="assets/frasco.png" width="168"><div class="rot" data-textura style="top:215px;font-size:38px">xampu</div></div>
+    <div class="obj" id="aX" style="left:225px;top:-58px;width:168px"><img src="assets/frasco.png" width="168"><div class="rot" data-textura style="top:163px;font-size:38px">xampu</div></div>
     <div class="obj" id="aC" style="left:400px;top:10px;width:330px"><img src="assets/caixa.png" width="330"></div>
     <img class="obj" src="assets/carrinho.png" width="800">
   </div>
@@ -159,13 +159,13 @@ function monta() {
   // 3 · o piso sobe, vira fundo e traz a CBS
   piso(-40, 7.38, .48, 'power3.in'); sai(['#bX', '#bC', '#t2a', '#t2c', '.orb'], 7.5, { y: -700 }, .34);
   mostra('#s3', 7.84, 9.1); queda('#t3', 'CBS', 7.92, { max: 380 }); entra('#t3a', 8.2, { y: 40 }, .28);
-  sai(['#t3', '#t3a'], 8.62, { y: 500 }, .26);
+  sai(['#t3', '#t3a'], 8.58, { y: 500 }, .26);
 
   // 4 · balança
   piso(1130, 8.6, .5); mostra('#s4', 8.66, 15.6); inclina();
   tl.set(['#n1', '#n2', '#red', '#obs', '#cX', '#cC'], { opacity: 0 }, 8.6);
-  tl.fromTo('#bal', { opacity: 0, y: 700, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'back.out(1.1)' }, 8.64);
-  cai('#cX', 9.0, 0, -700); pesa(-3, 9.32, 1.3);
+  tl.fromTo('#bal', { opacity: 0, y: 700, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'back.out(1.1)' }, 8.84);
+  cai('#cX', 9.12, 0, -700); pesa(-3, 9.32, 1.3);
   entra('#n1', 9.7, { y: 60, scale: .7 }, .4); entra('#obs', 10.2, { y: 10, scale: 1 }, .35);
   tl.to('#n1 b', { scale: 1.04, duration: .16, yoyo: true, repeat: 1 }, 10.66);
   cai('#cC', 11.56, 0, -700); pesa(6.7, 11.86, 1.1); entra('#n2', 11.8, { y: 60, scale: .7 }, .4);
