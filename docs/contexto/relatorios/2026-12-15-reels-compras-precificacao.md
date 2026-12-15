@@ -1,0 +1,48 @@
+# Reels de Compras e Precificação: blocos 1 e 2 (15/12/2026)
+
+## Pedido
+A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A ordem foi: "dia a dia da farmácia ou padaria, problemas a resolver, solução alguma ferramenta do Prosystem", com ganchos fortes e boa retenção. Ela mandou 6 estilos: Conversa Guiada, Etapas na Linha, Cidade em Miniatura, Pôster Editorial, Frase Digitada e Mesa de Papel. Mandou também duas playlists da Universidade ProSystem, uma de Precificação (1 vídeo) e outra de Compras (6 vídeos). Durante a produção acrescentou: "Para os efeitos sonoros use o nosso banco" (o banco de sons do Orbit).
+
+## Feito
+- **Bloco 1 (farmácia), commit e7eeaa2**:
+  - 19 Conversa Guiada: reposição pelo que vendeu na semana.
+  - 20 Etapas na Linha: nota de compra em quatro etapas (recebe, confere às cegas, lança o XML, precifica).
+  - 21 Cidade em Miniatura: tabloide "quarta da fralda".
+- **Bloco 2 (padaria), commit 472d44d**:
+  - 22 Pôster Editorial: vendas semestrais, com estoque sobrando ou faltando.
+  - 23 Frase Digitada: sugestão de compra (tem 1, o máximo é 7, sugere 6; mais o preço de cada fornecedor em até 12 meses).
+  - 24 Mesa de Papel: nota que entra no produto errado (vínculo de código de barras, referência e dicionário).
+- As pastas ficam em `outputs/criativos/reels/12-estilos/19-…` a `24-…`. A tabela está no `LEIA.md` da mesma pasta.
+- A fila é `instagram/para-aprovar-compras.json`. Os vídeos e as capas estão em `instagram/midia/reels-farmacia-*` e `reels-padaria-*` (os nomes estão na fila).
+- Motor:
+  - `_motor/montar.js` agora aceita qualquer código do banco de sons do Orbit em `som('<código>', t)`, com os arquivos de `squads/squad-editor/sfx`. Um código que não existe no banco para a montagem com erro.
+  - `_motor/kit.js`: a pílula da CTA entra com escala .85 em vez de .5, porque o texto aparecia abaixo de 45 px na checagem.
+- Telas reais: quadros das videoaulas em `_motor/obj/compras-*.png`, com fornecedores, chave de NF-e, marcas e nomes de remédio desfocados. Fotos da Pexels (caixa, etiqueta, lupa e três padeiros em preto e branco), com créditos em `_motor/obj/CREDITOS.md`.
+
+## Verificado
+- Os 6 vídeos passaram no `checar_margens` sem nenhum problema. O áudio ficou entre −14,2 e −14,7 LUFS. Os quadros de cada vídeo foram conferidos por imagem antes do render.
+- Envio ao Orbit (conta ProSystem Sistemas): 6 peças "criadas", com 0 erros. Ids:
+  - bf67eb88 (reposição)
+  - 6ec1abc4 (nota em etapas)
+  - 6a5dda99 (quarta da fralda)
+  - 1594ce2c (sobrando ou faltando)
+  - 67a62329 (comprar no olho)
+  - 1853bd28 (produto errado)
+- Não verificado: a aparência das peças no painel do Orbit e a reprodução no Instagram.
+
+## Decisões e porquês
+- Bloco 1 em farmácia e bloco 2 em padaria, para preencher as datas livres de Reels (19h30) no rodízio de ramos:
+  - farmácia: 01/01, 06/01 (quarta-feira, para a "quarta da fralda") e 08/01;
+  - padaria: 26/12, 29/12 e 31/12.
+- Nos Reels de padaria, o destaque é laranja (caderno de marca) e não ciano. Isso vale também para o círculo do Pôster Editorial.
+- As telas do sistema vêm da versão Farma Plus. Nos Reels de padaria, as descrições de produto e os campos de remédio foram desfocados.
+- Contadores da cidade em miniatura marcados como "ilustrativo". Números das telas (1/7/6, 3 e 1, 1 e 28) são os exemplos das próprias videoaulas.
+- Vozes no rodízio: Antonio no 19 e no 22, Thalita no 20 e no 23, Francisca no 21 e no 24.
+
+## Pendente
+- Faltam 4 dos 10 Reels. A Jessica disse que mandaria os estilos; falta saber se ela manda estilos novos ou se repetimos algum dos 6.
+- Aprovação das 6 peças no Orbit, pela Jessica.
+- O Reels 20 ficou para 01/01, que é feriado. A Jessica pode mudar a data no Orbit.
+
+## Próxima sessão
+Ler este relatório e o `LEIA.md` dos 12 estilos. Ao receber os estilos dos 4 Reels restantes, seguir o mesmo caminho: roteiro, depois `narrar.py`, `animacao.html`, `montar.js` com `--render`, a fila e o `importar-orbit.py --para-aprovar … --enviar`. Os temas que ainda não foram usados nas playlists são entrada de nota pelo XML (já aparece em parte no 20) e conferência em bloco. Skills: `motion-prosystem`, `watch-video` para as referências e `relatorio-final`.
