@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria descobre os relatórios favoritos do ProSystem: marcar, ver só os seus, desmarcar e a coluna Execuções.
+     Estilo: Vitrine Flutuante (inspiração DaaOyXtiU0o): a tela gira no ar e solta pedaços ampliados, pílulas caem e se empilham em
+     diagonal, título gordo que se completa na troca de cena, fundo alternando branco e cor chapada (laranja, por ser padaria).
+     Telas reais: lista de relatórios e lista só com os favoritos (vídeo Relatórios favoritos da Universidade ProSystem). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: relatórios favoritos na padaria</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.gordo{font-size:96px;line-height:1.02;font-weight:800;letter-spacing:-.035em}
+.chapado{background:#EA580C}
+.peca{position:absolute;border-radius:28px;background:#fff;box-shadow:0 34px 70px rgba(43,20,8,.28);overflow:hidden;padding:14px}
+.peca div{border-radius:14px;background-repeat:no-repeat}
+.pil{position:absolute;height:104px;padding:0 44px;border-radius:99px;font-size:54px;font-weight:800;display:flex;align-items:center;white-space:nowrap;box-shadow:0 18px 34px rgba(43,20,8,.22)}
+.pil.b{background:#fff;color:var(--queimado)}.pil.tn{background:var(--tinta);color:#fff}.pil.l{background:var(--atencao);color:var(--tinta)}
+.selo{position:absolute;height:96px;padding:0 36px;border-radius:99px;background:var(--tinta);color:#fff;font-size:52px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+</style></head><body class="pad">
+<section class="cena" id="s0"><div class="cam" id="c0"></div></section>
+<section class="cena" id="s0b"><div class="cam" id="c0b"></div></section>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<section class="cena" id="s5"><div class="cam" id="c5"></div></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+const LISTA = '../_motor/obj/relatorios-lista.png', FAV = '../_motor/obj/relatorios-favoritos.png', IW = 1786;
+// tela inteira num cartão que gira no ar
+const tela = (pai, src, x, y, larg) => el(pai, `<div class="cartao" style="left:${x}px;top:${y}px;width:${larg}px;padding:14px;transform-style:preserve-3d"><img src="${src}"></div>`);
+// pedaço ampliado da tela: recorte (sx, sy, sw, sh) da imagem original, mostrado com largura W
+const peca = (pai, src, sx, sy, sw, sh, x, y, W) => {
+  const k = (W - 28) / sw;
+  return el(pai, `<div class="peca" style="left:${x}px;top:${y}px;width:${W}px"><div style="width:${W - 28}px;height:${Math.round(sh * k)}px;background-image:url(${src});background-size:${IW * k}px auto;background-position:${-sx * k}px ${-sy * k}px"></div></div>`);
+};
+const gira = (e, t, d) => tl.fromTo(e, { rotationY: 28, rotationX: 8, rotation: -3 }, { rotationY: -14, rotationX: 2, rotation: 2, duration: d, ease: 'sine.inOut' }, t);
+const corte = (s, t) => { tl.fromTo(s, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .22, ease: 'power2.out' }, t); };
+K.inicia(() => {
+  const T = { s0: 0, s0b: w(0, 'toda') - .1, s1: L(1) - .1, s2: L(2) - .1, s3: L(3) - .1, s4: L(4) - .1, s5: L(5) - .1, s6: L(6) - .1 };
+  const ordem = ['s0', 's0b', 's1', 's2', 's3', 's4', 's5', 's6'];
+  ordem.forEach((s, k) => { cena('#' + s, T[s], k < 7 ? T[ordem[k + 1]] + .05 : null); camera('#c' + s.slice(1), T[s], k < 7 ? T[ordem[k + 1]] + .1 : K.dur(), 1, 1.05); if (k) { corte('#' + s, T[s]); som(k % 2 ? 'whoosh' : 'pop', T[s] - .05, k % 2 ? -18 : -20); } });
+
+  // 0 · branco: o título começa e a tela gira no ar
+  fundo('#c0', 'creme');
+  const a = texto('#s0', 'Procurando o mesmo relatório', { y: 300, cls: 'gordo', cor: 'var(--tinta)' }); fala(a, 0, { efeito: 'sobe' });
+  const t0 = tela('#s0', LISTA, 170, 760, 740);
+  tl.fromTo(t0, { opacity: 0, y: 300 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.3)' }, .15); som('drop', .5);
+  gira(t0, .15, 2.6);
+
+  // 0b · laranja chapado: o título se completa e as pílulas caem em diagonal
+  fundo('#c0b', 'laranja');
+  const b = texto('#s0b', 'toda semana?', { y: 300, cls: 'gordo', cor: '#fff' }); fala(b, 0, { efeito: 'sobe' });
+  [['caixa', 's', 140, 820, -6], ['estoque', 'b', 230, 950, -6], ["vendas", "tn", 320, 1080, -6], ['balança', 'b', 410, 1210, -6]].forEach(([n, c, x, y, r], k) => {
+    const p = el('#s0b', `<div class="pil ${c === 's' ? 'l' : c}" style="left:${x}px;top:${y}px">${n}</div>`);
+    const t = T.s0b + .15 + k * .14;
+    tl.fromTo(p, { opacity: 0, y: -700, rotation: 8 }, { opacity: 1, y: 0, rotation: r, duration: .5, ease: 'back.out(1.2)' }, t); som('drop', t + .4);
+  });
+
+  // 1 · branco: a tela gira e solta a linha com a caixa de marcar
+  fundo('#c1', 'creme'); losango('#c1', 800, 1420, 340, 'lj');
+  const t1 = tela('#s1', LISTA, 170, 300, 740);
+  tl.fromTo(t1, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .4, ease: 'back.out(1.4)' }, T.s1);
+  gira(t1, T.s1, 3.6);
+  const linha1 = peca('#s1', LISTA, 30, 132, 890, 105, 120, 640, 820);
+  tl.fromTo(linha1, { opacity: 0, y: -260, scale: .5, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 2, duration: .55, ease: 'back.out(1.5)' }, w(1, 'marque') - .2); som('pop', w(1, 'marque'));
+  const linha1b = peca('#s1', FAV, 30, 132, 890, 105, 120, 640, 820);
+  tl.fromTo(linha1b, { opacity: 0 }, { opacity: 1, rotation: 2, duration: .15 }, w(1, 'caixa') + .1); som('click', w(1, 'caixa') + .1);
+  tl.set(linha1b, { rotation: 2 }, 0);
+  const c1 = texto('#s1', 'marque a <mark>caixa</mark> do que você mais usa', { y: 1100, fs: 66, cor: 'var(--tinta)' }); fala(c1, 1, { marcaCor: 'var(--tinta)' });
+
+  // 2 · laranja: o botão Favoritos salta da tela e a lista fica só com os seus
+  fundo('#c2', 'laranja'); losango('#c2', -160, 1300, 420);
+  const bt = peca('#s2', FAV, 1100, 1068, 190, 56, 300, 360, 480);
+  tl.fromTo(bt, { opacity: 0, scale: .3, rotation: -12 }, { opacity: 1, scale: 1, rotation: -3, duration: .45, ease: 'back.out(1.8)' }, w(2, 'favoritos') - .25); som('click', w(2, 'favoritos'));
+  const t2 = tela('#s2', FAV, 170, 620, 740);
+  tl.fromTo(t2, { opacity: 0, y: 400 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' }, w(2, 'veja') - .2); som('drop', w(2, 'veja') + .3);
+  gira(t2, w(2, 'veja') - .2, 2.4);
+  const c2 = texto('#s2', 'veja <b>só os seus</b>', { y: 1240, fs: 72, cor: '#fff', cls: 'c' }); fala(c2, 2, { efeito: 'sobe' });
+
+  // 3 · branco: a linha marcada vira desmarcada
+  fundo('#c3', 'creme'); losango('#c3', 760, 220, 380, 'lj');
+  const d3a = peca('#s3', FAV, 30, 132, 890, 105, 120, 560, 820), d3b = peca('#s3', LISTA, 30, 132, 890, 105, 120, 560, 820);
+  tl.fromTo(d3a, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(1.6)' }, T.s3 + .05);
+  tl.set(d3b, { opacity: 0 }, 0); tl.to(d3b, { opacity: 1, duration: .15 }, w(3, 'desmarcar') + .1); som('click', w(3, 'desmarcar') + .1);
+  tl.to([d3a, d3b], { rotation: -2, y: -20, duration: .3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, w(3, 'desmarcar') + .2);
+  const c3 = texto('#s3', 'Para tirar, é só <mark>desmarcar</mark>', { y: 900, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(c3, 3, { marcaCor: 'var(--tinta)' });
+
+  // 4 · laranja: a coluna Execuções sai da tela ampliada
+  fundo('#c4', 'laranja');
+  const ex = peca('#s4', LISTA, 30, 880, 890, 140, 120, 420, 820);
+  tl.fromTo(ex, { opacity: 0, x: 300, rotationY: 50 }, { opacity: 1, x: 0, rotationY: -8, duration: .55, ease: 'back.out(1.3)' }, w(4, 'coluna') - .15); som('drop', w(4, 'coluna') + .35);
+  tl.to(ex, { rotationY: 8, duration: 2.6, ease: 'sine.inOut' }, w(4, 'coluna') + .4);
+  const c4 = texto('#s4', 'a coluna <b>Execuções</b> mostra quantas vezes cada um foi usado', { y: 920, fs: 64, cor: '#fff' }); fala(c4, 4);
+  const sl = el('#s4', `<div class="selo" style="left:136px;top:1290px">mais usados primeiro</div>`);
+  entra(sl, w(4, 'usado'), { y: 40, scale: .6 }, .4); som('pop', w(4, 'usado') + .05);
+
+  // 5 · branco: menos tempo procurando, mais tempo na padaria (pílulas empilhadas e o pão)
+  fundo('#c5', 'creme'); losango('#c5', -160, 1300, 420, 'lj');
+  const p5a = el('#s5', `<div class="pil tn" style="left:124px;top:360px;font-size:50px">menos tempo procurando</div>`);
+  const p5b = el('#s5', `<div class="pil l" style="left:150px;top:500px;font-size:50px">mais tempo na padaria</div>`);
+  tl.fromTo(p5a, { opacity: 0, y: -400, rotation: 6 }, { opacity: 1, y: 0, rotation: -3, duration: .5, ease: 'back.out(1.3)' }, w(5, 'menos') - .1); som('drop', w(5, 'menos') + .3);
+  tl.fromTo(p5b, { opacity: 0, y: -400, rotation: -6 }, { opacity: 1, y: 0, rotation: -3, duration: .5, ease: 'back.out(1.3)' }, w(5, 'mais') - .1); som('drop', w(5, 'mais') + .3);
+  const pao = el('#s5', `<div class="obj" style="left:350px;top:640px;width:380px"><img src="../_motor/obj/cesta.png"></div>`);
+  tl.fromTo(pao, { opacity: 0, y: 300, rotation: 10 }, { opacity: 1, y: 0, rotation: -3, duration: .55, ease: 'back.out(1.4)' }, w(5, 'cuidando') - .2); som('pop', w(5, 'cuidando'));
+  const c5 = texto('#s5', 'Menos tempo procurando, mais tempo cuidando da <b>padaria</b>', { y: 1150, fs: 60, cor: 'var(--tinta)' }); fala(c5, 5);
+
+  // 6 · CTA: a lista volta girando, com a pergunta da semana
+  fundo('#c6', 'creme'); losango('#c6', 760, 1500, 360, 'lj');
+  const t6 = tela('#s6', LISTA, 220, 700, 640);
+  tl.fromTo(t6, { opacity: 0, y: 300 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.3)' }, T.s6 + .2); som('drop', T.s6 + .6);
+  gira(t6, T.s6 + .2, 4);
+  const q = el('#s6', `<div class="pil l" style="left:700px;top:650px;height:120px;font-size:84px;padding:0 36px">?</div>`);
+  tl.fromTo(q, { opacity: 0, scale: .3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 8, duration: .45, ease: 'back.out(2)' }, T.s6 + .8); som('pop', T.s6 + .85);
+  cta('#s6', 6, 'Quais relatórios você abre <mark>toda semana</mark>?', { y: 380, claro: true, padaria: true });
+});
+</script></body></html>

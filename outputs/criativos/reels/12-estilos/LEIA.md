@@ -17,6 +17,15 @@ Pedido da Jessica em 14/12/2026: uma pauta diferente para cada um dos 12 estilos
 | 11 | Clean Apple | avisos no WhatsApp | avisos-whatsapp-config-v1 | 10/01 |
 | 12 | Objetos Metáfora | sobra de pão | frase-padaria-sobra-v1 | 14/01 |
 
+Gestão e Indicadores (15/12, playlist da Universidade ProSystem; fila `instagram/para-aprovar-gestao.json`):
+
+| Pasta | Estilo (Inspirações) | Tema | Data sugerida |
+|---|---|---|---|
+| 15 | Manual em Fichas | 4 regras do desconto (farmácia) | 23/12 |
+| 16 | Conversa Guiada | metas de funcionários (farmácia) | 25/12 |
+| 17 | Vitrine Flutuante | relatórios favoritos (padaria) | 17/12 |
+| 18 | Névoa de Cor | rentabilidade por produto (padaria) | 22/12 |
+
 ## Como refazer um vídeo
 - `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.
 - `node _motor/montar.js <pasta>`: efeitos, mixagem (−14 LUFS), checagem de margens e prancha. Com `--render`, gera o `video.mp4`.
