@@ -1365,9 +1365,9 @@
   },
   {
     "id": "padaria-curva-abc-v1",
-    "quando": "2026-12-18T12:30:00-03:00",
+    "quando": "2026-12-19T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 18/12, Estático com tela.",
+    "nota": "Feed Sex 18/12, Estático com tela. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-curva-abc-v1.jpg"
     ],
@@ -1377,9 +1377,9 @@
   },
   {
     "id": "farmacia-sangria-natal-v1",
-    "quando": "2026-12-19T12:30:00-03:00",
+    "quando": "2026-12-18T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 19/12, Estático com tela.",
+    "nota": "Feed Sáb 19/12, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-sangria-natal-v1.jpg"
     ],
@@ -1399,9 +1399,9 @@
   },
   {
     "id": "padaria-horario-festas-v1",
-    "quando": "2026-12-20T12:30:00-03:00",
+    "quando": "2026-12-22T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 20/12, Foto com painel de vidro.",
+    "nota": "Feed Dom 20/12, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-horario-festas-v1.jpg"
     ],
@@ -1450,9 +1450,9 @@
   },
   {
     "id": "fim-de-ano-3-numeros-v1",
-    "quando": "2026-12-22T12:30:00-03:00",
+    "quando": "2026-12-20T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Ter 22/12, Estático com tela.",
+    "nota": "Feed Ter 22/12, Estático com tela. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/fim-de-ano-3-numeros-v1.jpg"
     ],
@@ -1557,9 +1557,9 @@
   },
   {
     "id": "padaria-preco-2027-v1",
-    "quando": "2027-01-03T12:30:00-03:00",
+    "quando": "2027-01-02T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 03/01, Padaria com foto.",
+    "nota": "Feed Dom 03/01, Padaria com foto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-preco-2027-v1.jpg"
     ],
@@ -1598,9 +1598,9 @@
   },
   {
     "id": "avisos-whatsapp-config-v1",
-    "quando": "2027-01-05T12:30:00-03:00",
+    "quando": "2027-01-03T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Ter 05/01, Estático com tela.",
+    "nota": "Feed Ter 05/01, Estático com tela. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/avisos-whatsapp-config-v1.jpg"
     ],
@@ -1706,9 +1706,9 @@
   },
   {
     "id": "farmacia-perda-de-vendas-verao-v1",
-    "quando": "2027-01-10T12:30:00-03:00",
+    "quando": "2027-01-11T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 10/01, Estático com tela.",
+    "nota": "Feed Dom 10/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-perda-de-vendas-verao-v1.jpg"
     ],
@@ -1718,9 +1718,9 @@
   },
   {
     "id": "frase-padaria-sobra-v1",
-    "quando": "2027-01-11T12:30:00-03:00",
+    "quando": "2027-01-12T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Seg 11/01, Frase de impacto.",
+    "nota": "Feed Seg 11/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-sobra-v1.jpg"
     ],
@@ -1747,9 +1747,9 @@
   },
   {
     "id": "depoimento-rodrigo-v2",
-    "quando": "2027-01-12T12:30:00-03:00",
+    "quando": "2027-01-10T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Ter 12/01, Depoimento.",
+    "nota": "Feed Ter 12/01, Depoimento. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/depoimento-rodrigo-v2.jpg"
     ],
@@ -1770,9 +1770,9 @@
   },
   {
     "id": "frase-janeiro-branco-v1",
-    "quando": "2027-01-13T12:30:00-03:00",
+    "quando": "2027-01-17T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qua 13/01, Frase de impacto.",
+    "nota": "Feed Qua 13/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-janeiro-branco-v1.jpg"
     ],
@@ -1799,9 +1799,9 @@
   },
   {
     "id": "farmacia-cbs-tela-v1",
-    "quando": "2027-01-14T12:30:00-03:00",
+    "quando": "2027-01-13T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 14/01, Estático com tela.",
+    "nota": "Feed Qui 14/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-cbs-tela-v1.jpg"
     ],
@@ -1822,9 +1822,9 @@
   },
   {
     "id": "carrossel-farmacia-sncr-v2",
-    "quando": "2027-01-15T12:30:00-03:00",
+    "quando": "2027-01-15T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Feed Sex 15/01, Carrossel V3.",
+    "nota": "Feed Sex 15/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/carrossel-farmacia-sncr-v2-1.jpg",
       "instagram/midia/carrossel-farmacia-sncr-v2-2.jpg",
@@ -1839,9 +1839,9 @@
   },
   {
     "id": "frase-contador-arquivos-v1",
-    "quando": "2027-01-16T12:30:00-03:00",
+    "quando": "2027-01-24T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 16/01, Frase de impacto.",
+    "nota": "Feed Sáb 16/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-contador-arquivos-v1.jpg"
     ],
@@ -1861,9 +1861,9 @@
   },
   {
     "id": "padaria-login-ferias-v1",
-    "quando": "2027-01-17T12:30:00-03:00",
+    "quando": "2027-01-16T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 17/01, Foto com painel de vidro.",
+    "nota": "Feed Dom 17/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-login-ferias-v1.jpg"
     ],
@@ -1873,9 +1873,9 @@
   },
   {
     "id": "carrossel-padaria-lucro-por-produto-v2",
-    "quando": "2027-01-18T12:30:00-03:00",
+    "quando": "2027-01-16T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Feed Seg 18/01, Carrossel V3.",
+    "nota": "Feed Seg 18/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/carrossel-padaria-lucro-por-produto-v2-1.jpg",
       "instagram/midia/carrossel-padaria-lucro-por-produto-v2-2.jpg",
@@ -1917,9 +1917,9 @@
   },
   {
     "id": "carrossel-farmacia-atencao-farmaceutica-v2",
-    "quando": "2027-01-19T12:30:00-03:00",
+    "quando": "2027-01-19T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Feed Ter 19/01, Carrossel V2.",
+    "nota": "Feed Ter 19/01, Carrossel V2. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/carrossel-farmacia-atencao-farmaceutica-v2-1.jpg",
       "instagram/midia/carrossel-farmacia-atencao-farmaceutica-v2-2.jpg",
@@ -1973,9 +1973,9 @@
   },
   {
     "id": "frase-farmacia-biometria-v1",
-    "quando": "2027-01-21T12:30:00-03:00",
+    "quando": "2027-01-22T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 21/01, Frase de impacto.",
+    "nota": "Feed Qui 21/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-farmacia-biometria-v1.jpg"
     ],
@@ -1985,9 +1985,9 @@
   },
   {
     "id": "padaria-entregas-v1",
-    "quando": "2027-01-22T12:30:00-03:00",
+    "quando": "2027-01-21T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 22/01, Estático com tela.",
+    "nota": "Feed Sex 22/01, Estático com tela. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-entregas-v1.jpg"
     ],
@@ -2008,9 +2008,9 @@
   },
   {
     "id": "frase-farmacia-uso-continuo-v1",
-    "quando": "2027-01-23T12:30:00-03:00",
+    "quando": "2027-01-25T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 23/01, Frase de impacto.",
+    "nota": "Feed Sáb 23/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-farmacia-uso-continuo-v1.jpg"
     ],
@@ -2020,9 +2020,9 @@
   },
   {
     "id": "notas-sefaz-cnpj-v1",
-    "quando": "2027-01-24T12:30:00-03:00",
+    "quando": "2026-12-27T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 24/01, Foto com painel de vidro.",
+    "nota": "Feed Dom 24/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de geral (grade 3 por dia).",
     "imagens": [
       "instagram/midia/notas-sefaz-cnpj-v1.jpg"
     ],
@@ -2032,9 +2032,9 @@
   },
   {
     "id": "frase-padaria-registro-sobras-v2",
-    "quando": "2027-01-25T12:30:00-03:00",
+    "quando": "2027-01-26T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Feed Seg 25/01, Frase de impacto em vídeo (MP4, 9 s; o PNG é a capa).",
+    "nota": "Feed Seg 25/01, Frase de impacto em vídeo (MP4, 9 s; o PNG é a capa). Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-registro-sobras-v2.mp4"
     ],
@@ -2055,9 +2055,9 @@
   },
   {
     "id": "farmacia-fidelimax-v1",
-    "quando": "2027-01-26T12:30:00-03:00",
+    "quando": "2027-01-27T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Ter 26/01, Estático com tela.",
+    "nota": "Feed Ter 26/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-fidelimax-v1.jpg"
     ],
@@ -2077,9 +2077,9 @@
   },
   {
     "id": "frase-padaria-contagem-v1",
-    "quando": "2027-01-27T12:30:00-03:00",
+    "quando": "2027-01-26T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qua 27/01, Frase de impacto.",
+    "nota": "Feed Qua 27/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-contagem-v1.jpg"
     ],
@@ -2128,9 +2128,9 @@
   },
   {
     "id": "padaria-carnaval-producao-v1",
-    "quando": "2027-01-29T12:30:00-03:00",
+    "quando": "2027-01-30T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 29/01, Padaria com foto.",
+    "nota": "Feed Sex 29/01, Padaria com foto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-carnaval-producao-v1.jpg"
     ],
@@ -2140,9 +2140,9 @@
   },
   {
     "id": "farmacia-pre-vencidos-v1",
-    "quando": "2027-01-30T12:30:00-03:00",
+    "quando": "2027-01-29T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 30/01, Foto com painel de vidro.",
+    "nota": "Feed Sáb 30/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-pre-vencidos-v1.jpg"
     ],
