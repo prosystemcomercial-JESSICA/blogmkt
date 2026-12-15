@@ -11,7 +11,9 @@
 ## Verificado
 - `montar.js`: 33,9 s, 34 efeitos, áudio −14,3 LUFS (pico −1,7), `checar_margens` sem problema.
 - Prancha de quadros conferida: as trocas de cena sem quadro branco e a CTA integrada.
-- Não verificado: o MP4 (não renderizado, a regra é um render só com o "pode" da Jessica) e o texto integral da portaria (os números vêm do CFF e do ICTQ).
+- Render com o "pode" da Jessica: `video.mp4` com 1080×1920, 30 fps, AAC 48 kHz estéreo, 33,9 s e 14 MB. Conferi 3 quadros (início, meio e fim); o último não é preto.
+- No Orbit da ProSystem, fila "Para aprovar": peça `reels-farmacia-popular-receitas` (id 524c8b5a), data sugerida 21/01/2027 às 19h. Fila em `instagram/para-aprovar-reels-13.json`; mídia em `instagram/midia/reels-farmacia-popular-receitas.*` (d3a0d4a).
+- Não verificado: o texto integral da portaria (os números vêm do CFF e do ICTQ) e a reprodução no celular.
 
 ## Decisões e porquês
 - Tema escolhido por não repetir os Reels de farmácia que já existem (SNCR, uso contínuo, falta de produto, CBS, validade) e por ter tela real recortada.
@@ -20,8 +22,7 @@
 - O vídeo não promete busca, nuvem nem vínculo com a venda, porque o artigo da universidade não confirma.
 
 ## Pendente
-- A Jessica aprova o roteiro e a prancha e dá o "pode" para o render (`node _motor/montar.js <pasta> --render`).
-- Depois do render, subir na fila Para aprovar do Orbit, como os 12.
+- A Jessica aprova ou pede ajuste no Orbit. Aprovado, vai para `instagram/agenda.json`. Ajuste: refazer e reenviar com `importar-orbit.py --para-aprovar para-aprovar-reels-13.json --enviar`.
 
 ## Próxima sessão
-Com o "pode", renderize, confira 3 quadros do MP4 e suba no Orbit. Skills: `motion-prosystem` e `watch-video` para conferir o resultado.
+Veja a decisão da Jessica no Orbit e leve para a agenda ou ajuste. Skills: `motion-prosystem` e `watch-video` para conferir o resultado.
