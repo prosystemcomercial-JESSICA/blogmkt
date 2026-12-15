@@ -378,5 +378,685 @@
   "credito": "qubodup (Freesound)",
   "licenca": "CC0",
   "fonte": "https://freesound.org/people/qubodup/sounds/60013/"
+ },
+ {
+  "codigo": "fs-329533-room-tone-in-an-apartment-livi.ogg",
+  "tipo": "efeito",
+  "nome": "Ambiente de sala",
+  "categoria": "Ambiente",
+  "quando_usar": "Fundo quase silencioso sob a narração, para a cena não ficar \"seca\"; volume bem baixo.",
+  "credito": "leonelmail (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/leonelmail/sounds/329533/"
+ },
+ {
+  "codigo": "fs-329569-roomtone-bedroom-yew.ogg",
+  "tipo": "efeito",
+  "nome": "Ambiente de quarto",
+  "categoria": "Ambiente",
+  "quando_usar": "Fundo quase silencioso em cena calma; volume bem baixo.",
+  "credito": "leonelmail (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/leonelmail/sounds/329569/"
+ },
+ {
+  "codigo": "fs-426767-apartment-room-tone-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Ambiente de escritório",
+  "categoria": "Ambiente",
+  "quando_usar": "Fundo discreto para cena de balcão ou escritório; volume bem baixo.",
+  "credito": "cMilan (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/cMilan/sounds/426767/"
+ },
+ {
+  "codigo": "fs788933.ogg",
+  "tipo": "efeito",
+  "nome": "Clique seco",
+  "categoria": "Clique",
+  "quando_usar": "Botão da tela sendo clicado; curto e baixo.",
+  "credito": "Mediasaur (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Mediasaur/sounds/788933/"
+ },
+ {
+  "codigo": "kenney-interface-click-001.ogg",
+  "tipo": "efeito",
+  "nome": "Clique de interface",
+  "categoria": "Clique",
+  "quando_usar": "Clique em botão ou menu do sistema.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-select-001.ogg",
+  "tipo": "efeito",
+  "nome": "Seleção curta 1",
+  "categoria": "Clique",
+  "quando_usar": "Item da lista sendo escolhido; bem curto.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-select-002.ogg",
+  "tipo": "efeito",
+  "nome": "Seleção curta 2",
+  "categoria": "Clique",
+  "quando_usar": "Item da lista sendo escolhido; alterna com a Seleção curta 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-select-003.ogg",
+  "tipo": "efeito",
+  "nome": "Seleção longa",
+  "categoria": "Clique",
+  "quando_usar": "Opção confirmada na tela, com um pouco mais de presença.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-tick-001.ogg",
+  "tipo": "efeito",
+  "nome": "Tique de marcação",
+  "categoria": "Clique",
+  "quando_usar": "Caixa de seleção marcada, item de checklist.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-toggle-001.ogg",
+  "tipo": "efeito",
+  "nome": "Liga/desliga 1",
+  "categoria": "Clique",
+  "quando_usar": "Chave ligando uma função do sistema.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-toggle-002.ogg",
+  "tipo": "efeito",
+  "nome": "Liga/desliga 2",
+  "categoria": "Clique",
+  "quando_usar": "Chave desligando uma função; par do Liga/desliga 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "fs-349504-triangle-open-04.ogg",
+  "tipo": "efeito",
+  "nome": "Triângulo",
+  "categoria": "Notificação",
+  "quando_usar": "Abertura ou fecho suave do vídeo; deixar soar.",
+  "credito": "cabled_mess (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/cabled_mess/sounds/349504/"
+ },
+ {
+  "codigo": "fs-571513-soft-notifications-bell-ding-d.ogg",
+  "tipo": "efeito",
+  "nome": "Sino de notificação",
+  "categoria": "Notificação",
+  "quando_usar": "Aviso chegando: pedido novo, mensagem, alerta do sistema.",
+  "credito": "LegitCheese (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/LegitCheese/sounds/571513/"
+ },
+ {
+  "codigo": "fs-634690-lil-pip.ogg",
+  "tipo": "efeito",
+  "nome": "Pip",
+  "categoria": "Notificação",
+  "quando_usar": "Pontinho ou selo aparecendo; muito curto.",
+  "credito": "adh.dreaming (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/adh.dreaming/sounds/634690/"
+ },
+ {
+  "codigo": "kenney-interface-bong-001.ogg",
+  "tipo": "efeito",
+  "nome": "Bong",
+  "categoria": "Notificação",
+  "quando_usar": "Destaque de um número ou resposta certa.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-confirmation-001.ogg",
+  "tipo": "efeito",
+  "nome": "Confirmação 1",
+  "categoria": "Sucesso",
+  "quando_usar": "Ação concluída: venda finalizada, nota emitida.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-confirmation-002.ogg",
+  "tipo": "efeito",
+  "nome": "Confirmação 2",
+  "categoria": "Sucesso",
+  "quando_usar": "Resultado positivo no fim de uma sequência.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-confirmation-003.ogg",
+  "tipo": "efeito",
+  "nome": "Confirmação 3",
+  "categoria": "Sucesso",
+  "quando_usar": "Confirmação curta; alterna com as outras.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-glass-001.ogg",
+  "tipo": "efeito",
+  "nome": "Vidro 1",
+  "categoria": "Notificação",
+  "quando_usar": "Brilho leve num selo ou ícone.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-glass-002.ogg",
+  "tipo": "efeito",
+  "nome": "Vidro 2",
+  "categoria": "Notificação",
+  "quando_usar": "Brilho leve, mais curto que o Vidro 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "fs-144546-touchs-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Toques digitais",
+  "categoria": "Tecnologia",
+  "quando_usar": "Tela trabalhando, dados sendo processados; baixo, sob a voz.",
+  "credito": "garogourou (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/garogourou/sounds/144546/"
+ },
+ {
+  "codigo": "fs-339521-vhs-rewind-forward-and-eject.ogg",
+  "tipo": "efeito",
+  "nome": "Fita rebobinando",
+  "categoria": "Tecnologia",
+  "quando_usar": "Voltar no tempo: \"antes era assim\"; usar só um trecho.",
+  "credito": "lucaslima (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/lucaslima/sounds/339521/"
+ },
+ {
+  "codigo": "fs-402451-fast-forward.ogg",
+  "tipo": "efeito",
+  "nome": "Avanço rápido",
+  "categoria": "Tecnologia",
+  "quando_usar": "Pular para o resultado, acelerar a rotina; usar só um trecho.",
+  "credito": "plasterbrain (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/plasterbrain/sounds/402451/"
+ },
+ {
+  "codigo": "kenney-interface-glitch-002.ogg",
+  "tipo": "efeito",
+  "nome": "Falha curta",
+  "categoria": "Tecnologia",
+  "quando_usar": "Erro ou problema aparecendo (\"sem sistema\"); bem curto.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-sci-computernoise-000.ogg",
+  "tipo": "efeito",
+  "nome": "Computador 1",
+  "categoria": "Tecnologia",
+  "quando_usar": "Sistema calculando, relatório sendo gerado; baixo.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/sci-fi-sounds"
+ },
+ {
+  "codigo": "kenney-sci-computernoise-001.ogg",
+  "tipo": "efeito",
+  "nome": "Computador 2",
+  "categoria": "Tecnologia",
+  "quando_usar": "Variação do Computador 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/sci-fi-sounds"
+ },
+ {
+  "codigo": "kenney-sci-computernoise-002.ogg",
+  "tipo": "efeito",
+  "nome": "Computador 3",
+  "categoria": "Tecnologia",
+  "quando_usar": "Variação do Computador 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/sci-fi-sounds"
+ },
+ {
+  "codigo": "fs384187.ogg",
+  "tipo": "efeito",
+  "nome": "Tique 1",
+  "categoria": "Clique",
+  "quando_usar": "Contagem, cronômetro, item passando; curtíssimo.",
+  "credito": "malle99 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/malle99/sounds/384187/"
+ },
+ {
+  "codigo": "fs528561.ogg",
+  "tipo": "efeito",
+  "nome": "Tique 2",
+  "categoria": "Clique",
+  "quando_usar": "Botão macio da tela.",
+  "credito": "Jummit (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Jummit/sounds/528561/"
+ },
+ {
+  "codigo": "fs721514.ogg",
+  "tipo": "efeito",
+  "nome": "Tique 3",
+  "categoria": "Clique",
+  "quando_usar": "Tique mínimo para listas rápidas.",
+  "credito": "BaggoNotes (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/BaggoNotes/sounds/721514/"
+ },
+ {
+  "codigo": "fs-683096-woosh.ogg",
+  "tipo": "efeito",
+  "nome": "Woosh",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena com movimento.",
+  "credito": "florianreichelt (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/florianreichelt/sounds/683096/"
+ },
+ {
+  "codigo": "fs-702773-swipe-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Deslizar",
+  "categoria": "Transição",
+  "quando_usar": "Tela deslizando para o lado, troca de página do carrossel.",
+  "credito": "LilMati (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/LilMati/sounds/702773/"
+ },
+ {
+  "codigo": "fs-786514-swoosh-v2.ogg",
+  "tipo": "efeito",
+  "nome": "Swoosh curto",
+  "categoria": "Transição",
+  "quando_usar": "Texto ou cartão entrando rápido.",
+  "credito": "migoreng1 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/migoreng1/sounds/786514/"
+ },
+ {
+  "codigo": "fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
+  "tipo": "efeito",
+  "nome": "Whoosh suave",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena discreta, sob a narração.",
+  "credito": "Sadiquecat (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Sadiquecat/sounds/816262/"
+ },
+ {
+  "codigo": "fs-850347-swipe-various.ogg",
+  "tipo": "efeito",
+  "nome": "Deslizes variados",
+  "categoria": "Transição",
+  "quando_usar": "Vários deslizes; recortar o que encaixar no corte.",
+  "credito": "Gravy42 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Gravy42/sounds/850347/"
+ },
+ {
+  "codigo": "fs-856168-cyberpunk-glitch-hologram-tran.ogg",
+  "tipo": "efeito",
+  "nome": "Transição digital",
+  "categoria": "Transição",
+  "quando_usar": "Entrada da tela do sistema com efeito tecnológico.",
+  "credito": "brktkrgll (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/brktkrgll/sounds/856168/"
+ },
+ {
+  "codigo": "kenney-interface-maximize-005.ogg",
+  "tipo": "efeito",
+  "nome": "Abrir janela 1",
+  "categoria": "Transição",
+  "quando_usar": "Janela ou tela do sistema abrindo.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-maximize-006.ogg",
+  "tipo": "efeito",
+  "nome": "Abrir janela 2",
+  "categoria": "Transição",
+  "quando_usar": "Variação do Abrir janela 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-minimize-001.ogg",
+  "tipo": "efeito",
+  "nome": "Fechar janela 1",
+  "categoria": "Transição",
+  "quando_usar": "Janela fechando, saída de um cartão.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-minimize-002.ogg",
+  "tipo": "efeito",
+  "nome": "Fechar janela 2",
+  "categoria": "Transição",
+  "quando_usar": "Variação do Fechar janela 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-scroll-001.ogg",
+  "tipo": "efeito",
+  "nome": "Rolagem 1",
+  "categoria": "Transição",
+  "quando_usar": "Lista ou relatório rolando na tela.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-scroll-002.ogg",
+  "tipo": "efeito",
+  "nome": "Rolagem 2",
+  "categoria": "Transição",
+  "quando_usar": "Variação da Rolagem 1.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "fs-323432-typing.ogg",
+  "tipo": "efeito",
+  "nome": "Digitação",
+  "categoria": "Digitação",
+  "quando_usar": "Texto sendo digitado na tela; casar com as letras.",
+  "credito": "Alivvie (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Alivvie/sounds/323432/"
+ },
+ {
+  "codigo": "fs-416777-digital-typing-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Digitação digital",
+  "categoria": "Digitação",
+  "quando_usar": "Letras aparecendo uma a uma (estilo Frase Digitada).",
+  "credito": "Sky_Motion (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Sky_Motion/sounds/416777/"
+ },
+ {
+  "codigo": "fs-447909-keyboard-typing.ogg",
+  "tipo": "efeito",
+  "nome": "Teclado",
+  "categoria": "Digitação",
+  "quando_usar": "Pessoa digitando no balcão, cadastro de produto.",
+  "credito": "Breviceps (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Breviceps/sounds/447909/"
+ },
+ {
+  "codigo": "fs-511418-data-reveal-sound.ogg",
+  "tipo": "efeito",
+  "nome": "Dados aparecendo",
+  "categoria": "Digitação",
+  "quando_usar": "Número ou relatório se revelando na tela.",
+  "credito": "Sky_Motion (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Sky_Motion/sounds/511418/"
+ },
+ {
+  "codigo": "fs-79388-keyboard-typing-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Teclado rápido",
+  "categoria": "Digitação",
+  "quando_usar": "Digitação apressada, correria do dia.",
+  "credito": "j1987 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/j1987/sounds/79388/"
+ },
+ {
+  "codigo": "kenney-digital-pepsound1.ogg",
+  "tipo": "efeito",
+  "nome": "Bipe digital",
+  "categoria": "Notificação",
+  "quando_usar": "Bipe curto de aparelho; leitura de código, aviso.",
+  "credito": "Kenney (kenney.nl)",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "fs209578.ogg",
+  "tipo": "efeito",
+  "nome": "Caixa registradora",
+  "categoria": "Loja",
+  "quando_usar": "Venda fechada no caixa; o som clássico de \"vendeu\".",
+  "credito": "Zott820 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Zott820/sounds/209578/"
+ },
+ {
+  "codigo": "fs184438.ogg",
+  "tipo": "efeito",
+  "nome": "Caixa registradora curta",
+  "categoria": "Loja",
+  "quando_usar": "Venda fechada, versão mais curta.",
+  "credito": "CapsLok (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/CapsLok/sounds/184438/"
+ },
+ {
+  "codigo": "fs351304.ogg",
+  "tipo": "efeito",
+  "nome": "Cha-ching",
+  "categoria": "Loja",
+  "quando_usar": "Dinheiro entrando, lucro, economia mostrada na tela.",
+  "credito": "deleted_user_96253 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/deleted_user_96253/sounds/351304/"
+ },
+ {
+  "codigo": "fs202531.ogg",
+  "tipo": "efeito",
+  "nome": "Gaveta do caixa e cupom",
+  "categoria": "Loja",
+  "quando_usar": "Gaveta abrindo com o cupom saindo: fim de uma venda.",
+  "credito": "kalisemorrison (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/kalisemorrison/sounds/202531/"
+ },
+ {
+  "codigo": "fs144418.ogg",
+  "tipo": "efeito",
+  "nome": "Bipe do leitor de código",
+  "categoria": "Loja",
+  "quando_usar": "Produto passando no leitor de código de barras.",
+  "credito": "zerolagtime (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/zerolagtime/sounds/144418/"
+ },
+ {
+  "codigo": "fs202530.ogg",
+  "tipo": "efeito",
+  "nome": "Bipe do leitor curto",
+  "categoria": "Loja",
+  "quando_usar": "Vários produtos passando rápido no leitor.",
+  "credito": "kalisemorrison (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/kalisemorrison/sounds/202530/"
+ },
+ {
+  "codigo": "fs782936.ogg",
+  "tipo": "efeito",
+  "nome": "Bipe do caixa",
+  "categoria": "Loja",
+  "quando_usar": "Tecla do PDV, item registrado; curtíssimo.",
+  "credito": "HerrLevin_ (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/HerrLevin_/sounds/782936/"
+ },
+ {
+  "codigo": "fs638835.ogg",
+  "tipo": "efeito",
+  "nome": "Pagamento por aproximação",
+  "categoria": "Loja",
+  "quando_usar": "Cartão ou celular pagando na maquininha.",
+  "credito": "Mega-X-stream (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Mega-X-stream/sounds/638835/"
+ },
+ {
+  "codigo": "fs16942.ogg",
+  "tipo": "efeito",
+  "nome": "Impressora de cupom curta",
+  "categoria": "Loja",
+  "quando_usar": "Cupom fiscal saindo, nota emitida.",
+  "credito": "cognito perceptu (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/cognito%20perceptu/sounds/16942/"
+ },
+ {
+  "codigo": "fs476011.ogg",
+  "tipo": "efeito",
+  "nome": "Impressora de cupom",
+  "categoria": "Loja",
+  "quando_usar": "Cupom ou relatório sendo impresso; versão mais longa.",
+  "credito": "thepodcastdoctor (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/thepodcastdoctor/sounds/476011/"
+ },
+ {
+  "codigo": "fs350876.ogg",
+  "tipo": "efeito",
+  "nome": "Moeda",
+  "categoria": "Loja",
+  "quando_usar": "Uma moeda: troco, centavo que faz diferença.",
+  "credito": "cabled_mess (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/cabled_mess/sounds/350876/"
+ },
+ {
+  "codigo": "fs510735.ogg",
+  "tipo": "efeito",
+  "nome": "Moedas na mesa",
+  "categoria": "Loja",
+  "quando_usar": "Troco no balcão, dinheiro perdido no fim do mês.",
+  "credito": "HoseNoseSounds (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/HoseNoseSounds/sounds/510735/"
+ },
+ {
+  "codigo": "fs178097.ogg",
+  "tipo": "efeito",
+  "nome": "Contadora de notas",
+  "categoria": "Loja",
+  "quando_usar": "Fechamento do caixa, dinheiro sendo contado.",
+  "credito": "madvedj (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/madvedj/sounds/178097/"
+ },
+ {
+  "codigo": "fs353125.ogg",
+  "tipo": "efeito",
+  "nome": "Papel",
+  "categoria": "Loja",
+  "quando_usar": "Papelada, controle no caderno, nota em papel.",
+  "credito": "BenjaminNelan (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/BenjaminNelan/sounds/353125/"
+ },
+ {
+  "codigo": "fs362624.ogg",
+  "tipo": "efeito",
+  "nome": "Carimbo",
+  "categoria": "Loja",
+  "quando_usar": "Aprovado, conferido, regra cumprida.",
+  "credito": "kermite607 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/kermite607/sounds/362624/"
+ },
+ {
+  "codigo": "fs380482.ogg",
+  "tipo": "efeito",
+  "nome": "Aviso de notificação",
+  "categoria": "Notificação",
+  "quando_usar": "Alerta do sistema: estoque baixo, validade vencendo.",
+  "credito": "Jofae (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Jofae/sounds/380482/"
+ },
+ {
+  "codigo": "fs782969.ogg",
+  "tipo": "efeito",
+  "nome": "Notificação de celular",
+  "categoria": "Notificação",
+  "quando_usar": "Mensagem de cliente, pedido pelo WhatsApp.",
+  "credito": "qubodup (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/qubodup/sounds/782969/"
+ },
+ {
+  "codigo": "fs872984.ogg",
+  "tipo": "efeito",
+  "nome": "Sino do forno",
+  "categoria": "Loja",
+  "quando_usar": "Fornada pronta na padaria; plim do forno ou micro-ondas.",
+  "credito": "CAT-FOX_ALEX (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/CAT-FOX_ALEX/sounds/872984/"
+ },
+ {
+  "codigo": "fs431588.ogg",
+  "tipo": "efeito",
+  "nome": "Foto da tela",
+  "categoria": "Tecnologia",
+  "quando_usar": "Print da tela, relatório \"fotografado\", antes e depois.",
+  "credito": "pooky1 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/pooky1/sounds/431588/"
+ },
+ {
+  "codigo": "fs442943.ogg",
+  "tipo": "efeito",
+  "nome": "Subiu de nível",
+  "categoria": "Sucesso",
+  "quando_usar": "Meta batida, melhora no resultado.",
+  "credito": "qubodup (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/qubodup/sounds/442943/"
  }
 ]
