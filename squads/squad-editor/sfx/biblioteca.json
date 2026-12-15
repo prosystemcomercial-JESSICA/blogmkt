@@ -1,0 +1,412 @@
+[
+ {
+  "codigo": "click.ogg",
+  "tipo": "efeito",
+  "nome": "Click",
+  "categoria": "Clique",
+  "quando_usar": "Clique ou linha da tela acendendo; bem baixo.",
+  "credito": "adh.dreaming (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/adh.dreaming/sounds/671105/"
+ },
+ {
+  "codigo": "fs-127197-fast-simple-chop-5-aif.ogg",
+  "tipo": "efeito",
+  "nome": "Fast simple chop 5",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
+  "credito": "dave.des (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/dave.des/sounds/127197/"
+ },
+ {
+  "codigo": "fs-169867-swoosh.ogg",
+  "tipo": "efeito",
+  "nome": "Swoosh",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
+  "credito": "Halgrimm (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Halgrimm/sounds/169867/"
+ },
+ {
+  "codigo": "fs-174363-rewind.ogg",
+  "tipo": "efeito",
+  "nome": "Rewind",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "kasa90 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/kasa90/sounds/174363/"
+ },
+ {
+  "codigo": "fs-177242-cinematic-impact.ogg",
+  "tipo": "efeito",
+  "nome": "Cinematic impact",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "deleted_user_3277771 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/deleted_user_3277771/sounds/177242/"
+ },
+ {
+  "codigo": "fs-258269-mouth-pop.ogg",
+  "tipo": "efeito",
+  "nome": "Mouth pop",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "jcallison (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/jcallison/sounds/258269/"
+ },
+ {
+  "codigo": "fs-447910-plop.ogg",
+  "tipo": "efeito",
+  "nome": "Plop",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Breviceps (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Breviceps/sounds/447910/"
+ },
+ {
+  "codigo": "fs-464250-echo-chromatic-riser-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Echo chromatic riser",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "DylanTheFish (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/DylanTheFish/sounds/464250/"
+ },
+ {
+  "codigo": "fs-467951-ui-button-click.ogg",
+  "tipo": "efeito",
+  "nome": "Ui button click",
+  "categoria": "Clique",
+  "quando_usar": "Clique ou linha da tela acendendo; bem baixo.",
+  "credito": "benzix2 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/benzix2/sounds/467951/"
+ },
+ {
+  "codigo": "fs-514833-user-interface-menu-sounds-wav.ogg",
+  "tipo": "efeito",
+  "nome": "User interface menu sounds",
+  "categoria": "Clique",
+  "quando_usar": "Clique ou linha da tela acendendo; bem baixo.",
+  "credito": "oussamaben (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/oussamaben/sounds/514833/"
+ },
+ {
+  "codigo": "fs-685256-riser-sound-effect-short-wav.ogg",
+  "tipo": "efeito",
+  "nome": "Riser sound effect short",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "syntheffects (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/syntheffects/sounds/685256/"
+ },
+ {
+  "codigo": "fs-824189-pop-in-sfx.ogg",
+  "tipo": "efeito",
+  "nome": "Pop in sfx",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Sadiquecat (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Sadiquecat/sounds/824189/"
+ },
+ {
+  "codigo": "fs202230.ogg",
+  "tipo": "efeito",
+  "nome": "Aparecer 230",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "deraj (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/deraj/sounds/202230/"
+ },
+ {
+  "codigo": "fs323738.ogg",
+  "tipo": "efeito",
+  "nome": "Aparecer 738",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Reitanna (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Reitanna/sounds/323738/"
+ },
+ {
+  "codigo": "fs393811.ogg",
+  "tipo": "efeito",
+  "nome": "Transição 811",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
+  "credito": "deleted_user_6479820 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/deleted_user_6479820/sounds/393811/"
+ },
+ {
+  "codigo": "fs524817.ogg",
+  "tipo": "efeito",
+  "nome": "Impacto 817",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "DeVern (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/DeVern/sounds/524817/"
+ },
+ {
+  "codigo": "fs527522.ogg",
+  "tipo": "efeito",
+  "nome": "Aparecer 522",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Narjara (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Narjara/sounds/527522/"
+ },
+ {
+  "codigo": "fs745291.ogg",
+  "tipo": "efeito",
+  "nome": "Impacto 291",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "SamsterBirdies (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/SamsterBirdies/sounds/745291/"
+ },
+ {
+  "codigo": "fs867126.ogg",
+  "tipo": "efeito",
+  "nome": "Subida 126",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "Diim_1 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Diim_1/sounds/867126/"
+ },
+ {
+  "codigo": "impact.ogg",
+  "tipo": "efeito",
+  "nome": "Impact",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "peoplearehappy (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/peoplearehappy/sounds/841274/"
+ },
+ {
+  "codigo": "kenney-digital-phaserup1.ogg",
+  "tipo": "efeito",
+  "nome": "Phaserup1",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-digital-phaserup2.ogg",
+  "tipo": "efeito",
+  "nome": "Phaserup2",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-digital-phaserup3.ogg",
+  "tipo": "efeito",
+  "nome": "Phaserup3",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-digital-powerup1.ogg",
+  "tipo": "efeito",
+  "nome": "Powerup1",
+  "categoria": "Sucesso",
+  "quando_usar": "Sucesso ou alerta resolvido.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-digital-powerup2.ogg",
+  "tipo": "efeito",
+  "nome": "Powerup2",
+  "categoria": "Sucesso",
+  "quando_usar": "Sucesso ou alerta resolvido.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-digital-powerup3.ogg",
+  "tipo": "efeito",
+  "nome": "Powerup3",
+  "categoria": "Sucesso",
+  "quando_usar": "Sucesso ou alerta resolvido.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/digital-audio"
+ },
+ {
+  "codigo": "kenney-impact-impactpunch-heavy-000.ogg",
+  "tipo": "efeito",
+  "nome": "Impactpunch heavy 000",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "codigo": "kenney-impact-impactpunch-heavy-001.ogg",
+  "tipo": "efeito",
+  "nome": "Impactpunch heavy 001",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "codigo": "kenney-impact-impactsoft-heavy-000.ogg",
+  "tipo": "efeito",
+  "nome": "Impactsoft heavy 000",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "codigo": "kenney-impact-impactsoft-heavy-001.ogg",
+  "tipo": "efeito",
+  "nome": "Impactsoft heavy 001",
+  "categoria": "Impacto",
+  "quando_usar": "Revelação ou número final; o efeito mais alto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/impact-sounds"
+ },
+ {
+  "codigo": "kenney-interface-drop-001.ogg",
+  "tipo": "efeito",
+  "nome": "Drop 001",
+  "categoria": "Assentar",
+  "quando_usar": "Objeto que assenta no lugar.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-drop-002.ogg",
+  "tipo": "efeito",
+  "nome": "Drop 002",
+  "categoria": "Assentar",
+  "quando_usar": "Objeto que assenta no lugar.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-drop-003.ogg",
+  "tipo": "efeito",
+  "nome": "Drop 003",
+  "categoria": "Assentar",
+  "quando_usar": "Objeto que assenta no lugar.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-maximize-001.ogg",
+  "tipo": "efeito",
+  "nome": "Maximize 001",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-maximize-002.ogg",
+  "tipo": "efeito",
+  "nome": "Maximize 002",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-pluck-001.ogg",
+  "tipo": "efeito",
+  "nome": "Pluck 001",
+  "categoria": "Assentar",
+  "quando_usar": "Objeto que assenta no lugar.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "kenney-interface-pluck-002.ogg",
+  "tipo": "efeito",
+  "nome": "Pluck 002",
+  "categoria": "Assentar",
+  "quando_usar": "Objeto que assenta no lugar.",
+  "credito": "Kenney",
+  "licenca": "CC0",
+  "fonte": "https://kenney.nl/assets/interface-sounds"
+ },
+ {
+  "codigo": "pop.ogg",
+  "tipo": "efeito",
+  "nome": "Pop",
+  "categoria": "Aparecer",
+  "quando_usar": "Objeto, cartão ou pílula aparecendo; no quadro, curto.",
+  "credito": "ethernel0 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/ethernel0/sounds/776016/"
+ },
+ {
+  "codigo": "riser.ogg",
+  "tipo": "efeito",
+  "nome": "Riser",
+  "categoria": "Subida",
+  "quando_usar": "Subida até a revelação: termina no impacto (1 a 3 s).",
+  "credito": "BeaconStudio (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/BeaconStudio/sounds/859482/"
+ },
+ {
+  "codigo": "tick.ogg",
+  "tipo": "efeito",
+  "nome": "Tick",
+  "categoria": "Clique",
+  "quando_usar": "Clique ou linha da tela acendendo; bem baixo.",
+  "credito": "Squirrel_404 (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/Squirrel_404/sounds/683048/"
+ },
+ {
+  "codigo": "whoosh.ogg",
+  "tipo": "efeito",
+  "nome": "Whoosh",
+  "categoria": "Transição",
+  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
+  "credito": "qubodup (Freesound)",
+  "licenca": "CC0",
+  "fonte": "https://freesound.org/people/qubodup/sounds/60013/"
+ }
+]
