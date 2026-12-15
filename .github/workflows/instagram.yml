@@ -36,6 +36,15 @@ jobs:
         with:
           node-version: 22
 
+      # O que a Jessica aprovou no Orbit entra na agenda, no dia do ramo certo (importar-orbit.py, 15/12/2026).
+      - name: Trazer aprovados do Orbit
+        if: ${{ !inputs.id && !inputs.teste }}
+        continue-on-error: true
+        env:
+          ORBIT_EMAIL: ${{ secrets.ORBIT_EMAIL }}
+          ORBIT_SENHA: ${{ secrets.ORBIT_SENHA }}
+        run: python3 instagram/importar-orbit.py --trazer-aprovados --enviar
+
       - name: Publicar
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
