@@ -26,7 +26,7 @@ const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losang
 K.inicia(() => {
   // 1 · a especialista apresenta os 3 números
   fundo('#c1', 'azul'); losango('#c1', 700, 180, 420); losango('#c1', -140, 1220, 320);
-  const moca = el('#s1', `<div class="obj" style="left:230px;top:820px;width:1000px"><img src="../_motor/obj/farmaceutica.png"></div>`);
+  const moca = el('#s1', `<div class="obj" style="left:200px;top:1000px;width:1100px"><img src="../_motor/obj/farmaceutica.png"></div>`);
   cena('#s1', 0, 4.8); camera('#c1', 0, 4.6);
   tl.fromTo(moca, { x: 260, opacity: 0, filter: 'blur(14px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, 0);
   tl.to(moca, { x: -30, duration: 4, ease: 'sine.inOut' }, .6); som('whoosh', 0);

@@ -26,3 +26,6 @@ site/linknabio/previa.html
 # LPs montadas (saída do site/lp/montar_lp.py)
 site/lp/farmacia.html
 site/lp/padaria.html
+
+# Vídeo final de cada Reel da pasta 12-estilos: a cópia versionada fica em instagram/midia
+outputs/criativos/reels/12-estilos/*/video.mp4
