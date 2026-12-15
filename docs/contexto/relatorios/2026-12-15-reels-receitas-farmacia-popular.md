@@ -26,3 +26,14 @@
 
 ## Próxima sessão
 Veja a decisão da Jessica no Orbit e leve para a agenda ou ajuste. Skills: `motion-prosystem` e `watch-video` para conferir o resultado.
+
+## Revisão: estilo Cidade em Miniatura (mesmo dia)
+- **Pedido:** "Não saiu como a inspiração." A Jessica pediu o estilo Cidade em Miniatura (@lucassena, DedXqrUxsBU), com bonequinhos 3D fazendo o que a narração diz.
+- **Feito:**
+  - Reels 14 em `outputs/criativos/reels/12-estilos/14-cidade-miniatura-receitas/`, com roteiro novo e voz da Thalita.
+  - Cena 3D em Three.js 0.169: cidade clara, farmácia azul tipo casa de boneca, multidão nas calçadas, clientes, atendente, caixas, fiscais, scanner e notebook com a tela real. A posição de cada bonequinho sai do tempo da timeline, então o render quadro a quadro é exato.
+  - Novos no `_motor`: `three.cjs.js` (com `three-LICENSE.txt`) e `obj/receitas-scanner.js` (tela em base64).
+- **Por que assim:** em `file://` o navegador bloqueia módulo ES e textura de imagem local, por isso o three.js entra como script comum e a tela entra embutida.
+- **Verificado:** `checar_margens` OK; áudio −14,3 LUFS; MP4 com 1080×1920, 30 fps, AAC 48 kHz estéreo e 34,3 s; 6 quadros do MP4 conferidos.
+- **Orbit:** a mesma peça (`reels-farmacia-popular-receitas`) volta para "Para aprovar" com o vídeo novo. O Reels 13 fica na pasta só como histórico.
+- **Pendente:** a aprovação da Jessica no Orbit.
