@@ -1315,11 +1315,18 @@
     "id": "story-google-fluxo-de-caixa-janeiro-padaria",
     "quando": "2026-12-15T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Ter 15/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-15-fluxo-de-caixa-janeiro-padaria.jpg"
-    ]
+    ],
+    "ids": [
+      "18051529352831054"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-15T20:01:28.715Z",
+    "media_id": "18051529352831054",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "frase-escala-hoje-v2",
@@ -2519,6 +2526,387 @@
     ],
     "capa": "instagram/midia/reels-padaria-preco-2027.jpg",
     "legenda": "Preço de venda na padaria em 2027: o preço do balcão pode até ser o mesmo de 2026. E o que sobra, também?\n\nUm exemplo: um croissant vendido a R$ 10,00 custava R$ 6,00 e deixava R$ 4,00. Com farinha, energia, embalagem e salário mais caros, o custo foi para R$ 7,80 e a sobra caiu para R$ 2,20. Os números são de exemplo, mas a conta é a mesma em qualquer padaria.\n\nComece o ano refazendo essa conta para os dez produtos que mais vendem. E confirme com seu contador como a CBS entra no seu caso.\n\nNo ProSystem, a precificação coloca o custo de operar a loja na conta do preço de venda.\n\nQuando foi que você refez essa conta? Fale com um especialista pelo link da bio.\n\n#padaria #precificacao #gestaodepadaria #sistemaparapadaria",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-padaria-rentabilidade-2027",
+    "quando": "2026-12-17T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-1.jpg",
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-2.jpg",
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-3.jpg",
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-4.jpg",
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-5.jpg",
+      "instagram/midia/carrossel-padaria-rentabilidade-v1-6.jpg"
+    ],
+    "legenda": "Rentabilidade por produto na padaria: o item que mais sai do balcão nem sempre é o que mais deixa dinheiro. Farinha, energia, embalagem e salário mudam o custo, e o preço nem sempre acompanha.\n\nNo ProSystem, a consulta das vendas do período leva ao relatório de rentabilidade, produto a produto. Você escolhe ver todos, só os positivos ou só os de rentabilidade negativa, e enxerga onde precisa mudar a estratégia.\n\nCom esse número, a decisão de ajustar preço, receita ou produção deixa de ser no olho. Antes de tirar um produto da vitrine, confira se ele não era justamente um dos que dão lucro.\n\nComece 2027 olhando os dez produtos que mais vendem. Quer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #rentabilidade #precificacao #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-relatorios-favoritos",
+    "quando": "2026-12-17T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-relatorios-favoritos.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-relatorios-favoritos.jpg",
+    "legenda": "Relatórios favoritos na padaria: chega de procurar o mesmo relatório toda semana na lista.\n\nNo ProSystem, é só marcar a caixa do relatório que você mais usa e clicar em Favoritos para ver só os seus. Para tirar, basta desmarcar. E a coluna Execuções mostra quantas vezes cada relatório foi usado, para você ver os mais usados primeiro.\n\nCaixa, estoque, vendas e balança: os relatórios da rotina ficam a um clique. Menos tempo procurando, mais tempo cuidando da padaria.\n\nUm bom começo para 2027: separe os cinco relatórios que você abre toda semana. Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #relatorios #sistemaparapadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-ticket-medio",
+    "quando": "2026-12-19T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-ticket-medio.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-ticket-medio.jpg",
+    "legenda": "Ticket médio da padaria é quanto cada cliente deixa no caixa, em média. E ele cresce com o que vai junto com o pão: o café, o leite, o queijo.\n\nAntes de pensar em atrair mais gente, vale olhar quem já entra todo dia. Um item a mais por cliente faz diferença no fim do mês e no planejamento de 2027.\n\nNa versão Plus do ProSystem, o painel de indicadores mostra o ticket médio, o total de atendimentos e a média diária de vendas, com filtro por período, para comparar um mês com o outro.\n\nO que o seu cliente leva junto com o pão? Fale com um especialista pelo link da bio.\n\n#padaria #ticketmedio #gestaodepadaria #sistemaparapadaria",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-farmacia-rentabilidade-2027",
+    "quando": "2026-12-18T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-1.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-2.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-3.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-4.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-5.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v1-6.jpg"
+    ],
+    "legenda": "Rentabilidade por produto na farmácia: vender muito não quer dizer ganhar bem. Tem item que gira todo dia e, depois do custo e do desconto, deixa pouco ou até tira dinheiro do caixa.\n\nNo ProSystem, a consulta de vendas do período mostra documento, produto, quantidade, valor e totais. Daí sai o relatório de rentabilidade, produto a produto. Você escolhe ver todos, só os de rentabilidade positiva ou só os de rentabilidade negativa.\n\nCom essa lista na mão, fica mais fácil decidir o que revisar primeiro: preço, desconto ou compra. Um bom começo para 2027 é olhar os produtos negativos do último trimestre.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #rentabilidade #lucro #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-validade-v4",
+    "quando": "2026-12-18T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-validade-v4.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-validade-v4.jpg",
+    "legenda": "Controle de validade na farmácia é controle de dinheiro. O lote que vence no fundo da prateleira já foi pago, ocupou espaço e sai do estoque sem deixar nada no caixa.\n\nCom o ProSystem, o lote e a data de validade ficam ligados ao produto, e o sistema avisa antes do vencimento. Assim dá tempo de colocar na frente o que vence primeiro, ajustar a próxima compra e evitar que o mesmo item sobre de novo.\n\nDezembro é um bom mês para fazer essa conferência. Comece pelos produtos que vencem até março de 2027 e entre no ano novo sabendo o que precisa sair da prateleira.\n\nMais de 600 clientes já usam o ProSystem na gestão do negócio. Quer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #controledevalidade #gestaodefarmacia #estoque #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-padaria-metas-2027",
+    "quando": "2026-12-19T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-metas-v1-1.jpg",
+      "instagram/midia/carrossel-padaria-metas-v1-2.jpg",
+      "instagram/midia/carrossel-padaria-metas-v1-3.jpg",
+      "instagram/midia/carrossel-padaria-metas-v1-4.jpg",
+      "instagram/midia/carrossel-padaria-metas-v1-5.jpg",
+      "instagram/midia/carrossel-padaria-metas-v1-6.jpg"
+    ],
+    "legenda": "Metas de vendas na padaria só funcionam quando a equipe sabe o que você espera e consegue acompanhar o resultado durante o mês.\n\nNo ProSystem, você cadastra a campanha com início e fim e define metas por funcionário: por grupo, subgrupo, fabricante ou uma meta geral da loja, em reais ou em percentual. Dá para lançar a mesma meta para a equipe toda de uma vez.\n\nO relatório Metas por funcionário mostra meta, total vendido e percentual alcançado. E cada colaborador vê as próprias metas e resultados ao registrar o ponto, sem depender de planilha.\n\nJaneiro de 2027 é um bom mês para a primeira campanha, com meta para confeitaria, salgados ou encomendas. Fale com um especialista pelo link da bio.\n\n#padaria #metasdevendas #equipe #gestaodepadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-encomendas",
+    "quando": "2026-12-22T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-encomendas.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-encomendas.jpg",
+    "legenda": "Encomendas de Natal na padaria: quando tudo fica no caderno, o erro só aparece na hora da retirada. Bolo, 2 kg, sexta. Mas sexta a que horas? E de quem é?\n\nAnote sempre quatro campos:\n\n1. Nome e telefone de quem pediu.\n2. Item e quantidade, sem abreviar.\n3. Dia e hora da retirada.\n4. O sinal, com o valor registrado.\n\nCom os quatro preenchidos, ninguém no balcão precisa adivinhar, e a retirada fica rápida até no dia mais cheio de dezembro. Mostre este vídeo para quem atende o telefone.\n\nQuantas encomendas estão no seu caderno hoje? Fale com um especialista pelo link da bio.\n\n#padaria #encomendasdenatal #gestaodepadaria #panificacao",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-suporte-troca-de-sistema",
+    "quando": "2026-12-20T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de geral).",
+    "imagens": [
+      "instagram/midia/reels-suporte-troca-de-sistema.mp4"
+    ],
+    "capa": "instagram/midia/reels-suporte-troca-de-sistema.jpg",
+    "legenda": "Trocar o sistema da farmácia ou da padaria dá receio: e se o caixa parar? E se ninguém atender?\n\nNa ProSystem, o suporte é humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo. O primeiro contato é pelo WhatsApp, com áudio, texto ou print da tela.\n\nSão mais de 600 clientes e mais de 16 anos de experiência.\n\nAntes de decidir, anote o que mais pesa para você: o medo de o caixa parar, a falta de atendimento no fim de semana ou o tempo para a equipe aprender. Com isso na mão, a conversa fica objetiva.\n\nO que ainda segura a sua troca em 2027? Fale com um especialista pelo link da bio.\n\n#sistemaparafarmacia #sistemaparapadaria #suporte #prosystem",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-farmacia-descontos-2027",
+    "quando": "2026-12-21T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-descontos-v1-1.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v1-2.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v1-3.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v1-4.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v1-5.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v1-6.jpg"
+    ],
+    "legenda": "Análise de descontos na farmácia: o desconto dado no balcão sai da margem, e nem sempre alguém confere quanto saiu.\n\nNo ProSystem, a Análise de Descontos mostra, por grupo ou subgrupo e por período, a venda bruta, a venda líquida, o custo, a rentabilidade, o desconto médio praticado e o desconto pretendido, conforme a margem configurada. Dá para abrir um subgrupo e ver produto a produto.\n\nAntes de mudar um desconto, você ainda estima a venda nova e a rentabilidade projetada. Assim a decisão vem da conta, não do palpite.\n\nPara começar 2027, compare o desconto médio com o pretendido nos três subgrupos que mais vendem. Quer ver isso na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #descontos #margemdelucro #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-cbs-2027-v1",
+    "quando": "2026-12-21T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-cbs-2027-v1.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-cbs-2027-v1.jpg",
+    "legenda": "CBS na farmácia em 2027: o xampu e o antibiótico que saem na mesma compra vão pagar alíquotas diferentes. No regime regular, o xampu fica na alíquota padrão, de 10,4%, e o antibiótico com registro na Anvisa tem redução de 60%, o que leva a CBS a 4,16%.\n\nQuem informa isso ao caixa é o cadastro do produto. Um antibiótico classificado como perfumaria pode sair na nota com a alíquota cheia, e o erro se repete a cada venda até alguém corrigir o item.\n\nVale separar um tempo antes da virada para revisar a classificação fiscal com o seu contador, começando pelos produtos que mais vendem. Alguns medicamentos têm alíquota zero, e farmácias do Simples Nacional seguem regras próprias, então confirme com ele o que se aplica ao seu caso.\n\nQuer conversar sobre a gestão da sua farmácia em 2027? Fale com um especialista da ProSystem pelo link da bio.\n\n#farmacia #reformatributaria #CBS #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-padaria-descontos-2027",
+    "quando": "2026-12-22T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-descontos-v1-1.jpg",
+      "instagram/midia/carrossel-padaria-descontos-v1-2.jpg",
+      "instagram/midia/carrossel-padaria-descontos-v1-3.jpg",
+      "instagram/midia/carrossel-padaria-descontos-v1-4.jpg",
+      "instagram/midia/carrossel-padaria-descontos-v1-5.jpg",
+      "instagram/midia/carrossel-padaria-descontos-v1-6.jpg"
+    ],
+    "legenda": "Desconto na padaria parece pequeno no balcão: um arredondamento aqui, um agrado ali. No fim do mês, ele aparece como margem que faltou.\n\nNo ProSystem, a Análise de Descontos mostra, por grupo ou subgrupo e por período, a venda bruta, a venda líquida, o custo, a rentabilidade, o desconto médio praticado e o desconto pretendido. Dá para abrir um grupo e ver produto a produto, com custo, lucro e preço de venda.\n\nAntes de fazer uma promoção, você estima a venda nova e a rentabilidade projetada com o desconto que pretende dar. Assim a promoção vende mais sem tirar o lucro.\n\nPara 2027, defina o desconto máximo de cada grupo e acompanhe todo mês. Fale com um especialista pelo link da bio.\n\n#padaria #descontos #margemdelucro #gestaodepadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-rentabilidade-produto",
+    "quando": "2026-12-24T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-rentabilidade-produto.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-rentabilidade-produto.jpg",
+    "legenda": "Vender muito não é lucrar muito. Na padaria, tem produto que enche o balcão e esvazia a margem: farinha, energia e embalagem sobem, e o preço nem sempre acompanha.\n\nO jeito de saber é olhar produto a produto. No ProSystem, você lista a rentabilidade do período e filtra só os positivos ou só os negativos. Aí fica claro onde mudar: preço, receita ou produção.\n\nAntes de tirar um produto da vitrine, confira se ele não era justamente um dos que dão lucro.\n\nComece 2027 sabendo quais campeões de vendas dão lucro de verdade. Fale com um especialista pelo link da bio.\n\n#padaria #rentabilidade #lucro #gestaodepadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "estatico-farmacia-desconto-sem-controle",
+    "quando": "2026-12-23T12:30:00-03:00",
+    "tipo": "imagem",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/farmacia-desconto-sem-controle-v1.jpg"
+    ],
+    "legenda": "Desconto sem controle na farmácia é margem que sai pela porta sem ninguém perceber. Cada real abatido no balcão vem do lucro, não do preço de tabela.\n\nUm jeito simples de conferir: compare o desconto médio que a equipe pratica com o desconto que você planejou para cada grupo. Quando a diferença é grande, vale rever a regra antes de rever o preço.\n\nNo ProSystem, a Análise de Descontos faz essa comparação por grupo, subgrupo e período, com venda bruta, venda líquida, custo e rentabilidade lado a lado, e ainda projeta o resultado de um desconto novo.\n\nComece 2027 sabendo quanto o desconto custa. Fale com um especialista pelo link da bio.\n\n#farmacia #descontos #margemdelucro #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "carrossel-farmacia-metas-2027",
+    "quando": "2026-12-23T18:00:00-03:00",
+    "tipo": "carrossel",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-metas-v1-1.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v1-2.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v1-3.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v1-4.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v1-5.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v1-6.jpg"
+    ],
+    "legenda": "Metas de funcionários na farmácia funcionam quando a equipe consegue ver o próprio resultado durante a campanha, e não só no fim do mês.\n\nNo ProSystem, a Meta Funcionário fica no Financeiro. Você cria a campanha com início e fim e define metas por fabricante, grupo, subgrupo ou uma meta geral, em reais ou em percentual. Também dá para lançar a mesma meta para vários funcionários de uma vez.\n\nO relatório Metas por funcionário mostra meta, total vendido e percentual alcançado, com uma bolinha que indica o que ainda não foi atingido. E o colaborador vê as metas e os resultados dele ao registrar o ponto.\n\nQue tal começar 2027 com a primeira campanha de janeiro já cadastrada? Fale com um especialista pelo link da bio.\n\n#farmacia #metasdevendas #equipedevendas #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-regras-desconto",
+    "quando": "2026-12-23T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-regras-desconto.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-regras-desconto.jpg",
+    "legenda": "Desconto na farmácia sem regra vira margem perdida. Neste Reels, quatro regras simples para controlar o desconto do balcão:\n\n1. Compare o desconto médio com o desconto pretendido.\n2. Olhe cada subgrupo, não só o total: genérico, ético e similar se comportam diferente.\n3. Simule antes de mudar o desconto.\n4. Acompanhe a rentabilidade todo mês.\n\nNo ProSystem, a Análise de Descontos mostra tudo isso por grupo, subgrupo e período, com venda bruta, venda líquida, custo e rentabilidade lado a lado, e ainda projeta o resultado de um desconto novo.\n\nPara 2027, escolha uma regra e comece por ela já em janeiro. Fale com um especialista pelo link da bio.\n\n#farmacia #descontos #margemdelucro #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "estatico-padaria-relatorios-favoritos",
+    "quando": "2026-12-24T12:30:00-03:00",
+    "tipo": "imagem",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/padaria-relatorios-favoritos-v1.jpg"
+    ],
+    "legenda": "Relatórios da padaria em um clique: quem confere caixa, estoque e vendas toda semana sabe quanto tempo perde procurando o mesmo relatório na lista.\n\nNo ProSystem, a lista de relatórios do Admin tem favoritos. É só marcar a caixa na frente do relatório que você mais usa e, depois, clicar no botão Favoritos para ver só eles. Para tirar, basta desmarcar.\n\nA lista também tem a coluna Execuções, que mostra quantas vezes cada relatório foi listado. Clique nela e a lista se reorganiza do mais usado para o menos usado.\n\nUm bom começo para 2027: separe os cinco relatórios que você abre toda semana. Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #relatorios #sistemaparapadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-metas-funcionarios",
+    "quando": "2026-12-25T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-metas-funcionarios.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-metas-funcionarios.jpg",
+    "legenda": "Metas de funcionários na farmácia: sua equipe sabe quanto falta para bater a meta? Neste Reels, o passo a passo no ProSystem:\n\nNo Financeiro, abra a Meta Funcionário. Crie a campanha com início e fim. Defina a meta por fabricante, grupo, subgrupo ou uma meta geral. Depois, liste o relatório Metas por funcionário: a bolinha vermelha mostra o que ainda falta atingir.\n\nE cada colaborador vê as próprias metas e resultados ao registrar o ponto, durante a campanha, e não só no fim do mês.\n\nQue tal começar 2027 com a campanha de janeiro já cadastrada? Fale com um especialista pelo link da bio.\n\n#farmacia #metasdevendas #equipedevendas #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "estatico-padaria-vende-muito-lucra-pouco",
+    "quando": "2026-12-26T12:30:00-03:00",
+    "tipo": "imagem",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/padaria-vende-muito-lucra-pouco-v1.jpg"
+    ],
+    "legenda": "Vende muito e lucra pouco: esse pode ser o produto campeão do seu balcão. Quando o custo sobe e o preço fica, a fila continua, mas a sobra encolhe.\n\nO jeito de saber é olhar a rentabilidade produto a produto, num período fechado, e não só o total vendido. Os produtos com rentabilidade negativa são os primeiros a revisar: preço, receita, porção ou desconto.\n\nNo ProSystem, o relatório de rentabilidade mostra cada produto vendido na loja e deixa você filtrar só os positivos ou só os negativos.\n\nAntes de virar o ano, confira os campeões de vendas de 2026 e entre em 2027 sabendo quais dão lucro de verdade. Fale com um especialista pelo link da bio.\n\n#padaria #rentabilidade #lucro #gestaodepadaria #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-comprar-no-olho",
+    "quando": "2026-12-26T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-comprar-no-olho.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-comprar-no-olho.jpg",
+    "legenda": "Compras da padaria no olho saem caras. Quando a compra é demais, o dinheiro fica parado na prateleira; quando é de menos, o produto falta na hora da venda.\n\nNo ProSystem, a sugestão de compra compara o estoque atual com o estoque mínimo e o máximo de cada produto e calcula quanto comprar. Exemplo: tem uma unidade e o máximo é sete? Ele sugere comprar seis.\n\nNa mesma tela aparecem a média de vendas, as datas da última venda e da última entrada e, em Compras, quanto cada fornecedor cobrou nos últimos doze meses. Depois é só gravar a sugestão como pedido ou imprimir a lista.\n\nPara 2027, revise o mínimo e o máximo dos produtos que mais vendem antes do primeiro pedido do ano. Fale com um especialista pelo link da bio.\n\n#padaria #comprasdepadaria #estoque #prosystem #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-3-numeros-2026",
+    "quando": "2026-12-28T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-3-numeros-2026.mp4"
+    ],
+    "capa": "instagram/midia/reels-3-numeros-2026.jpg",
+    "legenda": "Planejamento 2027 para farmácia e padaria começa com três números de 2026: quanto a loja vendeu, quanto sobrou e quanto cada cliente deixou no caixa.\n\nVender mais não é o mesmo que lucrar mais. Por isso o segundo número pesa tanto quanto o primeiro. E o terceiro, o ticket médio, mostra se o cliente que já entra na loja está levando mais ou menos.\n\nTire esses números antes da virada e guarde. Em janeiro, eles mostram onde a loja cresceu, onde o lucro apertou e qual meta faz sentido para o novo ano.\n\nNa versão Plus do ProSystem, o painel de indicadores mostra o total de vendas, a rentabilidade média e o ticket médio do período, no mesmo lugar.\n\nE você, já sabe os seus três números? Fale com um especialista pelo link da bio.\n\n#planejamento2027 #gestaodefarmacia #gestaodepadaria #ticketmedio #prosystem",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-sobrando-faltando",
+    "quando": "2026-12-29T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-sobrando-faltando.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-sobrando-faltando.jpg",
+    "legenda": "Estoque da padaria: quase sempre tem produto sobrando na prateleira e outro faltando na hora da venda. Os dois custam dinheiro.\n\nNo ProSystem, a tela Vendas Semestrais (em Produtos) mostra seis meses de venda de uma vez. Você filtra por grupo, subgrupo, fabricante ou nome, e cada linha traz a venda de cada mês, a média, o estoque atual, a curva e o estoque mínimo e máximo.\n\nAssim fica fácil ver: vende três por mês e tem um? Falta. Vende um e tem vinte e oito? Sobra. Para o item que não deve mais entrar no pedido, marque o bloqueio de compra. E, se quiser, exporte a análise para uma planilha.\n\nPara começar 2027, olhe os produtos que sobram antes de fazer o primeiro pedido de janeiro. Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #estoque #prosystem #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-uso-continuo",
+    "quando": "2026-12-30T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-uso-continuo.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-uso-continuo.jpg",
+    "legenda": "Cliente de uso contínuo na farmácia raramente avisa que o remédio vai acabar. Se ninguém lembrar da reposição, a compra vai para outra farmácia.\n\nA conta é simples: uma caixa com 30 comprimidos, um por dia, dá a data em que ela termina. O difícil é fazer essa conta para cada cliente, todo mês.\n\nNo ProSystem, a posologia vira a data da próxima compra. Nos 9 dias antes de acabar, o balcão recebe o alerta, e um relatório mostra quem deve comprar em cada período.\n\nQuem vai lembrar do seu cliente primeiro em 2027? Fale com um especialista pelo link da bio.\n\n#usocontinuo #farmacia #fidelizacao #sistemaparafarmacia",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-nota-produto-errado",
+    "quando": "2026-12-31T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-nota-produto-errado.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-nota-produto-errado.jpg",
+    "legenda": "Entrada de nota na padaria: a nota do leite integral entrou como desnatado. O problema não está na nota; está escondido no cadastro. O código de barras que veio do fornecedor ficou ligado ao produto errado.\n\nNo ProSystem, a correção é feita no cadastro do produto que está sendo puxado errado:\n1. Na aba Identificação, exclua o código de barras que veio da nota e a referência do fornecedor.\n2. Na aba Dicionário, Lote, Grade, exclua a linha desse fornecedor.\n\nSem esses vínculos, na próxima nota o sistema pergunta qual é o produto certo, e você vincula de novo do jeito certo. Assim o estoque de 2027 começa batendo com a prateleira.\n\nQuer ajuda para revisar os seus cadastros? Fale com um especialista pelo link da bio.\n\n#padaria #notafiscal #estoque #prosystem #padaria2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-sncr-marco-2027",
+    "quando": "2027-01-04T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-sncr-marco-2027.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-sncr-marco-2027.jpg",
+    "legenda": "SNCR da Anvisa: a transição da receita eletrônica de controle especial vai até 3 de março de 2027.\n\nDá para chegar pronto em dois passos. Em janeiro, confira o acesso: quem opera precisa de perfil no Cadastro Anvisa, liberado pelo responsável legal ou pelo gestor de cadastro. Em fevereiro, treine o balcão na etapa nova: consultar o número, conferir, dispensar e registrar o uso.\n\nE não esqueça: o SNGPC continua. O registro no SNCR não substitui a escrituração.\n\nSalve este vídeo e mostre para quem atende no balcão. Para conhecer nosso sistema para farmácia, fale com um especialista pelo link da bio.\n\n#sncr #anvisa #sngpc #receitaeletronica #farmacia",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-pix-cartao-dinheiro",
+    "quando": "2027-01-07T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-pix-cartao-dinheiro.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-pix-cartao-dinheiro.jpg",
+    "legenda": "Programa para padaria com caixa: você sabe quanto entrou em Pix, cartão e dinheiro hoje?\n\nCada vez menos dinheiro passa pela gaveta, e conferir o dia fica mais difícil. Para entrar em 2027 com o caixa claro, olhe cada forma de pagamento separada, todo dia, e não só o total. Quando um valor não bate, fica mais fácil achar onde está a diferença.\n\nNa versão Plus do ProSystem, o resumo do fechamento chega no WhatsApp de quem você escolher, com dinheiro, cartão, convênio e Pix, cada um com o seu total.\n\nVocê sabe quanto entrou em cada um hoje? Fale com um especialista pelo link da bio.\n\n#padaria #fechamentodecaixa #pix #sistemaparapadaria",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-reposicao-semana",
+    "quando": "2027-01-08T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-reposicao-semana.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-reposicao-semana.jpg",
+    "legenda": "Reposição de estoque na farmácia: o produto vendeu na semana e ninguém lembrou de repor. Na correria do balcão, isso acontece com o item que mais gira.\n\nNo ProSystem, a sugestão de compra por reposição faz a lista sozinha, em quatro passos:\n1. Em Produtos, Movimentação, clique em Filtro.\n2. No período, escolha Venda e a semana que você quer repor.\n3. Confirme: entram todos os produtos vendidos, cada um com a quantidade sugerida.\n4. Em Listar, imprima a relação ou salve em PDF.\n\nDá para repor só um grupo ou subgrupo, ou deixar em branco para todos. Para começar 2027 com a prateleira cheia, faça a reposição toda semana, sempre no mesmo dia.\n\nSalve este passo a passo e fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #comprasfarmacia #prosystem #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-avisos-whatsapp",
+    "quando": "2027-01-10T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de geral).",
+    "imagens": [
+      "instagram/midia/reels-avisos-whatsapp.mp4"
+    ],
+    "capa": "instagram/midia/reels-avisos-whatsapp.jpg",
+    "legenda": "Avisos no WhatsApp do sistema da loja: em 2027, você não precisa estar no balcão para saber como foi o dia.\n\nResumo de vendas, fechamento de caixa, contas a pagar, produtos a vencer e outros avisos. Você escolhe o que recebe e com que frequência: diário, por fechamento ou os dois.\n\nOs avisos fazem parte da versão Plus do ProSystem, para farmácia e padaria. Assim, dá para acompanhar a loja mesmo nos dias em que você não está lá, sem precisar ligar para perguntar.\n\nQual aviso você ligaria primeiro? Fale com um especialista pelo link da bio.\n\n#whatsapp #gestaodefarmacia #gestaodepadaria #prosystem",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-falta-de-produto",
+    "quando": "2027-01-11T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-falta-de-produto.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-falta-de-produto.jpg",
+    "legenda": "Falta de produto na farmácia não aparece no seu caixa. Aparece no caixa da farmácia ao lado.\n\nFaça um teste por sete dias: peça para o balcão anotar cada item que o cliente pediu e você não tinha. No fim da semana, você sabe o que precisa entrar no pedido de 2027, e o que o cliente procura e não encontra. Repita no verão, quando protetor solar e repelente saem mais rápido.\n\nNo ProSystem, ao excluir um item, o caixa pede o motivo. O relatório e o gráfico mostram quanto e por que a farmácia deixou de vender.\n\nO que faltou na sua farmácia hoje? Fale com um especialista pelo link da bio.\n\n#gestaodefarmacia #perdadevendas #estoque #sistemaparafarmacia",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-sobra-de-pao",
+    "quando": "2027-01-14T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-sobra-de-pao-v2.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-sobra-de-pao-v2.jpg",
+    "legenda": "Sobra de pão na padaria parece pouco, mas é dinheiro indo para o lixo todo fim de dia.\n\nAnotar tudo no caderno, todo dia, dá trabalho, e na correria a conta fica para depois. No ProSystem, cada pão vendido já fica registrado, por produto e horário. Com a venda do dia na mão, é só comparar com o que saiu da fornada e acertar a próxima, sem planilha.\n\nPassadas as festas, é um bom momento para começar 2027 sabendo quanto produzir. O francês, o de forma e os doces costumam sobrar em quantidades diferentes, e cada um pede um ajuste próprio na fornada.\n\nQuanto sobrou ontem na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #panificacao #sobradepao",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-popular-receitas",
+    "quando": "2027-01-20T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-popular-receitas-cidade-v2.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-popular-receitas-cidade-v2.jpg",
+    "legenda": "Uma receita do Farmácia Popular de três anos atrás. Se a auditoria pedisse hoje, você acharia?\n\nEm agosto de 2026 saiu a nova portaria do programa (Portaria GM/MS nº 12.091/2026). A farmácia guarda os documentos\npor cinco anos, de preferência em meio digital. E as multas agora podem chegar a 20%.\n\nNo papel, a receita vai para uma caixa, e a caixa vira pilha. No ProSystem, ela é escaneada na hora da autorização\ndo Farmácia Popular. Você confere se a imagem ficou boa, e o arquivo é salvo sozinho na pasta que você escolheu.\n\nComece 2027 com o arquivo em dia, e não com a caixa de papel.\n\nFale com um especialista: o link está na bio.\n\n#FarmaciaPopular #Farmacia #Drogaria #GestaoDeFarmacia #ProSystem",
     "status": "agendado"
   }
 ]
