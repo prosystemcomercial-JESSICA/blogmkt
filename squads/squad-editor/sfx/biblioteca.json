@@ -10,26 +10,6 @@
   "fonte": "https://freesound.org/people/adh.dreaming/sounds/671105/"
  },
  {
-  "codigo": "fs-127197-fast-simple-chop-5-aif.ogg",
-  "tipo": "efeito",
-  "nome": "Fast simple chop 5",
-  "categoria": "Transição",
-  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
-  "credito": "dave.des (Freesound)",
-  "licenca": "CC0",
-  "fonte": "https://freesound.org/people/dave.des/sounds/127197/"
- },
- {
-  "codigo": "fs-169867-swoosh.ogg",
-  "tipo": "efeito",
-  "nome": "Swoosh",
-  "categoria": "Transição",
-  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
-  "credito": "Halgrimm (Freesound)",
-  "licenca": "CC0",
-  "fonte": "https://freesound.org/people/Halgrimm/sounds/169867/"
- },
- {
   "codigo": "fs-174363-rewind.ogg",
   "tipo": "efeito",
   "nome": "Rewind",
@@ -138,16 +118,6 @@
   "credito": "Reitanna (Freesound)",
   "licenca": "CC0",
   "fonte": "https://freesound.org/people/Reitanna/sounds/323738/"
- },
- {
-  "codigo": "fs393811.ogg",
-  "tipo": "efeito",
-  "nome": "Transição 811",
-  "categoria": "Transição",
-  "quando_usar": "Troca de cena com movimento; começa 2 quadros antes do corte. No máximo um a cada duas trocas.",
-  "credito": "deleted_user_6479820 (Freesound)",
-  "licenca": "CC0",
-  "fonte": "https://freesound.org/people/deleted_user_6479820/sounds/393811/"
  },
  {
   "codigo": "fs524817.ogg",
