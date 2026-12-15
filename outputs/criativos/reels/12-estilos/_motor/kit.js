@@ -112,7 +112,7 @@ const K = (() => {
     fala(q, i, { efeito: o.efeito || 'sobe', marcaCor: 'var(--noite)' });
     const tp = w(i + 1, 'fale') - .08;
     const pil = el(pai, `<div class="pilula cta-pil${padaria && !claro ? ' branca' : ''}"${padaria && claro ? ' style="color:var(--tinta)"' : ''}>Fale com um especialista<i class="brilho deco"></i></div>`);
-    entra(pil, tp, { y: 70, scale: .5 }, .45); som('pop', tp + .05, -15);
+    entra(pil, tp, { y: 70, scale: .85 }, .45); som('pop', tp + .05, -15);
     tl.to(pil, { scale: 1.035, duration: .38, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tp + .9);
     tl.fromTo(pil.querySelector('.brilho'), { x: 0 }, { x: 1150, duration: .8, ease: 'power2.inOut' }, tp + .5);
     const bio = el(pai, `<div class="cta-bio" style="color:${claro ? (padaria ? 'var(--tinta)' : 'var(--noite)') : '#fff'}">Link na bio</div>`);

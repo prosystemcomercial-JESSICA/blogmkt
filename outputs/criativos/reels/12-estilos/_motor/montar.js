@@ -25,7 +25,9 @@ const SONS = { // arquivo(s), volume final em dB, corte em s (regra 7: família 
   await b.close();
   if (erros.length || !r.dur) { console.error('ERRO na animação:', erros.join(' | ')); process.exit(1); }
   const uso = {}, sfx = r.sfx.sort((a, c) => a.t - c.t).map(s => {
-    const [arqs, pico, dur] = SONS[s.tipo]; uso[s.tipo] = (uso[s.tipo] || 0) + 1;
+    // tipo fora da tabela = código do banco de sons do Orbit (orbit_listar_sons), arquivo em squad-editor/sfx
+    const [arqs, pico, dur] = SONS[s.tipo] || [[s.tipo.replace(/\.ogg$/, '') + '.ogg'], -18];
+    if (!fs.existsSync(path.join(T, '../sfx', arqs[0]))) throw new Error('som fora do banco: ' + s.tipo); uso[s.tipo] = (uso[s.tipo] || 0) + 1;
     const f = arqs[(uso[s.tipo] - 1) % arqs.length];
     return { file: path.relative(pasta, path.join(T, '../sfx', f)).replace(/\\/g, '/'), t: Math.max(0, s.tipo === 'riser' ? s.t - 1.2 : s.t), pico: s.pico ?? pico, ...(dur && { dur }) };
   });

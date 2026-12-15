@@ -26,8 +26,17 @@ Gestão e Indicadores (15/12, playlist da Universidade ProSystem; fila `instagra
 | 17 | Vitrine Flutuante | relatórios favoritos (padaria) | 17/12 |
 | 18 | Névoa de Cor | rentabilidade por produto (padaria) | 22/12 |
 
+Compras e Precificação (15/12, playlists da Universidade ProSystem; fila `instagram/para-aprovar-compras.json`; efeitos do banco de sons do Orbit):
+
+| Pasta | Estilo (Inspirações) | Tema | Data sugerida |
+|---|---|---|---|
+| 19 | Conversa Guiada | sugestão de compra por reposição (farmácia) | 08/01 |
+| 20 | Etapas na Linha | nota de compra: recebe, confere, lança, precifica (farmácia) | 01/01 |
+| 21 | Cidade em Miniatura | tabloide "quarta da fralda" (farmácia) | 06/01 |
+
 ## Como refazer um vídeo
 - `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.
+- Efeito sonoro: `som('<código>', t)` aceita qualquer código do banco do Orbit (`orbit_listar_sons`, arquivos em `squads/squad-editor/sfx`).
 - `node _motor/montar.js <pasta>`: efeitos, mixagem (−14 LUFS), checagem de margens e prancha. Com `--render`, gera o `video.mp4`.
 - `node _motor/quadro.js <pasta> saida.jpg 3.5 12`: quadros soltos para conferir.
 - Fotos e recortes: créditos em `_motor/obj/CREDITOS.md`. Telas: só as reais do sistema.

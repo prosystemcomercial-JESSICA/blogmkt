@@ -13,3 +13,9 @@
 - caderno: 12039670 (mockupbee)
 - croissant: 14252771 (Esra Afşar)
 - padeiro: 7447284 (Gustavo Fring)
+- caixa-papelao: 4498135 (kaboompics)
+- etiqueta: 7966021 (Eva Bronzini)
+- lupa: 17311366 (Kader D. Kahraman)
+
+# Telas reais (Universidade ProSystem no YouTube, playlists Compras e Precificação)
+- compras-*.png: quadros das videoaulas; fornecedores, chave de NF-e e marcas de terceiros desfocados.

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia vê a rotina da nota de compra em etapas (recebe, confere, lança, precifica) e entende que o
+     ProSystem tira o erro da conferência e da digitação.
+     Estilo: Etapas na Linha (inspiração DgaUOfUMvON): clima de cinema escuro, linha vertical ciano que brilha com a bolinha
+     marcando a etapa, um objeto real por etapa, terminal digitando, linha do tempo de editor embaixo e "COMENTA" gigante
+     condensado com balão de mensagem no fim. Fundo azul-noite do começo ao fim (um só fundo escuro no vídeo).
+     Telas reais (Universidade ProSystem, Compras): conferência cega, itens do XML e precificação; fornecedores e chave desfocados. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a nota de compra em etapas</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.linha{position:absolute;left:146px;top:250px;width:6px;height:1180px;border-radius:6px;background:linear-gradient(#38C8F8,#3898D8 60%,rgba(56,200,248,.15));box-shadow:0 0 22px #38C8F8,0 0 60px rgba(56,200,248,.5)}
+.bola{position:absolute;left:125px;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(56,200,248,.35),0 0 40px #38C8F8;z-index:5}
+.etapa{position:absolute;left:210px;top:296px;font-size:118px;font-weight:800;letter-spacing:-.04em;color:#fff;transform:scaleX(.82);transform-origin:left;white-space:nowrap}
+.etapa small{display:block;font-size:58px;font-weight:600;letter-spacing:.04em;color:var(--ciano);margin-bottom:-6px}
+.term{position:absolute;left:210px;width:730px;border-radius:26px;background:#050b1e;border:2px solid rgba(56,200,248,.35);box-shadow:0 30px 60px rgba(0,0,0,.45);padding:66px 36px 30px;font:600 48px/1.35 Consolas,'Courier New',monospace;color:#cfe9ff}
+.term:before{content:'';position:absolute;left:30px;top:26px;width:16px;height:16px;border-radius:50%;background:#38C8F8;box-shadow:28px 0 0 #3898D8,56px 0 0 #417ABC}
+.term b{color:var(--ciano);font-weight:700}
+.chip{position:absolute;height:92px;padding:0 34px;border-radius:99px;background:rgba(255,255,255,.1);border:2px solid rgba(56,200,248,.5);font-size:50px;font-weight:700;color:#fff;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.chip i{width:34px;height:34px;border-radius:50%;display:inline-block}
+.check{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5fd6ff,#2E6DB4 70%);box-shadow:0 0 60px rgba(56,200,248,.6);display:flex;align-items:center;justify-content:center}
+.check svg{width:130px}
+.tempo{position:absolute;left:210px;top:1376px;width:730px;height:26px;border-radius:13px;background:rgba(255,255,255,.08);overflow:hidden}
+.tempo i{position:absolute;top:0;bottom:0;border-right:3px solid #081330;background:linear-gradient(90deg,#3898D8,#38C8F8)}
+.gigante{position:absolute;left:120px;width:820px;text-align:center;top:620px;font-size:150px;font-weight:800;letter-spacing:-.07em;color:#fff}
+.balao{position:absolute;padding:24px 36px;border-radius:34px 34px 34px 8px;background:#fff;color:var(--noite);font-size:54px;font-weight:700;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+</style></head><body>
+<section class="cena" id="s1" style="visibility:visible"><div class="cam" id="c1"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, camera, el, fundo, losango, som, cta } = K;
+K.inicia(() => {
+  fundo('#c1', 'noite'); losango('#c1', 820, 1480, 400); camera('#c1', 0, K.dur(), 1, 1.06);
+  const S = '#s1';
+  // a linha que brilha e a bolinha da etapa (decoração: vaza nas bordas)
+  const ln = el(S, `<div class="linha deco"></div>`);
+  tl.fromTo(ln, { scaleY: 0, transformOrigin: 'top' }, { scaleY: 1, duration: 1.1, ease: 'power2.out' }, .1);
+  tl.to(ln, { opacity: .7, duration: .9, yoyo: true, repeat: 15, ease: 'sine.inOut' }, 1.2);
+  const bola = el(S, `<div class="bola deco" style="top:330px"></div>`); tl.set(bola, { opacity: 0 }, 0);
+  const anda = (y, t) => { tl.to(bola, { opacity: 1, top: y, duration: .5, ease: 'power3.inOut' }, t); som('fs-634690-lil-pip', t + .4); };
+  // linha do tempo de editor: um trecho por etapa
+  const tempo = el(S, `<div class="tempo deco"></div>`);
+  entra(tempo, L(1) - .2, { y: 20 }, .3);
+  const trecho = (k, t, d) => { const i = el(tempo, `<i style="left:${k * 25}%;width:25%"></i>`); tl.fromTo(i, { scaleX: 0, transformOrigin: 'left' }, { scaleX: 1, duration: d, ease: 'none' }, t); };
+  // nome da etapa, gigante e condensado, ao lado da bolinha
+  const etapa = (i, n, nome, fim) => {
+    const e = el(S, `<div class="etapa"><small>etapa ${n}</small>${nome}</div>`);
+    tl.fromTo(e, { opacity: 0, y: 120, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, L(i) - .05);
+    som('fs-786514-swoosh-v2', L(i) - .1);
+    tl.to(e, { opacity: 0, y: -120, filter: 'blur(14px)', duration: .3, ease: 'power2.in' }, fim - .3);
+    anda(330, L(i) - .15);
+  };
+  const frase = (i, html, y = 1150) => { const t = texto(S, html, { x: 210, w: 730, y, fs: 58, cor: '#fff', cls: 'claro' }); fala(t, i); sai(t, L(i + 1) - .12); return t; };
+  const cartao = (src, x, y, larg, t, rot = -1.5) => {
+    const c = el(S, `<div class="cartao" style="left:${x}px;top:${y}px;width:${larg}px;transform:rotate(${rot}deg);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px rgba(56,200,248,.35)"><img src="../_motor/obj/${src}"></div>`);
+    tl.fromTo(c, { opacity: 0, y: 160, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .5, ease: 'back.out(1.3)' }, t);
+    som('kenney-interface-maximize-005', t + .1); return c;
+  };
+  const chip = (html, x, y, t) => { const c = el(S, `<div class="chip" style="left:${x}px;top:${y}px">${html}</div>`); entra(c, t - .08, { y: 40, scale: .9 }, .35); som('kenney-interface-select-001', t); return c; };
+  const obj = (src, x, y, larg, t) => { const o = el(S, `<div class="obj" style="left:${x}px;top:${y}px;width:${larg}px;filter:drop-shadow(0 40px 40px rgba(0,0,0,.55))"><img src="../_motor/obj/${src}"></div>`); return o; };
+
+  // 0 · gancho: a caixa cai na frente da câmera e a pergunta fica no ar
+  const caixa = obj('caixa-papelao.png', 330, 420, 560);
+  tl.fromTo(caixa, { opacity: 0, y: -700, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'bounce.out' }, .05);
+  som('kenney-impact-impactsoft-heavy-000', .35, -15);
+  const q = texto(S, 'A nota chegou. E se faltar <b>caixa</b> no pedido?', { x: 210, w: 730, y: 1100, fs: 72, cor: '#fff', lh: 1.12 });
+  fala(q, 0, { efeito: 'desfoca' }); sai(q, L(1) - .15);
+  const fx = el(S, `<div class="abs" style="left:780px;top:380px;font-size:160px;font-weight:800;color:var(--atencao)">?</div>`);
+  entra(fx, w(0, 'faltar'), { y: -40, scale: .9 }, .4); som('kenney-interface-glitch-002', w(0, 'faltar'), -19);
+  sai(fx, L(1) - .2);
+
+  // 1 · RECEBE: a nota vem pelo XML (terminal digitando o comando)
+  etapa(1, 1, 'RECEBE', L(2)); trecho(0, L(1), L(2) - L(1));
+  tl.to(caixa, { opacity: 0, y: -260, scale: .8, duration: .45, ease: 'power3.in' }, L(1) - .1);
+  const term = el(S, `<div class="term" style="top:560px"><div><b>&gt;</b> importar nota.xml</div><div class="ok">itens carregados ✓</div></div>`);
+  entra(term, w(1, 'xml') - .3, { y: 60 }, .4);
+  const lin = term.querySelectorAll('div');
+  tl.fromTo(lin[0], { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .9, ease: 'steps(18)' }, w(1, 'xml') - .1);
+  som('fs-416777-digital-typing-wav', w(1, 'xml') - .1, -21);
+  tl.fromTo(lin[1], { opacity: 0 }, { opacity: 1, duration: .2 }, w(1, 'digitar')); som('kenney-interface-confirmation-003', w(1, 'digitar'), -20);
+  frase(1, 'a nota vem pelo <mark>XML</mark>, sem digitar item por item');
+  sai(term, L(2) - .2);
+
+  // 2 · CONFERE: conferência cega (tela real)
+  etapa(2, 2, 'CONFERE', L(4)); trecho(1, L(2), L(4) - L(2));
+  const conf = cartao('compras-conferencia-item.png', 210, 560, 730, L(2) + .1);
+  const cego = chip('<i style="background:#38C8F8"></i>sem ver a nota', 210, 860, w(2, 'ver'));
+  frase(2, 'na conferência <mark>cega</mark>, o conferente conta sem ver a nota');
+  sai(cego, L(3) - .15);
+
+  // 3 · bateu = check azul; não bateu = divergência (laranja pontual)
+  const ck = el(S, `<div class="check" style="left:460px;top:820px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
+  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .4, ease: 'back.out(2.2)' }, w(3, 'check') - .1);
+  som('fs362624', w(3, 'check'), -16);
+  const dv = chip('<i style="background:#F88818"></i>divergência', 490, 860, w(3, 'divergencia'));
+  tl.to(ck, { x: -280, scale: .8, duration: .4, ease: 'power3.inOut' }, w(3, 'nao') - .1);
+  som('kenney-interface-glitch-002', w(3, 'divergencia') + .05, -19);
+  frase(3, 'Bateu, aparece o <mark>check azul</mark>. Não bateu, vira divergência.');
+  sai([ck, dv], L(4) - .2); tl.to(conf, { opacity: 0, y: -200, duration: .35, ease: 'power3.in' }, L(4) - .25);
+
+  // 4 · LANÇA: vermelho = controlado, amarelo = validade curta (tela real dos itens do XML)
+  etapa(4, 3, 'LANÇA', L(5)); trecho(2, L(4), L(5) - L(4));
+  const itens = cartao('compras-xml-itens.png', 210, 560, 730, L(4) + .05, 1.2);
+  const c1 = chip('<i style="background:#C8202C"></i>controlado', 210, 1010, w(4, 'vermelho')), c2 = chip('<i style="background:#F8C818"></i>validade curta', 210, 1010, w(4, 'amarelo'));
+  som('fs380482', w(4, 'vermelho') + .05, -20);
+  tl.to(c1, { opacity: 0, x: -60, duration: .25 }, w(4, 'validade') - .25); tl.set(c2, { opacity: 0 }, 0);
+  frase(4, 'controlado em vermelho, <mark>validade curta</mark> em amarelo', 1150);
+  sai(c2, L(5) - .15); tl.to(itens, { opacity: 0, y: -200, duration: .35, ease: 'power3.in' }, L(5) - .25);
+
+  // 5 · PRECIFICA: a etiqueta e a tela real de precificação
+  etapa(5, 4, 'PRECIFICA', L(6)); trecho(3, L(5), L(6) - L(5));
+  const prec = cartao('compras-xml-preco.png', 210, 560, 730, L(5) + .05, -1.2);
+  const etq = obj('etiqueta.png', 760, 820, 170); tl.set(etq, { opacity: 0 }, 0);
+  tl.fromTo(etq, { opacity: 0, y: -300, rotation: -30 }, { opacity: 1, y: 0, rotation: 12, duration: .5, ease: 'back.out(1.6)' }, w(5, 'venda') - .2);
+  som('fs351304', w(5, 'venda'), -18);
+  frase(5, 'o <mark>custo novo</mark> já vem ao lado da venda nova');
+  tl.to([prec, etq], { opacity: 0, y: -200, duration: .35, ease: 'power3.in' }, L(6) - .25);
+
+  // 6 · o estoque atualiza: a caixa volta e entra na prateleira com o selo
+  anda(1300, L(6) - .1);
+  const cx2 = obj('caixa-papelao.png', 330, 520, 420); tl.set(cx2, { opacity: 0 }, 0);
+  tl.fromTo(cx2, { opacity: 0, y: 200, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: 'back.out(1.5)' }, L(6));
+  const est = chip('<i style="background:#38C8F8"></i>estoque atualizado', 230, 900, w(6, 'atualiza'));
+  som('kenney-interface-confirmation-002', w(6, 'atualiza') + .1, -17);
+  frase(6, 'E o estoque <mark>atualiza</mark> na hora da entrada');
+  sai(est, L(7) - .15); tl.to(cx2, { x: 330, y: 330, scale: .5, duration: .5, ease: 'power3.inOut' }, L(7) - .3);
+  tl.to(ln, { opacity: .25, duration: .4 }, L(7) - .2); tl.to(bola, { opacity: 0, duration: .3 }, L(7) - .2); tl.to(tempo, { opacity: 0, duration: .3 }, L(7) - .2);
+
+  // 7 · CTA: a caixa da abertura com o balão, "COMENTA" gigante e a pílula
+  cta(S, 7, 'Como a sua farmácia <b>confere</b> a nota hoje?', { y: 360, fs: 70 });
+  const g = el(S, `<div class="gigante">COMENTA</div>`);
+  tl.fromTo(g, { opacity: 0, y: 80, filter: 'blur(16px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, w(8, 'comenta') - .1);
+  som('kenney-impact-impactpunch-heavy-000', w(8, 'comenta'), -15);
+  const b = el(S, `<div class="balao" style="left:330px;top:880px">“no olho” 👀</div>`);
+  entra(b, w(8, 'aqui'), { y: 40, scale: .85 }, .4); som('fs782969', w(8, 'aqui') + .05, -19);
+});
+</script></body></html>

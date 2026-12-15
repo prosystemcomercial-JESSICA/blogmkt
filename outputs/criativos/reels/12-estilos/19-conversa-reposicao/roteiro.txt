@@ -1,0 +1,9 @@
+Vendeu na semana e ninguém lembrou de repor?
+Em quatro passos, o ProSystem monta a reposição.
+Primeiro: em Produtos, Movimentação, clique em Filtro.
+Segundo: no período, escolha Venda e a semana que quer repor.
+Terceiro: confirme, e entra tudo o que vendeu.
+Cada produto já vem com a quantidade sugerida.
+Quarto: em Listar, imprima a relação ou salve em PDF.
+Quanto tempo a sua farmácia perde montando o pedido?
+Fale com um especialista. O link está na bio.

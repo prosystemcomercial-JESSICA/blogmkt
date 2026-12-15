@@ -1,0 +1,44 @@
+[
+  {
+    "origem_id": "reels-farmacia-reposicao-semana",
+    "tipo": "reels",
+    "titulo": "Reels: reposição pelo que vendeu na semana",
+    "data": "2027-01-08",
+    "hora": "19:30",
+    "legenda": "Reposição de estoque na farmácia: o produto vendeu na semana e ninguém lembrou de repor. Na correria do balcão, isso acontece com o item que mais gira.\n\nNo ProSystem, a sugestão de compra por reposição faz a lista sozinha, em quatro passos:\n1. Em Produtos, Movimentação, clique em Filtro.\n2. No período, escolha Venda e a semana que você quer repor.\n3. Confirme: entram todos os produtos vendidos, cada um com a quantidade sugerida.\n4. Em Listar, imprima a relação ou salve em PDF.\n\nDá para repor só um grupo ou subgrupo, ou deixar em branco para todos. Para começar 2027 com a prateleira cheia, faça a reposição toda semana, sempre no mesmo dia.\n\nSalve este passo a passo e fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #comprasfarmacia #prosystem #farmacia2027",
+    "primeiro_comentario": "Na sua farmácia, a reposição é feita pelo que vendeu ou pelo que alguém lembrou de anotar?",
+    "alt": "Vídeo animado em fundo creme: balões com perguntas do balcão (o que acabou, quanto pedir), depois as telas reais do ProSystem em quatro passos (menu Produtos, filtro por período de venda, lista com a quantidade sugerida e a relação impressa) e, no fim, a pergunta sobre o tempo gasto montando o pedido, com ícones de salvar e comentar.",
+    "video": "instagram/midia/reels-farmacia-reposicao-semana.mp4",
+    "capa": "instagram/midia/reels-farmacia-reposicao-semana.jpg",
+    "area": "Farmácia",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/19-conversa-reposicao (estilo Conversa Guiada)"
+  },
+  {
+    "origem_id": "reels-farmacia-nota-em-etapas",
+    "tipo": "reels",
+    "titulo": "Reels: a nota de compra em quatro etapas",
+    "data": "2027-01-01",
+    "hora": "19:30",
+    "legenda": "Recebimento de mercadorias na farmácia: a nota chegou e a caixa veio com menos do que diz o papel. Se ninguém conferir, o erro vai direto para o estoque e para o financeiro.\n\nNo ProSystem, a nota de compra passa por quatro etapas:\n• Recebe: a nota entra pelo XML, sem digitar item por item.\n• Confere: na conferência cega, o conferente conta sem ver a nota. Bateu, aparece o check azul; não bateu, o item vai para as divergências.\n• Lança: o controlado aparece em vermelho e a validade curta em amarelo.\n• Precifica: o custo novo aparece ao lado da venda nova.\n\nNo fim, o estoque atualiza na entrada. Um bom começo para 2027 é fazer a conferência cega em toda nota de fornecedor.\n\nQuer ver isso na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #comprasfarmacia #prosystem #farmacia2027",
+    "primeiro_comentario": "Comenta aqui: hoje a sua farmácia confere a nota no olho ou com conferência cega?",
+    "alt": "Vídeo animado em azul-noite com uma linha ciano vertical marcando quatro etapas: recebe (nota pelo XML, terminal digitando), confere (tela real da conferência cega e check azul), lança (itens com controlado em vermelho e validade em amarelo) e precifica (tela real com custo novo e venda nova, etiqueta de preço). Fecha com a palavra COMENTA gigante.",
+    "video": "instagram/midia/reels-farmacia-nota-em-etapas.mp4",
+    "capa": "instagram/midia/reels-farmacia-nota-em-etapas.jpg",
+    "area": "Farmácia",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/20-etapas-recebimento (estilo Etapas na Linha)"
+  },
+  {
+    "origem_id": "reels-farmacia-quarta-da-fralda",
+    "tipo": "reels",
+    "titulo": "Reels: a quarta da fralda (tabloide de preços)",
+    "data": "2027-01-06",
+    "hora": "19:30",
+    "legenda": "Tabloide de ofertas na farmácia: um dia fixo de oferta, como a quarta da fralda, faz o cliente do bairro voltar toda semana.\n\nNo ProSystem, o tabloide fica em Auxiliares, Produtos, Tabloides:\n1. Crie a lista com a descrição e o início e o fim da oferta.\n2. Inclua os produtos e o preço do tabloide. A tela mostra o custo, a venda, o desconto e o markup de cada item.\n3. No caixa, o preço da oferta entra sozinho quando o produto é lançado.\n\nNinguém precisa decorar preço, e a fila anda. Para 2027, escolha um dia da semana e uma categoria que o seu cliente compra sempre.\n\nQual seria o dia de oferta da sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #tabloide #ofertas #gestaodefarmacia #farmacia2027",
+    "primeiro_comentario": "Se a sua farmácia tivesse um dia fixo de oferta, qual seria: fralda, vitaminas ou higiene?",
+    "alt": "Vídeo em 3D de uma cidade de brinquedo: a farmácia do bairro com o cartaz Quarta da Fralda na vitrine e bonequinhos entrando, contador de clientes e abas numeradas no topo, o notebook com a tela real do tabloide do ProSystem, o leitor do caixa aplicando o preço da oferta e a fila andando.",
+    "video": "instagram/midia/reels-farmacia-quarta-da-fralda.mp4",
+    "capa": "instagram/midia/reels-farmacia-quarta-da-fralda.jpg",
+    "area": "Farmácia",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/21-cidade-tabloide (estilo Cidade em Miniatura)"
+  }
+]
