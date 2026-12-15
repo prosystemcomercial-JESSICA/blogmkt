@@ -166,6 +166,12 @@ Padaria: mesmo rodízio com `degrade-laranja`, branco, foto com degradê laranja
 
 Ordem fixa: **voz > efeitos > música**.
 
+**Vozes (15/12/2026, pedido da Jessica: "gostei dos 3, vamos intercalar"):** Antonio, Thalita e Francisca (edge-tts,
+`pt-BR-AntonioNeural`, `pt-BR-ThalitaMultilingualNeural`, `pt-BR-FranciscaNeural`, ritmo +10%), em rodízio dentro
+de cada bloco de 15 Reels, nessa ordem; dois Reels seguidos nunca usam a mesma voz. A voz de cada Reel fica em
+`voz.txt` na pasta dele (`antonio`, `thalita` ou `francisca`). Sem `voz.txt`, é Antonio. Os Reels já prontos não
+mudam. Amostras em `outputs/criativos/reels/amostras-voz/`.
+
 | Camada | Nível | Regra |
 |---|---|---|
 | Voz | −14 LUFS integrado (±1), pico abaixo de −1,5 dBTP | Conferir os últimos 0,5 s da narração sintética |
