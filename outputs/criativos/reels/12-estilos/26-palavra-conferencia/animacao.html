@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia percebe que a caixa que falta na entrega passa sem ninguém ver e conhece a conferência cega
+     do ProSystem (conta sem ver a nota; bateu, check azul; não bateu, divergência que só libera com senha).
+     Estilo: Uma Palavra por Batida (inspiração DehNeOjoa2W): uma palavra forte por vez, gigante, em branco ou em caixa ciano;
+     pessoa no estúdio escuro; cortes secos para fundo branco com etiquetas de interface, monitor antigo em cor chapada com
+     bilhete, telas do sistema inclinadas e fundo preto com palavra pequena. Sem amarelo e sem vermelho do original.
+     Sem filmagem: a pessoa é um recorte de foto (Pexels 18252412). Telas reais da conferência cega (Universidade ProSystem). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a nota diz 10, chegaram 8</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.pal{position:absolute;left:120px;width:840px;text-align:center;font-size:190px;line-height:1;font-weight:800;letter-spacing:-.05em;color:#fff;white-space:nowrap}
+.pal.cx span{background:var(--ciano);color:var(--noite);padding:6px 34px 14px;border-radius:22px}
+.pal.esc{color:var(--noite)}
+.pal.pq{font-size:96px;color:var(--ciano);letter-spacing:-.03em}
+.pessoa{position:absolute;left:40px;top:1000px;width:1000px}
+.pessoa img{display:block;width:100%}
+.luz{position:absolute;inset:0;background:radial-gradient(40% 25% at 50% 62%,rgba(56,200,248,.22),transparent 70%)}
+.tag{position:absolute;height:84px;padding:0 30px;border-radius:20px;background:#fff;box-shadow:0 16px 34px rgba(8,19,48,.16);font-size:52px;font-weight:700;color:var(--noite);display:flex;align-items:center;gap:16px;white-space:nowrap}
+.tag i{width:26px;height:26px;border-radius:50%;display:inline-block}
+.tela{position:absolute;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px rgba(8,19,48,.35);background:#fff;padding:12px}
+.tela img{display:block;width:100%;border-radius:12px}
+.crtela{position:absolute;left:70px;top:119px;width:500px;height:508px;border-radius:30px 30px 22px 22px;background:radial-gradient(#0f2a4a,#061226);display:flex;align-items:center;justify-content:center;font:700 76px Consolas,'Courier New',monospace;color:var(--ciano);text-shadow:0 0 18px rgba(56,200,248,.8)}
+.bilhete{position:absolute;width:280px;height:280px;padding:30px 26px;background:#fff;box-shadow:0 14px 30px rgba(8,19,48,.3);font-size:46px;line-height:1.15;font-weight:700;color:var(--noite);transform:rotate(7deg)}
+.bilhete:before{content:'';position:absolute;left:100px;top:-18px;width:100px;height:36px;background:rgba(56,200,248,.55);transform:rotate(-4deg)}
+.check{position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5fd6ff,#2E6DB4 70%);box-shadow:0 0 60px rgba(56,200,248,.6);display:flex;align-items:center;justify-content:center}
+.check svg{width:150px}
+</style></head><body>
+<section class="cena" id="a"><div class="cam" id="ca"></div></section>
+<section class="cena" id="b"><div class="cam" id="cb"></div></section>
+<section class="cena" id="c"><div class="cam" id="cc"></div></section>
+<section class="cena" id="d"><div class="cam" id="cd"></div></section>
+<section class="cena" id="e"><div class="cam" id="ce"></div></section>
+<section class="cena" id="f"><div class="cam" id="cf"></div></section>
+<section class="cena" id="g"><div class="cam" id="cg"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+K.inicia(() => {
+  const T = K.dur();
+  // uma palavra por batida: entra seca e some no corte seguinte
+  const pal = (S, txt, t, fim, o = {}) => {
+    const p = el(S, `<div class="pal ${o.cls || ''}" style="top:${o.y || 300}px"><span>${txt}</span></div>`);
+    tl.set(p, { opacity: 0 }, 0);
+    tl.fromTo(p, { opacity: 0, scale: 1.18, filter: 'blur(10px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .14, ease: 'power3.out' }, t - .04);
+    tl.set(p, { opacity: 0 }, fim);
+    if (o.som !== false) som(o.som || 'kenney-interface-select-003', t, o.pico ?? -20);
+    return p;
+  };
+  const pessoa = (S, x = 40, y = 1000, larg = 1000, flip = false) => el(S, `<div class="pessoa deco" style="left:${x}px;top:${y}px;width:${larg}px;${flip ? 'transform:scaleX(-1)' : ''}"><img src="../_motor/obj/farmaceutica.png"></div>`);
+  const tela = (S, src, x, y, larg, rot) => el(S, `<div class="tela" style="left:${x}px;top:${y}px;width:${larg}px;transform:perspective(1600px) rotateY(${rot}deg) rotateX(8deg)"><img src="../_motor/obj/${src}"></div>`);
+  const corte = (t) => som('fs-702773-swipe-wav', t - .02, -24);
+
+  // A · estúdio escuro (pessoa recortada, luz ciano por trás): linhas 0, 3 e 5
+  fundo('#ca', 'noite'); el('#ca', `<div class="luz deco"></div>`); pessoa('#ca');
+  // B · fundo branco com etiquetas de interface: "quem percebe?"
+  fundo('#cb', 'claro'); pessoa('#cb', 200, 1060, 820, true);
+  // C · monitor antigo em cor chapada, com bilhete colado: "ninguém"
+  el('#cc', `<div class="abs deco" style="inset:0;background:var(--ciano)"></div>`);
+  // D · telas do sistema inclinadas no branco: "cega"
+  fundo('#cd', 'claro');
+  // E · fundo preto, palavra pequena: "bipa", "digita"
+  el('#ce', `<div class="abs deco" style="inset:0;background:#02060f"></div>`);
+  // F · tela da divergência inclinada no branco: "senha"
+  fundo('#cf', 'claro');
+  // G · fecho no estúdio escuro
+  fundo('#cg', 'noite'); losango('#cg', 820, 1480, 400);
+
+  const t1 = w(1, 'quem') - .05, t1b = w(1, 'na') - .05, t2 = L(2) - .05, t3 = L(3) - .05, t4 = L(4) - .05, t5 = L(5) - .05, t6 = L(6) - .05, t7 = L(7) - .05;
+  cena('#a', 0, t1); cena('#b', t1, t1b); cena('#c', t1b, t2); cena('#d', t2, t3); cena('#a', t3, t4); cena('#e', t4, t5); cena('#a', t5, t6); cena('#f', t6, t7); cena('#g', t7, null);
+  [t1, t1b, t2, t3, t4, t5, t6, t7].forEach(corte);
+  camera('#ca', 0, T, 1, 1.08); camera('#cb', t1, t1b, 1.04, 1); camera('#cc', t1b, t2, 1, 1.05); camera('#cd', t2, t3, 1, 1.04); camera('#ce', t4, t5, 1, 1.04); camera('#cf', t6, t7, 1, 1.04);
+
+  // 0 · "A nota diz DEZ. Chegaram OITO."
+  pal('#ca', '10', w(0, 'dez'), w(0, 'chegaram') - .05, { som: 'kenney-impact-impactsoft-heavy-000', pico: -17 });
+  pal('#ca', 'chegaram', w(0, 'chegaram'), w(0, 'oito') - .05, { cls: 'pq', y: 360 });
+  pal('#ca', '8', w(0, 'oito'), t1, { cls: 'cx', som: 'kenney-impact-impactpunch-heavy-000', pico: -16 });
+
+  // 1 · "QUEM percebe?" no branco, com etiquetas de interface em volta
+  pal('#cb', 'quem?', w(1, 'quem'), t1b, { cls: 'esc', y: 300, som: false });
+  const tg = [
+    el('#cb', `<div class="tag" style="left:160px;top:620px"><i style="background:#38C8F8"></i>nota: 10 caixas</div>`),
+    el('#cb', `<div class="tag" style="left:440px;top:760px"><i style="background:#F88818"></i>chegou: 8</div>`),
+    el('#cb', `<div class="tag" style="left:180px;top:900px"><i style="background:#3898D8"></i>estoque: +10?</div>`),
+  ];
+  tg.forEach((g, k) => { entra(g, w(1, 'percebe') - .1 + k * .2, { y: 30, scale: .9 }, .3); som('fs-634690-lil-pip', w(1, 'percebe') + k * .2, -22); });
+
+  // 1b · monitor antigo no ciano, bilhete colado, "NINGUÉM_" na tela
+  const crt = el('#cc', `<div class="obj" style="left:90px;top:560px;width:960px"><img src="../_motor/obj/crt.png"><div class="crtela">ninguém_</div></div>`);
+  tl.fromTo(crt, { y: 40 }, { y: 0, duration: .5, ease: 'power3.out' }, t1b);
+  const scr = crt.querySelector('.crtela'); tl.set(scr, { opacity: 0 }, 0); tl.set(scr, { opacity: 1 }, w(1, 'ninguem') - .02);
+  som('fs-323432-typing', w(1, 'ninguem') - .05, -22);
+  const bil = el('#cc', `<div class="bilhete" style="left:590px;top:380px">quem conferiu a nota?</div>`);
+  entra(bil, t1b + .15, { y: -40, rotation: -10, scale: .9 }, .35); som('fs353125', t1b + .2, -20);
+  pal('#cc', 'correria', w(1, 'correria'), w(1, 'ninguem') - .05, { cls: 'esc', y: 270, som: false });
+
+  // 2 · "No ProSystem, a conferência é CEGA." telas reais inclinadas
+  const n1 = tela('#cd', 'compras-conferencia-notas.png', 120, 620, 760, 14);
+  entra(n1, t2 + .05, { x: -200, y: 0, scale: .95 }, .45, 'power3.out'); som('kenney-interface-maximize-006', t2 + .1, -20);
+  const n2 = tela('#cd', 'compras-conferencia-item.png', 200, 1130, 760, -12);
+  entra(n2, w(2, 'conferencia') - .1, { x: 200, y: 0, scale: .95 }, .45, 'power3.out'); som('kenney-interface-maximize-005', w(2, 'conferencia'), -20);
+  pal('#cd', 'ProSystem', w(2, 'prosystem'), w(2, 'cega') - .05, { cls: 'esc pq', y: 330, som: false });
+  pal('#cd', 'cega', w(2, 'cega'), t3, { cls: 'cx', y: 300, som: 'fs362624', pico: -17 });
+
+  // 3 · "conta SEM VER a nota" no estúdio
+  pal('#ca', 'conta', w(3, 'conta'), w(3, 'sem') - .04, { cls: 'pq', y: 360 });
+  pal('#ca', 'sem', w(3, 'sem'), w(3, 'ver') - .04);
+  pal('#ca', 'ver', w(3, 'ver'), w(3, 'nota') - .04, { cls: 'cx' });
+  pal('#ca', 'a nota', w(3, 'nota'), t4, { som: false });
+
+  // 4 · fundo preto: "bipa", "digita", com a tela real pequena
+  pal('#ce', 'bipa', w(4, 'bipa'), w(4, 'digita') - .04, { cls: 'pq', y: 560, som: 'fs202530', pico: -18 });
+  pal('#ce', 'digita', w(4, 'digita'), w(4, 'quantidade') - .04, { cls: 'pq', y: 560, som: 'fs-416777-digital-typing-wav', pico: -22 });
+  pal('#ce', 'quantidade', w(4, 'quantidade'), t5, { cls: 'pq', y: 560, som: false });
+  const mini = el('#ce', `<div class="tela" style="left:200px;top:760px;width:680px;background:#0b1424;box-shadow:0 0 0 2px rgba(56,200,248,.35),0 30px 70px rgba(0,0,0,.6)"><img src="../_motor/obj/compras-conferencia-item.png"></div>`);
+  entra(mini, t4 + .1, { y: 40, scale: .95 }, .4);
+
+  // 5 · "CHECK azul" / "não bateu: DIVERGÊNCIA" (laranja pontual)
+  const ck = el('#ca', `<div class="check" style="left:410px;top:560px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
+  tl.set(ck, { opacity: 0 }, 0);
+  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: 'back.out(2.2)' }, w(5, 'check') - .05);
+  tl.set(ck, { opacity: 0 }, w(5, 'nao') - .05);
+  pal('#ca', 'bateu', w(5, 'bateu'), w(5, 'check') - .04, { cls: 'pq', y: 360 });
+  pal('#ca', 'check', w(5, 'check'), w(5, 'nao') - .05, { cls: 'cx', som: 'kenney-interface-confirmation-002', pico: -17 });
+  pal('#ca', 'não bateu', w(5, 'nao'), w(5, 'divergencia') - .05, { cls: 'pq', y: 360 });
+  const dv = pal('#ca', 'divergência', w(5, 'divergencia'), t6, { som: 'kenney-interface-glitch-002', pico: -18 });
+  dv.style.fontSize = '100px'; dv.querySelector('span').style.cssText = 'background:var(--atencao);color:var(--noite);padding:6px 30px 14px;border-radius:22px';
+
+  // 6 · a entrada para até liberar com SENHA (tela real inclinada)
+  const dvt = tela('#cf', 'compras-conferencia-item.png', 140, 700, 800, -10);
+  entra(dvt, t6 + .05, { x: 160, y: 0, scale: .95 }, .45, 'power3.out'); som('kenney-interface-maximize-005', t6 + .1, -20);
+  const cad = el('#cf', `<div class="tag" style="left:330px;top:1010px">🔒 ••••••</div>`);
+  entra(cad, w(6, 'senha') - .1, { y: 30, scale: .9 }, .3); som('fs-571513-soft-notifications-bell-ding-d', w(6, 'senha'), -20);
+  pal('#cf', 'para', w(6, 'para'), w(6, 'liberar') - .04, { cls: 'esc', y: 330 });
+  pal('#cf', 'liberar', w(6, 'liberar'), w(6, 'senha') - .04, { cls: 'esc pq', y: 360, som: false });
+  pal('#cf', 'senha', w(6, 'senha'), t7, { cls: 'cx', y: 300 });
+
+  // 7 · CTA no estúdio escuro
+  cta('#cg', 7, 'Quantas <b>caixas</b> faltaram na sua última nota?', { y: 380, fs: 72 });
+});
+</script></body></html>

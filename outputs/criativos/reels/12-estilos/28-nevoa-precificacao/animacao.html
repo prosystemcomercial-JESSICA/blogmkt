@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria reflete se o preço cobre o custo de operar a loja (luz, gás, aluguel, equipe) e conhece a
+     precificação do ProSystem: custo operacional em porcentagem e fórmula de preço (custo, markup e impostos).
+     Fonte: base de conhecimento "Precificação de produtos" e playlist Precificação (Universidade ProSystem).
+     Estilo: Névoa de Cor: palavras centralizadas, uma ou duas por vez, sobre névoa que se mexe devagar; cursor que clica e
+     arrasta a barra; órbitas; cartão escuro com lista que se marca (o único fundo escuro). Padaria: névoa laranja (caderno).
+     Telas reais: composição de custo operacional e fórmula de cálculo de venda. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: o preço cobre a padaria?</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.nv{position:absolute;border-radius:50%;filter:blur(90px);opacity:.85}
+.orb{position:absolute;left:540px;top:820px;width:0;height:0}
+.orb i{position:absolute;width:26px;height:26px;border-radius:50%;margin:-13px}
+.chip{position:absolute;height:100px;padding:0 42px;border-radius:99px;font-size:52px;font-weight:700;display:flex;align-items:center;white-space:nowrap;background:#fff;color:var(--tinta);box-shadow:0 16px 30px rgba(43,20,8,.18)}
+.chip.on{background:var(--tinta);color:#fff}
+.lista{position:absolute;left:140px;top:560px;width:800px;padding:26px 34px;border-radius:34px;background:#fff;box-shadow:0 34px 70px rgba(0,0,0,.3)}
+.lin{display:flex;align-items:center;justify-content:space-between;height:120px;border-bottom:2px solid #f1e4d8;font-size:50px;font-weight:600;color:var(--tinta);border-radius:18px;padding:0 18px}
+.lin:last-child{border-bottom:0}
+.lin b{font-size:52px;font-weight:800}
+.pos b{color:#15803D}.neg b{color:#DC2626}
+.barra{position:absolute;left:140px;top:1380px;width:800px;height:22px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+.barra i{position:absolute;inset:0;background:var(--atencao);transform-origin:left}
+.lupa{position:absolute;width:250px;height:250px;border-radius:50%;border:12px solid var(--tinta);box-shadow:0 0 0 999px rgba(253,244,236,.0)}
+.mg{position:absolute;left:190px;top:900px;width:700px;height:56px;border-radius:99px;background:rgba(43,20,8,.12);overflow:hidden}
+.mg i{position:absolute;inset:0;background:var(--gradL);transform-origin:left}
+</style></head><body class="pad">
+<section class="cena" id="s0"><div class="cam" id="c0"></div></section>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<section class="cena" id="s5"><div class="cam" id="c5"></div></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, entra, sai, cena, camera, el, fundo, som, cta } = K;
+const OBJ = n => `../_motor/obj/${n}.png`;
+const CURSOR = `<svg viewBox="0 0 24 24" width="96" height="96"><path d="M4 2l15 9-7 1.5L9 20z" fill="#fff" stroke="#2B1408" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+// névoa: manchas de cor desfocadas que flutuam devagar durante a cena
+const nevoa = (pai, cores, a, b) => cores.forEach(([c, x, y, s], k) => {
+  const m = el(pai, `<div class="nv deco" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${c}"></div>`);
+  tl.fromTo(m, { x: k % 2 ? 90 : -90, y: k % 2 ? -60 : 60, scale: .9 }, { x: k % 2 ? -90 : 90, y: k % 2 ? 60 : -60, scale: 1.15, duration: b - a, ease: 'sine.inOut' }, a);
+});
+// pontos em órbita em volta do centro
+const orbita = (pai, a, b, cor, y = 820, r = 330) => {
+  const o = el(pai, `<div class="orb deco" style="top:${y}px">${[0, 1, 2].map(k => `<i style="left:${Math.cos(k * 2.09) * r}px;top:${Math.sin(k * 2.09) * r * .4}px;background:${cor}"></i>`).join('')}</div>`);
+  tl.fromTo(o, { rotation: 0, opacity: 0 }, { rotation: 140, opacity: 1, duration: b - a, ease: 'none' }, a);
+  return o;
+};
+const corte = (s, t) => tl.fromTo(s, { opacity: 0, filter: 'blur(24px)' }, { opacity: 1, filter: 'blur(0px)', duration: .3, ease: 'power2.out' }, t);
+K.inicia(() => {
+  const T = [0, L(1) - .1, L(2) - .1, L(3) - .1, L(4) - .1, L(5) - .1, L(6) - .1, K.dur()];
+  T.slice(0, 7).forEach((t, k) => { cena('#s' + k, t, k < 6 ? T[k + 1] + .05 : null); camera('#c' + k, t, T[k + 1], 1, 1.04); if (k) { corte('#s' + k, t); som('fs-786514-swoosh-v2', t - .05, -21); } });
+  const palavra = (S, txt, t, fim, o = {}) => { const p = el(S, `<div class="t c" style="left:170px;width:740px;top:${o.y || 760}px;font-size:${o.fs || 96}px;font-weight:${o.peso || 700};color:${o.cor || 'var(--tinta)'}">${txt}</div>`);
+    tl.fromTo(p, { opacity: 0, filter: 'blur(14px)', scale: 1.06 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: .3, ease: 'power2.out' }, t - .05);
+    if (fim) tl.to(p, { opacity: 0, filter: 'blur(14px)', duration: .2 }, fim - .12); return p; };
+
+  // 0 · "Seu preço cobre o pão. Mas cobre a padaria?" névoa laranja, pão e órbita
+  fundo('#c0', 'creme');
+  nevoa('#c0', [['#F88818', -200, 300, 700], ['#EA580C', 600, 1100, 650], ['#FDBA74', 400, 200, 500]], 0, T[1]);
+  orbita('#s0', 0, T[1], 'var(--tinta)', 900);
+  const pao = el('#s0', `<div class="obj" style="left:420px;top:880px;width:240px"><img src="${OBJ('pao')}"></div>`);
+  tl.fromTo(pao, { opacity: 0, y: 160 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(1.4)' }, .1); som('kenney-interface-drop-001', .4, -19);
+  palavra('#s0', 'cobre o <b>pão</b>.', w(0, 'cobre'), w(0, 'mas'), { y: 560 });
+  palavra('#s0', 'cobre a <b>padaria?</b>', w(0, 'cobre', 2), null, { y: 560 });
+  som('kenney-interface-bong-001', w(0, 'padaria'), -19);
+
+  // 1 · uma palavra por vez: luz, gás, aluguel, equipe (cada uma com um ponto na órbita)
+  fundo('#c1', 'creme');
+  nevoa('#c1', [['#FDBA74', -150, 200, 600], ['#F88818', 650, 1000, 600]], T[1], T[2]);
+  orbita('#s1', T[1], T[2], 'var(--queimado)', 820, 360);
+  const ps = ['luz', 'gás', 'aluguel', 'equipe'];
+  ps.forEach((p, k) => { palavra('#s1', p, w(1, p), k < 3 ? w(1, ps[k + 1]) : null, { fs: 120, peso: 800 }); som('fs-634690-lil-pip', w(1, p), -18); });
+
+  // 2 · o único fundo escuro: cartão com a lista que se marca, e o total "custo de operar"
+  fundo('#c2', 'tinta');
+  nevoa('#c2', [['#EA580C', -250, 900, 700], ['#F88818', 600, 100, 500]], T[2], T[3]);
+  const lista = el('#s2', `<div class="lista" style="top:420px;background:#1c0d05;box-shadow:0 34px 70px rgba(0,0,0,.45),0 0 0 2px rgba(248,136,24,.4)">${ps.map(p => `<div class="lin" style="color:#fff;border-color:rgba(255,255,255,.12)">${p}<b style="color:var(--atencao)">✓</b></div>`).join('')}</div>`);
+  entra(lista, T[2] + .05, { y: 120 }, .45);
+  const ok = lista.querySelectorAll('b'); tl.set(ok, { opacity: 0 }, 0);
+  tl.to(ok, { opacity: 1, duration: .05, stagger: .22 }, w(2, 'tudo')); [0, 1, 2, 3].forEach(k => som('kenney-interface-select-001', w(2, 'tudo') + k * .22, -21));
+  const g = texto('#s2', 'é o <mark>custo de operar</mark> a loja', { y: 1080, fs: 64, cls: 'c', cor: '#fff' }); fala(g, 2, { marcaCor: 'var(--tinta)' });
+
+  // 3 · cursor arrasta a barra até 15% e a tela real mostra o custo operacional
+  fundo('#c3', 'creme');
+  nevoa('#c3', [['#F88818', 500, 150, 650], ['#FDBA74', -200, 1000, 650]], T[3], T[4]);
+  palavra('#s3', 'custo em <b>%</b>', w(3, 'informa'), null, { y: 360, fs: 88 });
+  const tela = el('#s3', `<div class="cartao" style="left:130px;top:620px;width:820px"><img src="../_motor/obj/preco-operacional.png"></div>`);
+  entra(tela, w(3, 'prosystem'), { y: 120 }, .45); som('kenney-interface-maximize-005', w(3, 'prosystem') + .05, -20);
+  const mg = el('#s3', `<div class="mg" style="top:960px"><i></i></div>`); tl.set(mg.querySelector('i'), { scaleX: 0 }, 0);
+  entra(mg, w(3, 'custo') - .3, { y: 30 }, .3);
+  const cur = el('#s3', `<div class="obj" style="left:180px;top:950px;width:96px">${CURSOR}</div>`); tl.set(cur, { opacity: 0 }, 0);
+  tl.to(cur, { opacity: 1, duration: .15 }, w(3, 'custo') - .2);
+  tl.to(mg.querySelector('i'), { scaleX: .15, duration: .7, ease: 'power2.inOut' }, w(3, 'porcentagem') - .2);
+  tl.to(cur, { x: 95, duration: .7, ease: 'power2.inOut' }, w(3, 'porcentagem') - .2); som('fs-702773-swipe-wav', w(3, 'porcentagem') - .1, -22);
+  const pc = el('#s3', `<div class="t c" style="top:1060px;font-size:72px;font-weight:800;color:var(--queimado)">15%</div>`);
+  entra(pc, w(3, 'porcentagem') + .4, { y: 30, scale: .95 }, .3); som('kenney-interface-confirmation-003', w(3, 'porcentagem') + .45, -19);
+
+  // 4 · a fórmula do preço (tela real) e as três peças
+  fundo('#c4', 'creme');
+  nevoa('#c4', [['#FDBA74', 500, 900, 650], ['#F88818', -250, 150, 550]], T[4], T[5]);
+  palavra('#s4', 'a <b>fórmula</b>', w(4, 'formula'), null, { y: 330, fs: 88 });
+  const fm = el('#s4', `<div class="cartao" style="left:130px;top:540px;width:820px;transform:rotate(-1deg)"><img src="${OBJ('precificacao')}"></div>`);
+  entra(fm, w(4, 'escolhe'), { y: 120 }, .45); som('kenney-interface-maximize-006', w(4, 'escolhe') + .05, -20);
+  [['custo', 150, 'custo'], ['markup', 375, 'markup'], ['impostos', 630, 'impostos']].forEach(([n, x, k]) => {
+    const c = el('#s4', `<div class="chip" style="left:${x}px;top:1000px;font-size:46px;height:92px;padding:0 30px">${n}</div>`);
+    entra(c, w(4, k) - .08, { y: 40, scale: .95 }, .3); som('kenney-interface-select-003', w(4, k), -20);
+  });
+
+  // 5 · laranja: "cálculo" fica, "chute" é riscado; o cursor clica em Calcular
+  fundo('#c5', 'laranja');
+  nevoa('#c5', [['#FDBA74', -200, 200, 650], ['#fff', 600, 1100, 450]], T[5], T[6]);
+  orbita('#s5', T[5], T[6], '#fff', 900, 340);
+  palavra('#s5', 'do <b>cálculo</b>', w(5, 'calculo'), null, { y: 600, fs: 104, cor: '#fff' });
+  const ch = palavra('#s5', 'não do chute', w(5, 'nao'), null, { y: 800, fs: 80, cor: 'rgba(255,255,255,.75)', peso: 600 });
+  const rs = el(ch, `<i class="deco" style="position:absolute;left:150px;right:150px;top:52%;height:10px;border-radius:5px;background:var(--tinta);transform-origin:left"></i>`);
+  tl.fromTo(rs, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power2.out' }, w(5, 'chute') + .15); som('fs353125', w(5, 'chute') + .15, -18);
+  const calc = el('#s5', `<div class="chip on" style="left:350px;top:1040px">Calcular</div>`); entra(calc, w(5, 'venda'), { y: 40, scale: .95 }, .35);
+  const cur2 = el('#s5', `<div class="obj" style="left:760px;top:1260px;width:96px">${CURSOR}</div>`); tl.set(cur2, { opacity: 0 }, 0);
+  tl.to(cur2, { opacity: 1, duration: .15 }, w(5, 'venda') + .1);
+  tl.to(cur2, { x: -150, y: -170, duration: .45, ease: 'power2.inOut' }, w(5, 'sai'));
+  tl.to(calc, { scale: .92, duration: .1, yoyo: true, repeat: 1 }, w(5, 'calculo')); som('kenney-interface-select-001', w(5, 'calculo'), -18);
+
+  // 6 · CTA: o pão volta, com a pergunta
+  fundo('#c6', 'creme');
+  nevoa('#c6', [['#F88818', -200, 800, 650], ['#FDBA74', 600, 200, 550]], T[6], T[7]);
+  const pao2 = el('#s6', `<div class="obj" style="left:400px;top:760px;width:280px"><img src="${OBJ('pao')}"></div>`);
+  tl.fromTo(pao2, { opacity: 0, y: 200, rotation: 12 }, { opacity: 1, y: 0, rotation: -4, duration: .5, ease: 'back.out(1.4)' }, T[6] + .3); som('kenney-interface-drop-002', T[6] + .7);
+  orbita('#s6', T[6], T[7], 'var(--queimado)', 880, 260);
+  cta('#s6', 6, 'Seu preço de hoje cobre o <mark>custo de operar</mark> a sua padaria?', { y: 380, fs: 62, claro: true, padaria: true });
+});
+</script></body></html>

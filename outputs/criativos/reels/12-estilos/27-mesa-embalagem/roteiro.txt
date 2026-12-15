@@ -1,0 +1,8 @@
+Chegou um fardo com doze leites. O estoque diz que entrou um.
+O problema está escondido numa coluna da nota.
+Quantidade vezes quantidade por embalagem.
+No ProSystem, ao importar o XML, as duas colunas se multiplicam.
+Chegou em caixa ou fardo? Informe quantas unidades vêm dentro.
+Um fardo vezes doze: doze leites no estoque.
+Quantos fardos da sua padaria entraram como uma unidade?
+Fale com um especialista. O link está na bio.

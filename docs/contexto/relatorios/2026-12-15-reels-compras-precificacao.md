@@ -1,4 +1,4 @@
-# Reels de Compras e Precificação: blocos 1 e 2 (15/12/2026)
+# Reels de Compras e Precificação: os 10 Reels (15/12/2026)
 
 ## Pedido
 A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A ordem foi: "dia a dia da farmácia ou padaria, problemas a resolver, solução alguma ferramenta do Prosystem", com ganchos fortes e boa retenção. Ela mandou 6 estilos: Conversa Guiada, Etapas na Linha, Cidade em Miniatura, Pôster Editorial, Frase Digitada e Mesa de Papel. Mandou também duas playlists da Universidade ProSystem, uma de Precificação (1 vídeo) e outra de Compras (6 vídeos). Durante a produção acrescentou: "Para os efeitos sonoros use o nosso banco" (o banco de sons do Orbit).
@@ -18,6 +18,14 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
   - `_motor/montar.js` agora aceita qualquer código do banco de sons do Orbit em `som('<código>', t)`, com os arquivos de `squads/squad-editor/sfx`. Um código que não existe no banco para a montagem com erro.
   - `_motor/kit.js`: a pílula da CTA entra com escala .85 em vez de .5, porque o texto aparecia abaixo de 45 px na checagem.
 - Telas reais: quadros das videoaulas em `_motor/obj/compras-*.png`, com fornecedores, chave de NF-e, marcas e nomes de remédio desfocados. Fotos da Pexels (caixa, etiqueta, lupa e três padeiros em preto e branco), com créditos em `_motor/obj/CREDITOS.md`.
+
+- **Bloco 3 (os 4 restantes, estilos mandados pela Jessica depois)**:
+  - 25 Etapas na Linha (farmácia, 13/01, Antonio): o lote do recebe ao vende, com o lote no XML, a confirmação na conferência, a validade no estoque e o lote pedido na venda, com bloqueio do vencido. Telas da base de conhecimento "Lote e validade na venda".
+  - 26 Uma Palavra por Batida (farmácia, 18/12, Thalita): "a nota diz 10, chegaram 8", sobre a conferência cega. Não houve filmagem: a pessoa é a farmacêutica recortada de foto da Pexels. O monitor antigo também vem da Pexels (8875611).
+  - 27 Mesa de Papel (padaria, 24/12, Francisca): o fardo de 12 que entra como 1, explicado pela quantidade vezes a quantidade por embalagem no XML.
+  - 28 Névoa de Cor (padaria, 02/01, Antonio): o preço cobre o custo de operar a loja? Mostra o custo operacional em porcentagem e a fórmula de preço.
+- **Correção**: `compras-xml-itens.png` e `compras-xml-preco.png` mostravam nomes de remédio e de fabricante sem desfoque, contra a regra "cobrir marcas". As duas telas foram desfocadas, o Reels 20 foi renderizado de novo e a peça foi atualizada no Orbit (mesmo id).
+- `kit.js`: o "Link na bio" entra só com opacidade, sem subir. Subindo, ele passava da base da zona segura durante a entrada.
 
 ## Verificado
 - Os 6 vídeos passaram no `checar_margens` sem nenhum problema. O áudio ficou entre −14,2 e −14,7 LUFS. Os quadros de cada vídeo foram conferidos por imagem antes do render.
@@ -39,8 +47,11 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
 - Contadores da cidade em miniatura marcados como "ilustrativo". Números das telas (1/7/6, 3 e 1, 1 e 28) são os exemplos das próprias videoaulas.
 - Vozes no rodízio: Antonio no 19 e no 22, Thalita no 20 e no 23, Francisca no 21 e no 24.
 
+- Bloco 3: os 4 vídeos passaram no `checar_margens` sem problema; quadros conferidos por imagem. Orbit: 4 peças "criadas" (c8851b29 palavra, 3f26df1f fardo, 9caa7ee6 preço, d6bd3d8e lote), 0 erros. A peça 6a5dda99 (quarta da fralda) também saiu como "atualizada" sem mudança de conteúdo (não verificado por quê).
+
 ## Pendente
-- Faltam 4 dos 10 Reels. A Jessica disse que mandaria os estilos; falta saber se ela manda estilos novos ou se repetimos algum dos 6.
+- O Uma Palavra por Batida pede filmagem; a versão atual usa uma foto recortada. Se a Jessica quiser alguém da equipe, é preciso filmar com boa luz e trocar a pessoa.
+- O 26 está para 18/12, daqui a 3 dias: precisa ser aprovado logo, ou a data muda no Orbit.
 - Aprovação das 6 peças no Orbit, pela Jessica.
 - O Reels 20 ficou para 01/01, que é feriado. A Jessica pode mudar a data no Orbit.
 

@@ -116,7 +116,7 @@ const K = (() => {
     tl.to(pil, { scale: 1.035, duration: .38, yoyo: true, repeat: 3, ease: 'sine.inOut' }, tp + .9);
     tl.fromTo(pil.querySelector('.brilho'), { x: 0 }, { x: 1150, duration: .8, ease: 'power2.inOut' }, tp + .5);
     const bio = el(pai, `<div class="cta-bio" style="color:${claro ? (padaria ? 'var(--tinta)' : 'var(--noite)') : '#fff'}">Link na bio</div>`);
-    entra(bio, w(i + 1, 'link') - .1, { y: 30 }, .35); som('pop', w(i + 1, 'link'), -19);
+    entra(bio, w(i + 1, 'link') - .1, { y: 0 }, .35); som('pop', w(i + 1, 'link'), -19);
     return { logo, q, pil, bio };
   }
 

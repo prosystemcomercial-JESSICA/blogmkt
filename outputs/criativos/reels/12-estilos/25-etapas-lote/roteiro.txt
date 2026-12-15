@@ -1,0 +1,9 @@
+Saiu um recolhimento de lote. Ele passou pela sua farmácia?
+Recebe: o lote e o vencimento já vêm no XML da nota.
+Confere: no controlado, o conferente confirma lote e vencimento.
+Lança: cada lote entra no estoque com a sua validade.
+Vende: no caixa, o sistema pede o lote que está saindo.
+E o lote vencido não passa: a venda é bloqueada.
+Assim você sabe qual lote saiu em cada venda.
+Sua farmácia sabe qual lote vendeu hoje?
+Comenta aqui. E fale com um especialista: o link está na bio.

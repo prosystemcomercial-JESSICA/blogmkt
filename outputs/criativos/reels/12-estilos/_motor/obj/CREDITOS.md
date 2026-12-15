@@ -22,3 +22,7 @@
 - pb-padeiro-touca: 3814446 (Miquel Ferran Gomez Figueroa)
 - pb-padeira-lanche: 34593404 (ramon rangel)
 - pb-padeiro-bracos: 8629122 (Kampus Production)
+- crt (monitor antigo, tela apagada): 8875611 (cottonbro studio)
+- lote-venda, lote-vencido, lote-janela, lote-bloqueio: telas reais da base de conhecimento (lote e validade na venda), com produto, fabricante e telefone desfocados
+- preco-operacional: tela real da base de conhecimento (precificação)
+- compras-xml-lote, compras-xml-qtd: recortes da videoaula de entrada por XML; compras-xml-itens e compras-xml-preco agora com nomes de remédio e de fabricante desfocados (15/12)

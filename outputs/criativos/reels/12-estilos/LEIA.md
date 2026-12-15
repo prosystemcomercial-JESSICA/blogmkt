@@ -36,6 +36,10 @@ Compras e Precificação (15/12, playlists da Universidade ProSystem; fila `inst
 | 22 | Pôster Editorial | vendas semestrais: sobrando ou faltando (padaria) | 29/12 |
 | 23 | Frase Digitada | sugestão de compra: tem 1, máximo 7, sugere 6 (padaria) | 26/12 |
 | 24 | Mesa de Papel | nota que entra no produto errado: vínculo (padaria) | 31/12 |
+| 25 | Etapas na Linha | lote do recebe ao vende (farmácia) | 13/01 |
+| 26 | Uma Palavra por Batida | a nota diz 10, chegaram 8: conferência cega (farmácia; pessoa é recorte de foto, sem filmagem) | 18/12 |
+| 27 | Mesa de Papel | fardo de 12 que entra como 1: quantidade por embalagem (padaria) | 24/12 |
+| 28 | Névoa de Cor | o preço cobre o custo de operar a padaria? (precificação) | 02/01 |
 
 ## Como refazer um vídeo
 - `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.

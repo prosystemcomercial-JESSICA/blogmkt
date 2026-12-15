@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria descobre que o fardo de 12 leites pode entrar no estoque como 1 unidade e entende a solução do
+     ProSystem: ao importar o XML, quantidade e quantidade por embalagem se multiplicam; basta informar quantas unidades vêm
+     dentro da caixa ou do fardo. Fonte: videoaula "Entrada de nota por XML" (Universidade ProSystem, Compras).
+     Estilo: Mesa de Papel (inspiração DekGW1-tCoi): papel claro com rabiscos e textinhos de dicionário, lupa que revela a palavra
+     escondida, bloco de notas com a conta circulada à caneta, título condensado riscado e trocado. Padaria: títulos em
+     marrom-tinta, destaque laranja. Tela real com as descrições de produto desfocadas. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: o fardo que entra como 1</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.papel{position:absolute;inset:0;background:radial-gradient(120% 80% at 60% 30%,#fffdf9,#f8f3ea 70%,#efe6d8)}
+.rab{position:absolute;inset:0;opacity:.5}
+.dic{position:absolute;font-size:22px;line-height:1.5;color:rgba(43,20,8,.4);font-weight:500;letter-spacing:.02em}
+.dic b{font-weight:800;color:rgba(43,20,8,.55)}
+.tit{position:absolute;left:120px;width:820px;text-align:center;font-size:108px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--tinta);white-space:nowrap}
+.risco{position:absolute;left:-10px;right:-10px;top:54%;height:14px;border-radius:7px;background:var(--queimado);transform-origin:left}
+.nota{position:absolute;width:460px;padding:34px 36px 44px;background:#fff;box-shadow:0 30px 50px rgba(43,20,8,.18);font:600 34px/1.5 Consolas,'Courier New',monospace;color:#3d2a1e;clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+.nota .lin{border-top:2px dashed rgba(43,20,8,.3);margin:10px 0}
+.selo{position:absolute;padding:14px 30px;border:6px solid var(--queimado);border-radius:18px;color:var(--queimado);font-size:58px;font-weight:800;letter-spacing:.04em;transform:rotate(-10deg)}
+.parede{position:absolute;left:120px;top:540px;width:820px;height:560px;overflow:hidden;font-size:26px;line-height:1.45;color:rgba(43,20,8,.32);font-weight:600;text-align:justify}
+.oculto{position:absolute;left:120px;top:540px;width:820px;height:560px;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:800;letter-spacing:-.05em;color:var(--queimado);background:#fbf6ee;z-index:6;--x:-200px;--y:280px;--r:92px;clip-path:circle(var(--r) at var(--x) var(--y))}
+.lupa{position:absolute;left:0;top:0;width:430px;z-index:5;filter:drop-shadow(0 30px 30px rgba(43,20,8,.3))}
+.barras{position:absolute;width:300px;height:160px;background:repeating-linear-gradient(90deg,#2B1408 0 5px,transparent 5px 9px,#2B1408 9px 11px,transparent 11px 17px,#2B1408 17px 23px,transparent 23px 26px);box-shadow:0 0 0 26px #fff,0 26px 40px 26px rgba(43,20,8,.15)}
+.fio{position:absolute;height:5px;background:repeating-linear-gradient(90deg,var(--queimado) 0 18px,transparent 18px 30px);transform-origin:left}
+.chip{position:absolute;height:86px;padding:0 32px;border-radius:99px;background:var(--tinta);color:#fff;font-size:48px;font-weight:700;display:flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(43,20,8,.2)}
+.chip b{color:var(--atencao)}
+.caneta{position:absolute;overflow:visible;pointer-events:none;z-index:4}
+.mao{position:absolute;font-family:'Segoe Print','Comic Sans MS',cursive;color:#1d3b8a;font-weight:700}
+</style></head><body class="pad">
+<section class="cena" id="s1" style="visibility:visible"><div class="cam" id="c1"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, fimLinha, texto, fala, sai, entra, camera, el, som, cta } = K;
+K.inicia(() => {
+  const S = '#s1', C = '#c1';
+  // a mesa: papel, rabiscos técnicos e textinhos de dicionário (tudo decorativo)
+  el(C, `<div class="papel deco"><div class="grao papel"></div></div>`);
+  el(C, `<svg class="rab deco" viewBox="0 0 1080 1920"><g fill="none" stroke="#2B1408" stroke-width="1.5" opacity=".35"><path d="M60 260 h220 M60 290 h140 M820 1500 l140 -60 M860 1560 h160"/><circle cx="950" cy="300" r="60"/><path d="M890 300 h120 M950 240 v120"/><path d="M70 1600 q120 -80 240 0 t240 0"/><rect x="800" y="1640" width="180" height="110" rx="8"/></g></svg>`);
+  el(C, `<div class="dic deco" style="left:70px;top:1500px;width:560px"><b>fardo</b> (far·do) s.m. pacote com várias unidades do mesmo produto, vendido junto pelo fornecedor.</div>`);
+  el(C, `<div class="dic deco" style="left:600px;top:150px;width:420px"><b>embalagem</b> (em·ba·la·gem) s.f. quantas unidades vêm dentro de cada caixa.</div>`);
+  camera(C, 0, K.dur(), 1, 1.05);
+  const titulo = (txt, t, y = 300) => { const e = el(S, `<div class="tit" style="top:${y}px">${txt}</div>`);
+    tl.fromTo(e, { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .35, ease: 'power3.out' }, t); som('fs-786514-swoosh-v2', t - .05, -20); return e; };
+  const risca = (e, t) => { const r = el(e, `<i class="risco deco"></i>`); tl.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power2.out' }, t); som('fs353125', t, -18); };
+  const troca = (de, para, t, y = 300) => { risca(de, t); tl.to(de, { opacity: 0, y: -90, scale: .8, duration: .35, ease: 'power2.inOut' }, t + .4); return titulo(para, t + .45, y); };
+  const frase = (i, html, y = 1196) => { const f = texto(S, html, { y, fs: 60, cor: 'var(--tinta)' }); fala(f, i); sai(f, L(i + 1) - .12); return f; };
+  // círculo "à caneta" desenhado em volta de um ponto
+  const circula = (x, y, rx, ry, t, cor = '#C2410C') => {
+    const svg = el(S, `<svg class="caneta deco" style="left:${x - rx - 20}px;top:${y - ry - 20}px" width="${rx * 2 + 40}" height="${ry * 2 + 40}"><path d="M${rx * 2 + 10} ${ry + 14} C ${rx * 2 + 18} ${-ry * .25}, 6 ${-ry * .2}, 14 ${ry + 16} C 22 ${ry * 2 + 30}, ${rx * 2 + 26} ${ry * 2 + 26}, ${rx * 2 - 10} ${ry * .5}" fill="none" stroke="${cor}" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+    tl.to(svg.querySelector('path'), { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, t); som('fs353125', t, -21); return svg;
+  };
+
+  // 0 · gancho: o fardo de 12 leites e o estoque que diz 1
+  const t0 = titulo('12 LEITES', .05);
+  const fardo = [0, 1, 2, 3].map(k => { const o = el(S, `<div class="obj" style="left:${190 + k * 150}px;top:${600 + (k % 2) * 30}px;width:210px;transform:rotate(${k * 3 - 4}deg)"><img src="../_motor/obj/leite.png"></div>`);
+    entra(o, .1 + k * .1, { y: 300, rotation: 15 }, .45); return o; });
+  som('kenney-impact-impactsoft-heavy-000', .45, -17);
+  const x12 = el(S, `<div class="chip" style="left:580px;top:1010px">fardo <b>× 12</b></div>`); entra(x12, w(0, 'doze') - .05, { y: 30, scale: .96 }, .3); som('fs-634690-lil-pip', w(0, 'doze'), -19);
+  const t0b = troca(t0, 'ENTROU 1', w(0, 'entrou') - .25);
+  const sl = el(S, `<div class="selo" style="left:200px;top:1000px">ESTOQUE: 1</div>`);
+  tl.fromTo(sl, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: .25, ease: 'power3.in' }, w(0, 'um', 2)); som('fs362624', w(0, 'um', 2) + .2, -15);
+  tl.to(x12, { opacity: 0, duration: .2 }, w(0, 'entrou') - .2);
+  frase(0, 'Chegou um fardo com <b>doze</b> leites. O estoque diz que entrou <b>um</b>.');
+  tl.to([...fardo, sl], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(1) - .25); som('fs-702773-swipe-wav', L(1) - .3, -20);
+
+  // 1 · escondido numa coluna: a lupa passa sobre a parede de texto e revela QTD/EMB
+  const t1 = troca(t0b, 'NA NOTA', L(1) - .1);
+  const parede = el(S, `<div class="parede deco">${'item código descrição NCM CFOP valor ICMS quantidade unidade lote vencimento custo XML fornecedor '.repeat(14)}</div>`);
+  tl.fromTo(parede, { opacity: 0 }, { opacity: 1, duration: .3 }, L(1) + .1);
+  const oc = el(S, `<div class="oculto" style="font-size:130px">QTD/EMB</div>`);
+  const lp = el(S, `<div class="lupa"><img src="../_motor/obj/lupa.png" style="width:100%"></div>`);
+  const LX = 430 * .70, LY = 430 * 1081 / 929 * .22;
+  const pos = { x: -300, y: 820 };
+  const mexe = () => { lp.style.transform = `translate(${pos.x - LX}px,${pos.y - LY}px)`; oc.style.setProperty('--x', (pos.x - 120) + 'px'); oc.style.setProperty('--y', (pos.y - 540) + 'px'); };
+  tl.fromTo(pos, { x: -200 }, { x: 980, duration: 1.4, ease: 'sine.inOut', onUpdate: mexe }, w(1, 'problema') - .1);
+  tl.to(pos, { x: 540, duration: .5, ease: 'power2.out', onUpdate: mexe }, w(1, 'coluna') - .45);
+  tl.set(lp, { opacity: 0 }, 0).set(lp, { opacity: 1 }, w(1, 'problema') - .1);
+  tl.to(oc, { '--r': '700px', duration: .4, ease: 'power2.in' }, w(1, 'nota') - .1); tl.to(lp, { opacity: 0, scale: 1.3, duration: .3 }, w(1, 'nota'));
+  som('kenney-interface-bong-001', w(1, 'nota') + .05, -17);
+  const t1b = troca(t1, 'COLUNA', w(1, 'coluna') - .1);
+  frase(1, 'O problema está <b>escondido</b> numa coluna da nota.');
+  tl.to([parede, oc, lp], { opacity: 0, duration: .3 }, L(2) - .25);
+
+  // 2 · a conta no bloco de notas: 1 × 12 = 12, com o 12 circulado
+  const t2 = troca(t1b, 'QTD × EMB', L(2) - .1);
+  const bl = el(S, `<div class="obj" style="left:150px;top:540px;width:780px;transform:rotate(-2deg)"><img src="../_motor/obj/caderno.png"></div>`);
+  entra(bl, L(2) + .05, { y: 300, rotation: 6 }, .5); som('fs353125', L(2) + .3, -19);
+  const mao = el(S, `<div class="mao" style="left:565px;top:725px;width:360px;font-size:50px;line-height:1.3;white-space:nowrap;transform:rotate(-4deg)">1 × 12 = 12</div>`);
+  tl.fromTo(mao, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.2, ease: 'none' }, w(2, 'quantidade') + .1); som('fs-323432-typing', w(2, 'quantidade') + .1, -24);
+  const c2 = circula(876, 758, 50, 44, w(2, 'embalagem'), '#1d3b8a');
+  frase(2, 'Quantidade <b>vezes</b> quantidade por embalagem.');
+  tl.to([bl, mao, c2], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(3) - .25);
+
+  // 3 · a tela real: Qtd. e Qtd./Embalagem circuladas
+  const t3 = troca(t2, 'NO XML', L(3) - .1);
+  const it = el(S, `<div class="cartao" style="left:130px;top:520px;width:820px;transform:rotate(-1.5deg)"><img src="../_motor/obj/compras-xml-qtd.png"></div>`);
+  tl.fromTo(it, { opacity: 0, y: 300, rotation: -8 }, { opacity: 1, y: 0, rotation: -1.5, duration: .55, ease: 'back.out(1.3)' }, w(3, 'importar') - .3); som('kenney-interface-maximize-005', w(3, 'importar') - .2);
+  const ca = circula(450, 570, 70, 40, w(3, 'duas') - .05);
+  const cb = circula(808, 570, 95, 46, w(3, 'colunas'));
+  const k1 = el(S, `<div class="chip" style="left:240px;top:1060px">qtd <b>×</b> qtd/embalagem</div>`); entra(k1, w(3, 'multiplicam') - .1, { y: 30 }, .3); som('fs351304', w(3, 'multiplicam'), -19);
+  frase(3, 'No ProSystem, ao importar o XML, as duas colunas se <b>multiplicam</b>.');
+  tl.to([it, ca, cb, k1], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(4) - .25);
+
+  // 4 · caixa ou fardo: informe quantas unidades vêm dentro
+  const t4 = troca(t3, 'UNIDADES', L(4) - .1);
+  const cx = el(S, `<div class="obj" style="left:200px;top:560px;width:420px;transform:rotate(-3deg)"><img src="../_motor/obj/caixa-papelao.png"></div>`);
+  entra(cx, w(4, 'caixa') - .2, { y: 300, rotation: -12 }, .45); som('kenney-impact-impactsoft-heavy-000', w(4, 'caixa') + .1, -18);
+  const fd = el(S, `<div class="obj" style="left:640px;top:600px;width:200px;transform:rotate(5deg)"><img src="../_motor/obj/leite.png"></div>`);
+  entra(fd, w(4, 'fardo') - .2, { y: 300, rotation: 15 }, .45);
+  const und = el(S, `<div class="chip" style="left:250px;top:1040px">unidades dentro: <b>12</b></div>`); entra(und, w(4, 'unidades') - .1, { y: 30 }, .3); som('kenney-interface-select-001', w(4, 'unidades'), -19);
+  frase(4, 'Chegou em caixa ou fardo? Informe quantas <b>unidades</b> vêm dentro.');
+  tl.to([cx, fd, und], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(5) - .25);
+
+  // 5 · 1 fardo × 12 = 12 leites no estoque (a grade de 12 se monta)
+  const t5 = troca(t4, '12 NO ESTOQUE', w(5, 'doze', 2) - .2);
+  const grade = [];
+  for (let k = 0; k < 12; k++) { const o = el(S, `<div class="obj" style="left:${180 + (k % 6) * 120}px;top:${590 + Math.floor(k / 6) * 230}px;width:120px"><img src="../_motor/obj/leite.png"></div>`); grade.push(o); }
+  tl.fromTo(grade, { opacity: 0, y: 120, scale: .9 }, { opacity: 1, y: 0, scale: 1, duration: .3, ease: 'back.out(1.8)', stagger: .06 }, w(5, 'vezes'));
+  som('fs782936', w(5, 'doze', 2), -18); som('kenney-interface-confirmation-002', w(5, 'estoque'), -17);
+  frase(5, 'Um fardo vezes doze: <b>doze leites</b> no estoque.');
+  tl.to([...grade, t5], { opacity: 0, y: 200, duration: .4, ease: 'power3.in' }, L(6) - .25);
+
+  // 6 · CTA: a lupa volta sobre a mesa com um leite
+  const lp2 = el(S, `<div class="obj" style="left:560px;top:700px;width:340px;transform:rotate(-18deg)"><img src="../_motor/obj/lupa.png"></div>`);
+  entra(lp2, L(6) + .4, { y: 300, rotation: -40 }, .5); som('kenney-interface-drop-002', L(6) + .8);
+  const lt2 = el(S, `<div class="obj" style="left:250px;top:720px;width:200px;transform:rotate(-6deg)"><img src="../_motor/obj/leite.png"></div>`);
+  entra(lt2, L(6) + .2, { y: 300, rotation: -15 }, .5);
+  cta(S, 6, 'Quantos fardos da sua padaria entraram como <mark>uma unidade</mark>?', { y: 360, fs: 62, claro: true, padaria: true });
+});
+</script></body></html>
