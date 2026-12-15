@@ -36,3 +36,22 @@ A Jessica mandou 18 links de Reels como inspiração de formato.
 ## Cuidados registrados nas fichas
 Celular vira notebook; cores do original trocadas por azul e ciano; nada de personagem de filme, meme ou foto de
 terceiros; fundo escuro só o azul-noite, uma vez por vídeo.
+
+## Segunda leva (mesmo dia): mais 12, catálogo com 41
+| Código | Nome | Autor |
+|---|---|---|
+| DehNeOjoa2W | Uma Palavra por Batida (filma) | @samadsmett |
+| Dgd5tTiJeqY | Manual em Fichas | @jd_visuals8 |
+| DgaUOfUMvON | Etapas na Linha | @xavier.webp |
+| DXzurbATRQT | Pílulas Conectadas | @youmotioncom |
+| DfP37tey3rt | Conversa Guiada | @lucas_ddesign |
+| Dfg1iJ_s75u | Texto Gigante no Estúdio (filma) | @nikhilmotion.vlc |
+| DdcN3ZfNPgV | Olho de Peixe (filma) | @_victorzk |
+| DUGiB8LgOi5 | Legenda Dançante (filma) | @escolamotioninsider |
+| DeN0yW-Cb4x | Comando no Terminal (filma) | @brunofuzetto |
+| DMQIxh3T8Hd | Roda de Ícones (filma) | @obv_not_pratyush |
+| DgsHN8dOKhw | Antes e Depois Lado a Lado (filma) | @joaomov |
+| DIACtS1SD93 | Texto no Cenário (filma) | @rick_miura |
+
+DgQb0ifP_6z segue pendente: o yt-dlp não lê o login do Edge nem do Chrome (banco de cookies travado/protegido no
+Windows). Caminho proposto: exportar `cookies.txt` do Instagram para `C:\Users\prosy\.orbit\instagram-cookies.txt`.
