@@ -2956,5 +2956,17 @@
     "capa": "instagram/midia/reels-farmacia-lote-recebe-ao-vende.jpg",
     "legenda": "Saiu um recolhimento de lote. Ele passou pela sua farmácia? Sem controle de lote, essa resposta vira uma caça em caixas e cadernos.\n\nNo ProSystem, o lote acompanha o produto em cada etapa. Recebe: lote e vencimento já vêm no XML da nota. Confere: no controlado, o conferente confirma lote e vencimento. Lança: cada lote entra no estoque com a sua validade. Vende: no caixa, o sistema pede o lote que está saindo, e o lote vencido não passa, porque a venda é bloqueada. Assim você sabe qual lote saiu em cada venda.\n\nPara a vigilância e para o cliente, 2027 começa melhor com o lote rastreado. Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #controledelote #validade #prosystem",
     "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-quarta-da-fralda",
+    "quando": "2027-01-15T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-quarta-da-fralda-v2.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-quarta-da-fralda-v2.jpg",
+    "legenda": "Tabloide de ofertas na farmácia: um dia fixo de oferta, como a quarta da fralda, faz o cliente do bairro voltar toda semana.\n\nNo ProSystem, o tabloide fica em Auxiliares, Produtos, Tabloides:\nSegunda: crie o tabloide com a descrição e o início e o fim da oferta.\nTerça: coloque as fraldas na lista, com o preço de oferta. A tela mostra o custo, a venda, o desconto e o markup de cada item.\nQuarta, o dia da oferta: no caixa, o preço do tabloide entra sozinho quando o produto é lançado.\n\nNinguém precisa decorar preço, e a fila anda. Para 2027, escolha um dia da semana e uma categoria que o seu cliente compra sempre.\n\nQual seria o dia de oferta da sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #tabloide #ofertas #gestaodefarmacia #farmacia2027",
+    "status": "agendado"
   }
 ]
