@@ -1,30 +1,30 @@
 [
- {
-  "origem_id": "reels-farmacia-validade-v4",
-  "tipo": "reels",
-  "titulo": "Reels: o que vence primeiro na sua farmácia?",
-  "data": "2026-12-18",
-  "hora": "19:00",
-  "legenda": "Controle de validade na farmácia é controle de dinheiro. O lote que vence no fundo da prateleira já foi pago, ocupou espaço e sai do estoque sem deixar nada no caixa.\n\nCom o ProSystem, o lote e a data de validade ficam ligados ao produto, e o sistema avisa antes do vencimento. Assim dá tempo de colocar na frente o que vence primeiro, ajustar a próxima compra e evitar que o mesmo item sobre de novo.\n\nDezembro é um bom mês para fazer essa conferência. Comece pelos produtos que vencem até março de 2027 e entre no ano novo sabendo o que precisa sair da prateleira.\n\nMais de 600 clientes já usam o ProSystem na gestão do negócio. Quer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #controledevalidade #gestaodefarmacia #estoque #farmacia2027",
-  "primeiro_comentario": "Na sua farmácia, quem confere a validade hoje: o sistema ou alguém olhando prateleira por prateleira?",
-  "alt": "Vídeo animado com um calendário de dezembro sobre a foto de uma prateleira de farmácia. Os dias passam até aparecer a etiqueta Vence hoje. Em seguida, lotes vencidos são riscados, o sistema mostra a prioridade de venda e o calendário volta com uma interrogação.",
-  "video": "instagram/midia/reels-farmacia-validade-v4.mp4",
-  "capa": "instagram/midia/reels-farmacia-validade-v4.jpg",
-  "area": "Farmácia",
-  "de": "blogmkt: outputs/criativos/video-teste/v4"
- },
- {
-  "origem_id": "reels-farmacia-cbs-2027-v1",
-  "tipo": "reels",
-  "titulo": "Reels: CBS 2027, xampu e antibiótico no mesmo caixa",
-  "data": "2026-12-22",
-  "hora": "19:00",
-  "legenda": "CBS na farmácia em 2027: o xampu e o antibiótico que saem na mesma compra vão pagar alíquotas diferentes. No regime regular, o xampu fica na alíquota padrão, de 10,4%, e o antibiótico com registro na Anvisa tem redução de 60%, o que leva a CBS a 4,16%.\n\nQuem informa isso ao caixa é o cadastro do produto. Um antibiótico classificado como perfumaria pode sair na nota com a alíquota cheia, e o erro se repete a cada venda até alguém corrigir o item.\n\nVale separar um tempo antes da virada para revisar a classificação fiscal com o seu contador, começando pelos produtos que mais vendem. Alguns medicamentos têm alíquota zero, e farmácias do Simples Nacional seguem regras próprias, então confirme com ele o que se aplica ao seu caso.\n\nQuer conversar sobre a gestão da sua farmácia em 2027? Fale com um especialista da ProSystem pelo link da bio.\n\n#farmacia #reformatributaria #CBS #gestaodefarmacia #farmacia2027",
-  "primeiro_comentario": "Fontes: Lei Complementar 214/2025, art. 133 e Anexo VIII, e Resolução do Senado 61/2026. Os números valem para o regime regular. O cadastro da sua farmácia já foi revisado para 2027?",
-  "alt": "Vídeo animado com um frasco de xampu e uma caixa de antibiótico em um carrinho de compras e depois em uma balança, com as alíquotas de CBS de 10,4% e 4,16%. Em seguida aparecem uma etiqueta de cadastro, uma nota fiscal e uma lupa sobre a lista de produtos.",
-  "video": "instagram/midia/reels-farmacia-cbs-2027-v1.mp4",
-  "capa": "instagram/midia/reels-farmacia-cbs-2027-v1.jpg",
-  "area": "Farmácia",
-  "de": "blogmkt: outputs/criativos/reels/cbs-xampu-antibiotico"
- }
+  {
+    "origem_id": "reels-farmacia-validade-v4",
+    "tipo": "reels",
+    "titulo": "Reels: o que vence primeiro na sua farmácia?",
+    "data": "2026-12-18",
+    "hora": "19:30",
+    "legenda": "Controle de validade na farmácia é controle de dinheiro. O lote que vence no fundo da prateleira já foi pago, ocupou espaço e sai do estoque sem deixar nada no caixa.\n\nCom o ProSystem, o lote e a data de validade ficam ligados ao produto, e o sistema avisa antes do vencimento. Assim dá tempo de colocar na frente o que vence primeiro, ajustar a próxima compra e evitar que o mesmo item sobre de novo.\n\nDezembro é um bom mês para fazer essa conferência. Comece pelos produtos que vencem até março de 2027 e entre no ano novo sabendo o que precisa sair da prateleira.\n\nMais de 600 clientes já usam o ProSystem na gestão do negócio. Quer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #controledevalidade #gestaodefarmacia #estoque #farmacia2027",
+    "primeiro_comentario": "Na sua farmácia, quem confere a validade hoje: o sistema ou alguém olhando prateleira por prateleira?",
+    "alt": "Vídeo animado com um calendário de dezembro sobre a foto de uma prateleira de farmácia. Os dias passam até aparecer a etiqueta Vence hoje. Em seguida, lotes vencidos são riscados, o sistema mostra a prioridade de venda e o calendário volta com uma interrogação.",
+    "video": "instagram/midia/reels-farmacia-validade-v4.mp4",
+    "capa": "instagram/midia/reels-farmacia-validade-v4.jpg",
+    "area": "Farmácia",
+    "de": "blogmkt: outputs/criativos/video-teste/v4"
+  },
+  {
+    "origem_id": "reels-farmacia-cbs-2027-v1",
+    "tipo": "reels",
+    "titulo": "Reels: CBS 2027, xampu e antibiótico no mesmo caixa",
+    "data": "2026-12-21",
+    "hora": "19:30",
+    "legenda": "CBS na farmácia em 2027: o xampu e o antibiótico que saem na mesma compra vão pagar alíquotas diferentes. No regime regular, o xampu fica na alíquota padrão, de 10,4%, e o antibiótico com registro na Anvisa tem redução de 60%, o que leva a CBS a 4,16%.\n\nQuem informa isso ao caixa é o cadastro do produto. Um antibiótico classificado como perfumaria pode sair na nota com a alíquota cheia, e o erro se repete a cada venda até alguém corrigir o item.\n\nVale separar um tempo antes da virada para revisar a classificação fiscal com o seu contador, começando pelos produtos que mais vendem. Alguns medicamentos têm alíquota zero, e farmácias do Simples Nacional seguem regras próprias, então confirme com ele o que se aplica ao seu caso.\n\nQuer conversar sobre a gestão da sua farmácia em 2027? Fale com um especialista da ProSystem pelo link da bio.\n\n#farmacia #reformatributaria #CBS #gestaodefarmacia #farmacia2027",
+    "primeiro_comentario": "Fontes: Lei Complementar 214/2025, art. 133 e Anexo VIII, e Resolução do Senado 61/2026. Os números valem para o regime regular. O cadastro da sua farmácia já foi revisado para 2027?",
+    "alt": "Vídeo animado com um frasco de xampu e uma caixa de antibiótico em um carrinho de compras e depois em uma balança, com as alíquotas de CBS de 10,4% e 4,16%. Em seguida aparecem uma etiqueta de cadastro, uma nota fiscal e uma lupa sobre a lista de produtos.",
+    "video": "instagram/midia/reels-farmacia-cbs-2027-v1.mp4",
+    "capa": "instagram/midia/reels-farmacia-cbs-2027-v1.jpg",
+    "area": "Farmácia",
+    "de": "blogmkt: outputs/criativos/reels/cbs-xampu-antibiotico"
+  }
 ]
