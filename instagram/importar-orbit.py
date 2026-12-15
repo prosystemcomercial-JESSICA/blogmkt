@@ -3,7 +3,7 @@
 # Quem publica continua sendo o publicar.mjs (GitHub Actions). Rodar de novo atualiza, não duplica.
 #   python instagram/importar-orbit.py           mostra o que mandaria (não envia)
 #   python instagram/importar-orbit.py --enviar  envia
-#   --para-aprovar   em vez da agenda, manda instagram/para-aprovar.json para a fila "Para aprovar" (ela decide no Orbit)
+#   --para-aprovar [fila.json]   em vez da agenda, manda instagram/para-aprovar.json (ou o .json indicado) para a fila "Para aprovar"
 # Login: %USERPROFILE%\.orbit\prosystem.env (ORBIT_EMAIL, ORBIT_SENHA). Nunca imprimir a senha.
 import json, sys, pathlib, urllib.request, urllib.parse
 
@@ -54,7 +54,8 @@ agenda = json.loads((AQUI / "agenda.json").read_text(encoding="utf-8"))
 fora = [x["id"] for x in agenda if x["status"] not in ("publicado", "agendado", "manual")]
 pecas = [peca(x) for x in agenda if x["status"] in ("publicado", "agendado", "manual")]
 if "--para-aprovar" in sys.argv:
-    fora, pecas = [], [para_aprovar(x) for x in json.loads((AQUI / "para-aprovar.json").read_text(encoding="utf-8"))]
+    arq = next((a for a in sys.argv[1:] if a.endswith(".json")), "para-aprovar.json")  # outra fila: passe o nome do .json
+    fora, pecas = [], [para_aprovar(x) for x in json.loads((AQUI / arq).read_text(encoding="utf-8"))]
 assert all(p["imagens"] or p["video"] for p in pecas), "post sem mídia"
 print(f"{len(pecas)} posts; fora da importação: {fora or 'nenhum'}")
 

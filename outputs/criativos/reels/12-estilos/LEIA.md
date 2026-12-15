@@ -1,0 +1,25 @@
+# 12 Reels, um por estilo da tela Inspirações
+
+Pedido da Jessica em 14/12/2026: uma pauta diferente para cada um dos 12 estilos, tirada de posts e carrosséis que já existem, com a CTA integrada (seção 3.1 das regras de Reels). Todos foram para a fila "Para aprovar" do Orbit (conta ProSystem).
+
+| # | Estilo | Pauta | Post de origem | Data sugerida |
+|---|---|---|---|---|
+| 01 | Especialista com Números | três números de 2026 | fim-de-ano-3-numeros-v1 | 27/12 |
+| 02 | Linha do Tempo Viva | SNCR até 3/3/2027 | carrossel-farmacia-sncr-v2 | 06/01 |
+| 03 | Frase Digitada | cliente de uso contínuo | carrossel-farmacia-uso-continuo-v3 | 29/12 |
+| 04 | Conta na Tela | preço 2027 (padaria) | padaria-preco-2027-v1 | 04/01 |
+| 05 | Cascata 3D | trocar de sistema | suporte-troca-de-sistema-v1 | 19/01 |
+| 06 | Painel Noturno | sangria | farmacia-sangria-natal-v1 | 16/12 |
+| 07 | Cursor Guia | encomendas (padaria) | padaria-encomendas-natal-v2 | 20/12 |
+| 08 | Azul Pop (em laranja) | ticket médio (padaria) | padaria-ticket-medio-v1 | 17/01 |
+| 09 | Tipografia Suíça | falta de produto | frase-farmacia-falta-de-produto-v1 + perda de vendas | 12/01 |
+| 10 | Vidro e Profundidade | Pix, cartão e dinheiro (padaria) | padaria-pix-caixa-v1 | 08/01 |
+| 11 | Clean Apple | avisos no WhatsApp | avisos-whatsapp-config-v1 | 10/01 |
+| 12 | Objetos Metáfora | sobra de pão | frase-padaria-sobra-v1 | 14/01 |
+
+## Como refazer um vídeo
+- `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.
+- `node _motor/montar.js <pasta>`: efeitos, mixagem (−14 LUFS), checagem de margens e prancha. Com `--render`, gera o `video.mp4`.
+- `node _motor/quadro.js <pasta> saida.jpg 3.5 12`: quadros soltos para conferir.
+- Fotos e recortes: créditos em `_motor/obj/CREDITOS.md`. Telas: só as reais do sistema.
+- Legendas, alt e comentário: `instagram/para-aprovar-12-estilos.json` (importar com `python instagram/importar-orbit.py --para-aprovar para-aprovar-12-estilos.json --enviar`).

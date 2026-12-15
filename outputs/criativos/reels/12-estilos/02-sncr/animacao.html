@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia sabe que a transição do SNCR termina em 3/3/2027 e o que preparar até lá.
+     Estilo: Linha do Tempo Viva. Fonte: Anvisa, decisão de 29/10/2026 (Abcfarma, CRF-CE, Sincofarma); legenda de carrossel-farmacia-sncr-v2. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: SNCR até 3 de março</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.foto{position:absolute;inset:-60px;background:url(../_motor/obj/farmacia-corredor.jpg) center/cover;filter:blur(3px)}
+.regua{position:absolute;left:120px;top:250px;width:820px;height:110px}
+.regua .linha{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:2px;background:rgba(46,109,180,.22)}
+.regua .anda{position:absolute;left:0;top:40px;height:4px;border-radius:2px;background:var(--prof);transform-origin:left}
+.regua .m{position:absolute;top:66px;width:160px;margin-left:-80px;text-align:center;font-size:50px;font-weight:700;color:#55647D}
+.regua .p{position:absolute;top:30px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid var(--prof)}
+.ano{position:absolute;left:120px;top:410px;width:820px;font-size:118px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--prof)}
+.doc{position:absolute;left:150px;top:640px;width:780px;height:760px;border-radius:34px;background:#fff;box-shadow:0 40px 90px rgba(8,19,48,.22);transform-origin:50% 0}
+.doc .cab{position:absolute;left:0;right:0;top:0;height:120px;border-radius:34px 34px 0 0;background:var(--grad);color:#fff;font-size:48px;font-weight:800;display:flex;align-items:center;padding-left:48px}
+.doc .ln{position:absolute;left:48px;height:18px;border-radius:9px;background:#e3eaf3}
+.row{position:absolute;left:48px;right:48px;height:92px;display:flex;align-items:center;gap:22px;font-size:46px;font-weight:700}
+.ok{width:58px;height:58px;flex:none;border-radius:50%;background:var(--ciano);position:relative}
+.ok::after{content:"";position:absolute;left:19px;top:10px;width:14px;height:28px;border:solid var(--noite);border-width:0 7px 7px 0;transform:rotate(45deg)}
+.selo{position:absolute;right:44px;top:150px;width:210px;height:210px;border-radius:50%;border:8px solid var(--prof);color:var(--prof);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:52px;line-height:1;transform:rotate(-12deg)}
+.selo small{font-size:45px;font-weight:700;margin-top:8px}
+.doc2{position:absolute;left:120px;top:700px;width:640px;height:640px;border-radius:34px;background:var(--noite);box-shadow:0 40px 90px rgba(8,19,48,.3);color:#fff}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"><div class="foto deco"></div><div class="abs deco" style="inset:0;background:linear-gradient(180deg,rgba(8,19,48,.25),rgba(8,19,48,.62) 45%,#0c2350 100%)"></div></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+K.inicia(() => {
+  // 1 · foto real da farmácia, título escrito palavra a palavra
+  cena('#s1', 0, 6.05); camera('#c1', 0, 5.9, 1.08, 1.2);
+  const a = texto('#s1', 'Receita eletrônica de <b>controle especial</b>', { y: 560, fs: 78, cor: '#fff', lh: 1.08 });
+  fala(a, 0, { efeito: 'lado' }); som('whoosh', 0);
+  const b = texto('#s1', 'tem <mark>data nova</mark>', { y: 780, fs: 78, cor: '#fff', cls: 'claro' });
+  fala(b, 0, { marcaCor: 'var(--noite)' });
+  const d = el('#s1', `<div class="abs" style="left:120px;top:960px;width:820px;color:#fff;font-weight:800;font-size:150px;line-height:1;letter-spacing:-.04em">3 de março<div style="font-size:110px;font-weight:300">de 2027</div></div>`);
+  entra(d, w(0, '3') - .05, { y: 0, scale: 1.4 }, .4); som('impact', w(0, '3'));
+  // a câmera atravessa a foto e cai na cena clara
+  tl.to('#c1', { scale: 2.4, opacity: 0, filter: 'blur(20px)', duration: .55, ease: 'power3.in' }, 5.3); sai([a, b, d], 5.2, { y: -60 });
+  som('whoosh', 5.25);
+
+  // 2 · régua de meses e um documento que evolui
+  fundo('#c2', 'claro'); el('#c2', `<div class="abs deco" style="left:-200px;right:-200px;bottom:-300px;height:900px;background:radial-gradient(closest-side,rgba(56,200,248,.38),transparent)"></div>`);
+  cena('#s2', 5.55, 27.0); camera('#c2', 5.55, 26.75, 1, 1.05);
+  tl.fromTo('#s2', { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: .5, ease: 'power3.out' }, 5.5);
+  const reg = el('#s2', `<div class="regua"><div class="linha"></div><div class="anda"></div></div>`);
+  const meses = ['DEZ', 'JAN', 'FEV', 'MAR'], X = [0, 270, 540, 810];
+  meses.forEach((m, i) => { el(reg, `<div class="p" style="left:${X[i]}px"></div>`); el(reg, `<div class="m" style="left:${Math.min(Math.max(X[i], 80), 740)}px">${m}</div>`); });
+  entra(reg, 5.7, { y: -40, scale: 1 }, .4, 'power3.out');
+  const anos = ['Transição', 'Janeiro', 'Fevereiro', 'Março'].map(t => el('#s2', `<div class="ano">${t}</div>`));
+  tl.set(anos.slice(1), { opacity: 0 }, 0);
+  const passo = (k, t) => {
+    tl.to(reg.querySelector('.anda'), { width: X[k], duration: .6, ease: 'power3.inOut' }, t);
+    tl.to(reg.querySelectorAll('.p')[k], { backgroundColor: '#2E6DB4', scale: 1.4, duration: .3 }, t + .4);
+    if (k) { tl.to(anos[k - 1], { opacity: 0, y: -50, filter: 'blur(14px)', duration: .22 }, t); tl.fromTo(anos[k], { opacity: 0, y: 50, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .32, immediateRender: false }, t + .18); }
+    som('click', t + .4);
+  };
+  entra(anos[0], 5.8, { y: 40, scale: 1 }, .4, 'power3.out'); tl.set(reg.querySelector('.anda'), { width: 0 }, 0);
+  const doc = el('#s2', `<div class="doc"><div class="cab">Receita eletrônica</div>
+    <div class="ln" style="top:170px;width:420px"></div><div class="ln" style="top:212px;width:330px"></div><div class="ln" style="top:254px;width:380px"></div></div>`);
+  tl.fromTo(doc, { y: 900, rotation: 8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: .6, ease: 'power3.out' }, 5.9); som('drop', 6.4);
+  tl.to(doc, { rotation: 2, duration: 4, ease: 'sine.inOut' }, 6.5);
+  const selo = el(doc, `<div class="selo">SNCR<small>Anvisa</small></div>`);
+  tl.fromTo(selo, { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)' }, w(1, 'sncr')); som('impact', w(1, 'sncr') + .2);
+  const t1 = texto(doc, '<b>Fim da transição</b>', { x: 48, y: 160, w: 440, fs: 56, lh: 1.05 }); fala(t1, 1, { efeito: 'lado' });
+  // janeiro · acesso
+  passo(1, L(2));
+  const r1 = el(doc, `<div class="row" style="top:440px"><i class="ok deco"></i><span>Perfil no Cadastro Anvisa</span></div>`);
+  entra(r1, w(2, 'perfil') - .1, { x: 120, y: 0 }, .4, 'power3.out'); som('ding', w(2, 'perfil') + .2);
+  // fevereiro · treino em 4 etapas
+  passo(2, L(3));
+  ['Consultar', 'Conferir', 'Dispensar', 'Registrar o uso'].forEach((e, i) => {
+    const r = el(doc, `<div class="row" style="top:${536 + i * 0}px;opacity:0"><i class="ok deco"></i><span>${e}</span></div>`);
+    const t = w(3, ['consultar', 'conferir', 'dispensar', 'registrar'][i]);
+    tl.fromTo(r, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .26, ease: 'power3.out' }, t);
+    if (i < 3) tl.to(r, { opacity: 0, x: -80, duration: .2 }, w(3, ['conferir', 'dispensar', 'registrar'][i]) - .1);
+    som('tick', t);
+  });
+  const vez = el(doc, `<div class="abs" style="left:48px;top:650px;font-size:46px;font-weight:300;color:#55647D">a etapa nova no balcão</div>`);
+  entra(vez, w(3, 'treine'), { y: 30 }, .3);
+  // SNGPC continua: o segundo documento entra atrás
+  const doc2 = el('#s2', `<div class="doc2"><div class="abs" style="left:48px;top:48px;font-size:72px;font-weight:800">SNGPC</div><div class="abs" style="left:48px;top:150px;font-size:52px;font-weight:300">continua</div></div>`);
+  tl.set(doc2, { zIndex: 2 }, 0); tl.set(doc, { zIndex: 1 }, 0);
+  tl.fromTo(doc2, { opacity: 0, x: 400, rotation: 10 }, { opacity: 1, x: 160, y: 120, rotation: 5, duration: .5, ease: 'power3.out' }, w(4, 'sngpc') - .15); som('whoosh', w(4, 'sngpc') - .15);
+  tl.to(doc, { x: -20, rotation: -5, duration: .5, ease: 'power3.out' }, w(4, 'sngpc') - .1);
+  const t4 = texto(doc2, 'um <b>não substitui</b> o outro', { x: 48, y: 300, w: 540, fs: 60, cor: '#fff' });
+  fala(t4, 4);
+  passo(3, w(4, 'um') - .2);
+
+  // 3 · CTA: a régua chega em março e o documento volta com a pergunta
+  sai([doc, doc2, t4, anos[3]], 26.2, { y: 200 }, .3);
+  fundo('#c3', 'azul'); losango('#c3', 820, 1260, 380); losango('#c3', -180, 120, 420);
+  cena('#s3', 26.55); camera('#c3', 26.55, K.dur());
+  tl.fromTo('#s3', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: .45, ease: 'power3.inOut' }, 26.5); som('whoosh', 26.5);
+  cta('#s3', 5, 'A sua farmácia chega <mark>pronta em março</mark>?', { y: 380 });
+  const dc = el('#s3', `<div class="doc" style="left:290px;top:760px;width:500px;height:400px"><div class="cab" style="font-size:45px">3 de março</div><div class="ln" style="top:160px;width:300px"></div><div class="ln" style="top:200px;width:220px"></div><div class="row" style="top:250px"><i class="ok deco"></i><span>Pronta?</span></div></div>`);
+  entra(dc, L(5) + .4, { y: 300, rotation: 10 }, .5); som('drop', L(5) + .8);
+  tl.to(dc, { rotation: -4, y: -10, duration: 1.4, yoyo: true, repeat: 2, ease: 'sine.inOut' }, L(5) + 1);
+});
+</script></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Intenção: farmácia define limite de gaveta e responsável pela sangria no fim de ano; o ProSystem avisa num valor e bloqueia em outro.
+     Estilo: Painel Noturno (azul-noite). Base: legenda de farmacia-sangria-natal-v1; telas reais de sangria. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: sangria no fim de ano</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.med{position:absolute;left:190px;top:820px;width:700px;height:420px}
+.med svg{position:absolute;inset:0;overflow:visible}
+.ag{position:absolute;left:342px;top:328px;width:16px;height:300px;margin-top:-300px;border-radius:8px;background:#fff;transform-origin:50% 100%;box-shadow:0 0 20px rgba(56,200,248,.8)}
+.cen{position:absolute;left:310px;top:290px;width:80px;height:80px;border-radius:50%;background:#fff}
+.val{position:absolute;left:0;right:0;top:400px;text-align:center;font-size:96px;font-weight:800;color:#fff}
+.rot{position:absolute;left:0;right:0;top:510px;text-align:center;font-size:48px;font-weight:300;color:rgba(255,255,255,.8)}
+.marca{position:absolute;height:74px;padding:0 28px;border-radius:99px;font-size:46px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.selo{position:absolute;left:120px;width:150px;height:150px;border-radius:50%;border:3px solid var(--ciano);color:#fff;font-size:64px;font-weight:800;display:flex;align-items:center;justify-content:center;background:rgba(56,200,248,.12);box-shadow:0 0 40px rgba(56,200,248,.35)}
+.lab{position:absolute;left:310px;width:630px;font-size:60px;line-height:1.1;color:#fff}
+.lab b{font-weight:800}.lab i{font-family:Georgia,serif;font-weight:400}
+.brilhante{box-shadow:0 0 0 2px rgba(56,200,248,.6),0 40px 100px rgba(56,200,248,.35)}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+const ARCO = Math.PI * 300;
+function medidor(pai, y) {
+  const m = el(pai, `<div class="med" style="top:${y}px"><svg viewBox="0 0 700 420"><path d="M50 350 A300 300 0 0 1 650 350" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="34" stroke-linecap="round"/>
+    <path class="enche" d="M50 350 A300 300 0 0 1 650 350" fill="none" stroke="url(#g)" stroke-width="34" stroke-linecap="round" stroke-dasharray="${ARCO}" stroke-dashoffset="${ARCO}"/>
+    <defs><linearGradient id="g"><stop offset="0" stop-color="#3898D8"/><stop offset="1" stop-color="#38C8F8"/></linearGradient></defs></svg>
+    <div class="ag deco"></div><div class="cen deco"></div></div>`);
+  return m;
+}
+// leva o medidor a uma fração (0 a 1) com o ponteiro junto
+const ponteiro = (m, f, t, d = .8, ease = 'power2.inOut') => {
+  tl.to(m.querySelector('.enche'), { strokeDashoffset: ARCO * (1 - f), duration: d, ease }, t);
+  tl.to(m.querySelector('.ag'), { rotation: -90 + 180 * f, duration: d, ease }, t);
+};
+K.inicia(() => {
+  fundo('#c1', 'noite');
+  const glow = el('#c1', `<div class="abs deco" style="left:40px;top:560px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,200,248,.22),transparent)"></div>`);
+  cena('#s1', 0, 22.3); camera('#c1', 0, 22.0, 1, 1.06);
+  tl.to(glow, { scale: 1.2, duration: 3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0);
+  // 1 · a gaveta enche rápido
+  const a = texto('#s1', 'No fim de ano, a gaveta enche <mark>mais rápido</mark> do que parece', { y: 280, fs: 70, cor: '#fff', cls: 'claro' });
+  fala(a, 0, { efeito: 'desfoca', marcaCor: 'var(--noite)' }); som('whoosh', 0);
+  const m = medidor('#s1', 760);
+  gsap.set(m.querySelector('.ag'), { rotation: -90 });
+  entra(m, .3, { y: 200 }, .5, 'power3.out');
+  const v = el(m, `<div class="val" id="v">R$ 0,00</div>`), r = el(m, `<div class="rot">na gaveta</div>`);
+  ponteiro(m, .82, w(0, 'enche') - .1, 1.6, 'power2.in'); conta('#v', 0, 2840, w(0, 'enche') - .1, 1.6, brl);
+  som('riser', w(0, 'enche') + 1.5); som('impact', w(0, 'parece'));
+  // 2 · no pico ninguém lembra: a barra de progresso com "você está aqui"
+  sai(a, L(1) - .2);
+  const b = texto('#s1', 'E, no <b>pico</b>, ninguém lembra de tirar o <i style="font-family:Georgia,serif">excesso</i>', { y: 280, fs: 70, cor: '#fff' }); fala(b, 1, { efeito: 'desfoca' });
+  tl.to(m.querySelector('.ag'), { rotation: 70, duration: .08, yoyo: true, repeat: 7 }, w(1, 'pico')); som('click', w(1, 'pico'));
+  const ex = el('#s1', `<div class="marca" style="left:620px;top:720px;background:var(--alerta);color:#fff">excesso</div>`);
+  entra(ex, w(1, 'excesso'), { scale: .3, y: 0 }, .35); som('pop', w(1, 'excesso'));
+  // 3 e 4 · selos numerados ligados por linhas que se desenham
+  sai([b, ex], L(2) - .25); tl.to(m, { y: -380, scale: .62, opacity: .35, duration: .5, ease: 'power3.inOut' }, L(2) - .3);
+  const linha = el('#s1', `<svg class="abs deco" style="left:0;top:0" width="1080" height="1920"><path d="M195 1010 C 195 1120, 195 1160, 195 1250" fill="none" stroke="#38C8F8" stroke-width="4" stroke-dasharray="6 10"/></svg>`);
+  const s1 = el('#s1', `<div class="selo" style="top:860px">01</div>`), s2 = el('#s1', `<div class="selo" style="top:1250px">02</div>`);
+  const l1 = texto('#s1', 'defina o <b>valor máximo</b> da gaveta', { x: 310, w: 630, y: 862, fs: 58, cor: '#fff' });
+  const l2 = texto('#s1', 'escolha <b>quem faz</b> a sangria', { x: 310, w: 630, y: 1252, fs: 58, cor: '#fff' });
+  entra(s1, L(2) - .1, { scale: .2, y: 0 }, .4); som('pop', L(2)); fala(l1, 2, { efeito: 'lado' });
+  tl.fromTo(linha.querySelector('path'), { strokeDashoffset: 300, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: .6 }, L(3) - .5);
+  entra(s2, L(3) - .1, { scale: .2, y: 0 }, .4); som('pop', L(3)); fala(l2, 3, { efeito: 'lado' });
+  // 5 · o caixa avisa num valor
+  sai([s1, s2, l1, l2, linha], L(4) - .3, { y: -60 });
+  tl.to(m, { y: 0, scale: 1, opacity: 1, duration: .5, ease: 'power3.inOut' }, L(4) - .3);
+  const c = texto('#s1', 'No <b>ProSystem</b>, o caixa <mark>avisa</mark> em um valor', { y: 280, fs: 70, cor: '#fff', cls: 'claro' }); fala(c, 4, { marcaCor: 'var(--noite)' });
+  tl.set('#v', { opacity: 0 }, L(4)); tl.set(r, { opacity: 0 }, L(4));
+  ponteiro(m, .62, L(4), .6);
+  const t1 = el('#s1', `<div class="cartao brilhante" style="left:120px;top:1180px;width:820px;padding:14px"><img src="../_motor/obj/sangria-aviso.png"></div>`);
+  entra(t1, w(4, 'avisa') - .1, { y: 200 }, .45, 'power3.out'); som('ding', w(4, 'avisa'));
+  const mk1 = el('#s1', `<div class="marca" style="left:120px;top:760px;background:var(--ciano);color:var(--noite)">aviso</div>`); entra(mk1, w(4, 'valor') - .2, { scale: .3, y: 0 }, .3);
+  // 6 · e bloqueia em outro
+  sai(c, L(5) - .2); tl.to(t1, { y: 400, opacity: 0, duration: .3, ease: 'power3.in' }, L(5) - .2);
+  const d = texto('#s1', 'e em outro, <b>bloqueia as vendas</b> até a sangria', { y: 280, fs: 70, cor: '#fff' }); fala(d, 5);
+  ponteiro(m, 1, w(5, 'bloqueia') - .3, .6, 'power3.in');
+  tl.to(m.querySelector('.enche'), { stroke: '#C8202C', duration: .2 }, w(5, 'bloqueia')); som('impact', w(5, 'bloqueia'));
+  const mk2 = el('#s1', `<div class="marca" style="left:700px;top:1100px;background:var(--alerta);color:#fff">bloqueio</div>`); entra(mk2, w(5, 'bloqueia'), { scale: .3, y: 0 }, .3);
+  const t2 = el('#s1', `<div class="cartao" style="left:120px;top:1220px;width:820px;padding:14px;box-shadow:0 0 0 3px rgba(200,32,44,.7),0 40px 100px rgba(200,32,44,.35)"><img src="../_motor/obj/sangria-bloqueio.png"></div>`);
+  entra(t2, w(5, 'vendas') - .1, { y: 200 }, .45, 'power3.out');
+  tl.to(t2, { x: 10, duration: .05, yoyo: true, repeat: 5 }, w(5, 'vendas') + .4);
+
+  // 7 · CTA: o medidor volta, e o limite é uma pergunta
+  fundo('#c2', 'azul'); losango('#c2', 160, 620, 760); losango('#c2', -160, 140, 360);
+  cena('#s2', 21.8); camera('#c2', 21.8, K.dur());
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 540px 1100px)' }, { clipPath: 'circle(1600px at 540px 1100px)', duration: .5, ease: 'power3.in' }, 21.75); som('whoosh', 21.75);
+  cta('#s2', 6, 'Qual é o <mark>limite</mark> da sua gaveta?', { y: 380, efeito: 'desfoca' });
+  const m2 = medidor('#s2', 700); gsap.set(m2, { scale: .8 }); gsap.set(m2.querySelector('.ag'), { rotation: -90 });
+  entra(m2, L(6) + .1, { y: 200 }, .45, 'power3.out'); ponteiro(m2, .7, L(6) + .4, 1, 'back.out(1.6)');
+  const qx = el(m2, `<div class="val" style="top:380px"><span style="display:inline-block;width:150px;height:150px;line-height:150px;border-radius:30px;border:3px solid rgba(255,255,255,.6)">?</span></div>`);
+  entra(qx, w(6, 'limite'), { scale: .2, y: 0 }, .4); som('pop', w(6, 'limite'));
+  tl.to(m2.querySelector('.ag'), { rotation: 50, duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut' }, L(6) + 1.6);
+});
+</script></body></html>

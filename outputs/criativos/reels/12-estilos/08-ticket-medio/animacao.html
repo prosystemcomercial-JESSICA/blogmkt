@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria aumenta o ticket médio com o que vai junto com o pão (um item a mais por cliente).
+     Estilo: Azul Pop, no laranja da padaria. Base: legenda de padaria-ticket-medio-v1; tela real do painel de indicadores (versão Plus). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: ticket médio da padaria</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.preco{position:absolute;left:250px;top:530px;height:110px;padding:0 36px;border-radius:99px;background:var(--tinta);color:#fff;font-size:60px;font-weight:800;display:flex;align-items:center;white-space:nowrap;transform-origin:0 50%}
+.preco small{font-size:45px;font-weight:300;margin-right:16px}
+.lista{position:absolute;left:150px;top:640px;width:780px;height:640px;border-radius:40px;background:#fff;box-shadow:0 40px 80px rgba(43,20,8,.2);padding:40px 48px}
+.it{height:120px;display:flex;align-items:center;font-size:60px;font-weight:700;color:var(--tinta);border-bottom:3px solid #f6e4d4}
+.ck{width:66px;height:66px;border-radius:50%;border:4px solid var(--forte);margin-right:32px;position:relative;flex:none}
+.ck i{position:absolute;inset:-4px;border-radius:50%;background:var(--forte)}
+.ck i::after{content:"";position:absolute;left:22px;top:11px;width:16px;height:30px;border:solid #fff;border-width:0 8px 8px 0;transform:rotate(45deg)}
+.botao{position:absolute;left:290px;top:1310px;width:500px;height:120px;border-radius:99px;background:var(--gradL);color:#fff;font-size:58px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 0 #9a330a,0 40px 60px rgba(43,20,8,.3)}
+.conta{position:absolute;left:150px;top:760px;width:780px;text-align:center;color:var(--tinta)}
+.conta div{font-size:60px;font-weight:300;line-height:1.3}.conta b{font-weight:800}
+.conta hr{border:0;height:6px;border-radius:3px;background:var(--forte);margin:30px 120px}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+const ob = (pai, src, x, y, l) => el(pai, `<div class="obj" style="left:${x}px;top:${y}px;width:${l}px"><img src="../_motor/obj/${src}.png"></div>`);
+const pula = (o, t, de = -500) => { tl.fromTo(o, { opacity: 0, y: de, scale: .4, rotation: -25 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: .5, ease: 'back.out(2.2)' }, t); som('pop', t + .1); };
+K.inicia(() => {
+  // 1 · cesta só com o pão
+  fundo('#c1', 'creme'); losango('#c1', 800, 1220, 360, 'lj'); losango('#c1', -150, 200, 360, 'lj');
+  cena('#s1', 0, 13.6); camera('#c1', 0, 13.6, 1, 1.05);
+  const a = texto('#s1', 'O cliente entrou <mark>só pelo pão</mark>', { y: 280, fs: 80, cor: 'var(--tinta)', lh: 1.08 }); fala(a, 0, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const ces = ob('#s1', 'cesta', 290, 740, 500); pula(ces, .15, -700);
+  const pao = ob('#s1', 'pao', 430, 660, 230); pula(pao, .6, -600);
+  const pr = el('#s1', `<div class="preco"><small>exemplo</small><span id="pv">R$ 8,00</span></div>`);
+  entra(pr, 1.2, { scale: .3, y: 0 }, .4, 'back.out(2)'); som('pop', 1.25);
+  // 2 · café, leite e queijo entram em volta
+  sai(a, L(1) - .15);
+  const b = texto('#s1', 'E se ele levasse um <b>café</b>? Um <b>leite</b>? Um <b>queijo</b>?', { y: 280, fs: 72, cor: 'var(--tinta)' }); fala(b, 1, { efeito: 'pop' });
+  const itens = [['cafe', 70, 1030, 330, 'cafe', 13.5], ['leite', 760, 860, 170, 'leite', 19], ['queijo', 640, 1150, 300, 'queijo', 27.5]].map(([s, x, y, l, p, v], k) => {
+    const o = ob('#s1', s, x, y, l); pula(o, w(1, p) - .1);
+    conta('#pv', [8, 13.5, 19][k], v, w(1, p), .4, brl); tl.to(pr, { scale: 1.12, duration: .15, yoyo: true, repeat: 1 }, w(1, p) + .1);
+    return o;
+  });
+  // 3 · a lista se marca e o botão "+1 item" é clicado
+  sai(b, L(2) - .15);
+  tl.to([ces, pao, ...itens], { y: 1300, rotation: 20, duration: .45, ease: 'power3.in', stagger: .04 }, L(2) - .2); sai(pr, L(2) - .2); som('whoosh', L(2) - .2);
+  const c = texto('#s1', 'Um item a mais <b>por cliente</b> faz diferença no <mark>fim do mês</mark>', { y: 280, fs: 70, cor: 'var(--tinta)' }); fala(c, 2, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const li = el('#s1', `<div class="lista">${['pão', 'café', 'leite', 'queijo'].map(x => `<div class="it"><span class="ck deco"><i></i></span>${x}</div>`).join('')}</div>`);
+  tl.fromTo(li, { opacity: 0, y: 700, rotation: 6 }, { opacity: 1, y: 0, rotation: -2, duration: .5, ease: 'back.out(1.4)' }, L(2) - .05);
+  li.querySelectorAll('.ck i').forEach((k, n) => { tl.fromTo(k, { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(3)' }, L(2) + .5 + n * .3); som('tick', L(2) + .5 + n * .3); });
+  const bt = el('#s1', `<div class="botao">+1 item</div>`);
+  entra(bt, w(2, 'diferenca') - .4, { scale: .3, y: 0 }, .35, 'back.out(2)');
+  tl.to(bt, { y: 16, boxShadow: '0 4px 0 #9a330a,0 20px 30px rgba(43,20,8,.3)', duration: .1, yoyo: true, repeat: 1 }, w(2, 'fim')); som('click', w(2, 'fim'));
+  // 4 · a conta do ticket médio
+  sai([c, li, bt], L(3) - .2, { y: -100 });
+  const d = texto('#s1', 'Isso é <mark>ticket médio</mark>', { y: 300, fs: 96, cor: 'var(--tinta)', peso: 300, lh: 1.05 }); fala(d, 3, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const ct = el('#s1', `<div class="conta"><div><b>total vendido</b></div><hr><div>número de clientes</div><div style="margin-top:40px;font-size:56px">quanto <b>cada cliente</b> deixa no caixa</div></div>`);
+  const [l1, , l2, l3] = ct.children;
+  entra(l1, w(3, 'quanto') - .2, { scale: .4, y: 0 }, .35, 'back.out(2)'); tl.fromTo(ct.querySelector('hr'), { scaleX: 0 }, { scaleX: 1, duration: .3 }, w(3, 'quanto'));
+  entra(l2, w(3, 'cada') - .1, { scale: .4, y: 0 }, .35, 'back.out(2)'); som('pop', w(3, 'cada'));
+  entra(l3, w(3, 'deixa'), { y: 40 }, .35);
+
+  // 5 · a tela real do painel, no degradê laranja
+  fundo('#c2', 'laranja'); losango('#c2', 780, 120, 380); losango('#c2', -160, 1320, 380);
+  cena('#s2', 13.2, 17.4); camera('#c2', 13.2, 17.4);
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 540px 1300px)' }, { clipPath: 'circle(1700px at 540px 1300px)', duration: .5, ease: 'power3.inOut' }, 13.15); som('whoosh', 13.15);
+  const e = texto('#s2', 'No <b>ProSystem Plus</b>, você acompanha esse <mark>número no painel</mark>', { y: 300, fs: 68, cor: '#fff' }); fala(e, 4, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const tela = el('#s2', `<div class="cartao" style="left:120px;top:780px;width:820px;transform:perspective(1500px) rotateY(12deg) rotateX(6deg)"><img src="../_motor/obj/painel-vendas.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 600, rotation: 8 }, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.3)' }, w(4, 'acompanha') - .1); som('drop', w(4, 'acompanha') + .4);
+  tl.to(tela, { transform: 'perspective(1500px) rotateY(-4deg) rotateX(2deg)', duration: 2.6, ease: 'sine.inOut' }, w(4, 'acompanha') + .5);
+
+  // 6 · CTA: a cesta volta cheia
+  fundo('#c3', 'laranja'); losango('#c3', 160, 620, 760); losango('#c3', 820, -60, 380);
+  cena('#s3', 16.8); camera('#c3', 16.8, K.dur());
+  tl.fromTo('#s3', { y: -1920 }, { y: 0, duration: .5, ease: 'power3.out' }, 16.8); som('whoosh', 16.8);
+  cta('#s3', 5, 'O que o seu cliente leva <mark>junto com o pão?</mark>', { y: 360, padaria: true, efeito: 'pop' });
+  const c2 = ob('#s3', 'cesta', 345, 790, 390); pula(c2, L(5) + .2, -600);
+  const p2 = ob('#s3', 'pao', 460, 730, 180); pula(p2, L(5) + .45, -500);
+  [['cafe', 150, 960, 240], ['leite', 760, 800, 130], ['queijo', 700, 1010, 220]].forEach(([s, x, y, l], k) => pula(ob('#s3', s, x, y, l), w(5, 'junto') + k * .15, -400));
+});
+</script></body></html>

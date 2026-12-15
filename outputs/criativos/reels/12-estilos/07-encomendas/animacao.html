@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Intenção: padaria tira a encomenda do caderno e anota os 4 combinados (nome e telefone, item e quantidade, dia e hora, sinal).
+     Estilo: Cursor Guia (padaria). Base: legenda de padaria-encomendas-natal-v2. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: encomenda no caderno</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.cursor{position:absolute;left:0;top:0;width:70px;height:96px;z-index:20;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.cursor .seta{position:absolute;inset:0;background:#fff;clip-path:polygon(0 0,0 78%,22% 60%,38% 96%,52% 90%,37% 56%,66% 56%)}
+.cursor .eti{position:absolute;left:58px;top:70px;height:62px;padding:0 24px;border-radius:99px;background:var(--atencao);color:var(--tinta);font-size:45px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.cad{position:absolute;left:150px;top:760px;width:780px}
+.mao{position:absolute;font-family:Georgia,serif;font-style:italic;color:#2a2a4a;font-size:58px;line-height:1.1}
+.ficha{position:absolute;left:120px;top:560px;width:820px;height:780px;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(43,20,8,.22)}
+.ficha h3{position:absolute;left:44px;top:34px;font-size:50px;font-weight:800;color:var(--queimado)}
+.campo{position:absolute;left:44px;right:44px;height:150px;border-bottom:3px solid #f3e2d4}
+.campo small{position:absolute;left:0;top:20px;font-size:45px;font-weight:700;color:var(--queimado)}
+.campo span{position:absolute;left:0;top:76px;font-size:54px;font-weight:300;color:var(--tinta);white-space:nowrap}
+.aviso{position:absolute;height:84px;padding:0 32px;border-radius:99px;font-size:48px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<div class="cursor deco" id="cur"><div class="seta"></div><div class="eti">você</div></div>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+const vai = (x, y, t, d = .5) => tl.to('#cur', { x, y, duration: d, ease: 'power3.inOut' }, t);
+const clica = t => { tl.to('#cur', { scale: .82, duration: .08, yoyo: true, repeat: 1 }, t); som('click', t); };
+K.inicia(() => {
+  gsap.set('#cur', { x: 1200, y: 1500 });
+  // 1 · fundo escuro da padaria, título gigante letra a letra
+  fundo('#c1', 'tinta');
+  el('#c1', `<div class="abs deco" style="left:-100px;top:900px;width:1300px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,rgba(248,136,24,.28),transparent)"></div>`);
+  cena('#s1', 0, 10.9); camera('#c1', 0, 10.9);
+  const t1 = texto('#s1', 'SUA ENCOMENDA', { y: 260, fs: 118, peso: 800, cor: '#fff', lh: 1 }); fala(t1, 0, { efeito: 'cai' }); som('whoosh', 0);
+  const t2 = texto('#s1', 'ainda mora no <b id="cd" style="position:relative;display:inline-block">caderno<i class="deco" id="rq" style="position:absolute;left:-6px;right:-6px;top:52%;height:10px;border-radius:5px;background:var(--atencao);transform-origin:left"></i></b>?', { y: 500, fs: 74, cor: '#fff' });
+  fala(t2, 0, { efeito: 'sobe' });
+  tl.fromTo('#rq', { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power2.out' }, L(1) - .25); som('tick', L(1) - .2);
+  vai(760, 560, .9, .7); vai(560, 560, L(1) - .45, .25);
+  // 2 · o caderno com a anotação incompleta
+  const cad = el('#s1', `<div class="cad"><div class="obj" style="position:relative;width:780px"><img src="../_motor/obj/caderno.png"></div>
+     <div class="mao" style="left:450px;top:120px">Bolo 2 kg</div><div class="mao" id="sx" style="left:450px;top:220px">sexta</div></div>`);
+  tl.fromTo(cad, { y: 900, rotation: 12, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: .55, ease: 'power3.out' }, L(1) - .2); som('drop', L(1) + .3);
+  tl.fromTo(cad.querySelectorAll('.mao'), { opacity: 0, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: .45, stagger: .5 }, w(1, 'bolo'));
+  vai(760, 1040, w(1, 'mas') - .3, .4);
+  const circ = el('#s1', `<svg class="abs deco" style="left:545px;top:935px;overflow:visible" width="260" height="140"><ellipse cx="130" cy="70" rx="125" ry="62" fill="none" stroke="#F88818" stroke-width="7" stroke-dasharray="620" stroke-dashoffset="620" transform="rotate(-6 130 70)"/></svg>`);
+  tl.to(circ.querySelector('ellipse'), { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, w(1, 'mas', 1));
+  tl.to('#cur', { x: 860, y: 1020, duration: .5, ease: 'sine.inOut' }, w(1, 'mas'));
+  const h1 = el('#s1', `<div class="aviso" style="left:600px;top:1330px;background:#fff;color:var(--tinta)">que horas?</div>`);
+  const h2 = el('#s1', `<div class="aviso" style="left:150px;top:1330px;background:#fff;color:var(--tinta)">de quem é?</div>`);
+  entra(h1, w(1, 'horas') - .1, { scale: .3, y: 0 }, .35); som('pop', w(1, 'horas'));
+  entra(h2, w(1, 'quem') - .1, { scale: .3, y: 0 }, .35); som('pop', w(1, 'quem'));
+  vai(300, 1380, w(1, 'quem') - .3, .4);
+  // 3 · o erro aparece na retirada
+  sai([h1, h2, circ], L(2) - .2);
+  const er = el('#s1', `<div class="aviso" style="left:250px;top:1330px;background:var(--alerta);color:#fff">erro na retirada</div>`);
+  entra(er, w(2, 'erro') - .1, { scale: .3, y: 0 }, .35); som('impact', w(2, 'erro'));
+  tl.to(cad, { x: 14, duration: .05, yoyo: true, repeat: 7 }, w(2, 'aparece'));
+  // o cursor arrasta o caderno para fora
+  vai(520, 1040, w(2, 'retirada') - .3, .35); clica(w(2, 'retirada'));
+  tl.to([cad, '#cur'], { x: '-=1100', rotation: -14, duration: .55, ease: 'power3.in' }, w(2, 'retirada') + .3);
+  sai([t1, t2, er], w(2, 'retirada') + .3);
+  tl.set('#cur', { rotation: 0, x: 1200, y: 1500 }, w(2, 'retirada') + .9);
+
+  // 4 · a ficha clara, preenchida pelo cursor
+  fundo('#c2', 'creme'); losango('#c2', 790, 160, 340, 'lj');
+  cena('#s2', 10.3, 20.9); camera('#c2', 10.3, 20.9, 1, 1.04);
+  tl.fromTo('#s2', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: .5, ease: 'power3.inOut' }, 10.3); som('whoosh', 10.3);
+  const an = texto('#s2', 'Então anote <mark>assim</mark>', { y: 300, fs: 80, cor: 'var(--tinta)' }); fala(an, 3, { marcaCor: 'var(--tinta)' });
+  const f = el('#s2', `<div class="ficha"><h3>Encomenda</h3></div>`);
+  entra(f, L(3) + .2, { y: 300 }, .5, 'power3.out');
+  const C = [['Nome e telefone', 'Ana · (00) 00000-0000', 'nome'], ['Item e quantidade', 'Bolo de chocolate · 2 kg', 'item'], ['Dia e hora', 'Sexta · 10h', 'dia'], ['Sinal', 'R$ 50,00 pago', 'sinal']];
+  C.forEach(([r, v, p], k) => {
+    const c = el(f, `<div class="campo" style="top:${120 + k * 160}px"><small>${r}</small><span>${v}</span></div>`);
+    const t = w(3, p);
+    tl.fromTo(c, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .25 }, t - .25);
+    vai(560, 760 + k * 160, t - .45, .35); clica(t - .1);
+    tl.fromTo(c.querySelector('span'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .7, ease: 'steps(14)' }, t + .05);
+    som('tecla', t + .1); som('tecla', t + .4);
+  });
+  // 5 · quatro campos
+  sai(an, L(4) - .2);
+  const q = texto('#s2', '<b>4|quatro campos</b>, ninguém <mark>adivinha</mark>', { y: 300, fs: 76, cor: 'var(--tinta)' }); fala(q, 4, { marcaCor: 'var(--tinta)' });
+  tl.to(f, { scale: 1.03, duration: .3, yoyo: true, repeat: 1 }, w(4, 'quatro')); som('ding', w(4, 'quatro'));
+  vai(1200, 1500, w(4, 'ninguem'), .5);
+
+  // 6 · CTA: a ficha volta pequena e o cursor clica no convite
+  fundo('#c3', 'laranja'); losango('#c3', 160, 640, 760); losango('#c3', 820, -60, 380);
+  cena('#s3', 20.1); camera('#c3', 20.1, K.dur());
+  tl.fromTo('#s3', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .5, ease: 'power3.inOut' }, 20.1); som('whoosh', 20.1);
+  cta('#s3', 5, 'Quantas encomendas estão no seu <mark>caderno</mark> hoje?', { y: 360, fs: 68, padaria: true });
+  const mini = el('#s3', `<div class="ficha" style="left:240px;top:760px;width:600px;height:380px"><h3>Encomenda</h3>
+    <div class="campo" style="top:110px;height:120px"><small>Nome e telefone</small></div><div class="campo" style="top:240px;height:120px;border:0"><small>Dia e hora</small></div></div>`);
+  entra(mini, L(5) + .3, { y: 300, rotation: 8 }, .5); som('drop', L(5) + .7);
+  tl.to(mini, { rotation: -3, duration: 1.2, yoyo: true, repeat: 2, ease: 'sine.inOut' }, L(5) + 1);
+  vai(640, 1280, w(6, 'fale') - .5, .45); clica(w(6, 'fale') + .05);
+  vai(1200, 1600, w(6, 'link') + .2, .6);
+});
+</script></body></html>

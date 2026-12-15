@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria mede a sobra de pão por alguns dias (caderno, balança, cinco minutos) e acerta a fornada.
+     Estilo: Objetos Metáfora, na padaria (parede creme com luz de janela, piso laranja, objetos reais que caem e assentam).
+     Base: frase-padaria-sobra-v1. Sem tela do sistema: a dica é de rotina, e a CTA leva ao especialista. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: sobra de pão</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+#parede{position:absolute;inset:0;background:linear-gradient(170deg,#fffaf5,#f8ece0 70%,#f1dfcd)}
+#janela{position:absolute;inset:-300px;mix-blend-mode:multiply;filter:blur(26px);transform:rotate(-27deg);opacity:.75;background:
+ linear-gradient(180deg,transparent 0 17%,rgba(140,80,40,.22) 18% 21%,transparent 22% 37%,rgba(140,80,40,.26) 38% 45%,transparent 46% 60%,rgba(140,80,40,.18) 61% 63%,transparent 64% 78%,rgba(140,80,40,.22) 79% 86%,transparent 87%)}
+#piso{position:absolute;left:-40px;right:-40px;top:0;height:2100px;background:var(--gradL);box-shadow:0 -10px 46px rgba(194,65,12,.38)}
+#piso::before{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(180deg,rgba(255,200,150,.55),transparent)}
+.chao{position:absolute;border-radius:50%;background:#2B1408;filter:blur(18px);opacity:.45}
+.obj{filter:drop-shadow(0 30px 26px rgba(43,20,8,.32))}
+.nota{position:absolute;left:600px;top:560px;width:440px;padding:26px 34px;border-radius:24px;background:#fff;box-shadow:0 26px 50px rgba(43,20,8,.22);font-size:46px;font-weight:700;color:var(--tinta);transform:rotate(3deg)}
+.nota div{height:66px;display:flex;justify-content:space-between;border-bottom:3px solid #f3e1d0}
+.nota div span{clip-path:inset(0 100% 0 0);white-space:nowrap}
+.selo{position:absolute;height:100px;padding:0 40px;border-radius:99px;background:var(--tinta);color:#fff;font-size:54px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.selo small{font-size:45px;font-weight:300;margin-left:14px}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"><div id="parede" class="deco"></div><div id="piso" class="deco"></div><div id="janela" class="deco"></div></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, fimW, linha: L, texto, fala, sai, entra, cena, camera, el, losango, som, conta, cta } = K;
+const ob = (src, x, y, l, z = 2) => el('#c1', `<div class="obj" style="left:${x}px;top:${y}px;width:${l}px;z-index:${z}"><img src="../_motor/obj/${src}.png"></div>`);
+const sombra = (x, y, l) => el('#c1', `<div class="chao deco" style="left:${x}px;top:${y}px;width:${l}px;height:46px"></div>`);
+// objeto que cai e assenta, com a sombra crescendo no piso
+function cai(o, s, t, rot = 0, de = -1000) {
+  tl.fromTo(o, { opacity: 0, y: de, rotation: rot * 4, filter: 'drop-shadow(0 30px 26px rgba(43,20,8,.32)) blur(10px)' }, { opacity: 1, y: 0, rotation: rot, filter: 'drop-shadow(0 30px 26px rgba(43,20,8,.32)) blur(0px)', duration: .55, ease: 'bounce.out' }, t);
+  if (s) tl.fromTo(s, { opacity: 0, scale: .3 }, { opacity: .45, scale: 1, duration: .3 }, t + .25);
+  som('drop', t + .3, -16);
+}
+const piso = (y, t, d = .5) => tl.to('#piso', { y, duration: d, ease: 'power3.inOut' }, t);
+K.inicia(() => {
+  cena('#s1', 0); camera('#c1', 0, K.dur(), 1, 1.05);
+  tl.set('#piso', { y: 1180 }, 0); tl.fromTo('#janela', { x: -50 }, { x: 70, duration: K.dur(), ease: 'none' }, 0);
+  const lp = losango('#piso', 860, 260, 360); losango('#piso', -120, 120, 260);
+  // 1 · sobra pão: a cesta e os pães caem
+  const a = texto('#s1', 'Todo fim de dia, <mark>sobra pão</mark>.', { y: 280, fs: 84, cor: 'var(--tinta)', cls: 'c', lh: 1.08 }); fala(a, 0, { efeito: 'cai', marcaCor: 'var(--tinta)' });
+  const sc = sombra(330, 1170, 420), ces = ob('cesta', 300, 685, 480);
+  cai(ces, sc, .2, 0);
+  const paes = [[300, 1035, -12], [560, 1050, 8], [440, 1010, 0]].map(([x, y, r], k) => { const p = ob('pao', x, y, 170, 3); cai(p, null, w(0, 'sobra') + k * .15, r, -900); return p; });
+  // 2 · os pães vão para a lixeira
+  sai(a, L(1) - .12);
+  const b = texto('#s1', 'Parece pouco. Mas é <mark>dinheiro indo para o lixo</mark>.', { y: 280, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(b, 1, { marcaCor: 'var(--tinta)' });
+  tl.to([ces, sc, ...paes], { x: -170, duration: .5, ease: 'power3.inOut' }, w(1, 'mas') - .1);
+  const sl = sombra(690, 1175, 260), lix = ob('lixeira', 670, 600, 270);
+  cai(lix, sl, w(1, 'mas'), 0, -1100);
+  paes.forEach((p, k) => {
+    const t = w(1, 'lixo') - .55 + k * .14;
+    tl.to(p, { keyframes: [{ x: 120 + k * 30, y: -300, rotation: 140, duration: .25, ease: 'power2.out' }, { x: 380 + k * 25, y: -330 + k * 15, rotation: 260, duration: .2, ease: 'power1.in' }, { y: -230, opacity: 0, scale: .6, duration: .12 }] }, t);
+    som('whoosh', t, -22);
+  });
+  tl.to(lix, { rotation: -4, duration: .08, yoyo: true, repeat: 3 }, w(1, 'lixo') + .1); som('impact', w(1, 'lixo') + .1, -18);
+  // 3 · caderno, balança e cinco minutos
+  sai(b, L(2) - .12);
+  tl.to([ces, sc, lix, sl], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .05 }, L(2) - .2); som('whoosh', L(2) - .2);
+  const c = texto('#s1', 'Para saber quanto, bastam um <b>caderno</b>, uma <b>balança</b> e <mark>cinco minutos</mark>.', { y: 260, fs: 66, cor: 'var(--tinta)', cls: 'c' }); fala(c, 2, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const scd = sombra(140, 1170, 380), cad = ob('caderno', 100, 877, 460);
+  cai(cad, scd, w(2, 'caderno') - .1, -4);
+  const sb = sombra(540, 1170, 380), bal = ob('balanca', 520, 845, 420);
+  cai(bal, sb, w(2, 'balanca') - .1, 2);
+  const s5 = el('#c1', `<div class="selo" style="left:380px;top:640px">5 min</div>`);
+  entra(s5, w(2, 'cinco'), { scale: .3, y: -200 }, .45, 'bounce.out'); som('pop', w(2, 'cinco') + .2);
+  // 4 · pese, anote, repita amanhã
+  sai([c, s5], L(3) - .12);
+  const d = texto('#s1', 'Pese o que sobrou. <mark>Anote.</mark> E repita amanhã.', { y: 280, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(d, 3, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const p2 = ob('pao', 650, 715, 160, 3); cai(p2, null, w(3, 'pese'), 6, -800);
+  tl.to(bal, { y: 8, duration: .1, yoyo: true, repeat: 1 }, w(3, 'pese') + .35);
+  const kg = el('#c1', `<div class="selo" style="left:430px;top:1250px;z-index:4"><span id="kg">0,0 kg</span><small>exemplo</small></div>`);
+  entra(kg, w(3, 'sobrou'), { scale: .4, y: 0 }, .35, 'back.out(2)');
+  conta('#kg', 0, 2.4, w(3, 'sobrou') + .1, .6, n => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kg');
+  const nota = el('#c1', `<div class="nota" style="left:120px;top:600px;z-index:4"><div><span>segunda</span><span>2,4 kg</span></div><div><span>terça</span><span>1,9 kg</span></div></div>`);
+  entra(nota, w(3, 'anote') - .1, { y: 60, rotation: -6 }, .35);
+  const [r1, r2] = nota.querySelectorAll('div');
+  tl.to(r1.querySelectorAll('span'), { clipPath: 'inset(0 0% 0 0)', duration: .35, ease: 'steps(8)', stagger: .2 }, w(3, 'anote')); som('tecla', w(3, 'anote') + .1, -22);
+  tl.to(r2.querySelectorAll('span'), { clipPath: 'inset(0 0% 0 0)', duration: .35, ease: 'steps(8)', stagger: .2 }, w(3, 'amanha')); som('tecla', w(3, 'amanha') + .1, -22);
+  // 5 · a próxima fornada: a forma entra no lugar
+  sai(d, L(4) - .12);
+  tl.to([cad, scd, bal, sb, p2, kg, nota], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .04 }, L(4) - .2); som('whoosh', L(4) - .2);
+  const e = texto('#s1', 'Com esse número, você acerta a <mark>próxima fornada</mark>.', { y: 280, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(e, 4, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const sf = sombra(360, 1175, 360), forma = ob('forma', 350, 680, 380);
+  cai(forma, sf, w(4, 'acerta') - .1, 0, -1100);
+  // 6 · CTA: o piso laranja sobe e o pão volta sozinho
+  sai(e, L(5) - .25); tl.to([forma, sf], { opacity: 0, y: 200, duration: .3, ease: 'power2.in' }, L(5) - .3);
+  piso(0, L(5) - .3, .55); som('whoosh', L(5) - .3);
+  cta('#s1', 5, 'Quanto <mark>sobrou ontem</mark> na sua padaria?', { y: 370, padaria: true, efeito: 'pop' });
+  const sp = sombra(400, 1140, 280), pf = ob('pao', 370, 800, 340, 3);
+  cai(pf, sp, w(5, 'sobrou') - .1, -6, -900);
+  tl.to(pf, { rotation: 4, duration: .6, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(5, 'padaria'));
+});
+</script></body></html>

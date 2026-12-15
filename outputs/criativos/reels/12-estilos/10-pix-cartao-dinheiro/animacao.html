@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria confere o dia por forma de pagamento (Pix, cartão, dinheiro, convênio) em vez de só contar a gaveta.
+     Estilo: Vidro e Profundidade, no laranja da padaria. Base: padaria-pix-caixa-v1; tela real do resumo de fechamento no WhatsApp (versão Plus). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: Pix, cartão e dinheiro no fechamento</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.orbe{position:absolute;border-radius:50%;filter:blur(40px)}
+.vd{position:absolute;left:170px;width:740px;height:150px;border-radius:36px;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.55);box-shadow:0 30px 60px rgba(43,20,8,.25),inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 46px;color:#fff;font-size:56px;font-weight:700}
+.vd b{font-weight:800}.vd small{font-size:45px;font-weight:300}
+.palco{position:absolute;inset:0;perspective:1600px}
+.sel{position:absolute;left:190px;width:700px;height:160px;border-radius:40px;overflow:hidden;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.75);box-shadow:0 30px 60px rgba(43,20,8,.25);backdrop-filter:blur(16px)}
+.sel .rol div{height:160px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:70px;font-weight:800}
+.sel::before,.sel::after{content:"";position:absolute;left:0;right:0;height:40px;z-index:1}
+.sel::before{top:0;background:linear-gradient(rgba(234,88,12,.5),transparent)}.sel::after{bottom:0;background:linear-gradient(transparent,rgba(234,88,12,.5))}
+.ex{position:absolute;left:240px;width:600px;text-align:center;color:#fff;font-size:45px;font-weight:300}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, fimW, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+// orbes desfocados que dão profundidade ao fundo laranja
+function orbes(pai, a, b) {
+  [[-120, 300, 520, 'rgba(248,136,24,.9)'], [640, 1100, 600, 'rgba(255,230,200,.45)'], [500, -150, 420, 'rgba(194,65,12,.7)']].forEach(([x, y, s, c], k) => {
+    const o = el(pai, `<div class="orbe deco" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;background:${c}"></div>`);
+    tl.fromTo(o, { x: 0, y: 0 }, { x: k % 2 ? -90 : 90, y: k ? 70 : -70, duration: b - a, ease: 'sine.inOut' }, a);
+  });
+}
+const vd = (pai, y, rot, val) => el(pai, `<div class="vd" style="top:${y}px"><span>${rot}</span><b>${val}</b></div>`);
+const voa = (c, t, z = 0) => { tl.fromTo(c, { opacity: 0, y: 260, z: -600, rotationX: 40 }, { opacity: 1, y: 0, z, rotationX: 0, duration: .55, ease: 'back.out(1.4)' }, t); som('pop', t + .05); };
+function seletor(pai, y, t0, t1, para) {
+  const ops = ['Dinheiro', 'Cartão', 'Convênio', 'Pix'], lista = [...ops, ...ops, ...ops];
+  const s = el(pai, `<div class="sel" style="top:${y}px"><div class="rol">${lista.map(x => `<div>${x}</div>`).join('')}</div></div>`);
+  const rol = s.firstChild, alvo = 8 + para;
+  const passos = 6;
+  for (let k = 1; k <= passos; k++) {
+    const t = t0 + (t1 - t0) * (1 - Math.pow(1 - k / passos, 2));
+    tl.to(rol, { y: -160 * Math.round(alvo * k / passos), duration: .18, ease: 'back.out(1.6)' }, t); som('tick', t, -22);
+  }
+  return s;
+}
+K.inicia(() => {
+  // 1 · três cartões de vidro com "?"
+  fundo('#c1', 'laranja'); orbes('#c1', 0, 12.6); losango('#c1', 780, 1380, 360);
+  cena('#s1', 0, 12.6); camera('#c1', 0, 12.6, 1, 1.06);
+  const a = texto('#s1', 'Quanto entrou em <b>Pix</b> hoje? E em <b>cartão</b>? E em <b>dinheiro</b>?', { y: 260, fs: 70, cor: '#fff' }); fala(a, 0, { efeito: 'desfoca' });
+  const palco = el('#s1', `<div class="palco"></div>`);
+  const cs = [['Pix', 760, 'pix'], ['Cartão', 950, 'cartao'], ['Dinheiro', 1140, 'dinheiro']].map(([r, y, p]) => { const c = vd(palco, y, r, 'R$ ?'); voa(c, w(0, p) - .05); return c; });
+  cs.forEach((c, k) => tl.to(c, { y: k % 2 ? 14 : -14, duration: 1.6, yoyo: true, repeat: 2, ease: 'sine.inOut' }, w(0, 'dinheiro') + .6));
+  // 2 · o dinheiro encolhe e afunda; conferir fica difícil
+  sai(a, L(1) - .15);
+  const b = texto('#s1', 'Cada vez menos <b>dinheiro</b> passa pela gaveta. E conferir o dia fica <mark>mais difícil</mark>.', { y: 260, fs: 64, cor: '#fff' }); fala(b, 1, { efeito: 'desfoca', marcaCor: 'var(--tinta)' });
+  tl.to(cs[2], { z: -700, opacity: .35, filter: 'blur(6px)', duration: 1.2, ease: 'power2.inOut' }, w(1, 'menos')); som('whoosh', w(1, 'menos'), -20);
+  tl.to(cs, { x: i => [-50, 60, -30][i], rotation: i => [-7, 6, -4][i], rotationY: i => [24, -22, 14][i], duration: .45, ease: 'back.out(2)' }, w(1, 'dificil') - .1); som('impact', w(1, 'dificil'), -18);
+  // 3 · um seletor rola entre as formas e para no Pix
+  sai(b, L(2) - .15);
+  tl.to(cs, { opacity: 0, z: -900, filter: 'blur(14px)', duration: .45, ease: 'power2.in', stagger: .06 }, L(2) - .2);
+  const c = texto('#s1', 'Olhe cada forma de pagamento <mark>separada</mark>.', { y: 300, fs: 76, cor: '#fff', cls: 'c' }); fala(c, 2, { efeito: 'desfoca', marcaCor: 'var(--tinta)' });
+  const s1 = seletor('#s1', 880, L(2) + .1, fimW(2, 'separada') + .1, 3);
+  entra(s1, L(2), { scale: .6, y: 0 }, .4);
+
+  // 4 · o cartão do resumo gira em perspectiva e cresce
+  fundo('#c2', 'laranja'); orbes('#c2', 12.2, 17.6); losango('#c2', -160, 200, 380);
+  cena('#s2', 12.2, 17.6); camera('#c2', 12.2, 17.6, 1.04, 1);
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 540px 960px)' }, { clipPath: 'circle(1200px at 540px 960px)', duration: .45, ease: 'power3.inOut' }, 12.15); som('whoosh', 12.15);
+  const d = texto('#s2', 'No <b>ProSystem Plus</b>, o resumo do fechamento chega no <b>WhatsApp</b> de quem <mark>você escolher</mark>.', { y: 240, fs: 62, cor: '#fff' }); fala(d, 3, { efeito: 'desfoca', marcaCor: 'var(--tinta)' });
+  const p2 = el('#s2', `<div class="palco"></div>`);
+  const tela = el(p2, `<div class="cartao" style="left:230px;top:540px;width:620px"><img src="../_motor/obj/whats-fechamento.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, rotationY: 75, scale: .55, z: -400 }, { opacity: 1, rotationY: -8, scale: 1, z: 0, duration: .8, ease: 'power3.out' }, w(3, 'resumo') - .1); som('drop', w(3, 'resumo') + .5);
+  tl.to(tela, { rotationY: 6, rotationX: 4, duration: 3, ease: 'sine.inOut' }, w(3, 'resumo') + .8);
+
+  // 5 · quatro cartões, cada um com o seu total
+  fundo('#c3', 'laranja'); orbes('#c3', 17, K.dur()); losango('#c3', 800, 120, 360); losango('#c3', -150, 1400, 380);
+  cena('#s3', 17); camera('#c3', 17, K.dur(), 1, 1.05);
+  tl.fromTo('#s3', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: .4, ease: 'power3.inOut' }, 17); som('whoosh', 17);
+  const e = texto('#s3', 'Dinheiro, cartão, convênio e Pix. Cada um <mark>com o seu total</mark>.', { y: 260, fs: 70, cor: '#fff' }); fala(e, 4, { efeito: 'desfoca', marcaCor: 'var(--tinta)' });
+  const p3 = el('#s3', `<div class="palco"></div>`);
+  const vals = [['Dinheiro', 'dinheiro', 312], ['Cartão', 'cartao', 1240], ['Convênio', 'convenio', 180], ['Pix', 'pix', 965]];
+  const c4 = vals.map(([r, p, v], k) => {
+    const cc = vd(p3, 610 + k * 175, r, '<span>R$ 0,00</span>'); voa(cc, w(4, p) - .05);
+    conta(cc.querySelector('b span'), 0, v, w(4, 'total'), 1, brl); return cc;
+  });
+  som('riser', w(4, 'total') + .6, -20);
+  const ex = el('#s3', `<div class="ex">valores de exemplo</div>`); entra(ex, w(4, 'total') + .2, { y: 20 }, .3);
+  tl.set(ex, { top: 1320 }, 0);
+  // 6 · CTA: o seletor volta e não para
+  sai([e, ex, ...c4], L(5) - .2, { y: -60, stagger: .04 });
+  cta('#s3', 5, 'Você sabe quanto entrou em <mark>cada um</mark> hoje?', { y: 380, padaria: true, efeito: 'desfoca' });
+  const s2 = seletor('#s3', 850, L(5) + .3, w(6, 'fale') - .3, 3);
+  entra(s2, L(5) + .1, { scale: .6, y: 0 }, .4);
+});
+</script></body></html>

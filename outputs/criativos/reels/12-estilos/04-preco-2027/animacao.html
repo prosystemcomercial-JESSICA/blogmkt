@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria refaz a conta do preço em 2027: o custo subiu, o preço ficou e a sobra encolheu (exemplo numérico).
+     Estilo: Conta na Tela (padaria, laranja). Base: legenda de padaria-preco-2027-v1; tela real de precificação. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: preço da padaria em 2027</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.foto{position:absolute;inset:-40px -40px auto;height:1150px;background:url(../_motor/obj/padeiro.jpg) 40% center/cover}
+.tab{position:absolute;left:120px;top:640px;width:820px;height:640px;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(43,20,8,.18)}
+.tab h3{position:absolute;left:44px;top:36px;font-size:48px;font-weight:700;color:var(--queimado)}
+.lin{position:absolute;left:44px;right:44px;height:150px;border-top:3px solid #f3e2d4;display:flex;align-items:center;justify-content:space-between;font-size:54px;font-weight:300;color:var(--tinta)}
+.lin b{font-weight:800;font-size:66px}
+.barra{position:absolute;left:44px;bottom:36px;height:22px;border-radius:11px;background:var(--gradL);transform-origin:left}
+.chip{position:absolute;height:96px;padding:0 40px;border-radius:99px;background:var(--tinta);color:#fff;font-size:50px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.etq{position:absolute;left:640px;top:220px;width:300px;height:132px;border-radius:26px;background:var(--alerta);color:#fff;font-size:60px;font-weight:800;display:flex;align-items:center;justify-content:center;transform-origin:50% 0}
+.risco{position:absolute;left:0;bottom:-6px;height:9px;border-radius:5px;background:var(--atencao);transform-origin:left}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"><div class="foto deco"></div><div class="abs deco" style="inset:0;background:linear-gradient(180deg,transparent 30%,rgba(194,65,12,.85) 52%,#C2410C 62%,#EA580C 85%,#F88818)"></div><div class="grao deco"></div></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+K.inicia(() => {
+  // 1 · o padeiro e a pergunta, com o sublinhado desenhado
+  cena('#s1', 0, 4.8); camera('#c1', 0, 4.7, 1.04, 1.1);
+  const a = texto('#s1', 'O preço do balcão continua <b>o mesmo</b>.', { y: 980, fs: 72, cor: '#fff' }); fala(a, 0, { efeito: 'desfoca' }); som('whoosh', 0);
+  const b = texto('#s1', 'E o que <span id="sob" style="position:relative;display:inline-block"><b>sobra</b><i class="risco deco"></i></span>, também?', { y: 1180, fs: 72, cor: '#fff' }); fala(b, 0, { efeito: 'desfoca' });
+  tl.fromTo('#sob .risco', { width: 0 }, { width: '100%', duration: .35, ease: 'power2.out' }, w(0, 'sobra') + .2); som('tick', w(0, 'sobra') + .2);
+  tl.to('#c1', { y: -500, duration: .5, ease: 'power3.in' }, 4.2); sai([a, b], 4.2, { y: -300 });
+
+  // 2 · a conta se monta e recalcula
+  fundo('#c2', 'creme'); losango('#c2', 780, 1360, 320, 'lj');
+  cena('#s2', 4.3, 19.0); camera('#c2', 4.3, 19.0, 1, 1.04);
+  tl.fromTo('#s2', { y: 1920 }, { y: 0, duration: .5, ease: 'power3.out' }, 4.25);
+  const cr = el('#s2', `<div class="obj" style="left:120px;top:250px;width:420px"><img src="../_motor/obj/croissant.png"></div>`);
+  entra(cr, w(1, 'croissant') - .1, { y: -300, rotation: -40 }, .5); som('drop', w(1, 'croissant') + .3);
+  tl.to(cr, { rotation: 6, duration: 2.5, yoyo: true, repeat: 4, ease: 'sine.inOut' }, w(1, 'croissant') + .5);
+  const ex = el('#s2', `<div class="pilula" style="left:600px;top:300px;width:300px;height:96px;background:var(--tinta);color:#fff">exemplo</div>`);
+  entra(ex, w(1, 'exemplo') - .05, { scale: .3, y: 0 }, .35); som('pop', w(1, 'exemplo'));
+  const tab = el('#s2', `<div class="tab"><h3>A conta do croissant</h3>
+    <div class="lin" style="top:120px">Preço de venda<b id="pv">R$ 0,00</b></div>
+    <div class="lin" style="top:270px">Custo<b id="cu">R$ 0,00</b></div>
+    <div class="lin" style="top:420px;border-bottom:0">Sobra<b id="so" style="color:var(--queimado)">R$ 0,00</b></div>
+    <i class="barra deco" style="width:732px"></i></div>`);
+  entra(tab, 4.7, { y: 400 }, .5, 'power3.out');
+  const linhas = tab.querySelectorAll('.lin');
+  tl.set(linhas, { opacity: 0 }, 0);
+  const acende = (k, t) => { tl.fromTo(linhas[k], { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out', immediateRender: false }, t); som('tick', t); };
+  acende(0, w(1, 'vendido')); conta('#pv', 0, 10, w(1, 'dez'), .5, brl);
+  acende(1, w(2, 'custava')); conta('#cu', 0, 6, w(2, 'seis'), .5, brl);
+  acende(2, w(2, 'sobravam')); conta('#so', 0, 4, w(2, 'quatro'), .5, brl);
+  tl.fromTo(tab.querySelector('.barra'), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.out', immediateRender: false }, w(2, 'quatro'));
+  // os custos caem em cima da linha do custo
+  ['farinha', 'energia', 'embalagem', 'salário'].forEach((c, k) => {
+    const ch = el('#s2', `<div class="chip" style="left:${[150, 480, 160, 520][k]}px;top:${[470, 470, 560, 560][k]}px">+ ${c}</div>`);
+    const t = w(3, ['farinha', 'energia', 'embalagem', 'salario'][k]);
+    tl.fromTo(ch, { opacity: 0, y: -260, rotation: k % 2 ? 12 : -10 }, { opacity: 1, y: 0, rotation: k % 2 ? 4 : -3, duration: .4, ease: 'bounce.out' }, t); som('drop', t + .25);
+    tl.to(ch, { y: 300, opacity: 0, scale: .5, duration: .35, ease: 'power3.in' }, w(4, 'agora') - .1 + k * .05);
+  });
+  sai([ex], w(3, 'subiu'));
+  tl.to(tab, { y: 80, duration: .4, ease: 'power2.out' }, w(3, 'subiu')).to(tab, { y: 0, duration: .4, ease: 'power2.inOut' }, w(4, 'agora'));
+  conta('#cu', 6, 7.8, w(4, 'sete'), .7, brl); tl.to('#cu', { scale: 1.12, color: '#C2410C', duration: .2, yoyo: true, repeat: 1 }, w(4, 'sete')); som('click', w(4, 'sete'));
+  conta('#so', 4, 2.2, w(4, 'dois'), .7, brl); tl.to('#so', { color: '#C8202C', duration: .2 }, w(4, 'dois'));
+  tl.to(tab.querySelector('.barra'), { scaleX: .55, background: '#C8202C', duration: .7, ease: 'power2.out' }, w(4, 'dois')); som('impact', w(4, 'dois') + .2);
+  const etq = el('#s2', `<div class="etq">−45%</div>`);
+  tl.fromTo(etq, { opacity: 0, rotation: -30, y: -200 }, { opacity: 1, rotation: 8, y: 0, duration: .45, ease: 'back.out(2)' }, w(4, 'so') + .1);
+  tl.to(etq, { rotation: -6, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut' }, w(4, 'so') + .6);
+  const leg = texto('#s2', 'a sobra caiu de <b>R$ 4,00</b> para <b>R$ 2,20</b>', { y: 1310, fs: 52, cls: 'c' }); fala(leg, 4, { efeito: 'sobe' });
+
+  // 3 · a tela real da precificação
+  fundo('#c3', 'laranja'); losango('#c3', -160, 1240, 420); losango('#c3', 780, 160, 360);
+  cena('#s3', 18.35, 23.2); camera('#c3', 18.35, 23.2);
+  tl.fromTo('#s3', { clipPath: 'circle(0px at 300px 450px)' }, { clipPath: 'circle(1600px at 300px 450px)', duration: .5, ease: 'power3.inOut' }, 18.3); som('whoosh', 18.3);
+  const p = texto('#s3', 'No <b>ProSystem</b>, o custo de operar a loja entra na <mark>conta do preço</mark>', { y: 300, fs: 64, cor: '#fff' });
+  fala(p, 5, { marcaCor: 'var(--tinta)' });
+  const tela = el('#s3', `<div class="cartao" style="left:120px;top:880px;width:820px;transform:perspective(1500px) rotateX(14deg) rotateZ(-2deg)"><img src="../_motor/obj/precificacao.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(5, 'operar')); som('drop', w(5, 'operar') + .45);
+  tl.to(tela, { transform: 'perspective(1500px) rotateX(4deg) rotateZ(0deg)', duration: 2.5, ease: 'sine.inOut' }, w(5, 'operar') + .6);
+
+  // 4 · CTA: o croissant volta com a conta refeita como pergunta
+  fundo('#c4', 'creme'); losango('#c4', 140, 600, 800, 'lj');
+  cena('#s4', 22.5); camera('#c4', 22.5, K.dur());
+  tl.fromTo('#s4', { y: 1920 }, { y: 0, duration: .5, ease: 'power3.out' }, 22.5); som('whoosh', 22.45);
+  cta('#s4', 6, 'Quando foi que você <mark>refez essa conta</mark>?', { y: 370, claro: true, padaria: true });
+  const c2 = el('#s4', `<div class="obj" style="left:200px;top:720px;width:360px"><img src="../_motor/obj/croissant.png"></div>`);
+  entra(c2, L(6) + .2, { y: -400, rotation: -40 }, .5); som('drop', L(6) + .6);
+  const c3 = el('#s4', `<div class="abs" style="left:590px;top:790px;width:330px;height:300px;border-radius:30px;background:#fff;box-shadow:0 30px 60px rgba(43,20,8,.18);text-align:center;padding-top:40px">
+    <div style="font-size:50px;font-weight:300;color:var(--tinta)">sobra</div><div style="font-size:130px;font-weight:800;color:var(--queimado);line-height:1.2">?</div></div>`);
+  entra(c3, L(6) + .5, { x: 200, y: 0, rotation: 10 }, .45); som('pop', L(6) + .6);
+  tl.to(c2, { rotation: 8, duration: .8, yoyo: true, repeat: 3, ease: 'sine.inOut' }, L(6) + 1.1);
+});
+</script></body></html>

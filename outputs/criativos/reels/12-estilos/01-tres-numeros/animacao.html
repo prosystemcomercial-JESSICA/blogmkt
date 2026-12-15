@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia ou padaria tira 3 números de 2026 (vendeu, sobrou, ticket médio) para planejar 2027.
+     Estilo: Especialista com Números (squads/squad-editor/docs/estilos-reels.md). Base: legenda de fim-de-ano-3-numeros-v1. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: 3 números de 2026</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.num{position:absolute;left:120px;top:250px;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--prof)}
+.graf{position:absolute;left:120px;top:760px;width:820px;height:600px;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(8,19,48,.16)}
+.barra{position:absolute;bottom:110px;width:88px;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#3898D8,#2E6DB4);transform-origin:bottom}
+.barra i{position:absolute;left:0;right:0;bottom:0;border-radius:6px;background:var(--ciano);transform-origin:bottom}
+.mes{position:absolute;bottom:40px;width:88px;text-align:center;font-size:50px;font-weight:700;color:#55647D}
+.cupom{position:absolute;left:120px;width:820px;height:118px;border-radius:24px;background:#fff;box-shadow:0 20px 40px rgba(8,19,48,.14);display:flex;align-items:center;justify-content:space-between;padding:0 44px;font-size:54px;font-weight:300}
+.cupom b{font-weight:800;color:var(--prof)}
+.chip{position:absolute;left:120px;width:820px;height:112px;border-radius:99px;background:#fff;box-shadow:0 18px 36px rgba(8,19,48,.22);display:flex;align-items:center;padding-left:40px;font-size:52px;font-weight:700;color:var(--noite)}
+.chip em{font-style:normal;width:76px;height:76px;border-radius:50%;background:var(--grad);color:#fff;font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-right:30px}
+.trio{position:absolute;top:760px;width:250px;height:330px;border-radius:34px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.55);text-align:center;color:#fff}
+.trio b{display:block;font-size:120px;line-height:190px;font-weight:800}.trio span{font-size:52px;font-weight:700}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+K.inicia(() => {
+  // 1 · a especialista apresenta os 3 números
+  fundo('#c1', 'azul'); losango('#c1', 700, 180, 420); losango('#c1', -140, 1220, 320);
+  const moca = el('#s1', `<div class="obj" style="left:230px;top:820px;width:1000px"><img src="../_motor/obj/farmaceutica.png"></div>`);
+  cena('#s1', 0, 4.8); camera('#c1', 0, 4.6);
+  tl.fromTo(moca, { x: 260, opacity: 0, filter: 'blur(14px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, 0);
+  tl.to(moca, { x: -30, duration: 4, ease: 'sine.inOut' }, .6); som('whoosh', 0);
+  const g = texto('#s1', '<b>3|três</b> números de <b>2026</b>', { y: 250, fs: 96, cls: 'claro', cor: '#fff', lh: 1.05, w: 700 });
+  fala(g, 0, { efeito: 'sobe' });
+  const g2 = texto('#s1', 'ajudam a planejar o seu <mark>2027</mark>', { y: 470, fs: 64, cor: '#fff', w: 640, cls: 'claro' });
+  fala(g2, 0, { marcaCor: 'var(--noite)' });
+  sai([g, g2], 4.0);
+  // o número cresce e abre a tela clara
+  const tres = el('#s1', `<div class="abs deco" style="left:150px;top:640px;font-size:300px;font-weight:800;color:#fff;line-height:1">03</div>`);
+  tl.fromTo(tres, { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, 3.7);
+  tl.to(tres, { scale: 7, opacity: 0, duration: .5, ease: 'power3.in', transformOrigin: '30% 50%' }, 4.1); som('whoosh', 4.05);
+
+  // 2 · infográfico claro: um gráfico que evolui de 01 a 03
+  fundo('#c2', 'claro'); losango('#c2', 760, 120, 380, 'az');
+  cena('#s2', 4.25, 15.6); camera('#c2', 4.25, 15.5, 1, 1.04);
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 300px 900px)' }, { clipPath: 'circle(1600px at 300px 900px)', duration: .55, ease: 'power3.inOut' }, 4.2);
+  const ns = ['01', '02', '03'].map(x => el('#s2', `<div class="num">${x}</div>`)), n = ns;
+  tl.set(ns.slice(1), { opacity: 0 }, 0); entra(ns[0], 4.35, { y: 0, scale: 1.6 }, .4);
+  const r1 = texto('#s2', 'quanto a loja <b>vendeu</b>', { y: 550, fs: 72 });
+  fala(r1, 1);
+  const graf = el('#s2', `<div class="graf"></div>`);
+  entra(graf, 4.6, { y: 200 }, .5, 'power3.out');
+  const alt = [250, 300, 270, 340, 380, 430], meses = ['J', 'A', 'S', 'O', 'N', 'D'];
+  const barras = alt.map((h, i) => {
+    const b = el(graf, `<div class="barra" style="left:${52 + i * 126}px;height:${h}px"><i class="deco" style="height:${Math.round(h * [.22, .2, .18, .16, .14, .12][i])}px"></i></div>`);
+    el(graf, `<div class="mes" style="left:${52 + i * 126}px">${meses[i]}</div>`);
+    tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .5, ease: 'back.out(1.6)' }, w(1, 'vendeu') + i * .08);
+    return b;
+  });
+  som('pop', w(1, 'vendeu')); som('drop', w(1, 'vendeu') + .5);
+  // 02 · dentro de cada barra, o que sobrou
+  // três números empilhados: o GSAP leria "02" como o número 2 se trocássemos o texto
+  const troca = (txt, t) => { const k = +txt - 1; tl.to(ns[k - 1], { opacity: 0, y: -60, filter: 'blur(12px)', duration: .16 }, t - .16).fromTo(ns[k], { opacity: 0, y: 60, filter: 'blur(12px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .28, ease: 'back.out(1.6)', immediateRender: false }, t); som('click', t); };
+  troca('02', L(2)); sai(r1, L(2) - .1);
+  const r2 = texto('#s2', 'quanto <b>sobrou</b>', { y: 550, fs: 72 }); fala(r2, 2);
+  tl.fromTo(barras.map(b => b.querySelector('i')), { scaleY: 0 }, { scaleY: 1, duration: .4, stagger: .06, ease: 'back.out(1.8)' }, w(2, 'sobrou'));
+  tl.to(barras, { opacity: .35, duration: .3 }, w(2, 'sobrou') + .3); som('tick', w(2, 'sobrou'));
+  sai(r2, w(2, 'porque') - .1);
+  const r2b = texto('#s2', 'vender mais não é <mark>lucrar mais</mark>', { y: 550, fs: 64 }); fala(r2b, 2, { marcaCor: 'var(--noite)' });
+  // 03 · o gráfico vira três cupons e a média
+  troca('03', L(3)); sai(r2b, L(3) - .1);
+  tl.to(graf, { rotationX: 70, y: 200, opacity: 0, duration: .4, ease: 'power3.in' }, L(3) - .1);
+  const r3 = texto('#s2', 'quanto cada cliente <b>deixou</b>', { y: 550, fs: 72 }); fala(r3, 3);
+  const cupons = [['Cliente 1', 23.1], ['Cliente 2', 8.5], ['Cliente 3', 41.9]].map(([a, v], i) => {
+    const c = el('#s2', `<div class="cupom" style="top:${760 + i * 142}px">${a}<b>${brl(v)}</b></div>`);
+    entra(c, w(3, 'cliente') + .1 + i * .16, { y: 140, rotation: 4 }, .4, 'power3.out'); som('pop', w(3, 'cliente') + .1 + i * .16);
+    return c;
+  });
+  const med = el('#s2', `<div class="cupom" style="top:1214px;background:var(--grad);color:#fff"><span style="font-weight:700">ticket médio</span><b id="tm" style="color:#fff">R$ 0,00</b></div>`);
+  entra(med, w(3, 'ticket') - .1, { y: 120 }, .4); conta('#tm', 0, 24.5, w(3, 'ticket'), .8, brl); som('ding', w(3, 'medio') + .3);
+  const r3b = texto('#s2', 'é o <mark>ticket médio</mark>', { y: 550, fs: 72 }); sai(r3, w(3, 'e', 1) - .05); fala(r3b, 3, { marcaCor: 'var(--noite)' });
+  sai([...cupons, med, r3b, ...ns], 15.1, { y: -120 }, .3);
+
+  // 3 · o painel real com os três números
+  fundo('#c3', 'azul'); losango('#c3', -120, 260, 360); losango('#c3', 820, 1300, 300);
+  cena('#s3', 15.15, 19.2); camera('#c3', 15.15, 19.2);
+  tl.fromTo('#s3', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .45, ease: 'power3.inOut' }, 15.1); som('whoosh', 15.1);
+  const p1 = texto('#s3', 'No <b>ProSystem Plus</b>, os três no <mark>mesmo painel</mark>', { y: 250, fs: 64, cor: '#fff', cls: 'claro' });
+  fala(p1, 4, { marcaCor: 'var(--noite)' });
+  const tela = el('#s3', `<div class="cartao" style="left:90px;top:560px;width:900px;transform:perspective(1600px) rotateX(16deg) rotateY(-10deg)"><img src="../_motor/obj/painel-vendas.png"></div>`);
+  tl.fromTo(tela, { y: 900, opacity: 0, filter: 'blur(14px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, L(4) + .2); som('drop', L(4) + .7);
+  tl.to(tela, { transform: 'perspective(1600px) rotateX(6deg) rotateY(-3deg)', duration: 3, ease: 'sine.inOut' }, L(4) + .8);
+  ['Total de vendas', 'Rentabilidade média', 'Ticket médio'].forEach((c, i) => {
+    const ch = el('#s3', `<div class="chip" style="top:${1010 + i * 136}px"><em>0${i + 1}</em>${c}</div>`);
+    entra(ch, w(4, 'aparecem') + i * .22, { y: 90 }, .4, 'power3.out'); som('pop', w(4, 'aparecem') + i * .22);
+  });
+
+  // 4 · CTA: os três números voltam e a pergunta é sobre eles
+  fundo('#c4', 'azul'); losango('#c4', 160, 560, 760); losango('#c4', 860, -60, 420);
+  cena('#s4', 18.6); camera('#c4', 18.6, K.dur());
+  tl.fromTo('#s4', { clipPath: 'circle(0px at 540px 960px)' }, { clipPath: 'circle(1500px at 540px 960px)', duration: .5, ease: 'power3.in' }, 18.55); som('whoosh', 18.55);
+  cta('#s4', 5, 'E você, já sabe os seus <mark>3|três números</mark>?', { y: 380 });
+  [['01', 'vendeu'], ['02', 'sobrou'], ['03', 'ticket']].forEach(([a, b], i) => {
+    const c = el('#s4', `<div class="trio" style="left:${120 + i * 285}px"><b>${a}</b><span>${b}</span></div>`);
+    entra(c, w(5, 'tres') + i * .14, { y: 160, rotation: [-8, 0, 8][i] }, .45); som('drop', w(5, 'tres') + .3 + i * .14);
+    tl.to(c, { y: -14, duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(5, 'tres') + .8 + i * .2);
+  });
+});
+</script></body></html>

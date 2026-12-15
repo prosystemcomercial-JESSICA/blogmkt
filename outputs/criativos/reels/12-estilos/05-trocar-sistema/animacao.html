@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Intenção: tirar o receio de trocar de sistema mostrando o suporte (7h às 22h, sábado e domingo, WhatsApp) e os números da ProSystem.
+     Estilo: Cascata 3D. Base: legenda de suporte-troca-de-sistema-v1 (suporte 7h–22h, +600 clientes, +16 anos). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: trocar de sistema</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.palco{position:absolute;inset:0;perspective:1800px}
+.cc{position:absolute;width:680px;height:170px;border-radius:34px;background:rgba(255,255,255,.92);box-shadow:0 30px 60px rgba(8,19,48,.22);display:flex;align-items:center;padding-left:44px;font-size:58px;font-weight:700;color:var(--noite);white-space:nowrap}
+.cc i{width:18px;height:18px;border-radius:50%;background:var(--prof);margin-right:28px;flex:none}
+.cc.esc{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.35);color:#fff}.cc.esc i{background:var(--ciano)}
+.big{position:absolute;left:170px;width:740px;height:420px;border-radius:40px;background:var(--grad);box-shadow:0 50px 100px rgba(0,0,0,.4);color:#fff;padding:40px 56px}
+.big b{display:block;font-size:200px;line-height:1;font-weight:800;letter-spacing:-.04em}.big span{font-size:60px;font-weight:300}
+.anel{position:absolute;left:290px;top:760px;width:500px;height:500px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div><div class="cam" id="c1b" style="opacity:0"></div><div class="palco" id="p1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div><div class="palco" id="p2"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+// cartão que cai em cascata, inclinado em 3D, e assenta na diagonal
+function cai(pai, txt, x, y, t, esc = false) {
+  const c = el(pai, `<div class="cc${esc ? ' esc' : ''}"><i class="deco"></i>${txt}</div>`);
+  gsap.set(c, { left: x, top: y });
+  tl.fromTo(c, { opacity: 0, x: -260, y: -420, rotationX: 55, rotationY: -35, rotationZ: -18, filter: 'blur(12px)' },
+    { opacity: 1, x: 0, y: 0, rotationX: 14, rotationY: -16, rotationZ: -6, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, t);
+  som('drop', t + .4); return c;
+}
+K.inicia(() => {
+  // 1 · claro: o receio e as duas perguntas
+  fundo('#c1', 'claro'); losango('#c1', 760, 1280, 360, 'az');
+  fundo('#c1b', 'noite');
+  cena('#s1', 0, 21.4); camera('#c1', 0, 12); camera('#c1b', 4, 21.2, 1, 1.06);
+  const a = texto('#s1', 'Trocar de sistema dá <mark>receio</mark>', { y: 300, fs: 84, lh: 1.08 }); fala(a, 0, { efeito: 'desfoca', marcaCor: 'var(--noite)' }); som('whoosh', 0);
+  const q1 = cai('#p1', 'E se o caixa parar?', 130, 820, w(1, 'caixa') - .25);
+  const q2 = cai('#p1', 'E se ninguém atender?', 200, 1100, w(1, 'ninguem') - .25);
+  // passa do claro para o escuro com brilho, sem corte
+  tl.to('#c1b', { opacity: 1, duration: .7, ease: 'power2.inOut' }, L(2) - .3);
+  tl.to(a, { color: '#fff', duration: .5 }, L(2) - .3);
+  sai(a, L(2) + .1, { y: -80 });
+  tl.to([q1, q2], { x: -900, rotationY: -60, opacity: 0, filter: 'blur(14px)', duration: .45, stagger: .08, ease: 'power3.in' }, L(2) - .2); som('whoosh', L(2) - .2);
+  const glow = el('#c1b', `<div class="abs deco" style="left:90px;top:500px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,200,248,.35),transparent)"></div>`);
+  tl.fromTo(glow, { scale: .4, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 2.5, ease: 'sine.out' }, L(2));
+  // o suporte, em cascata
+  const sup = texto('#s1', 'Aqui, o <b>suporte</b> atende', { y: 300, fs: 72, cor: '#fff' }); fala(sup, 2);
+  const h1 = cai('#p1', '7h às 22h', 140, 760, w(2, 'sete') - .2, true);
+  const h2 = cai('#p1', 'sábado e domingo', 220, 1010, w(2, 'sabado') - .2, true);
+  tl.to(h1, { scale: 1.06, duration: .2, yoyo: true, repeat: 1 }, w(2, 'dez')); som('tick', w(2, 'dez'));
+  // WhatsApp: áudio, texto, print, que orbitam e convergem para o logo
+  sai(sup, L(3) - .2); tl.to([h1, h2], { y: -900, opacity: 0, rotationX: 60, duration: .45, stagger: .06, ease: 'power3.in' }, L(3) - .2);
+  const z = texto('#s1', 'Você chama no <mark>WhatsApp</mark>', { y: 300, fs: 72, cor: '#fff', cls: 'claro' }); fala(z, 3, { marcaCor: 'var(--noite)' });
+  const anel = el('#s1', `<div class="anel deco"></div>`); tl.fromTo(anel, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, w(3, 'audio') - .3);
+  const logo = el('#s1', `<img src="../_motor/logo-light.png" data-check style="position:absolute;left:340px;top:980px;width:400px;opacity:0">`);
+  const orb = ['áudio', 'texto', 'print da tela'].map((t, k) => {
+    const c = el('#s1', `<div class="cc esc" style="width:${t.length > 6 ? 500 : 320}px;height:116px;font-size:52px;padding-left:34px"><i class="deco"></i>${t}</div>`);
+    const pos = [[150, 720], [600, 900], [240, 1250]][k];
+    gsap.set(c, { left: pos[0], top: pos[1] });
+    const tt = w(3, ['audio', 'texto', 'print'][k]);
+    tl.fromTo(c, { opacity: 0, scale: .3, x: 390 - pos[0], y: 1010 - pos[1] }, { opacity: 1, scale: 1, x: 0, y: 0, duration: .5, ease: 'back.out(1.6)' }, tt - .1); som('pop', tt);
+    tl.to(c, { y: k % 2 ? 20 : -20, duration: 1.2, yoyo: true, repeat: 1, ease: 'sine.inOut' }, tt + .5);
+    return c;
+  });
+  tl.to(orb, { x: (k) => 390 - [150, 600, 240][k], y: (k) => 1010 - [720, 900, 1250][k], scale: .2, opacity: 0, duration: .4, ease: 'power3.in', stagger: .05 }, L(4) - .5);
+  tl.to(logo, { opacity: 1, scale: 1.15, duration: .4, ease: 'back.out(2)' }, L(4) - .2); som('ding', L(4) - .1);
+  tl.to(anel, { scale: 1.6, opacity: 0, duration: .6 }, L(4) - .2);
+  // números grandes em primeiro plano
+  sai(z, L(4) - .3); tl.to(logo, { y: -720, scale: .9, duration: .5, ease: 'power3.inOut' }, L(4) + .2);
+  const n1 = el('#p1', `<div class="big" style="top:560px"><b>+600</b><span>clientes</span></div>`);
+  const n2 = el('#p1', `<div class="big" style="top:1010px;background:#fff;color:var(--noite)"><b style="color:var(--prof)">+16</b><span>anos de experiência</span></div>`);
+  [[n1, 'seiscentos'], [n2, 'dezesseis']].forEach(([n, p]) => {
+    tl.fromTo(n, { opacity: 0, z: 600, rotationY: -40, rotationX: 20, filter: 'blur(16px)' }, { opacity: 1, z: 0, rotationY: -10, rotationX: 8, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(4, p) - .25);
+    som('impact', w(4, p) + .1);
+  });
+  tl.to([n1, n2], { rotationY: 6, duration: 2.2, ease: 'sine.inOut' }, w(4, 'dezesseis') + .4);
+
+  // 2 · CTA: os cartões voltam em cascata em volta da pergunta
+  fundo('#c2', 'azul'); losango('#c2', 160, 620, 760); losango('#c2', 820, -60, 380);
+  cena('#s2', 20.8); camera('#c2', 20.8, K.dur());
+  tl.fromTo('#s2', { clipPath: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }, { clipPath: 'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)', duration: .55, ease: 'power3.in' }, 20.75); som('whoosh', 20.75);
+  cta('#s2', 5, 'O que ainda segura a <mark>sua troca</mark>?', { y: 380 });
+  ['7h às 22h', 'WhatsApp', '+600 clientes'].forEach((t, k) => cai('#p2', t, [140, 190, 240][k], [720, 880, 1040][k], L(5) + .3 + k * .25, true));
+});
+</script></body></html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia percebe a venda que perde quando falta produto e passa a registrar o motivo.
+     Estilo: Tipografia Suíça (fundos chapados em rodízio, rabiscos à mão, esfera de palavra, caixas digitadas).
+     Base: frase-farmacia-falta-de-produto-v1 e a legenda de perda de vendas ("ao excluir um item, o caixa pede o motivo"); tela real do painel de perda de vendas. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: falta de produto na farmácia</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.chapa{position:absolute;inset:0}
+.gig{position:absolute;left:120px;width:840px;font-weight:800;letter-spacing:-.05em;line-height:.9}
+.rab{position:absolute;overflow:visible}
+.rab path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.esf{position:absolute;width:0;height:0;perspective:1600px}
+.gir{position:absolute;transform-style:preserve-3d}
+.gir span{position:absolute;left:0;top:0;font-weight:800;letter-spacing:-.02em;white-space:nowrap;backface-visibility:hidden}
+.caixa{position:absolute;left:150px;width:780px;height:116px;border-radius:24px;border:4px solid #fff;color:#fff;font-size:52px;font-weight:600;display:flex;align-items:center;padding:0 36px}
+.caixa span{clip-path:inset(0 100% 0 0);white-space:nowrap}
+.caixa i{position:absolute;right:30px;width:56px;height:56px;border-radius:50%;background:#fff}
+</style></head><body>
+<section class="cena" id="s1"></section>
+<section class="cena" id="s2"></section>
+<section class="cena" id="s3"></section>
+<section class="cena" id="s4"></section>
+<section class="cena" id="s5"></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, fimW, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+const chapa = (pai, cor) => el(pai, `<div class="chapa deco" style="background:${cor}"></div>`);
+// Rabisco à mão que se desenha (pathLength=1 deixa o traço de 0 a 1)
+function rabisco(pai, d, x, y, l, a, cor, t, dur = .45, esp = 12) {
+  const s = el(pai, `<svg class="rab deco" style="left:${x}px;top:${y}px;width:${l}px;height:${a}px" viewBox="0 0 ${l} ${a}"><path pathLength="1" d="${d}" stroke="${cor}" stroke-width="${esp}" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+  tl.to(s.querySelector('path'), { strokeDashoffset: 0, duration: dur, ease: 'power2.inOut' }, t); som('whoosh', t, -24);
+  return s;
+}
+// Esfera feita da mesma palavra repetida, girando
+function esfera(pai, pal, cx, cy, R, fs, cor) {
+  const b = el(pai, `<div class="esf deco" style="left:${cx}px;top:${cy}px"><div class="gir"></div></div>`), g = b.firstChild;
+  [-50, -25, 0, 25, 50].forEach(lat => {
+    const n = Math.max(2, Math.round(5 * Math.cos(lat * Math.PI / 180)));
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span'); s.textContent = pal;
+      s.style.cssText = `font-size:${fs}px;color:${cor};transform:translate(-50%,-50%) rotateY(${k * 360 / n + lat}deg) rotateX(${lat}deg) translateZ(${R}px)`;
+      g.append(s);
+    }
+  });
+  gsap.set(g, { rotationX: -14 });
+  return { b, g };
+}
+// Troca de cena em cortina rápida: a cena nova cobre a antiga, que só some depois
+const corta = (s, t, de = 'inset(100% 0 0 0)') => { tl.fromTo(s, { clipPath: de }, { clipPath: 'inset(0% 0 0 0)', duration: .32, ease: 'power3.inOut' }, t); som('whoosh', t); };
+
+K.inicia(() => {
+  // 1 · "Tem esse remédio?" digitado no azul; "NÃO TEM." no branco
+  chapa('#s1', 'var(--prof)'); losango('#s1', 760, 1300, 420);
+  cena('#s1', 0, 1.6);
+  const cx1 = el('#s1', `<div class="caixa" style="top:560px"><span>Tem esse remédio?</span><i class="deco"></i></div>`);
+  entra(cx1, 0, { y: 40, scale: .9 }, .3);
+  const fimP = fimW(0, 'remedio');
+  tl.to(cx1.querySelector('span'), { clipPath: 'inset(0 0% 0 0)', duration: fimP - .05, ease: 'steps(17)' }, .05);
+  for (let k = 0; k < 6; k++) som('tecla', .08 + k * (fimP - .1) / 6, -22);
+  tl.fromTo(cx1.querySelector('i'), { scale: 0 }, { scale: 1, duration: .25, ease: 'back.out(3)' }, fimP); som('pop', fimP);
+
+  chapa('#s2', '#fff'); losango('#s2', -180, 1340, 420, 'az');
+  cena('#s2', w(0, 'nao') - .2, 5.4); corta('#s2', w(0, 'nao') - .2);
+  const b = texto('#s2', 'NÃO TEM.', { y: 560, fs: 210, cor: 'var(--prof)', peso: 800, lh: .95, cls: 'gig' }); fala(b, 0, { efeito: 'pop', t0: w(0, 'nao') });
+  const sub = rabisco('#s2', 'M20 60 C 260 10, 560 10, 800 50', 130, 790, 820, 90, 'var(--ciano)', fimW(0, 'tem', 2), .35, 16);
+  // 2 · a venda vai para a farmácia ao lado
+  sai([b, sub], L(1) - .1, { y: -60 });
+  const c = texto('#s2', 'Essa venda <b>não aparece</b> no seu caixa.', { y: 300, fs: 70, cor: 'var(--noite)' }); fala(c, 1);
+  const v = el('#s2', `<div class="gig deco" style="top:740px;font-size:230px;color:var(--prof)">VENDA</div>`);
+  entra(v, w(1, 'venda'), { scale: .4, y: 0 }, .35, 'back.out(2)'); som('pop', w(1, 'venda'));
+  rabisco('#s2', 'M30 30 L 790 210 M 30 210 L 790 30', 140, 720, 820, 240, 'var(--alerta)', w(1, 'nao'), .4, 14);
+
+  chapa('#s3', 'var(--ciano)'); losango('#s3', 700, 200, 380);
+  cena('#s3', w(1, 'aparece', 2) - .15, 8.3); corta('#s3', w(1, 'aparece', 2) - .15, 'inset(0 0 0 100%)');
+  const d = texto('#s3', 'Aparece no caixa da <mark>farmácia ao lado</mark>.', { y: 300, fs: 74, cor: 'var(--noite)', cls: 'claro' }); fala(d, 1, { t0: w(1, 'aparece', 2) });
+  const v2 = el('#s3', `<div class="gig deco" style="top:880px;font-size:230px;color:#fff">VENDA</div>`);
+  tl.fromTo(v2, { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: .5, ease: 'power3.out' }, w(1, 'farmacia'));
+  rabisco('#s3', 'M20 100 C 250 20, 520 20, 740 90 M 700 40 L 750 95 L 680 130', 150, 700, 780, 160, 'var(--noite)', w(1, 'lado') - .1, .5, 12);
+
+  // 3 · sete dias de caderno: caixas digitadas
+  chapa('#s4', 'var(--prof)'); losango('#s4', -160, 1300, 400);
+  cena('#s4', L(2) - .15, 11.75); corta('#s4', L(2) - .15);
+  const n7 = el('#s4', `<div class="gig deco" style="top:230px;font-size:420px;color:#fff;left:110px">7</div>`);
+  entra(n7, w(2, 'sete'), { scale: .3, y: 0 }, .4, 'back.out(2)'); som('impact', w(2, 'sete'), -16);
+  const e = texto('#s4', 'Por 7|sete <b>dias</b>, anote tudo que pediram e você <mark>não tinha</mark>.', { y: 260, x: 420, w: 520, fs: 60, cor: '#fff', lh: 1.12 }); fala(e, 2, { marcaCor: 'var(--noite)' });
+  ['xarope infantil', 'protetor solar FPS 50', 'fralda tamanho G'].forEach((x, k) => {
+    const t = w(2, 'anote') + .2 + k * .75;
+    const bx = el('#s4', `<div class="caixa" style="top:${880 + k * 150}px"><span>${x}</span></div>`);
+    entra(bx, t, { y: 40, scale: .9 }, .25);
+    tl.to(bx.querySelector('span'), { clipPath: 'inset(0 0% 0 0)', duration: .5, ease: `steps(${x.length})` }, t + .1);
+    for (let q = 0; q < 3; q++) som('tecla', t + .12 + q * .14, -24);
+  });
+
+  // 4 · o caixa pede o motivo: esfera de "MOTIVO?"
+  chapa('#s5', '#fff'); losango('#s5', 760, 1360, 380, 'az');
+  cena('#s5', L(3) - .15, 15.5); corta('#s5', L(3) - .15, 'inset(0 100% 0 0)');
+  const f = texto('#s5', 'No <b>ProSystem</b>, ao excluir um item, o caixa <mark>pede o motivo</mark>.', { y: 260, fs: 70, cor: 'var(--noite)', cls: 'claro' }); fala(f, 3);
+  const sf = esfera('#s5', 'MOTIVO?', 540, 1000, 300, 58, 'var(--prof)');
+  tl.fromTo(sf.b, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.6)' }, w(3, 'excluir')); som('riser', w(3, 'motivo'), -18);
+  tl.fromTo(sf.g, { rotationY: 0 }, { rotationY: 300, duration: 4.4, ease: 'none' }, L(3));
+
+  // 5 · a tela real do gráfico de perda de vendas
+  chapa('#s6', 'var(--prof)'); fundo('#c6', 'azul'); losango('#c6', 760, 140, 380); losango('#c6', -170, 1360, 400);
+  cena('#s6', L(4) - .15); camera('#c6', L(4), K.dur(), 1, 1.04); corta('#s6', L(4) - .15);
+  const g = texto('#s6', 'E o <b>gráfico</b> mostra <mark>quanto e por que</mark> a farmácia deixou de vender.', { y: 260, fs: 66, cor: '#fff' }); fala(g, 4, { marcaCor: 'var(--noite)' });
+  const tela = el('#s6', `<div class="cartao" style="left:160px;top:720px;width:760px;transform:perspective(1500px) rotateY(-10deg) rotateX(5deg)"><img src="../_motor/obj/perda-vendas-painel.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 500, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: .55, ease: 'back.out(1.3)' }, w(4, 'grafico') - .1); som('drop', w(4, 'grafico') + .35);
+  const circ = rabisco('#s6', 'M420 40 C 700 30, 800 200, 700 330 C 560 470, 120 460, 50 280 C -10 110, 230 30, 470 60', 130, 740, 820, 520, 'var(--atencao)', w(4, 'quanto'), .6, 12);
+  // 6 · CTA: a esfera volta com a pergunta
+  sai([g, tela, circ], L(5) - .2, { y: -80 });
+  cta('#s6', 5, 'O que <mark>faltou</mark> na sua farmácia hoje?', { y: 360, efeito: 'lado' });
+  const s2 = esfera('#s6', 'FALTOU?', 540, 940, 240, 40, '#fff');
+  tl.fromTo(s2.b, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5, ease: 'back.out(1.6)' }, w(5, 'faltou')); som('pop', w(5, 'faltou'));
+  tl.fromTo(s2.g, { rotationY: 0 }, { rotationY: 280, duration: K.dur() - L(5), ease: 'none' }, L(5));
+});
+</script></body></html>

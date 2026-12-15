@@ -1,0 +1,49 @@
+/* Motor comum dos 12 Reels (estilos-reels.md). Cores do caderno de marca (tokens.json). */
+@font-face{font-family:Montserrat;src:url(montserrat.woff2);font-weight:300 800}
+:root{--prof:#2E6DB4;--marca:#417ABC;--vivo:#3898D8;--ciano:#38C8F8;--noite:#081330;--atencao:#F88818;--alerta:#C8202C;
+ --queimado:#C2410C;--forte:#EA580C;--tinta:#2B1408;
+ --grad:linear-gradient(155deg,#2E6DB4,#417ABC 35%,#3898D8 70%,#38C8F8);
+ --gradL:linear-gradient(155deg,#C2410C,#EA580C 50%,#F88818)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#fff;font-family:Montserrat,sans-serif;color:var(--noite)}
+.cena{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.abs{position:absolute}
+.cam{position:absolute;inset:0;transform-origin:50% 45%}
+/* fundos do rodízio */
+.f-azul{background:var(--grad)}
+.f-claro{background:radial-gradient(120% 70% at 70% 20%,#fff,#eef4fa 60%,#dfe9f4)}
+.f-noite{background:radial-gradient(90% 55% at 50% 38%,#163f7a 0%,#0c2350 45%,#081330 80%)}
+.f-laranja{background:var(--gradL)}
+.f-creme{background:radial-gradient(120% 70% at 70% 20%,#fff,#fdf4ec 60%,#f6e4d4)}
+.f-tinta{background:radial-gradient(90% 55% at 50% 38%,#6b2a0c 0%,#3d1a08 45%,#2B1408 80%)}
+/* texturas finas, paradas (seção 5 das regras) */
+.grao{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.papel{mix-blend-mode:multiply;opacity:.04}
+.diag{position:absolute;inset:0;opacity:.04;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 9px)}
+.los{position:absolute;border:3px solid rgba(255,255,255,.34);border-radius:46px;transform:rotate(45deg)}
+.los.az{border-color:rgba(46,109,180,.22)}.los.lj{border-color:rgba(194,65,12,.22)}
+/* texto */
+.t{position:absolute;left:120px;width:820px;font-size:64px;line-height:1.16;font-weight:300;letter-spacing:-.01em}
+.t.c{text-align:center}.t b{font-weight:800}
+.t .w{display:inline-block;white-space:pre}
+.t mark{background:none;color:inherit;position:relative;font-weight:800;display:inline-block;padding:0 12px;margin:0 -4px}
+.t mark i{position:absolute;inset:4px 0 0;background:var(--ciano);border-radius:14px;z-index:-1;transform-origin:left}
+.t mark{z-index:0}.t mark .w{position:relative}
+.t.claro mark{color:var(--noite)}
+.tit{font-size:132px;line-height:1.02;font-weight:800;letter-spacing:-.03em}
+/* objetos e cartões */
+.obj{position:absolute;filter:drop-shadow(0 34px 30px rgba(8,19,48,.30))}
+.obj img{display:block;width:100%}
+.cartao{position:absolute;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(8,19,48,.30);overflow:hidden;padding:18px}
+.cartao img{display:block;width:100%;border-radius:18px}
+.vidro{position:absolute;border-radius:34px;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.8);box-shadow:0 30px 60px rgba(8,19,48,.18);backdrop-filter:blur(18px)}
+.pilula{position:absolute;border-radius:99px;font-weight:700;font-size:48px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+/* CTA (seção 3.1) */
+.cta-pil{left:160px;top:1222px;width:760px;height:128px;background:var(--atencao);color:var(--noite);font-size:51px;font-weight:800;box-shadow:0 22px 44px rgba(8,19,48,.26);overflow:hidden}
+.cta-pil.branca{background:#fff;color:var(--queimado)}
+.cta-bio{position:absolute;left:240px;width:600px;top:1368px;text-align:center;font-size:52px;line-height:62px;font-weight:800}
+.brilho{position:absolute;left:-160px;top:-20px;width:90px;height:170px;background:rgba(255,255,255,.45);filter:blur(14px);transform:rotate(18deg)}
+/* padaria: laranja no lugar do azul (caderno de marca) */
+.pad .t mark i{background:var(--atencao)}
+.pad .los{border-color:rgba(255,255,255,.3)}
+.pad .cartao{box-shadow:0 40px 80px rgba(43,20,8,.28)}

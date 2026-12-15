@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Intenção: farmácia lembra o cliente de uso contínuo antes do remédio acabar (posologia vira a data da próxima compra, alerta 9 dias antes).
+     Estilo: Frase Digitada. Base: legenda de carrossel-farmacia-uso-continuo-v3; telas reais de banco imagens/telas-para-mockup. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: uso contínuo</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.cursor{position:absolute;left:0;top:0;width:7px;height:76px;border-radius:4px;background:var(--ciano)}
+.cal{position:absolute;width:420px;height:440px;border-radius:40px;background:#fff;box-shadow:0 40px 80px rgba(8,19,48,.25);overflow:hidden;text-align:center}
+.cal .topo{height:120px;background:var(--prof);color:#fff;font-size:56px;font-weight:800;line-height:120px;letter-spacing:.06em}
+.cal .dia{font-size:230px;font-weight:800;line-height:300px;color:var(--noite);letter-spacing:-.04em}
+.flut{position:absolute;filter:blur(5px) drop-shadow(0 30px 30px rgba(0,0,0,.3));opacity:.85}
+.nove{position:absolute;left:120px;top:1150px;width:820px;text-align:center;font-size:150px;font-weight:800;color:var(--prof);line-height:1}
+.nove span{display:block;font-size:56px;font-weight:700;color:var(--noite);margin-top:10px}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<section class="cena" id="s5"><div class="cam" id="c5"></div></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, fimLinha, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, cta } = K;
+// Frase digitada: letra a letra, cursor ciano correndo atrás da última palavra
+function digita(pai, html, i, o = {}) {
+  const e = texto(pai, html, { y: o.y || 760, fs: o.fs || 76, cor: o.cor, cls: o.cls, lh: 1.14 });
+  fala(e, i, { efeito: 'digita', marcaCor: 'var(--noite)' });
+  const cur = el(pai, `<div class="cursor deco"></div>`);
+  const ws = [...e.querySelectorAll('.w')];
+  ws.forEach((s, k) => {
+    const r = s.getBoundingClientRect(), t = +s.dataset.t;
+    tl.set(cur, { x: r.right + 8, y: r.top + 8 }, t + .02);
+    if (k % 2 === 0) som('tecla', t);
+  });
+  tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: .25, repeat: 7, yoyo: true, ease: 'steps(1)' }, fimLinha(i));
+  return [e, cur];
+}
+const passa = (de, para, t, dir = 1) => { // a cena nova entra deslizando por cima, sem corte seco
+  tl.fromTo(para, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0%)', duration: .45, ease: 'power3.inOut' }, t);
+  tl.to(de, { x: -120 * dir, filter: 'blur(8px)', duration: .45, ease: 'power3.inOut' }, t); som('whoosh', t);
+};
+K.inicia(() => {
+  // 1 · claro: o cliente não avisa
+  fundo('#c1', 'claro'); losango('#c1', 760, 1300, 360, 'az');
+  cena('#s1', 0, 4.1); camera('#c1', 0, 4.1);
+  const cx = el('#s1', `<div class="obj" style="left:560px;top:1180px;width:360px;transform:rotate(-8deg)"><img src="../_motor/obj/caixa-continuo.png"></div>`);
+  entra(cx, .1, { y: 400, rotation: -30 }, .6); som('drop', .6);
+  digita('#s1', 'O seu cliente de <b>uso contínuo</b> não <mark>avisa</mark> quando o remédio vai acabar', 0, { y: 560 });
+
+  // 2 · azul-noite: a compra vai para outra farmácia
+  fundo('#c2', 'noite');
+  cena('#s2', L(1) - .3, 7.1); passa('#s1', '#s2', L(1) - .3); camera('#c2', L(1) - .3, 7.1);
+  [[80, 340, 260, -18], [700, 420, 230, 14], [120, 1240, 220, 10], [720, 1150, 260, -12]].forEach(([x, y, s, r], k) => {
+    const f = el('#s2', `<div class="flut deco" style="left:${x}px;top:${y}px;width:${s}px"><img src="../_motor/obj/caixa-continuo.png" style="width:100%"></div>`);
+    tl.fromTo(f, { y: 120, rotation: r - 20, opacity: 0 }, { y: -60, rotation: r, opacity: .85, duration: 3, ease: 'sine.out' }, L(1) - .2 + k * .1);
+  });
+  digita('#s2', 'Se ninguém lembrar, ele compra na <mark>outra farmácia</mark>', 1, { y: 760, cor: '#fff', cls: 'claro' });
+
+  // 3 · claro: a caixa tem 30 comprimidos, o calendário vira
+  fundo('#c3', 'claro'); losango('#c3', -160, 1280, 380, 'az');
+  cena('#s3', L(2) - .3, 12.2); passa('#s2', '#s3', L(2) - .3, -1); camera('#c3', L(2) - .3, 12.2);
+  digita('#s3', 'A caixa tem <b>30|trinta comprimidos.</b> Um por dia.', 2, { y: 360, fs: 70 });
+  const cal = el('#s3', `<div class="cal" style="left:330px;top:760px"><div class="topo">DIA</div><div class="dia" id="dia">1</div></div>`);
+  entra(cal, w(2, 'um') - .2, { y: 300, rotation: 10 }, .5); som('drop', w(2, 'um') + .2);
+  conta('#dia', 1, 30, w(2, 'da') - .3, 1.3, n => String(Math.round(n)));
+  [0, .3, .6, .9, 1.2].forEach(d => som('tick', w(2, 'da') - .3 + d));
+  tl.to('#s3 .topo', { backgroundColor: '#38C8F8', color: '#081330', duration: .2 }, w(2, 'data')); som('ding', w(2, 'data'));
+  const dt = texto('#s3', 'Dá para saber a <mark>data</mark>', { y: 1290, fs: 64, cls: 'c' }); fala(dt, 2, { marcaCor: 'var(--noite)' });
+
+  // 4 · azul: a tela real da próxima compra, em cartão 3D
+  fundo('#c4', 'azul'); losango('#c4', 780, 200, 380);
+  cena('#s4', L(3) - .3, 15.8); passa('#s3', '#s4', L(3) - .3); camera('#c4', L(3) - .3, 15.8);
+  digita('#s4', 'No ProSystem, a <b>posologia</b> vira a <mark>data da próxima compra</mark>', 3, { y: 300, fs: 68, cor: '#fff', cls: 'claro' });
+  const tela = el('#s4', `<div class="cartao" style="left:120px;top:820px;width:820px;transform:perspective(1500px) rotateY(-14deg) rotateX(8deg)"><img src="../_motor/obj/uso-continuo-proxima-compra.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(3, 'posologia') - .1); som('drop', w(3, 'posologia') + .4);
+  tl.to(tela, { transform: 'perspective(1500px) rotateY(4deg) rotateX(2deg)', duration: 2.6, ease: 'sine.inOut' }, w(3, 'posologia') + .5);
+
+  // 5 · claro: 9 dias antes, o alerta no balcão
+  fundo('#c5', 'claro'); losango('#c5', 760, 160, 360, 'az');
+  cena('#s5', L(4) - .3, 19.4); passa('#s4', '#s5', L(4) - .3, -1); camera('#c5', L(4) - .3, 19.4);
+  digita('#s5', 'Nos <b>9|nove dias</b> antes de acabar, o balcão recebe o <mark>alerta</mark>', 4, { y: 300, fs: 68 });
+  const al = el('#s5', `<div class="cartao" style="left:120px;top:760px;width:820px;transform:perspective(1500px) rotateX(10deg)"><img src="../_motor/obj/uso-continuo-alerta.png"></div>`);
+  tl.fromTo(al, { opacity: 0, scale: .6, y: 200 }, { opacity: 1, scale: 1, y: 0, duration: .5, ease: 'back.out(1.4)' }, w(4, 'balcao') - .2); som('pop', w(4, 'balcao'));
+  tl.to(al, { x: 8, duration: .05, yoyo: true, repeat: 5 }, w(4, 'alerta')); som('ding', w(4, 'alerta'));
+  const nv = el('#s5', `<div class="nove">9 dias<span>antes de acabar</span></div>`);
+  entra(nv, w(4, 'nove'), { y: 100, scale: .5 }, .5); som('impact', w(4, 'nove') + .1);
+
+  // 6 · CTA: o calendário volta e para no "?"
+  fundo('#c6', 'azul'); losango('#c6', 180, 640, 720); losango('#c6', -160, 1400, 300);
+  cena('#s6', L(5) - .3); passa('#s5', '#s6', L(5) - .3); camera('#c6', L(5) - .3, K.dur());
+  cta('#s6', 5, 'Quem vai lembrar do seu cliente <mark>primeiro</mark>?', { y: 370, efeito: 'digita' });
+  const c2 = el('#s6', `<div class="cal" style="left:380px;top:700px;width:320px;height:440px"><div class="topo">DIA</div><div class="dia" id="dia2" style="font-size:200px">30</div></div>`);
+  entra(c2, L(5) + .2, { y: 300, rotation: -10 }, .5); som('drop', L(5) + .6);
+  const qq = el(c2, `<div class="dia abs" style="left:0;right:0;top:120px;font-size:200px;opacity:0">?</div>`);
+  tl.to('#dia2', { opacity: 0, y: -40, duration: .16 }, w(5, 'primeiro')).fromTo(qq, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25, immediateRender: false }, w(5, 'primeiro') + .1); som('pop', w(5, 'primeiro') + .1);
+  tl.to(c2, { rotation: 4, duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(5, 'primeiro') + .4);
+});
+</script></body></html>
