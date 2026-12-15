@@ -27,6 +27,8 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
 - **Correção**: `compras-xml-itens.png` e `compras-xml-preco.png` mostravam nomes de remédio e de fabricante sem desfoque, contra a regra "cobrir marcas". As duas telas foram desfocadas, o Reels 20 foi renderizado de novo e a peça foi atualizada no Orbit (mesmo id).
 - `kit.js`: o "Link na bio" entra só com opacidade, sem subir. Subindo, ele passava da base da zona segura durante a entrada.
 
+- **Ajuste do 26 (pedido da Jessica: "não uma pessoa de fato", com produto ou equipamento)**: a farmacêutica foi trocada por objetos do recebimento. São 10 caixas de entrega em pirâmide; 2 saem voando e o lugar fica tracejado em laranja. Entram também a nota virada com o olho riscado, o leitor de código de barras bipando a etiqueta (Pexels 34708254, marca desfocada) e uma fila de caixas com uma vaga na divergência. A peça foi reenviada ao Orbit com o mesmo id (c8851b29).
+
 ## Verificado
 - Os 6 vídeos passaram no `checar_margens` sem nenhum problema. O áudio ficou entre −14,2 e −14,7 LUFS. Os quadros de cada vídeo foram conferidos por imagem antes do render.
 - Envio ao Orbit (conta ProSystem Sistemas): 6 peças "criadas", com 0 erros. Ids:
@@ -50,7 +52,6 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
 - Bloco 3: os 4 vídeos passaram no `checar_margens` sem problema; quadros conferidos por imagem. Orbit: 4 peças "criadas" (c8851b29 palavra, 3f26df1f fardo, 9caa7ee6 preço, d6bd3d8e lote), 0 erros. A peça 6a5dda99 (quarta da fralda) também saiu como "atualizada" sem mudança de conteúdo (não verificado por quê).
 
 ## Pendente
-- O Uma Palavra por Batida pede filmagem; a versão atual usa uma foto recortada. Se a Jessica quiser alguém da equipe, é preciso filmar com boa luz e trocar a pessoa.
 - O 26 está para 18/12, daqui a 3 dias: precisa ser aprovado logo, ou a data muda no Orbit.
 - Aprovação das 6 peças no Orbit, pela Jessica.
 - O Reels 20 ficou para 01/01, que é feriado. A Jessica pode mudar a data no Orbit.

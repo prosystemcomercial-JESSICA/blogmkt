@@ -26,3 +26,4 @@
 - lote-venda, lote-vencido, lote-janela, lote-bloqueio: telas reais da base de conhecimento (lote e validade na venda), com produto, fabricante e telefone desfocados
 - preco-operacional: tela real da base de conhecimento (precificação)
 - compras-xml-lote, compras-xml-qtd: recortes da videoaula de entrada por XML; compras-xml-itens e compras-xml-preco agora com nomes de remédio e de fabricante desfocados (15/12)
+- leitor (leitor de código de barras, marca do aparelho desfocada): 34708254 (Caleb Oquendo)

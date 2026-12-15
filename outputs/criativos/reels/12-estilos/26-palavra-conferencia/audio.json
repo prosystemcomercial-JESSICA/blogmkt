@@ -3,6 +3,11 @@
  "sfx": [
   {
    "file": "../../../../../squads/squad-editor/sfx/kenney-impact-impactsoft-heavy-000.ogg",
+   "t": 0.5,
+   "pico": -20
+  },
+  {
+   "file": "../../../../../squads/squad-editor/sfx/kenney-impact-impactsoft-heavy-000.ogg",
    "t": 0.699,
    "pico": -17
   },
@@ -10,6 +15,11 @@
    "file": "../../../../../squads/squad-editor/sfx/kenney-interface-select-003.ogg",
    "t": 1.04,
    "pico": -20
+  },
+  {
+   "file": "../../../../../squads/squad-editor/sfx/fs-786514-swoosh-v2.ogg",
+   "t": 1.19,
+   "pico": -19
   },
   {
    "file": "../../../../../squads/squad-editor/sfx/kenney-impact-impactpunch-heavy-000.ogg",
@@ -77,6 +87,11 @@
    "pico": -24
   },
   {
+   "file": "../../../../../squads/squad-editor/sfx/fs353125.ogg",
+   "t": 7.876,
+   "pico": -19
+  },
+  {
    "file": "../../../../../squads/squad-editor/sfx/kenney-interface-select-003.ogg",
    "t": 8.459,
    "pico": -20
@@ -85,6 +100,11 @@
    "file": "../../../../../squads/squad-editor/sfx/kenney-interface-select-003.ogg",
    "t": 8.845,
    "pico": -20
+  },
+  {
+   "file": "../../../../../squads/squad-editor/sfx/kenney-interface-select-001.ogg",
+   "t": 8.845,
+   "pico": -19
   },
   {
    "file": "../../../../../squads/squad-editor/sfx/kenney-interface-select-003.ogg",

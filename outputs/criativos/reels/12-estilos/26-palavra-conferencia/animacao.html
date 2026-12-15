@@ -2,9 +2,10 @@
 <!-- Intenção: dono de farmácia percebe que a caixa que falta na entrega passa sem ninguém ver e conhece a conferência cega
      do ProSystem (conta sem ver a nota; bateu, check azul; não bateu, divergência que só libera com senha).
      Estilo: Uma Palavra por Batida (inspiração DehNeOjoa2W): uma palavra forte por vez, gigante, em branco ou em caixa ciano;
-     pessoa no estúdio escuro; cortes secos para fundo branco com etiquetas de interface, monitor antigo em cor chapada com
-     bilhete, telas do sistema inclinadas e fundo preto com palavra pequena. Sem amarelo e sem vermelho do original.
-     Sem filmagem: a pessoa é um recorte de foto (Pexels 18252412). Telas reais da conferência cega (Universidade ProSystem). -->
+     estúdio escuro; cortes secos para fundo branco com etiquetas de interface, monitor antigo em cor chapada com bilhete,
+     telas do sistema inclinadas e fundo preto com palavra pequena. Sem amarelo e sem vermelho do original.
+     Sem pessoa (pedido da Jessica, 15/12): no lugar dela, objetos do recebimento: as 10 caixas da entrega (2 somem), a nota
+     virada para baixo e o leitor de código de barras (Pexels 34708254). Telas reais da conferência cega (Universidade ProSystem). -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a nota diz 10, chegaram 8</title>
 <link rel="stylesheet" href="../_motor/kit.css">
 <style>
@@ -12,8 +13,13 @@
 .pal.cx span{background:var(--ciano);color:var(--noite);padding:6px 34px 14px;border-radius:22px}
 .pal.esc{color:var(--noite)}
 .pal.pq{font-size:96px;color:var(--ciano);letter-spacing:-.03em}
-.pessoa{position:absolute;left:40px;top:1000px;width:1000px}
-.pessoa img{display:block;width:100%}
+.cx2{position:absolute;width:200px;filter:drop-shadow(0 24px 24px rgba(0,0,0,.45))}
+.cx2 img{display:block;width:100%}
+.vaga{position:absolute;width:200px;height:166px;border:6px dashed var(--atencao);border-radius:14px}
+.nf{position:absolute;width:520px;padding:40px 40px 54px;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.45);font:600 38px/1.6 Consolas,'Courier New',monospace;color:#081330}
+.nf .borra{filter:blur(9px)}
+.olho{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--ciano);display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(56,200,248,.6)}
+.laser{position:absolute;height:8px;border-radius:4px;background:var(--ciano);box-shadow:0 0 24px var(--ciano),0 0 60px var(--ciano)}
 .luz{position:absolute;inset:0;background:radial-gradient(40% 25% at 50% 62%,rgba(56,200,248,.22),transparent 70%)}
 .tag{position:absolute;height:84px;padding:0 30px;border-radius:20px;background:#fff;box-shadow:0 16px 34px rgba(8,19,48,.16);font-size:52px;font-weight:700;color:var(--noite);display:flex;align-items:center;gap:16px;white-space:nowrap}
 .tag i{width:26px;height:26px;border-radius:50%;display:inline-block}
@@ -46,14 +52,16 @@ K.inicia(() => {
     if (o.som !== false) som(o.som || 'kenney-interface-select-003', t, o.pico ?? -20);
     return p;
   };
-  const pessoa = (S, x = 40, y = 1000, larg = 1000, flip = false) => el(S, `<div class="pessoa deco" style="left:${x}px;top:${y}px;width:${larg}px;${flip ? 'transform:scaleX(-1)' : ''}"><img src="../_motor/obj/farmaceutica.png"></div>`);
+  const caixa = (S, x, y, larg = 200) => el(S, `<div class="cx2" style="left:${x}px;top:${y}px;width:${larg}px"><img src="../_motor/obj/caixa-papelao.png"></div>`);
+  // grupo de objetos que só aparece no trecho [a, b) da cena A (a cena volta três vezes)
+  const grupo = (a, b) => { const g = el('#ca', `<div class="abs" style="inset:0"></div>`); tl.set(g, { autoAlpha: 0 }, 0); tl.set(g, { autoAlpha: 1 }, a); tl.set(g, { autoAlpha: 0 }, b); return g; };
   const tela = (S, src, x, y, larg, rot) => el(S, `<div class="tela" style="left:${x}px;top:${y}px;width:${larg}px;transform:perspective(1600px) rotateY(${rot}deg) rotateX(8deg)"><img src="../_motor/obj/${src}"></div>`);
   const corte = (t) => som('fs-702773-swipe-wav', t - .02, -24);
 
-  // A · estúdio escuro (pessoa recortada, luz ciano por trás): linhas 0, 3 e 5
-  fundo('#ca', 'noite'); el('#ca', `<div class="luz deco"></div>`); pessoa('#ca');
+  // A · estúdio escuro com luz ciano por trás: linhas 0, 3 e 5
+  fundo('#ca', 'noite'); el('#ca', `<div class="luz deco"></div>`);
   // B · fundo branco com etiquetas de interface: "quem percebe?"
-  fundo('#cb', 'claro'); pessoa('#cb', 200, 1060, 820, true);
+  fundo('#cb', 'claro'); caixa('#cb', 300, 1100, 480);
   // C · monitor antigo em cor chapada, com bilhete colado: "ninguém"
   el('#cc', `<div class="abs deco" style="inset:0;background:var(--ciano)"></div>`);
   // D · telas do sistema inclinadas no branco: "cega"
@@ -74,6 +82,16 @@ K.inicia(() => {
   pal('#ca', '10', w(0, 'dez'), w(0, 'chegaram') - .05, { som: 'kenney-impact-impactsoft-heavy-000', pico: -17 });
   pal('#ca', 'chegaram', w(0, 'chegaram'), w(0, 'oito') - .05, { cls: 'pq', y: 360 });
   pal('#ca', '8', w(0, 'oito'), t1, { cls: 'cx', som: 'kenney-impact-impactpunch-heavy-000', pico: -16 });
+  const g0 = grupo(.01, t1);
+  const pos = [[140, 1380], [340, 1380], [540, 1380], [740, 1380], [240, 1250], [440, 1250], [640, 1250], [340, 1120], [540, 1120], [440, 990]];
+  const cxs = pos.map(([x, y]) => caixa(g0, x, y));
+  tl.fromTo(cxs, { opacity: 0, y: -260 }, { opacity: 1, y: 0, duration: .3, ease: 'bounce.out', stagger: .05 }, .02);
+  som('kenney-impact-impactsoft-heavy-000', .5, -20);
+  const vagas = [[540, 1120], [440, 990]].map(([x, y]) => el(g0, `<div class="vaga" style="left:${x}px;top:${y}px"></div>`));
+  tl.set(vagas, { opacity: 0 }, 0);
+  tl.to([cxs[8], cxs[9]], { y: -500, x: 260, rotation: 35, opacity: 0, duration: .4, ease: 'power3.in', stagger: .08 }, w(0, 'chegaram') + .1);
+  som('fs-786514-swoosh-v2', w(0, 'chegaram') + .15, -19);
+  tl.to(vagas, { opacity: 1, duration: .2, stagger: .08 }, w(0, 'oito') - .1);
 
   // 1 · "QUEM percebe?" no branco, com etiquetas de interface em volta
   pal('#cb', 'quem?', w(1, 'quem'), t1b, { cls: 'esc', y: 300, som: false });
@@ -106,13 +124,25 @@ K.inicia(() => {
   pal('#ca', 'sem', w(3, 'sem'), w(3, 'ver') - .04);
   pal('#ca', 'ver', w(3, 'ver'), w(3, 'nota') - .04, { cls: 'cx' });
   pal('#ca', 'a nota', w(3, 'nota'), t4, { som: false });
+  const g3 = grupo(t3, t4);
+  const nf = el(g3, `<div class="nf deco" style="left:280px;top:860px;transform:rotate(-4deg)">NF-e<div class="borra">PRODUTO ···· 10<br>PRODUTO ···· 6<br>PRODUTO ···· 12<br>TOTAL ··········</div></div>`);
+  entra(nf, t3 + .05, { y: 200, rotation: -14 }, .4); som('fs353125', t3 + .2, -19);
+  const ol = el(g3, `<div class="olho" style="left:690px;top:830px"><svg viewBox="0 0 24 24" width="110"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="#081330" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#081330"/><path d="M3 3l18 18" stroke="#081330" stroke-width="2.4" stroke-linecap="round"/></svg></div>`);
+  entra(ol, w(3, 'sem') - .05, { scale: .5, y: 0 }, .3, 'back.out(2.2)'); som('kenney-interface-select-001', w(3, 'sem'), -19);
 
   // 4 · fundo preto: "bipa", "digita", com a tela real pequena
-  pal('#ce', 'bipa', w(4, 'bipa'), w(4, 'digita') - .04, { cls: 'pq', y: 560, som: 'fs202530', pico: -18 });
-  pal('#ce', 'digita', w(4, 'digita'), w(4, 'quantidade') - .04, { cls: 'pq', y: 560, som: 'fs-416777-digital-typing-wav', pico: -22 });
-  pal('#ce', 'quantidade', w(4, 'quantidade'), t5, { cls: 'pq', y: 560, som: false });
-  const mini = el('#ce', `<div class="tela" style="left:200px;top:760px;width:680px;background:#0b1424;box-shadow:0 0 0 2px rgba(56,200,248,.35),0 30px 70px rgba(0,0,0,.6)"><img src="../_motor/obj/compras-conferencia-item.png"></div>`);
-  entra(mini, t4 + .1, { y: 40, scale: .95 }, .4);
+  pal('#ce', 'bipa', w(4, 'bipa'), w(4, 'digita') - .04, { cls: 'pq', y: 380, som: 'fs202530', pico: -18 });
+  pal('#ce', 'digita', w(4, 'digita'), w(4, 'quantidade') - .04, { cls: 'pq', y: 380, som: 'fs-416777-digital-typing-wav', pico: -22 });
+  pal('#ce', 'quantidade', w(4, 'quantidade'), t5, { cls: 'pq', y: 380, som: false });
+  // o leitor de código de barras bipa a etiqueta (laser ciano)
+  const cod = el('#ce', `<div class="abs" style="left:200px;top:900px;width:300px;height:130px;background:#fff;border-radius:10px;padding:18px 22px"><div style="height:100%;background:repeating-linear-gradient(90deg,#081330 0 5px,transparent 5px 9px,#081330 9px 11px,transparent 11px 17px,#081330 17px 23px,transparent 23px 26px)"></div></div>`);
+  entra(cod, t4 + .05, { y: 60, rotation: -6 }, .35);
+  const lei = el('#ce', `<div class="obj" style="left:330px;top:560px;width:560px;filter:drop-shadow(0 0 30px rgba(56,200,248,.35))"><img src="../_motor/obj/leitor.png"></div>`);
+  entra(lei, t4 + .1, { y: -80, scale: .95 }, .4);
+  const lz = el('#ce', `<div class="laser deco" style="left:190px;top:960px;width:320px"></div>`); tl.set(lz, { opacity: 0 }, 0);
+  tl.to(lz, { opacity: 1, duration: .04, yoyo: true, repeat: 3 }, w(4, 'bipa') - .02);
+  const mini = el('#ce', `<div class="tela" style="left:200px;top:1150px;width:680px;background:#0b1424;box-shadow:0 0 0 2px rgba(56,200,248,.35),0 30px 70px rgba(0,0,0,.6)"><img src="../_motor/obj/compras-conferencia-item.png"></div>`);
+  entra(mini, w(4, 'digita') - .1, { y: 40, scale: .95 }, .4);
 
   // 5 · "CHECK azul" / "não bateu: DIVERGÊNCIA" (laranja pontual)
   const ck = el('#ca', `<div class="check" style="left:410px;top:560px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
@@ -123,7 +153,12 @@ K.inicia(() => {
   pal('#ca', 'check', w(5, 'check'), w(5, 'nao') - .05, { cls: 'cx', som: 'kenney-interface-confirmation-002', pico: -17 });
   pal('#ca', 'não bateu', w(5, 'nao'), w(5, 'divergencia') - .05, { cls: 'pq', y: 360 });
   const dv = pal('#ca', 'divergência', w(5, 'divergencia'), t6, { som: 'kenney-interface-glitch-002', pico: -18 });
-  dv.style.fontSize = '100px'; dv.querySelector('span').style.cssText = 'background:var(--atencao);color:var(--noite);padding:6px 30px 14px;border-radius:22px';
+  const g5 = grupo(t5, t6);
+  const fila = [140, 340, 540, 740].map(x => caixa(g5, x, 1300));
+  tl.fromTo(fila, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(1.6)', stagger: .06 }, t5 + .05);
+  const v5 = el(g5, `<div class="vaga" style="left:740px;top:1300px"></div>`); tl.set(v5, { opacity: 0 }, 0);
+  tl.to(fila[3], { opacity: 0, y: -200, duration: .3, ease: 'power3.in' }, w(5, 'nao')); tl.to(v5, { opacity: 1, duration: .2 }, w(5, 'nao') + .2);
+    dv.style.fontSize = '100px'; dv.querySelector('span').style.cssText = 'background:var(--atencao);color:var(--noite);padding:6px 30px 14px;border-radius:22px';
 
   // 6 · a entrada para até liberar com SENHA (tela real inclinada)
   const dvt = tela('#cf', 'compras-conferencia-item.png', 140, 700, 800, -10);
