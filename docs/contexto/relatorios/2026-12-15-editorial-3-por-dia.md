@@ -30,3 +30,11 @@ A aprovação da Jessica para o carrossel e o Reels de hoje (dia de Padaria). De
 ## Complemento: fila "Para aprovar" do Orbit
 Os 15 Reels da fila (`para-aprovar.json`, `para-aprovar-12-estilos.json`, `para-aprovar-reels-13.json`) passaram para a vaga de Reels livre mais próxima do seu ramo, às 19h30, e foram reenviados ao Orbit. As 15 peças foram atualizadas, nenhuma duplicada.
 No Orbit (Criação) também existe o carrossel "Perdas não identificadas e furtos" (Farmácia), aprovado lá, mas fora da agenda do publicar.mjs.
+
+## Complemento: aprovados no Orbit entram sozinhos na agenda
+- `python instagram/importar-orbit.py --trazer-aprovados --enviar` lê no Orbit (`/producao/editorial`) as peças das filas `para-aprovar*.json` que a Jessica aprovou, e as põe em `agenda.json` no dia do ramo certo e no horário do tipo (estático 12h30, carrossel 18h, Reels 19h30). Se o dia for de outro ramo ou a vaga já estiver ocupada, vai para a vaga livre mais próxima do mesmo ramo. Depois devolve a data final ao Orbit.
+- O vínculo entre a peça do projeto e a do Orbit fica em `instagram/orbit-ids.json`, gravado a cada `--para-aprovar --enviar`.
+- Como saber que foi aprovado: reenviar a fila apaga o agendamento das peças sem decisão, e peça reprovada não tem agendamento. Peça da fila com agendamento no Orbit = aprovada.
+- Primeira rodada: o Reels "o limite da gaveta" (sangria, Farmácia), aprovado no Orbit, entrou em 16/12 às 19h30.
+- Automático: passo "Trazer aprovados do Orbit" em `.github/workflows/instagram.yml`, a cada 15 min, antes de publicar. **Pendente:** os segredos `ORBIT_EMAIL` e `ORBIT_SENHA` no repositório (o cadastro pelo Claude foi bloqueado). Sem eles o passo falha sem atrapalhar a publicação.
+- `para_aprovar()` agora aceita também carrossel (lista `imagens`), além de vídeo.
