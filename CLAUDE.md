@@ -57,7 +57,9 @@ Antes de cada commit:
 - A Jessica manda inspirações **todo dia**. Cada link ou vídeo de referência entra no Orbit, tela **Inspirações**, na
   conta da ProSystem, sem ela precisar pedir:
   1. assistir (`watch-video` ou `instagram-reel-extractor`); original em `C:\Users\prosy\Documents\referencias-reels\videos`
-     (fora do git: conteúdo de terceiros);
+     (fora do git: conteúdo de terceiros). Se o Instagram pedir login, use o login do navegador da Jessica:
+     `yt-dlp --cookies-from-browser edge` (depois `chrome`), autorizado por ela para todos os links (15/12/2026). Se a
+     permissão do Claude Code bloquear, avise a Jessica, sem tentar contornar;
   2. ver `orbit_listar_inspiracoes` e dar um nome próprio que não repita;
   3. cortar a prévia: 12 s, sem som, 360 px de largura, MP4 de até 900 KB;
   4. gravar com `orbit_salvar_inspiracao` (resumo, 3 a 5 traços, adaptação ao caderno de marca e cuidado).
