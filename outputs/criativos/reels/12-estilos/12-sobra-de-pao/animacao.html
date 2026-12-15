@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<!-- Intenção: dono de padaria mede a sobra de pão por alguns dias (caderno, balança, cinco minutos) e acerta a fornada.
+<!-- Intenção: sobra de pão é dinheiro no lixo; anotar à mão todo dia dá trabalho, e no ProSystem cada pão vendido já fica registrado
+     (por produto e horário, função confirmada no artigo do blog), para comparar com a fornada. Ajuste pedido pela Jessica em 15/12/2026.
      Estilo: Objetos Metáfora, na padaria (parede creme com luz de janela, piso laranja, objetos reais que caem e assentam).
-     Base: frase-padaria-sobra-v1. Sem tela do sistema: a dica é de rotina, e a CTA leva ao especialista. -->
+     Base: frase-padaria-sobra-v1. Sem tela do sistema: o cartão de vendas é exemplo, marcado como tal. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: sobra de pão</title>
 <link rel="stylesheet" href="../_motor/kit.css">
 <style>
@@ -13,7 +14,7 @@
 .chao{position:absolute;border-radius:50%;background:#2B1408;filter:blur(18px);opacity:.45}
 .obj{filter:drop-shadow(0 30px 26px rgba(43,20,8,.32))}
 .nota{position:absolute;left:600px;top:560px;width:440px;padding:26px 34px;border-radius:24px;background:#fff;box-shadow:0 26px 50px rgba(43,20,8,.22);font-size:46px;font-weight:700;color:var(--tinta);transform:rotate(3deg)}
-.nota div{height:66px;display:flex;justify-content:space-between;border-bottom:3px solid #f3e1d0}
+.nota div{height:76px;display:flex;justify-content:space-between;border-bottom:3px solid #f3e1d0}
 .nota div span{clip-path:inset(0 100% 0 0);white-space:nowrap}
 .selo{position:absolute;height:100px;padding:0 40px;border-radius:99px;background:var(--tinta);color:#fff;font-size:54px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
 .selo small{font-size:45px;font-weight:300;margin-left:14px}
@@ -52,37 +53,39 @@ K.inicia(() => {
     som('whoosh', t, -22);
   });
   tl.to(lix, { rotation: -4, duration: .08, yoyo: true, repeat: 3 }, w(1, 'lixo') + .1); som('impact', w(1, 'lixo') + .1, -18);
-  // 3 · caderno, balança e cinco minutos
+  // 3 · anotar à mão todo dia dá trabalho: caderno e balança caem, o selo pesa
   sai(b, L(2) - .12);
   tl.to([ces, sc, lix, sl], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .05 }, L(2) - .2); som('whoosh', L(2) - .2);
-  const c = texto('#s1', 'Para saber quanto, bastam um <b>caderno</b>, uma <b>balança</b> e <mark>cinco minutos</mark>.', { y: 260, fs: 66, cor: 'var(--tinta)', cls: 'c' }); fala(c, 2, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const c = texto('#s1', 'Anotar tudo no <b>caderno</b>, todo dia, <mark>dá trabalho</mark>.', { y: 260, fs: 70, cor: 'var(--tinta)', cls: 'c' }); fala(c, 2, { efeito: 'pop', marcaCor: 'var(--tinta)' });
   const scd = sombra(140, 1170, 380), cad = ob('caderno', 100, 877, 460);
   cai(cad, scd, w(2, 'caderno') - .1, -4);
   const sb = sombra(540, 1170, 380), bal = ob('balanca', 520, 845, 420);
-  cai(bal, sb, w(2, 'balanca') - .1, 2);
-  const s5 = el('#c1', `<div class="selo" style="left:380px;top:640px">5 min</div>`);
-  entra(s5, w(2, 'cinco'), { scale: .3, y: -200 }, .45, 'bounce.out'); som('pop', w(2, 'cinco') + .2);
-  // 4 · pese, anote, repita amanhã
+  cai(bal, sb, w(2, 'todo') - .1, 2);
+  const s5 = el('#c1', `<div class="selo" style="left:330px;top:640px">todo dia</div>`);
+  entra(s5, w(2, 'trabalho') - .1, { scale: .3, y: -200 }, .45, 'bounce.out'); som('pop', w(2, 'trabalho') + .1);
+  tl.to([cad, bal], { y: 10, duration: .12, yoyo: true, repeat: 3 }, w(2, 'trabalho') + .15);
+  // 4 · no ProSystem cada venda já fica registrada, por produto e horário (dados de exemplo)
   sai([c, s5], L(3) - .12);
-  const d = texto('#s1', 'Pese o que sobrou. <mark>Anote.</mark> E repita amanhã.', { y: 280, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(d, 3, { efeito: 'pop', marcaCor: 'var(--tinta)' });
-  const p2 = ob('pao', 650, 715, 160, 3); cai(p2, null, w(3, 'pese'), 6, -800);
-  tl.to(bal, { y: 8, duration: .1, yoyo: true, repeat: 1 }, w(3, 'pese') + .35);
-  const kg = el('#c1', `<div class="selo" style="left:430px;top:1250px;z-index:4"><span id="kg">0,0 kg</span><small>exemplo</small></div>`);
-  entra(kg, w(3, 'sobrou'), { scale: .4, y: 0 }, .35, 'back.out(2)');
-  conta('#kg', 0, 2.4, w(3, 'sobrou') + .1, .6, n => n.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' kg');
-  const nota = el('#c1', `<div class="nota" style="left:120px;top:600px;z-index:4"><div><span>segunda</span><span>2,4 kg</span></div><div><span>terça</span><span>1,9 kg</span></div></div>`);
-  entra(nota, w(3, 'anote') - .1, { y: 60, rotation: -6 }, .35);
-  const [r1, r2] = nota.querySelectorAll('div');
-  tl.to(r1.querySelectorAll('span'), { clipPath: 'inset(0 0% 0 0)', duration: .35, ease: 'steps(8)', stagger: .2 }, w(3, 'anote')); som('tecla', w(3, 'anote') + .1, -22);
-  tl.to(r2.querySelectorAll('span'), { clipPath: 'inset(0 0% 0 0)', duration: .35, ease: 'steps(8)', stagger: .2 }, w(3, 'amanha')); som('tecla', w(3, 'amanha') + .1, -22);
-  // 5 · a próxima fornada: a forma entra no lugar
+  tl.to([cad, scd, bal, sb], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .05 }, L(3) - .2); som('whoosh', L(3) - .2);
+  const d = texto('#s1', 'No <b>ProSystem</b>, cada pão vendido já fica <mark>registrado</mark>, por produto e horário.', { y: 260, fs: 64, cor: 'var(--tinta)', cls: 'c' }); fala(d, 3, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  const nota = el('#c1', `<div class="nota" style="left:150px;top:700px;width:780px;z-index:4;font-size:54px;transform:rotate(-2deg)"><div><span>pão francês</span><span>7h12</span></div><div><span>pão de forma</span><span>9h40</span></div><div><span>sonho</span><span>10h05</span></div></div>`);
+  entra(nota, w(3, 'vendido') - .1, { y: 80, rotation: 4 }, .4, 'back.out(1.6)');
+  nota.querySelectorAll('div').forEach((r, k) => {
+    const t = (k === 0 ? w(3, 'vendido') : k === 1 ? w(3, 'ja') : w(3, 'registrado')) + .1;
+    tl.to(r.querySelectorAll('span'), { clipPath: 'inset(0 0% 0 0)', duration: .3, ease: 'steps(8)', stagger: .15 }, t); som('tecla', t, -22);
+  });
+  const ex = el('#c1', `<div class="selo" style="left:330px;top:1110px;z-index:5;height:90px;font-size:50px">exemplo</div>`);
+  entra(ex, w(3, 'por'), { scale: .4 }, .3, 'back.out(2)');
+  // 5 · compara com a fornada e acerta a próxima, sem planilha
   sai(d, L(4) - .12);
-  tl.to([cad, scd, bal, sb, p2, kg, nota], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .04 }, L(4) - .2); som('whoosh', L(4) - .2);
-  const e = texto('#s1', 'Com esse número, você acerta a <mark>próxima fornada</mark>.', { y: 280, fs: 72, cor: 'var(--tinta)', cls: 'c' }); fala(e, 4, { efeito: 'pop', marcaCor: 'var(--tinta)' });
+  tl.to([nota, ex], { y: 1100, opacity: 0, duration: .45, ease: 'power3.in', stagger: .05 }, L(4) - .2); som('whoosh', L(4) - .2);
+  const e = texto('#s1', 'É só comparar com a fornada e acertar a <mark>próxima, sem planilha</mark>.', { y: 260, fs: 62, cor: 'var(--tinta)', cls: 'c' }); fala(e, 4, { efeito: 'pop', marcaCor: 'var(--tinta)' });
   const sf = sombra(360, 1175, 360), forma = ob('forma', 350, 680, 380);
-  cai(forma, sf, w(4, 'acerta') - .1, 0, -1100);
+  cai(forma, sf, w(4, 'comparar') - .1, 0, -1100);
+  const sp0 = el('#c1', `<div class="selo" style="left:290px;top:1250px;z-index:4">sem planilha</div>`);
+  entra(sp0, w(4, 'planilha') - .1, { scale: .3, y: -150 }, .4, 'bounce.out'); som('pop', w(4, 'planilha') + .1);
   // 6 · CTA: o piso laranja sobe e o pão volta sozinho
-  sai(e, L(5) - .25); tl.to([forma, sf], { opacity: 0, y: 200, duration: .3, ease: 'power2.in' }, L(5) - .3);
+  sai(e, L(5) - .25); tl.to([forma, sf, sp0], { opacity: 0, y: 200, duration: .3, ease: 'power2.in' }, L(5) - .3);
   piso(0, L(5) - .3, .55); som('whoosh', L(5) - .3);
   cta('#s1', 5, 'Quanto <mark>sobrou ontem</mark> na sua padaria?', { y: 370, padaria: true, efeito: 'pop' });
   const sp = sombra(400, 1140, 280), pf = ob('pao', 370, 800, 340, 3);
