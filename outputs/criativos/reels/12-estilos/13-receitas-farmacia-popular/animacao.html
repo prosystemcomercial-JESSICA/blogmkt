@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Intenção: farmácia credenciada no Farmácia Popular precisa achar a receita de anos atrás numa auditoria
+     (Portaria GM/MS 12.091/2026: guarda de 5 anos, preferencialmente digital; multas até 20%). Solução: Scanner de
+     receitas do ProSystem (escaneia na autorização, confere a imagem, salva sozinho na pasta escolhida).
+     Estilo: Objeto que Evolui (a mesma receita atravessa todas as cenas). Tela real: 00-recortadas/receitas-scanner.png. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: receitas do Farmácia Popular</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.rx{position:absolute;width:420px;height:560px;background:#fff;border-radius:18px;box-shadow:0 40px 80px rgba(8,19,48,.28);padding:52px 44px;overflow:hidden}
+.rx .rt{font-size:48px;font-weight:800;color:var(--prof);letter-spacing:.08em}
+.rx i{display:block;height:16px;border-radius:8px;background:#d3e0ee;margin-top:36px}
+.rx svg{position:absolute;left:44px;bottom:56px;width:230px}
+.rx .mancha{position:absolute;left:90px;top:170px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(56,152,216,.45),rgba(56,152,216,.18) 55%,transparent 72%);opacity:0}
+.rx .dobra{position:absolute;inset:0;background:linear-gradient(118deg,transparent 46%,rgba(8,19,48,.14) 49%,transparent 52%),linear-gradient(32deg,transparent 58%,rgba(8,19,48,.1) 60%,transparent 63%);opacity:0}
+.feixe{position:absolute;left:-30px;right:-30px;height:26px;border-radius:13px;background:var(--ciano);box-shadow:0 0 40px 16px rgba(56,200,248,.55);opacity:0}
+.ano{position:absolute;top:1060px;width:150px;height:200px;border-radius:14px;background:#fff;box-shadow:0 24px 40px rgba(8,19,48,.25);text-align:center;padding-top:118px;font-size:46px;font-weight:800;color:var(--prof)}
+.ano::before{content:'';position:absolute;left:24px;right:24px;top:30px;height:12px;border-radius:6px;background:#d3e0ee;box-shadow:0 26px 0 #d3e0ee,0 52px 0 #e2ebf5}
+.big{position:absolute;left:120px;transform-origin:0 50%;font-weight:800;line-height:1;letter-spacing:-.04em}
+.selo{position:absolute;transform-origin:0 50%;left:120px;top:1270px;height:96px;padding:0 44px;border-radius:99px;background:var(--alerta);color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center}
+.foto{position:absolute;left:0;top:0;width:1080px;height:1200px;object-fit:cover}
+.foto-deg{position:absolute;left:0;right:0;top:640px;bottom:0;background:linear-gradient(180deg,rgba(46,109,180,0),#2E6DB4 32%,#417ABC 60%,#3898D8)}
+.pergunta{left:120px;top:620px;width:820px;height:330px;padding:56px 60px}
+.pergunta .q,.pergunta .s{position:absolute;left:60px;right:60px;font-size:56px;font-weight:800;color:var(--noite)}
+.pergunta .q{top:56px}
+.sim{position:absolute;left:60px;top:170px;width:280px;height:104px;border-radius:99px;background:#fff;color:var(--noite);font-size:52px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(8,19,48,.15)}
+.caixinha{position:absolute;left:60px;top:66px;width:84px;height:84px;border-radius:16px;background:#fff;border:5px solid var(--prof)}
+.caixinha::after{content:'';position:absolute;left:24px;top:6px;width:22px;height:44px;border:solid var(--prof);border-width:0 10px 10px 0;transform:rotate(45deg) scale(var(--v,0))}
+.pergunta .s{left:176px;top:58px;font-size:50px;line-height:1.18;opacity:0}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<section class="cena" id="s5"><div class="cam" id="c5"></div></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<section class="cena" id="s7"><div class="cam" id="c7"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, cta } = K;
+// A receita: o objeto que atravessa o vídeo inteiro
+const ASS = `<svg viewBox="0 0 230 70"><path d="M4 52c20-40 34-44 30-12s20-30 38-18-6 34 14 22 26-40 44-26-10 30 12 26 40-24 84-18" fill="none" stroke="#417ABC" stroke-width="5" stroke-linecap="round"/></svg>`;
+const rx = (pai, x, y, o = {}) => el(pai, `<div class="rx ${o.cls || ''}" style="left:${x}px;top:${y}px;${o.st || ''}"><div class="rt">RECEITA</div><i style="width:90%"></i><i style="width:70%"></i><i style="width:82%"></i><i style="width:55%"></i>${ASS}<div class="mancha"></div><div class="dobra"></div><div class="feixe"></div></div>`);
+const varre = (r, t, d = .9) => { // feixe do scanner passa de cima a baixo
+  const f = r.querySelector('.feixe');
+  tl.fromTo(f, { top: -30, opacity: 1 }, { top: 580, duration: d, ease: 'power1.inOut' }, t).to(f, { opacity: 0, duration: .15 }, t + d);
+  som('riser', t + d);
+};
+const passa = (de, para, t, dir = 1) => {
+  tl.fromTo(para, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0%)', duration: .45, ease: 'power3.inOut' }, t);
+  tl.to(de, { filter: 'blur(8px)', duration: .45, ease: 'power3.inOut' }, t); som('whoosh', t); // fica parada sob a nova: deslizar vazava a zona segura
+};
+K.inicia(() => {
+  // 1 · claro: a receita de três anos atrás
+  fundo('#c1', 'claro'); losango('#c1', 700, 1320, 360, 'az');
+  cena('#s1', 0, L(1) + .2); camera('#c1', 0, L(1) + .2);
+  [[620, 700, -10], [680, 760, 8], [560, 820, -4]].forEach(([x, y, r], k) => {
+    const p = rx('#c1', x, y, { cls: 'deco', st: `filter:blur(4px);opacity:.7;transform:rotate(${r}deg) scale(.8)` });
+    tl.from(p, { y: 500, opacity: 0, duration: .6, ease: 'power3.out' }, .05 + k * .08);
+  });
+  const r1 = rx('#s1', 120, 640, { st: 'transform:rotate(-6deg)' });
+  entra(r1, .15, { y: 420, rotation: -24 }, .6); som('drop', .7);
+  fala(texto('#s1', 'Uma receita do <b>Farmácia Popular</b> de <mark>3|três anos</mark> atrás', { y: 300, fs: 70, lh: 1.12 }), 0, { marcaCor: 'var(--noite)' });
+  fala(texto('#s1', 'Você acharia <b>hoje?</b>', { y: 1290, fs: 82 }), 0);
+  tl.to(r1, { rotation: 4, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, w(0, 'hoje'));
+
+  // 2 · azul: cinco anos de guarda, um ano por receita
+  fundo('#c2', 'azul'); losango('#c2', 760, 180, 380);
+  cena('#s2', L(1) - .3, L(2) + .2); passa('#s1', '#s2', L(1) - .3); camera('#c2', L(1) - .3, L(2) + .2);
+  fala(texto('#s2', 'A <b>nova portaria</b> do programa pede os documentos guardados por', { y: 300, fs: 64, cor: '#fff', cls: 'claro' }), 1);
+  const cinco = el('#s2', `<div class="big" style="top:660px;font-size:180px;color:#fff"><span id="n5">1</span> anos</div>`);
+  entra(cinco, w(1, 'cinco') - .5, { y: 60 }, .4);
+  conta('#n5', 1, 5, w(1, 'cinco') - .4, .5, n => String(Math.round(n))); som('impact', w(1, 'cinco'));
+  [2022, 2023, 2024, 2025, 2026].forEach((a, k) => {
+    const c = el('#s2', `<div class="ano" style="left:${124 + k * 165}px">${a}</div>`);
+    entra(c, w(1, 'documentos') + k * .12, { y: 260, rotation: k % 2 ? 12 : -12 }, .45); som('pop', w(1, 'documentos') + k * .12);
+  });
+
+  // 3 · azul-noite: multa até 20%
+  fundo('#c3', 'noite');
+  cena('#s3', L(2) - .3, L(3) + .2); passa('#s2', '#s3', L(2) - .3, -1); camera('#c3', L(2) - .3, L(3) + .2);
+  [[60, 300, -16], [760, 420, 12], [80, 1300, 9], [720, 1200, -10]].forEach(([x, y, r], k) => {
+    const p = rx('#c3', x, y, { cls: 'deco', st: `filter:blur(6px);opacity:.35;transform:rotate(${r}deg) scale(.55)` });
+    tl.fromTo(p, { y: 140, opacity: 0 }, { y: -40, opacity: .35, duration: 2.6, ease: 'sine.out' }, L(2) - .2 + k * .1);
+  });
+  fala(texto('#s3', 'E as <b>multas</b> agora podem chegar a', { y: 420, fs: 66, cor: '#fff', cls: 'claro' }), 2);
+  const vinte = el('#s3', `<div class="big" style="top:720px;font-size:260px;color:#fff"><span style="font-size:110px">até </span><span id="n20">0</span>%</div>`);
+  entra(vinte, w(2, 'chegar'), { y: 80, scale: .7 }, .4);
+  conta('#n20', 0, 20, w(2, 'vinte') - .2, .5, n => String(Math.round(n))); som('impact', w(2, 'vinte') + .3);
+  const selo = el('#s3', `<div class="selo">auditoria do programa</div>`);
+  entra(selo, w(2, 'cento') + .1, { y: 40, scale: .6 }, .35); som('pop', w(2, 'cento') + .15);
+
+  // 4 · foto com degradê: no papel, ela amassa, molha e some
+  fundo('#c4', 'azul');
+  el('#c4', `<img class="foto deco" src="../_motor/obj/farmacia-corredor.jpg">`); el('#c4', `<div class="foto-deg deco"></div>`);
+  cena('#s4', L(3) - .3, L(4) + .2); passa('#s3', '#s4', L(3) - .3); camera('#c4', L(3) - .3, L(4) + .2, 1, 1.08);
+  const r4 = rx('#s4', 330, 360, { st: 'transform:rotate(5deg)' });
+  entra(r4, L(3) - .1, { y: 300, rotation: 20 }, .5); som('drop', L(3) + .35);
+  fala(texto('#s4', 'No papel, a receita <b>amassa</b>, <b>molha</b> e <mark>some</mark> no fundo da caixa', { y: 1060, fs: 64, cor: '#fff', cls: 'claro' }), 3, { marcaCor: 'var(--noite)' });
+  tl.to(r4, { scaleY: .9, scaleX: .97, skewX: -4, rotation: -3, duration: .25, ease: 'power2.out' }, w(3, 'amassa'))
+    .to(r4.querySelector('.dobra'), { opacity: 1, duration: .2 }, w(3, 'amassa')); som('drop', w(3, 'amassa'));
+  tl.to(r4.querySelector('.mancha'), { opacity: 1, scale: 1.3, duration: .6, ease: 'power2.out' }, w(3, 'molha'))
+    .to(r4.querySelectorAll('i,svg'), { filter: 'blur(3px)', opacity: .6, duration: .5 }, w(3, 'molha'));
+  tl.to(r4, { scale: .35, y: 160, rotation: -18, opacity: 0, filter: 'blur(10px)', duration: .6, ease: 'power3.in' }, w(3, 'some')); som('whoosh', w(3, 'some'));
+  tl.to(r4.querySelector('.rt'), { opacity: 0, duration: .12 }, w(3, 'some'));
+
+  // 5 · claro: escaneada na autorização, e a receita vira a tela real
+  fundo('#c5', 'claro'); losango('#c5', 780, 1360, 340, 'az');
+  cena('#s5', L(4) - .3, L(5) + .2); passa('#s4', '#s5', L(4) - .3, -1); camera('#c5', L(4) - .3, L(5) + .2);
+  fala(texto('#s5', 'No <b>ProSystem</b>, a receita é <mark>escaneada</mark> na hora da autorização do Farmácia Popular', { y: 300, fs: 60, lh: 1.14 }), 4, { marcaCor: 'var(--noite)' });
+  const r5 = rx('#s5', 330, 820);
+  entra(r5, w(4, 'receita') - .2, { y: 300 }, .45); som('pop', w(4, 'receita'));
+  varre(r5, w(4, 'escaneada') - .1, .8);
+  const tela = el('#s5', `<div class="cartao" style="left:120px;top:800px;width:820px;transform:perspective(1500px) rotateY(-12deg) rotateX(7deg)"><img src="../_motor/obj/receitas-scanner.png"></div>`);
+  tl.to(r5.querySelector('.rt'), { opacity: 0, duration: .1 }, w(4, 'autoriza'));
+  tl.to(r5, { scale: .5, opacity: 0, filter: 'blur(10px)', duration: .35, ease: 'power2.in' }, w(4, 'autoriza'));
+  tl.fromTo(tela, { opacity: 0, scale: .55, filter: 'blur(14px)' }, { opacity: 1, scale: 1, filter: 'blur(0px)', duration: .55, ease: 'back.out(1.4)' }, w(4, 'autoriza') + .15); som('drop', w(4, 'autoriza') + .6);
+  tl.to(tela, { transform: 'perspective(1500px) rotateY(3deg) rotateX(2deg)', duration: 1.6, ease: 'sine.inOut' }, w(4, 'autoriza') + .7);
+
+  // 6 · azul: as palavras da tela, ampliadas (a imagem ficou boa? / salvar automaticamente)
+  fundo('#c6', 'azul'); losango('#c6', -140, 1360, 360);
+  cena('#s6', L(5) - .3, L(6) + .2); passa('#s5', '#s6', L(5) - .3); camera('#c6', L(5) - .3, L(6) + .2);
+  const t6a = fala(texto('#s6', 'Você <b>confere</b> se a imagem ficou boa', { y: 320, fs: 66, cor: '#fff', cls: 'claro' }), 5);
+  const vd = el('#s6', `<div class="vidro pergunta"><div class="q">A imagem ficou boa?</div><div class="sim">Sim</div><div class="caixinha"></div><div class="s">Salvar arquivo automaticamente</div></div>`);
+  const cx = vd.querySelector('.caixinha'), sim = vd.querySelector('.sim');
+  tl.set(cx, { opacity: 0 }, 0);
+  entra(vd, w(5, 'confere') - .1, { y: 200 }, .5); som('pop', w(5, 'confere'));
+  tl.to(sim, { scale: .9, duration: .08, yoyo: true, repeat: 1 }, w(5, 'boa') + .1)
+    .to(sim, { backgroundColor: '#38C8F8', duration: .15 }, w(5, 'boa') + .15); som('click', w(5, 'boa') + .1);
+  sai(t6a, w(5, 'e', 1) - .25);
+  fala(texto('#s6', 'E o arquivo é salvo <mark>sozinho</mark>, na pasta que você escolheu', { y: 320, fs: 66, cor: '#fff', cls: 'claro' }), 5, { t0: w(5, 'e', 1), marcaCor: 'var(--noite)' });
+  tl.to(vd.querySelectorAll('.q,.sim'), { opacity: 0, y: -30, duration: .2 }, w(5, 'arquivo'))
+    .to([cx, vd.querySelector('.s')], { opacity: 1, duration: .25 }, w(5, 'arquivo') + .15)
+    .fromTo(cx, { '--v': 0 }, { '--v': 1, duration: .3, ease: 'back.out(2)' }, w(5, 'sozinho')); som('ding', w(5, 'sozinho') + .1);
+  const r6 = rx('#s6', 380, 1010, { st: 'transform:scale(.62) rotate(-4deg);transform-origin:50% 0' });
+  entra(r6, w(5, 'pasta') - .2, { y: 160 }, .4); som('drop', w(5, 'pasta') + .2);
+
+  // 7 · CTA: a mesma receita volta, e o feixe passa por ela de novo
+  fundo('#c7', 'claro'); losango('#c7', 160, 660, 720, 'az'); losango('#c7', 820, 1420, 280, 'az');
+  cena('#s7', L(6) - .3); passa('#s6', '#s7', L(6) - .3, -1); camera('#c7', L(6) - .3, K.dur());
+  cta('#s7', 6, 'Se a auditoria chegasse hoje, a sua receita <mark>aparecia</mark>?', { claro: true, y: 370, fs: 66 });
+  const r7 = rx('#s7', 390, 650, { st: 'transform:scale(.68) rotate(5deg);transform-origin:50% 0' });
+  entra(r7, L(6) + .3, { y: 300, rotation: -14 }, .5); som('drop', L(6) + .7);
+  varre(r7, w(6, 'aparecia') - .3, .7);
+  tl.to(r7, { rotation: -3, duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(6, 'aparecia') + .6);
+});
+</script></body></html>
