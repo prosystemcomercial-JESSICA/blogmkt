@@ -1579,9 +1579,9 @@
   },
   {
     "id": "farmacia-cbs-v1",
-    "quando": "2027-01-04T12:30:00-03:00",
+    "quando": "2026-12-28T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Seg 04/01, Frase de impacto.",
+    "nota": "Feed Seg 04/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-cbs-v1.jpg"
     ],
@@ -1659,9 +1659,9 @@
   },
   {
     "id": "padaria-simples-nota-v2",
-    "quando": "2027-01-07T12:30:00-03:00",
+    "quando": "2027-01-05T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 07/01, Foto com painel.",
+    "nota": "Feed Qui 07/01, Foto com painel. Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-simples-nota-v2.jpg"
     ],
@@ -1682,9 +1682,9 @@
   },
   {
     "id": "farmacia-mercado-2027-v1",
-    "quando": "2027-01-08T12:30:00-03:00",
+    "quando": "2026-12-30T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 08/01, Estático com tela.",
+    "nota": "Feed Sex 08/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-mercado-2027-v1.jpg"
     ],
@@ -1694,9 +1694,9 @@
   },
   {
     "id": "frase-padaria-cadastro-v1",
-    "quando": "2027-01-09T12:30:00-03:00",
+    "quando": "2027-01-07T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 09/01, Frase de impacto.",
+    "nota": "Feed Sáb 09/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-cadastro-v1.jpg"
     ],
@@ -1716,9 +1716,9 @@
   },
   {
     "id": "farmacia-perda-de-vendas-verao-v1",
-    "quando": "2027-01-11T12:30:00-03:00",
+    "quando": "2027-01-04T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 10/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Dom 10/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-perda-de-vendas-verao-v1.jpg"
     ],
@@ -1728,9 +1728,9 @@
   },
   {
     "id": "frase-padaria-sobra-v1",
-    "quando": "2027-01-12T12:30:00-03:00",
+    "quando": "2026-12-29T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Seg 11/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Seg 11/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-sobra-v1.jpg"
     ],
@@ -1809,9 +1809,9 @@
   },
   {
     "id": "farmacia-cbs-tela-v1",
-    "quando": "2027-01-13T12:30:00-03:00",
+    "quando": "2027-01-08T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 14/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Qui 14/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-cbs-tela-v1.jpg"
     ],
@@ -1832,9 +1832,9 @@
   },
   {
     "id": "carrossel-farmacia-sncr-v2",
-    "quando": "2027-01-15T18:00:00-03:00",
+    "quando": "2026-12-23T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Feed Sex 15/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Sex 15/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/carrossel-farmacia-sncr-v2-1.jpg",
       "instagram/midia/carrossel-farmacia-sncr-v2-2.jpg",
@@ -1871,9 +1871,9 @@
   },
   {
     "id": "padaria-login-ferias-v1",
-    "quando": "2027-01-16T12:30:00-03:00",
+    "quando": "2027-01-09T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Dom 17/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Dom 17/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-login-ferias-v1.jpg"
     ],
@@ -1883,9 +1883,9 @@
   },
   {
     "id": "carrossel-padaria-lucro-por-produto-v2",
-    "quando": "2027-01-16T18:00:00-03:00",
+    "quando": "2027-01-02T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Feed Seg 18/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Seg 18/01, Carrossel V3. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/carrossel-padaria-lucro-por-produto-v2-1.jpg",
       "instagram/midia/carrossel-padaria-lucro-por-produto-v2-2.jpg",
@@ -1983,9 +1983,9 @@
   },
   {
     "id": "frase-farmacia-biometria-v1",
-    "quando": "2027-01-22T12:30:00-03:00",
+    "quando": "2027-01-11T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 21/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Qui 21/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-farmacia-biometria-v1.jpg"
     ],
@@ -1995,9 +1995,9 @@
   },
   {
     "id": "padaria-entregas-v1",
-    "quando": "2027-01-21T12:30:00-03:00",
+    "quando": "2026-12-31T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 22/01, Estático com tela. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Sex 22/01, Estático com tela. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-entregas-v1.jpg"
     ],
@@ -2018,9 +2018,9 @@
   },
   {
     "id": "frase-farmacia-uso-continuo-v1",
-    "quando": "2027-01-25T12:30:00-03:00",
+    "quando": "2027-01-13T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 23/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Sáb 23/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-farmacia-uso-continuo-v1.jpg"
     ],
@@ -2042,9 +2042,9 @@
   },
   {
     "id": "frase-padaria-registro-sobras-v2",
-    "quando": "2027-01-26T19:30:00-03:00",
+    "quando": "2027-01-09T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Feed Seg 25/01, Frase de impacto em vídeo (MP4, 9 s; o PNG é a capa). Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Seg 25/01, Frase de impacto em vídeo (MP4, 9 s; o PNG é a capa). Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-registro-sobras-v2.mp4"
     ],
@@ -2065,9 +2065,9 @@
   },
   {
     "id": "farmacia-fidelimax-v1",
-    "quando": "2027-01-27T12:30:00-03:00",
+    "quando": "2027-01-15T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Ter 26/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Ter 26/01, Estático com tela. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-fidelimax-v1.jpg"
     ],
@@ -2087,9 +2087,9 @@
   },
   {
     "id": "frase-padaria-contagem-v1",
-    "quando": "2027-01-26T12:30:00-03:00",
+    "quando": "2027-01-12T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qua 27/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Qua 27/01, Frase de impacto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/frase-padaria-contagem-v1.jpg"
     ],
@@ -2116,9 +2116,9 @@
   },
   {
     "id": "suporte-troca-de-sistema-v1",
-    "quando": "2027-01-28T12:30:00-03:00",
+    "quando": "2027-02-07T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Qui 28/01, Foto com painel de vidro.",
+    "nota": "Feed Qui 28/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de geral mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/suporte-troca-de-sistema-v1.jpg"
     ],
@@ -2138,9 +2138,9 @@
   },
   {
     "id": "padaria-carnaval-producao-v1",
-    "quando": "2027-01-30T12:30:00-03:00",
+    "quando": "2027-01-23T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sex 29/01, Padaria com foto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia).",
+    "nota": "Feed Sex 29/01, Padaria com foto. Remanejado em 15/12/2026 para o dia de padaria (grade 3 por dia). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/padaria-carnaval-producao-v1.jpg"
     ],
@@ -2150,9 +2150,9 @@
   },
   {
     "id": "farmacia-pre-vencidos-v1",
-    "quando": "2027-01-29T12:30:00-03:00",
+    "quando": "2027-01-18T12:30:00-03:00",
     "tipo": "imagem",
-    "nota": "Feed Sáb 30/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia).",
+    "nota": "Feed Sáb 30/01, Foto com painel de vidro. Remanejado em 15/12/2026 para o dia de farmacia (grade 3 por dia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/farmacia-pre-vencidos-v1.jpg"
     ],
@@ -2570,16 +2570,16 @@
   },
   {
     "id": "carrossel-farmacia-rentabilidade-2027",
-    "quando": "2026-12-18T18:00:00-03:00",
+    "quando": "2026-12-16T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Arte trocada em 15/12/2026 pela versão nova aprovada no Orbit (f29d53eb, foto de farmácia moderna). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-1.jpg",
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-2.jpg",
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-3.jpg",
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-4.jpg",
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-5.jpg",
-      "instagram/midia/carrossel-farmacia-rentabilidade-v1-6.jpg"
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-1.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-2.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-3.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-4.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-5.jpg",
+      "instagram/midia/carrossel-farmacia-rentabilidade-v2-6.jpg"
     ],
     "legenda": "Rentabilidade por produto na farmácia: vender muito não quer dizer ganhar bem. Tem item que gira todo dia e, depois do custo e do desconto, deixa pouco ou até tira dinheiro do caixa.\n\nNo ProSystem, a consulta de vendas do período mostra documento, produto, quantidade, valor e totais. Daí sai o relatório de rentabilidade, produto a produto. Você escolhe ver todos, só os de rentabilidade positiva ou só os de rentabilidade negativa.\n\nCom essa lista na mão, fica mais fácil decidir o que revisar primeiro: preço, desconto ou compra. Um bom começo para 2027 é olhar os produtos negativos do último trimestre.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #rentabilidade #lucro #farmacia2027",
     "status": "agendado"
@@ -2638,16 +2638,16 @@
   },
   {
     "id": "carrossel-farmacia-descontos-2027",
-    "quando": "2026-12-21T18:00:00-03:00",
+    "quando": "2026-12-18T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Arte trocada em 15/12/2026 pela versão nova aprovada no Orbit (37f77982, foto de farmácia moderna). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
-      "instagram/midia/carrossel-farmacia-descontos-v1-1.jpg",
-      "instagram/midia/carrossel-farmacia-descontos-v1-2.jpg",
-      "instagram/midia/carrossel-farmacia-descontos-v1-3.jpg",
-      "instagram/midia/carrossel-farmacia-descontos-v1-4.jpg",
-      "instagram/midia/carrossel-farmacia-descontos-v1-5.jpg",
-      "instagram/midia/carrossel-farmacia-descontos-v1-6.jpg"
+      "instagram/midia/carrossel-farmacia-descontos-v2-1.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v2-2.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v2-3.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v2-4.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v2-5.jpg",
+      "instagram/midia/carrossel-farmacia-descontos-v2-6.jpg"
     ],
     "legenda": "Análise de descontos na farmácia: o desconto dado no balcão sai da margem, e nem sempre alguém confere quanto saiu.\n\nNo ProSystem, a Análise de Descontos mostra, por grupo ou subgrupo e por período, a venda bruta, a venda líquida, o custo, a rentabilidade, o desconto médio praticado e o desconto pretendido, conforme a margem configurada. Dá para abrir um subgrupo e ver produto a produto.\n\nAntes de mudar um desconto, você ainda estima a venda nova e a rentabilidade projetada. Assim a decisão vem da conta, não do palpite.\n\nPara começar 2027, compare o desconto médio com o pretendido nos três subgrupos que mais vendem. Quer ver isso na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #descontos #margemdelucro #gestaodefarmacia #farmacia2027",
     "status": "agendado"
@@ -2705,16 +2705,16 @@
   },
   {
     "id": "carrossel-farmacia-metas-2027",
-    "quando": "2026-12-23T18:00:00-03:00",
+    "quando": "2026-12-21T18:00:00-03:00",
     "tipo": "carrossel",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Arte trocada em 15/12/2026 pela versão nova aprovada no Orbit (2d16abbf, foto de farmácia moderna). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
-      "instagram/midia/carrossel-farmacia-metas-v1-1.jpg",
-      "instagram/midia/carrossel-farmacia-metas-v1-2.jpg",
-      "instagram/midia/carrossel-farmacia-metas-v1-3.jpg",
-      "instagram/midia/carrossel-farmacia-metas-v1-4.jpg",
-      "instagram/midia/carrossel-farmacia-metas-v1-5.jpg",
-      "instagram/midia/carrossel-farmacia-metas-v1-6.jpg"
+      "instagram/midia/carrossel-farmacia-metas-v2-1.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v2-2.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v2-3.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v2-4.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v2-5.jpg",
+      "instagram/midia/carrossel-farmacia-metas-v2-6.jpg"
     ],
     "legenda": "Metas de funcionários na farmácia funcionam quando a equipe consegue ver o próprio resultado durante a campanha, e não só no fim do mês.\n\nNo ProSystem, a Meta Funcionário fica no Financeiro. Você cria a campanha com início e fim e define metas por fabricante, grupo, subgrupo ou uma meta geral, em reais ou em percentual. Também dá para lançar a mesma meta para vários funcionários de uma vez.\n\nO relatório Metas por funcionário mostra meta, total vendido e percentual alcançado, com uma bolinha que indica o que ainda não foi atingido. E o colaborador vê as metas e os resultados dele ao registrar o ponto.\n\nQue tal começar 2027 com a primeira campanha de janeiro já cadastrada? Fale com um especialista pelo link da bio.\n\n#farmacia #metasdevendas #equipedevendas #gestaodefarmacia #farmacia2027",
     "status": "agendado"
@@ -2779,9 +2779,9 @@
   },
   {
     "id": "reels-3-numeros-2026",
-    "quando": "2026-12-28T19:30:00-03:00",
+    "quando": "2026-12-27T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de geral mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-3-numeros-2026.mp4"
     ],
@@ -2803,9 +2803,9 @@
   },
   {
     "id": "reels-farmacia-uso-continuo",
-    "quando": "2026-12-30T19:30:00-03:00",
+    "quando": "2026-12-28T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-farmacia-uso-continuo.mp4"
     ],
@@ -2827,9 +2827,9 @@
   },
   {
     "id": "reels-farmacia-sncr-marco-2027",
-    "quando": "2027-01-04T19:30:00-03:00",
+    "quando": "2027-01-01T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-farmacia-sncr-marco-2027.mp4"
     ],
@@ -2839,9 +2839,9 @@
   },
   {
     "id": "reels-padaria-pix-cartao-dinheiro",
-    "quando": "2027-01-07T19:30:00-03:00",
+    "quando": "2027-01-06T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-padaria-pix-cartao-dinheiro.mp4"
     ],
@@ -2851,9 +2851,9 @@
   },
   {
     "id": "reels-farmacia-reposicao-semana",
-    "quando": "2027-01-08T19:30:00-03:00",
+    "quando": "2027-01-04T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-farmacia-reposicao-semana.mp4"
     ],
@@ -2875,9 +2875,9 @@
   },
   {
     "id": "reels-farmacia-falta-de-produto",
-    "quando": "2027-01-11T19:30:00-03:00",
+    "quando": "2027-01-08T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-farmacia-falta-de-produto.mp4"
     ],
@@ -2887,9 +2887,9 @@
   },
   {
     "id": "reels-padaria-sobra-de-pao",
-    "quando": "2027-01-14T19:30:00-03:00",
+    "quando": "2027-01-07T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria). Remanejado em 15/12/2026 para o dia de padaria mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-padaria-sobra-de-pao-v2.mp4"
     ],
@@ -2899,14 +2899,62 @@
   },
   {
     "id": "reels-farmacia-popular-receitas",
-    "quando": "2027-01-20T19:30:00-03:00",
+    "quando": "2027-01-13T19:30:00-03:00",
     "tipo": "reels",
-    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia).",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
     "imagens": [
       "instagram/midia/reels-farmacia-popular-receitas-cidade-v2.mp4"
     ],
     "capa": "instagram/midia/reels-farmacia-popular-receitas-cidade-v2.jpg",
     "legenda": "Uma receita do Farmácia Popular de três anos atrás. Se a auditoria pedisse hoje, você acharia?\n\nEm agosto de 2026 saiu a nova portaria do programa (Portaria GM/MS nº 12.091/2026). A farmácia guarda os documentos\npor cinco anos, de preferência em meio digital. E as multas agora podem chegar a 20%.\n\nNo papel, a receita vai para uma caixa, e a caixa vira pilha. No ProSystem, ela é escaneada na hora da autorização\ndo Farmácia Popular. Você confere se a imagem ficou boa, e o arquivo é salvo sozinho na pasta que você escolheu.\n\nComece 2027 com o arquivo em dia, e não com a caixa de papel.\n\nFale com um especialista: o link está na bio.\n\n#FarmaciaPopular #Farmacia #Drogaria #GestaoDeFarmacia #ProSystem",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-fardo-entra-como-um",
+    "quando": "2027-01-02T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-fardo-entra-como-um.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-fardo-entra-como-um.jpg",
+    "legenda": "Chegou um fardo com 12 leites. O estoque da padaria diz que entrou 1. O problema fica escondido numa coluna da nota e só aparece quando falta produto na prateleira ou sobra no relatório.\n\nNo ProSystem, ao importar o XML da nota de compra, a quantidade e a quantidade por embalagem se multiplicam. Se o item chegou em caixa ou em fardo, é só informar quantas unidades vêm dentro: 1 fardo vezes 12 vira 12 leites no estoque. Nas próximas notas, a conferência fica muito mais rápida.\n\nAntes do primeiro pedido de 2027, vale olhar os produtos que chegam em caixa e conferir se o estoque bate. Quer ajuda para configurar? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #estoque #notafiscal #prosystem",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-nota-em-etapas",
+    "quando": "2026-12-30T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-nota-em-etapas.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-nota-em-etapas.jpg",
+    "legenda": "Recebimento de mercadorias na farmácia: a nota chegou e a caixa veio com menos do que diz o papel. Se ninguém conferir, o erro vai direto para o estoque e para o financeiro.\n\nNo ProSystem, a nota de compra passa por quatro etapas:\n• Recebe: a nota entra pelo XML, sem digitar item por item.\n• Confere: na conferência cega, o conferente conta sem ver a nota. Bateu, aparece o check azul; não bateu, o item vai para as divergências.\n• Lança: o controlado aparece em vermelho e a validade curta em amarelo.\n• Precifica: o custo novo aparece ao lado da venda nova.\n\nNo fim, o estoque atualiza na entrada. Um bom começo para 2027 é fazer a conferência cega em toda nota de fornecedor.\n\nQuer ver isso na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #comprasfarmacia #prosystem #farmacia2027",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-padaria-preco-custo-operar",
+    "quando": "2027-01-05T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de padaria).",
+    "imagens": [
+      "instagram/midia/reels-padaria-preco-custo-operar.mp4"
+    ],
+    "capa": "instagram/midia/reels-padaria-preco-custo-operar.jpg",
+    "legenda": "Seu preço cobre o pão. Mas cobre a padaria? Luz, gás, aluguel e equipe também entram na conta, e quando o preço é definido no chute esse custo fica de fora.\n\nNo ProSystem, você informa o custo de operar a loja em porcentagem, na composição de custo do produto, e escolhe a fórmula de cálculo do preço de venda, com custo, markup e impostos. O preço sai do cálculo, não da memória nem do preço do vizinho. Para definir os percentuais da sua padaria, vale contar com o seu contador.\n\nComeço de 2027 é a hora de revisar a precificação. Quer ver como funciona? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #precificacao #precodevenda #prosystem",
+    "status": "agendado"
+  },
+  {
+    "id": "reels-farmacia-lote-recebe-ao-vende",
+    "quando": "2027-01-11T19:30:00-03:00",
+    "tipo": "reels",
+    "nota": "Aprovado no Orbit; entrou na agenda em 2026-12-15 (dia de farmacia). Remanejado em 15/12/2026 para o dia de farmacia mais próximo (grade 3 por dia).",
+    "imagens": [
+      "instagram/midia/reels-farmacia-lote-recebe-ao-vende.mp4"
+    ],
+    "capa": "instagram/midia/reels-farmacia-lote-recebe-ao-vende.jpg",
+    "legenda": "Saiu um recolhimento de lote. Ele passou pela sua farmácia? Sem controle de lote, essa resposta vira uma caça em caixas e cadernos.\n\nNo ProSystem, o lote acompanha o produto em cada etapa. Recebe: lote e vencimento já vêm no XML da nota. Confere: no controlado, o conferente confirma lote e vencimento. Lança: cada lote entra no estoque com a sua validade. Vende: no caixa, o sistema pede o lote que está saindo, e o lote vencido não passa, porque a venda é bloqueada. Assim você sabe qual lote saiu em cada venda.\n\nPara a vigilância e para o cliente, 2027 começa melhor com o lote rastreado. Fale com um especialista pelo link da bio.\n\n#farmacia #gestaodefarmacia #controledelote #validade #prosystem",
     "status": "agendado"
   }
 ]
