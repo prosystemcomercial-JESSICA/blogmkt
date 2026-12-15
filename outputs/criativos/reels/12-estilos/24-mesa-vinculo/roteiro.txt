@@ -1,0 +1,9 @@
+A nota do leite integral entrou como desnatado.
+O problema não está na nota. Está escondido no cadastro.
+O código de barras da nota ficou ligado ao produto errado.
+No ProSystem, abra o cadastro do produto que entrou errado.
+Na Identificação, exclua o código de barras e a referência do fornecedor.
+No Dicionário, exclua a linha desse fornecedor.
+Na próxima nota, o sistema pergunta qual é o produto certo.
+Quantas notas da sua padaria entraram no produto errado?
+Fale com um especialista. O link está na bio.

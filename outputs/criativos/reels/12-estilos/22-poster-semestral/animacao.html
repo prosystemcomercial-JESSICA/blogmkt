@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria percebe que tem produto sobrando e outro faltando, e vê que a tela Vendas Semestrais do ProSystem
+     mostra seis meses de venda, média e estoque lado a lado (falta: vende 3 e tem 1; sobra: vende 1 e tem 28; bloqueio de compra).
+     Estilo: Pôster Editorial (inspiração DamzkLfAFYy): cada frase é um pôster de revista, foto recortada em preto e branco sobre
+     círculo chapado, uma palavra fina e outra gigante, textinhos técnicos, código de barras e linhas finas nos cantos, palavra
+     enorme vazada passando atrás da pessoa. Padaria: círculo laranja (caderno de marca); pôsteres alternam claro e escuro.
+     Fotos Pexels de padeiros (créditos em _motor/obj/CREDITOS.md). Tela real: Vendas Semestrais, descrições desfocadas. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: estoque sobrando ou faltando na padaria</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.pos{position:absolute;inset:0;opacity:0}
+.circ{position:absolute;border-radius:50%;background:var(--gradL)}
+.foto{position:absolute;filter:drop-shadow(0 30px 30px rgba(43,20,8,.25))}
+.foto img{display:block;width:100%}
+.vaz{position:absolute;top:0;white-space:nowrap;font-size:300px;font-weight:800;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:4px rgba(43,20,8,.55)}
+.esc .vaz{-webkit-text-stroke-color:rgba(255,255,255,.5)}
+.fio{position:absolute;left:70px;right:70px;height:2px;background:rgba(43,20,8,.4)}
+.esc .fio{background:rgba(255,255,255,.4)}
+.micro{position:absolute;font-size:22px;font-weight:600;letter-spacing:.12em;color:rgba(43,20,8,.6);white-space:nowrap}
+.esc .micro{color:rgba(255,255,255,.6)}
+.barras{position:absolute;width:190px;height:70px;background:repeating-linear-gradient(90deg,#2B1408 0 3px,transparent 3px 6px,#2B1408 6px 7px,transparent 7px 11px,#2B1408 11px 15px,transparent 15px 17px)}
+.esc .barras{background:repeating-linear-gradient(90deg,#fff 0 3px,transparent 3px 6px,#fff 6px 7px,transparent 7px 11px,#fff 11px 15px,transparent 15px 17px)}
+.num{position:absolute;text-align:center;font-weight:800;letter-spacing:-.04em;line-height:.9;color:#fff}
+.num small{display:block;font-size:52px;font-weight:300;letter-spacing:0;margin-top:10px}
+.chip{position:absolute;height:86px;padding:0 32px;border-radius:99px;background:#fff;color:var(--tinta);font-size:48px;font-weight:700;display:flex;align-items:center;white-space:nowrap;box-shadow:0 14px 30px rgba(43,20,8,.18)}
+.caixa-bc{position:absolute;width:300px;height:300px;border-radius:44px;background:#fff;border:10px solid var(--tinta);display:flex;align-items:center;justify-content:center}
+.caixa-bc svg{width:220px}
+</style></head><body class="pad">
+<section class="cena" id="s1" style="visibility:visible"><div class="cam" id="c1"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, fimLinha, texto, fala, sai, entra, camera, el, fundo, som, cta } = K;
+K.inicia(() => {
+  const S = '#s1';
+  const fc = fundo('#c1', 'creme'), fe = fundo('#c1', 'tinta'); tl.set(fe, { opacity: 0 }, 0);
+  camera('#c1', 0, K.dur(), 1, 1.05);
+  const escuro = (t, on) => tl.to(fe, { opacity: on ? 1 : 0, duration: .3, ease: 'power2.inOut' }, t);
+  let nP = 0;
+  // pôster: moldura de revista (fios, textinhos, código de barras) + círculo; tudo decorativo, a informação está na frase
+  function poster(a, b, o = {}) {
+    nP++;
+    const p = el(S, `<div class="pos${o.esc ? ' esc' : ''}"></div>`);
+    el(p, `<div class="fio deco" style="top:236px"></div>`); el(p, `<div class="fio deco" style="top:1456px"></div>`);
+    el(p, `<div class="micro deco" style="left:70px;top:200px">PROSYSTEM · ESTOQUE · Nº 0${nP}</div>`);
+    el(p, `<div class="micro deco" style="right:70px;top:200px">VENDAS 05—10/2026</div>`);
+    el(p, `<div class="micro deco" style="left:70px;top:1472px">PADARIA DO BAIRRO · EDIÇÃO 2027</div>`);
+    el(p, `<div class="barras deco" style="right:70px;top:1476px"></div>`);
+    const c = el(p, `<div class="circ deco" style="left:${540 - o.r}px;top:${(o.cy || 760) - o.r}px;width:${o.r * 2}px;height:${o.r * 2}px"></div>`);
+    if (o.esc != null) escuro(a - .15, o.esc);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: .25 }, a - .12);
+    tl.fromTo(c, { scale: .2 }, { scale: 1, duration: .55, ease: 'back.out(1.5)' }, a - .12); som('kenney-interface-pluck-001', a - .05);
+    if (b != null) { tl.to(p, { opacity: 0, duration: .22 }, b - .2); som('fs-786514-swoosh-v2', b - .25); }
+    return p;
+  }
+  const vazada = (p, txt, a, b, y = 520) => { // palavra enorme vazada passando atrás da pessoa
+    const v = el(p, `<div class="vaz deco" style="top:${y}px">${txt}</div>`);
+    tl.fromTo(v, { x: 1080 }, { x: -1100, duration: b - a, ease: 'none' }, a); return v;
+  };
+  const foto = (p, src, x, y, larg, a) => {
+    const f = el(p, `<div class="foto" style="left:${x}px;top:${y}px;width:${larg}px"><img src="../_motor/obj/${src}"></div>`);
+    tl.fromTo(f, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, a); return f;
+  };
+  // frase do pôster: uma palavra fina e outra gigante
+  const frase = (p, i, fino, grande, o = {}) => {
+    const cor = o.esc ? '#fff' : 'var(--tinta)';
+    const f1 = texto(p, fino, { y: o.y || 1196, fs: 64, cor, cls: 'c' });
+    const f2 = texto(p, grande, { y: (o.y || 1196) + 74, fs: o.fs || 132, cor: o.esc ? 'var(--atencao)' : 'var(--queimado)', peso: 800, cls: 'c', lh: 1 });
+    fala(f1, i, { efeito: 'sobe' }); fala(f2, i, { efeito: 'desfoca', t0: o.t0 });
+    som('kenney-impact-impactsoft-heavy-001', +f2.querySelector('.w').dataset.t, -18);
+    return [f1, f2];
+  };
+
+  // 0 · gancho: tem produto sobrando… e outro faltando
+  const p0 = poster(.12, L(1), { r: 380, cy: 760 });
+  vazada(p0, 'SOBRA', .1, w(0, 'outro') + .2); const v0b = vazada(p0, 'FALTA', w(0, 'outro'), L(1) + .5);
+  foto(p0, 'pb-padeiro-bracos.png', 330, 470, 420, .2);
+  const [a1, a2] = frase(p0, 0, 'tem produto', 'sobrando');
+  sai([a1, a2], w(0, 'outro') - .1, {}, .18);
+  const [b1, b2] = frase(p0, 0, 'e outro', 'faltando');
+  // 1 · seis meses, uma tela (escuro)
+  const p1 = poster(L(1), L(2), { r: 340, cy: 740, esc: true });
+  const n6 = el(p1, `<div class="num" style="left:340px;width:400px;top:560px;font-size:330px">6<small>meses</small></div>`);
+  tl.fromTo(n6, { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(1.8)' }, w(1, 'seis'));
+  ['mai', 'jun', 'jul', 'ago', 'set', 'out'].forEach((m, k) => { const a = -Math.PI / 2 + k * Math.PI / 3;
+    const c = el(p1, `<div class="chip" style="left:${540 + Math.cos(a) * 330 - 70}px;top:${740 + Math.sin(a) * 400 - 43}px">${m}</div>`);
+    tl.fromTo(c, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .25 }, w(1, 'meses') + k * .12); som('fs721514', w(1, 'meses') + k * .12, -22); });
+  frase(p1, 1, 'seis meses de venda,', 'uma tela', { esc: true });
+  // 2 e 3 · a tela real Vendas Semestrais sobre o círculo
+  const p2 = poster(L(2), L(4), { r: 360, cy: 760, esc: false });
+  const card = el(p2, `<div class="cartao" style="left:120px;top:520px;width:840px;transform:rotate(-3deg)"><img src="../_motor/obj/compras-semestral-grade.png"></div>`);
+  tl.fromTo(card, { opacity: 0, y: 200, rotation: 6 }, { opacity: 1, y: 0, rotation: -3, duration: .55, ease: 'back.out(1.4)' }, w(2, 'vendas') - .3); som('kenney-interface-maximize-005', w(2, 'vendas') - .2);
+  const [c1, c2] = frase(p2, 2, 'em Produtos, abra', 'Vendas Semestrais', { fs: 92, y: 1170 });
+  sai([c1, c2], L(3) - .12);
+  tl.to(card, { scale: 1.05, y: 40, rotation: 0, duration: 1.6, ease: 'power2.inOut' }, L(3) - .1);
+  const ch = [['venda por mês', 140, 276, 'venda'], ['média', 140, 380, 'media'], ['estoque', 400, 380, 'estoque']].map(([t, x, y, pal]) => {
+    const c = el(p2, `<div class="chip" style="left:${x}px;top:${y}px;background:var(--tinta);color:#fff">${t}</div>`); entra(c, w(3, pal) - .1, { y: 30, scale: .9 }, .3); som('kenney-interface-select-002', w(3, pal)); return c; });
+  frase(p2, 3, 'cada linha:', 'mês, média e estoque', { fs: 86, y: 1170 });
+  // 4 · falta (escuro, padeira)
+  const p4 = poster(L(4), L(5), { r: 360, cy: 780, esc: true });
+  vazada(p4, 'FALTA', L(4), L(5) + .3);
+  foto(p4, 'pb-padeira-lanche.png', 290, 440, 500, L(4));
+  const k4a = el(p4, `<div class="chip" style="left:130px;top:520px">vende 3/mês</div>`), k4b = el(p4, `<div class="chip" style="left:690px;top:700px">tem 1</div>`);
+  entra(k4a, w(4, 'tres') - .1, { y: 30 }, .3); entra(k4b, w(4, 'tem') - .05, { y: 30 }, .3); som('pop', w(4, 'tres'), -19); som('pop', w(4, 'tem'), -19);
+  frase(p4, 4, 'vende 3|três por mês, tem 1|um:', 'falta', { esc: true });
+  som('fs380482', w(4, 'falta') + .05, -20);
+  // 5 · sobra (claro, padeiro de touca)
+  const p5 = poster(L(5), L(6), { r: 360, cy: 780, esc: false });
+  vazada(p5, 'SOBRA', L(5), L(6) + .3);
+  foto(p5, 'pb-padeiro-touca.png', 280, 470, 520, L(5));
+  const k5a = el(p5, `<div class="chip" style="left:130px;top:520px;background:var(--tinta);color:#fff">vende 1/mês</div>`), k5b = el(p5, `<div class="chip" style="left:660px;top:700px;background:var(--tinta);color:#fff">tem 28</div>`);
+  entra(k5a, w(5, 'vende') + .1, { y: 30 }, .3); entra(k5b, w(5, 'vinte') - .05, { y: 30 }, .3); som('pop', w(5, 'vende') + .1, -19); som('pop', w(5, 'vinte'), -19);
+  frase(p5, 5, 'vende 1|um, tem 28|vinte:', 'sobra');
+  som('fs510735', w(5, 'sobra'), -20);
+  // 6 · bloqueio de compra (escuro): a caixinha BC é marcada
+  const p6 = poster(L(6), L(7), { r: 330, cy: 760, esc: true });
+  const bc = el(p6, `<div class="caixa-bc" style="left:390px;top:610px"><svg viewBox="0 0 24 24"><path id="ck" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#C2410C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="30" stroke-dashoffset="30"/></svg></div>`);
+  entra(bc, L(6) + .1, { y: 60, scale: .9 }, .4);
+  const lb = el(p6, `<div class="num" style="left:390px;width:300px;top:480px;font-size:96px">BC</div>`); entra(lb, L(6) + .2, { y: 30 }, .3);
+  tl.to(bc.querySelector('path'), { strokeDashoffset: 0, duration: .35, ease: 'power2.out' }, w(6, 'bloqueio')); som('fs362624', w(6, 'bloqueio') + .1, -16);
+  frase(p6, 6, 'bloqueio de compra:', 'fora do pedido', { esc: true, fs: 104 });
+  // 7 · CTA: o padeiro da abertura volta ao círculo, com a pergunta
+  const p7 = poster(L(7), null, { r: 270, cy: 880, esc: false });
+  foto(p7, 'pb-padeiro-bracos.png', 400, 640, 280, L(7) + .1);
+  const v7 = el(p7, `<div class="vaz deco" style="top:720px;font-size:200px">SOBRA · FALTA · SOBRA · FALTA</div>`);
+  tl.fromTo(v7, { x: 200 }, { x: -2400, duration: K.dur() - L(7), ease: 'none' }, L(7));
+  cta(S, 7, 'O estoque da sua padaria está <mark>sobrando</mark> ou faltando?', { claro: true, padaria: true, y: 360, fs: 62 });
+});
+</script></body></html>

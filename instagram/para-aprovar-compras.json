@@ -40,5 +40,47 @@
     "capa": "instagram/midia/reels-farmacia-quarta-da-fralda.jpg",
     "area": "Farmácia",
     "de": "blogmkt: outputs/criativos/reels/12-estilos/21-cidade-tabloide (estilo Cidade em Miniatura)"
+  },
+  {
+    "origem_id": "reels-padaria-sobrando-faltando",
+    "tipo": "reels",
+    "titulo": "Reels: estoque sobrando ou faltando (vendas semestrais)",
+    "data": "2026-12-29",
+    "hora": "19:30",
+    "legenda": "Estoque da padaria: quase sempre tem produto sobrando na prateleira e outro faltando na hora da venda. Os dois custam dinheiro.\n\nNo ProSystem, a tela Vendas Semestrais (em Produtos) mostra seis meses de venda de uma vez. Você filtra por grupo, subgrupo, fabricante ou nome, e cada linha traz a venda de cada mês, a média, o estoque atual, a curva e o estoque mínimo e máximo.\n\nAssim fica fácil ver: vende três por mês e tem um? Falta. Vende um e tem vinte e oito? Sobra. Para o item que não deve mais entrar no pedido, marque o bloqueio de compra. E, se quiser, exporte a análise para uma planilha.\n\nPara começar 2027, olhe os produtos que sobram antes de fazer o primeiro pedido de janeiro. Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #estoque #prosystem #padaria2027",
+    "primeiro_comentario": "Na sua padaria hoje, o que mais aparece: produto sobrando ou faltando?",
+    "alt": "Vídeo animado no estilo pôster de revista, com fundo claro e escuro alternados: retratos em preto e branco de padeiros sobre círculos laranja, as palavras sobrando e faltando gigantes, seis meses em volta do número 6, a tela real de Vendas Semestrais do ProSystem e a caixinha de bloqueio de compra sendo marcada.",
+    "video": "instagram/midia/reels-padaria-sobrando-faltando.mp4",
+    "capa": "instagram/midia/reels-padaria-sobrando-faltando.jpg",
+    "area": "Padaria",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/22-poster-semestral (estilo Pôster Editorial)"
+  },
+  {
+    "origem_id": "reels-padaria-comprar-no-olho",
+    "tipo": "reels",
+    "titulo": "Reels: comprar no olho sai caro (sugestão de compra)",
+    "data": "2026-12-26",
+    "hora": "19:30",
+    "legenda": "Compras da padaria no olho saem caras. Quando a compra é demais, o dinheiro fica parado na prateleira; quando é de menos, o produto falta na hora da venda.\n\nNo ProSystem, a sugestão de compra compara o estoque atual com o estoque mínimo e o máximo de cada produto e calcula quanto comprar. Exemplo: tem uma unidade e o máximo é sete? Ele sugere comprar seis.\n\nNa mesma tela aparecem a média de vendas, as datas da última venda e da última entrada e, em Compras, quanto cada fornecedor cobrou nos últimos doze meses. Depois é só gravar a sugestão como pedido ou imprimir a lista.\n\nPara 2027, revise o mínimo e o máximo dos produtos que mais vendem antes do primeiro pedido do ano. Fale com um especialista pelo link da bio.\n\n#padaria #comprasdepadaria #estoque #prosystem #padaria2027",
+    "primeiro_comentario": "Na sua padaria, quem decide quanto comprar: o sistema ou o olho?",
+    "alt": "Vídeo animado com frases digitadas e fundo que alterna creme e marrom: pães e leite flutuando desfocados, um calendário que vira 8, 15, 22 e 30, uma cesta que esvazia, a tela real da sugestão de compra do ProSystem em cartão 3D, os números 1, 7 e 6 e um anel de doze meses em volta de uma etiqueta de preço.",
+    "video": "instagram/midia/reels-padaria-comprar-no-olho.mp4",
+    "capa": "instagram/midia/reels-padaria-comprar-no-olho.jpg",
+    "area": "Padaria",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/23-digitada-sugestao (estilo Frase Digitada)"
+  },
+  {
+    "origem_id": "reels-padaria-nota-produto-errado",
+    "tipo": "reels",
+    "titulo": "Reels: a nota que entra no produto errado (vínculo)",
+    "data": "2026-12-31",
+    "hora": "19:30",
+    "legenda": "Entrada de nota na padaria: a nota do leite integral entrou como desnatado. O problema não está na nota; está escondido no cadastro. O código de barras que veio do fornecedor ficou ligado ao produto errado.\n\nNo ProSystem, a correção é feita no cadastro do produto que está sendo puxado errado:\n1. Na aba Identificação, exclua o código de barras que veio da nota e a referência do fornecedor.\n2. Na aba Dicionário, Lote, Grade, exclua a linha desse fornecedor.\n\nSem esses vínculos, na próxima nota o sistema pergunta qual é o produto certo, e você vincula de novo do jeito certo. Assim o estoque de 2027 começa batendo com a prateleira.\n\nQuer ajuda para revisar os seus cadastros? Fale com um especialista pelo link da bio.\n\n#padaria #notafiscal #estoque #prosystem #padaria2027",
+    "primeiro_comentario": "Já aconteceu na sua padaria de a nota entrar no produto errado? Conta aqui.",
+    "alt": "Vídeo animado sobre uma mesa de papel: a nota do leite integral e a garrafa carimbada desnatado, títulos em caixa alta riscados e trocados, uma lupa que revela a palavra cadastro, um código de barras ligado ao produto errado, as telas reais do ProSystem com o código de barras e a linha do fornecedor circulados à caneta e um bloco de notas com a pergunta qual é o produto certo.",
+    "video": "instagram/midia/reels-padaria-nota-produto-errado.mp4",
+    "capa": "instagram/midia/reels-padaria-nota-produto-errado.jpg",
+    "area": "Padaria",
+    "de": "blogmkt: outputs/criativos/reels/12-estilos/24-mesa-vinculo (estilo Mesa de Papel)"
   }
 ]

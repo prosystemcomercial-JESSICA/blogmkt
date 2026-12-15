@@ -1,0 +1,9 @@
+Tem produto sobrando na sua padaria. E outro faltando.
+Seis meses de venda, numa tela só.
+No ProSystem, em Produtos, abra Vendas Semestrais e filtre o que quer ver.
+Cada linha mostra a venda de cada mês, a média e o estoque.
+Vende três por mês e tem um? Falta.
+Vende um e tem vinte e oito? Sobra.
+E o bloqueio de compra tira esse item do próximo pedido.
+O estoque da sua padaria está sobrando ou faltando?
+Fale com um especialista. O link está na bio.

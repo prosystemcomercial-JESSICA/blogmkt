@@ -1,0 +1,8 @@
+Comprar no olho sai caro.
+Compra demais, e o dinheiro fica parado na prateleira.
+Compra de menos, e falta na hora da venda.
+No ProSystem, a sugestão de compra compara o estoque com o mínimo e o máximo.
+Tem uma unidade e o máximo é sete? Ele sugere comprar seis.
+E mostra quanto cada fornecedor cobrou nos últimos doze meses.
+Quanto do estoque da sua padaria foi comprado no olho?
+Fale com um especialista. O link está na bio.

@@ -19,3 +19,6 @@
 
 # Telas reais (Universidade ProSystem no YouTube, playlists Compras e Precificação)
 - compras-*.png: quadros das videoaulas; fornecedores, chave de NF-e e marcas de terceiros desfocados.
+- pb-padeiro-touca: 3814446 (Miquel Ferran Gomez Figueroa)
+- pb-padeira-lanche: 34593404 (ramon rangel)
+- pb-padeiro-bracos: 8629122 (Kampus Production)

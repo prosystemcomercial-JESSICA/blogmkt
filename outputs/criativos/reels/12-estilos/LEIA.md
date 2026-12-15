@@ -33,6 +33,9 @@ Compras e Precificação (15/12, playlists da Universidade ProSystem; fila `inst
 | 19 | Conversa Guiada | sugestão de compra por reposição (farmácia) | 08/01 |
 | 20 | Etapas na Linha | nota de compra: recebe, confere, lança, precifica (farmácia) | 01/01 |
 | 21 | Cidade em Miniatura | tabloide "quarta da fralda" (farmácia) | 06/01 |
+| 22 | Pôster Editorial | vendas semestrais: sobrando ou faltando (padaria) | 29/12 |
+| 23 | Frase Digitada | sugestão de compra: tem 1, máximo 7, sugere 6 (padaria) | 26/12 |
+| 24 | Mesa de Papel | nota que entra no produto errado: vínculo (padaria) | 31/12 |
 
 ## Como refazer um vídeo
 - `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.

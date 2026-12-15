@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria entende por que a nota do leite integral entrou como desnatado (o código de barras da nota ficou
+     ligado ao produto errado) e como corrigir no ProSystem: Identificação (código de barras e referência do fornecedor) e
+     Dicionário (linha do fornecedor). Na próxima nota, o sistema pergunta qual é o produto certo. Fonte: videoaula
+     "Corrigindo o produto vinculado errado na entrada" (Universidade ProSystem, Compras).
+     Estilo: Mesa de Papel (inspiração DekGW1-tCoi): papel claro com rabiscos técnicos e textinhos de dicionário, lupa que passa
+     sobre a parede de texto e revela a palavra escondida, bloco de notas com a palavra circulada à caneta, título condensado em
+     caixa alta riscado e trocado. Padaria: títulos em marrom-tinta, destaque laranja. Telas reais com produto e fornecedor desfocados. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a nota que entra no produto errado</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.papel{position:absolute;inset:0;background:radial-gradient(120% 80% at 60% 30%,#fffdf9,#f8f3ea 70%,#efe6d8)}
+.rab{position:absolute;inset:0;opacity:.5}
+.dic{position:absolute;font-size:22px;line-height:1.5;color:rgba(43,20,8,.4);font-weight:500;letter-spacing:.02em}
+.dic b{font-weight:800;color:rgba(43,20,8,.55)}
+.tit{position:absolute;left:120px;width:820px;text-align:center;font-size:108px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--tinta);white-space:nowrap}
+.risco{position:absolute;left:-10px;right:-10px;top:54%;height:14px;border-radius:7px;background:var(--queimado);transform-origin:left}
+.nota{position:absolute;width:460px;padding:34px 36px 44px;background:#fff;box-shadow:0 30px 50px rgba(43,20,8,.18);font:600 34px/1.5 Consolas,'Courier New',monospace;color:#3d2a1e;clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+.nota .lin{border-top:2px dashed rgba(43,20,8,.3);margin:10px 0}
+.selo{position:absolute;padding:14px 30px;border:6px solid var(--queimado);border-radius:18px;color:var(--queimado);font-size:58px;font-weight:800;letter-spacing:.04em;transform:rotate(-10deg)}
+.parede{position:absolute;left:120px;top:540px;width:820px;height:560px;overflow:hidden;font-size:26px;line-height:1.45;color:rgba(43,20,8,.32);font-weight:600;text-align:justify}
+.oculto{position:absolute;left:120px;top:540px;width:820px;height:560px;display:flex;align-items:center;justify-content:center;font-size:150px;font-weight:800;letter-spacing:-.05em;color:var(--queimado);background:#fbf6ee;z-index:6;--x:-200px;--y:280px;--r:92px;clip-path:circle(var(--r) at var(--x) var(--y))}
+.lupa{position:absolute;left:0;top:0;width:430px;z-index:5;filter:drop-shadow(0 30px 30px rgba(43,20,8,.3))}
+.barras{position:absolute;width:300px;height:160px;background:repeating-linear-gradient(90deg,#2B1408 0 5px,transparent 5px 9px,#2B1408 9px 11px,transparent 11px 17px,#2B1408 17px 23px,transparent 23px 26px);box-shadow:0 0 0 26px #fff,0 26px 40px 26px rgba(43,20,8,.15)}
+.fio{position:absolute;height:5px;background:repeating-linear-gradient(90deg,var(--queimado) 0 18px,transparent 18px 30px);transform-origin:left}
+.chip{position:absolute;height:86px;padding:0 32px;border-radius:99px;background:var(--tinta);color:#fff;font-size:48px;font-weight:700;display:flex;align-items:center;gap:14px;white-space:nowrap;box-shadow:0 14px 30px rgba(43,20,8,.2)}
+.chip b{color:var(--atencao)}
+.caneta{position:absolute;overflow:visible;pointer-events:none;z-index:4}
+.mao{position:absolute;font-family:'Segoe Print','Comic Sans MS',cursive;color:#1d3b8a;font-weight:700}
+</style></head><body class="pad">
+<section class="cena" id="s1" style="visibility:visible"><div class="cam" id="c1"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, fimLinha, texto, fala, sai, entra, camera, el, som, cta } = K;
+K.inicia(() => {
+  const S = '#s1', C = '#c1';
+  // a mesa: papel, rabiscos técnicos e textinhos de dicionário (tudo decorativo)
+  el(C, `<div class="papel deco"><div class="grao papel"></div></div>`);
+  el(C, `<svg class="rab deco" viewBox="0 0 1080 1920"><g fill="none" stroke="#2B1408" stroke-width="1.5" opacity=".35"><path d="M60 260 h220 M60 290 h140 M820 1500 l140 -60 M860 1560 h160"/><circle cx="950" cy="300" r="60"/><path d="M890 300 h120 M950 240 v120"/><path d="M70 1600 q120 -80 240 0 t240 0"/><rect x="800" y="1640" width="180" height="110" rx="8"/></g></svg>`);
+  el(C, `<div class="dic deco" style="left:70px;top:1500px;width:560px"><b>cadastro</b> (ca·das·tro) s.m. registro dos produtos da loja, com código, preço e vínculos de fornecedor.</div>`);
+  el(C, `<div class="dic deco" style="left:600px;top:150px;width:420px"><b>vínculo</b> (vín·cu·lo) s.m. ligação entre o código da nota e o produto.</div>`);
+  camera(C, 0, K.dur(), 1, 1.05);
+  const titulo = (txt, t, y = 300) => { const e = el(S, `<div class="tit" style="top:${y}px">${txt}</div>`);
+    tl.fromTo(e, { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .35, ease: 'power3.out' }, t); som('fs-786514-swoosh-v2', t - .05, -20); return e; };
+  const risca = (e, t) => { const r = el(e, `<i class="risco deco"></i>`); tl.fromTo(r, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power2.out' }, t); som('fs353125', t, -18); };
+  const troca = (de, para, t, y = 300) => { risca(de, t); tl.to(de, { opacity: 0, y: -90, scale: .8, duration: .35, ease: 'power2.inOut' }, t + .4); return titulo(para, t + .45, y); };
+  const frase = (i, html, y = 1196) => { const f = texto(S, html, { y, fs: 60, cor: 'var(--tinta)' }); fala(f, i); sai(f, L(i + 1) - .12); return f; };
+  // círculo "à caneta" desenhado em volta de um ponto
+  const circula = (x, y, rx, ry, t, cor = '#C2410C') => {
+    const svg = el(S, `<svg class="caneta deco" style="left:${x - rx - 20}px;top:${y - ry - 20}px" width="${rx * 2 + 40}" height="${ry * 2 + 40}"><path d="M${rx * 2 + 10} ${ry + 14} C ${rx * 2 + 18} ${-ry * .25}, 6 ${-ry * .2}, 14 ${ry + 16} C 22 ${ry * 2 + 30}, ${rx * 2 + 26} ${ry * 2 + 26}, ${rx * 2 - 10} ${ry * .5}" fill="none" stroke="${cor}" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>`);
+    tl.to(svg.querySelector('path'), { strokeDashoffset: 0, duration: .5, ease: 'power2.inOut' }, t); som('fs353125', t, -21); return svg;
+  };
+
+  // 0 · gancho: a nota diz integral, a garrafa chegou como desnatado
+  const t0 = titulo('INTEGRAL', .05);
+  const nt = el(S, `<div class="nota deco" style="left:150px;top:560px;transform:rotate(-4deg)">NF-e · LATICÍNIOS<div class="lin"></div>LEITE INTEGRAL 1L<br>QTD 24<div class="lin"></div>TOTAL ··········</div>`);
+  entra(nt, .1, { y: 300, rotation: -12 }, .5); som('fs16942', .3, -20);
+  const lt = el(S, `<div class="obj" style="left:640px;top:560px;width:240px;transform:rotate(6deg)"><img src="../_motor/obj/leite.png"></div>`);
+  entra(lt, .5, { y: 300, rotation: 20 }, .5); som('kenney-interface-drop-001', .9);
+  const t0b = troca(t0, 'DESNATADO', w(0, 'desnatado') - .2);
+  const sl = el(S, `<div class="selo" style="left:440px;top:1010px">DESNATADO</div>`);
+  tl.fromTo(sl, { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: .25, ease: 'power3.in' }, w(0, 'desnatado')); som('fs362624', w(0, 'desnatado') + .2, -15);
+  frase(0, 'A nota do leite <b>integral</b> entrou como <b>desnatado</b>.');
+  tl.to([nt, lt, sl], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(1) - .25); som('fs-702773-swipe-wav', L(1) - .3, -20);
+
+  // 1 · não está na nota: a lupa passa sobre a parede de texto e revela CADASTRO
+  const t1 = troca(t0b, 'NOTA', L(1) - .1);
+  const parede = el(S, `<div class="parede deco">${'código referência fornecedor nota entrada estoque produto vínculo dicionário lote grade XML quantidade preço custo '.repeat(14)}</div>`);
+  tl.fromTo(parede, { opacity: 0 }, { opacity: 1, duration: .3 }, L(1) + .1);
+  const oc = el(S, `<div class="oculto">CADASTRO</div>`);
+  const lp = el(S, `<div class="lupa"><img src="../_motor/obj/lupa.png" style="width:100%"></div>`);
+  // a lente fica no alto à esquerda da foto (centro ~ 36%, 30% da imagem)
+  const LX = 430 * .70, LY = 430 * 1081 / 929 * .22;
+  const pos = { x: -300, y: 820 };
+  tl.fromTo(pos, { x: -200 }, { x: 980, duration: 2.6, ease: 'sine.inOut', onUpdate: () => {
+    lp.style.transform = `translate(${pos.x - LX}px,${pos.y - LY}px)`; oc.style.setProperty('--x', (pos.x - 120) + 'px'); oc.style.setProperty('--y', (pos.y - 540) + 'px'); } }, w(1, 'problema') - .1);
+  tl.to(pos, { x: 540, duration: .6, ease: 'power2.out', onUpdate: () => {
+    lp.style.transform = `translate(${pos.x - LX}px,${pos.y - LY}px)`; oc.style.setProperty('--x', (pos.x - 120) + 'px'); oc.style.setProperty('--y', (pos.y - 540) + 'px'); } }, w(1, 'escondido') - .2);
+  tl.set(lp, { opacity: 0 }, 0).set(lp, { opacity: 1 }, w(1, 'problema') - .1);
+  tl.to(oc, { '--r': '700px', duration: .45, ease: 'power2.in' }, w(1, 'cadastro') - .15); tl.to(lp, { opacity: 0, scale: 1.3, duration: .3 }, w(1, 'cadastro') - .1);
+  som('kenney-interface-bong-001', w(1, 'cadastro'), -17);
+  const t1b = troca(t1, 'CADASTRO', w(1, 'cadastro') - .1);
+  frase(1, 'O problema não está na nota. Está <b>escondido no cadastro</b>.');
+  tl.to([parede, oc, lp], { opacity: 0, duration: .3 }, L(2) - .25);
+
+  // 2 · o código de barras ligado ao produto errado
+  const t2 = troca(t1b, 'VÍNCULO', L(2) - .1);
+  const bar = el(S, `<div class="barras" style="left:170px;top:640px"></div>`);
+  entra(bar, L(2) + .1, { y: 200, rotation: -8 }, .45); som('fs144418', L(2) + .4, -19);
+  const lt2 = el(S, `<div class="obj" style="left:690px;top:560px;width:200px"><img src="../_motor/obj/leite.png"></div>`);
+  entra(lt2, w(2, 'ligado') - .4, { y: 200 }, .45);
+  const rot = el(S, `<div class="chip" style="left:600px;top:1010px">desnatado</div>`); entra(rot, w(2, 'produto') - .1, { y: 30 }, .3);
+  const f2 = el(S, `<div class="fio deco" style="left:500px;top:720px;width:240px;transform:rotate(14deg)"></div>`);
+  tl.fromTo(f2, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power2.out' }, w(2, 'ligado')); som('kenney-interface-glitch-002', w(2, 'errado'), -19);
+  const x2 = el(S, `<div class="selo" style="left:240px;top:950px;transform:rotate(-6deg)">ERRADO</div>`);
+  tl.fromTo(x2, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: .25, ease: 'power3.in' }, w(2, 'errado')); som('fs362624', w(2, 'errado') + .15, -16);
+  frase(2, 'O código de barras da nota ficou ligado ao <b>produto errado</b>.');
+  tl.to([bar, lt2, rot, f2, x2], { opacity: 0, y: 240, duration: .4, ease: 'power3.in' }, L(3) - .25);
+
+  // 3 e 4 · a tela real: Identificação, com o código de barras e a referência circulados
+  const t3 = troca(t2, 'CORRIGE', L(3) - .1);
+  const id = el(S, `<div class="cartao" style="left:130px;top:520px;width:820px;transform:rotate(-1.5deg)"><img src="../_motor/obj/compras-vinculo-identificacao.png"></div>`);
+  tl.fromTo(id, { opacity: 0, y: 300, rotation: -8 }, { opacity: 1, y: 0, rotation: -1.5, duration: .55, ease: 'back.out(1.3)' }, w(3, 'cadastro') - .3); som('kenney-interface-maximize-005', w(3, 'cadastro') - .2);
+  frase(3, 'No ProSystem, abra o <b>cadastro</b> do produto que entrou errado.');
+  circula(830, 625, 120, 62, w(4, 'codigo') - .1);
+  circula(812, 800, 140, 36, w(4, 'referencia') - .1);
+  const k1 = el(S, `<div class="chip" style="left:130px;top:1072px"><b>✕</b> código de barras</div>`), k2 = el(S, `<div class="chip" style="left:560px;top:1072px"><b>✕</b> referência</div>`);
+  entra(k1, w(4, 'exclua') + .1, { y: 30 }, .3); entra(k2, w(4, 'referencia'), { y: 30 }, .3); som('kenney-interface-minimize-001', w(4, 'exclua') + .15); som('kenney-interface-minimize-002', w(4, 'referencia') + .05);
+  frase(4, 'Na <b>Identificação</b>, exclua o código de barras e a referência do fornecedor.');
+  tl.to([id, k1, k2, ...document.querySelectorAll('.caneta')], { opacity: 0, x: -300, duration: .4, ease: 'power3.in' }, L(5) - .25);
+
+  // 5 · Dicionário: a linha do fornecedor
+  const dc = el(S, `<div class="cartao" style="left:130px;top:520px;width:820px;transform:rotate(1.5deg)"><img src="../_motor/obj/compras-vinculo-dicionario.png"></div>`);
+  tl.fromTo(dc, { opacity: 0, x: 400, rotation: 8 }, { opacity: 1, x: 0, rotation: 1.5, duration: .5, ease: 'back.out(1.3)' }, L(5) - .1); som('kenney-interface-maximize-006', L(5));
+  const cl = circula(265, 862, 150, 34, w(5, 'linha') - .1);
+  const k3 = el(S, `<div class="chip" style="left:130px;top:1072px"><b>✕</b> linha do fornecedor</div>`); entra(k3, w(5, 'exclua') + .1, { y: 30 }, .3); som('kenney-interface-minimize-001', w(5, 'exclua') + .15);
+  frase(5, 'No <b>Dicionário</b>, exclua a linha desse fornecedor.');
+  tl.to([dc, cl, k3], { opacity: 0, y: 260, duration: .4, ease: 'power3.in' }, L(6) - .25);
+
+  // 6 · a próxima nota pergunta: o bloco de notas com "certo" circulado
+  const t6 = troca(t3, 'PERGUNTA', L(6) - .1);
+  const bl = el(S, `<div class="obj" style="left:150px;top:540px;width:780px;transform:rotate(-2deg)"><img src="../_motor/obj/caderno.png"></div>`);
+  entra(bl, L(6) + .05, { y: 300, rotation: 6 }, .5); som('fs353125', L(6) + .3, -19);
+  const mao = el(S, `<div class="mao" style="left:600px;top:700px;width:300px;font-size:52px;line-height:1.3;transform:rotate(-4deg)">qual é o produto <span id="certo">certo</span>?</div>`);
+  tl.fromTo(mao, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 1.1, ease: 'none' }, w(6, 'pergunta') - .1); som('fs-323432-typing', w(6, 'pergunta') - .1, -24);
+  circula(700, 845, 105, 45, w(6, 'certo'), '#1d3b8a');
+  frase(6, 'Na próxima nota, o sistema <b>pergunta</b> qual é o produto certo.');
+  tl.to([bl, mao, t6, ...document.querySelectorAll('.caneta')], { opacity: 0, y: 200, duration: .4, ease: 'power3.in' }, L(7) - .25);
+
+  // 7 · CTA: a lupa volta sobre a mesa e a pergunta fica circulada
+  const lp2 = el(S, `<div class="obj" style="left:560px;top:700px;width:340px;transform:rotate(-18deg)"><img src="../_motor/obj/lupa.png"></div>`);
+  entra(lp2, L(7) + .4, { y: 300, rotation: -40 }, .5); som('kenney-interface-drop-002', L(7) + .8);
+  const nt2 = el(S, `<div class="nota deco" style="left:170px;top:700px;width:380px;font-size:30px;transform:rotate(-5deg)">NF-e · LATICÍNIOS<div class="lin"></div>LEITE INTEGRAL 1L</div>`);
+  entra(nt2, L(7) + .2, { y: 300, rotation: -15 }, .5);
+  cta(S, 7, 'Quantas notas da sua padaria entraram no <mark>produto errado</mark>?', { y: 360, fs: 62, claro: true, padaria: true });
+});
+</script></body></html>

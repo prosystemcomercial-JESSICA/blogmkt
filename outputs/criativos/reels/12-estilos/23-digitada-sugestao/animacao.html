@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria para de comprar no olho: a sugestão de compra do ProSystem compara estoque com mínimo e máximo
+     (tem 1, máximo 7, sugere 6) e mostra o que cada fornecedor cobrou em até 12 meses (videoaula Compras da Universidade ProSystem).
+     Estilo: Frase Digitada (ref. DghlIWJhwHP): texto digitado com cursor, caixa na palavra-chave (laranja: padaria), fundo alterna
+     claro fosco e escuro, objetos desfocados flutuando, calendário 8-15-22-30 que muda de cor no último, tela em cartão 3D e anel
+     de 12 meses. Tela real: produto na sugestão de compra (grupo e fornecedores desfocados). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: comprar no olho sai caro</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.cursor{position:absolute;left:0;top:0;width:7px;height:76px;border-radius:4px;background:var(--atencao)}
+.cal{position:absolute;width:420px;height:440px;border-radius:40px;background:#fff;box-shadow:0 40px 80px rgba(8,19,48,.25);overflow:hidden;text-align:center}
+.cal .topo{height:120px;background:var(--queimado);color:#fff;font-size:56px;font-weight:800;line-height:120px;letter-spacing:.06em}
+.cal .dia{font-size:230px;font-weight:800;line-height:300px;color:var(--noite);letter-spacing:-.04em}
+.flut{position:absolute;filter:blur(5px) drop-shadow(0 30px 30px rgba(0,0,0,.3));opacity:.85}
+.big{position:absolute;text-align:center;font-weight:800;color:var(--queimado);line-height:1;letter-spacing:-.03em}
+.big span{display:block;font-size:52px;font-weight:700;color:var(--tinta);margin-top:8px}
+.mes{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;color:var(--tinta);font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.nove{position:absolute;left:120px;top:1150px;width:820px;text-align:center;font-size:150px;font-weight:800;color:var(--prof);line-height:1}
+.nove span{display:block;font-size:56px;font-weight:700;color:var(--noite);margin-top:10px}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<section class="cena" id="s5"><div class="cam" id="c5"></div></section>
+<section class="cena" id="s6"><div class="cam" id="c6"></div></section>
+<section class="cena" id="s7"><div class="cam" id="c7"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, fimLinha, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, cta } = K;
+// Frase digitada: letra a letra, cursor ciano correndo atrás da última palavra
+function digita(pai, html, i, o = {}) {
+  const e = texto(pai, html, { y: o.y || 760, fs: o.fs || 76, cor: o.cor, cls: o.cls, lh: 1.14 });
+  fala(e, i, { efeito: 'digita', marcaCor: 'var(--noite)' });
+  const cur = el(pai, `<div class="cursor deco"></div>`);
+  const ws = [...e.querySelectorAll('.w')];
+  ws.forEach((s, k) => {
+    const r = s.getBoundingClientRect(), t = +s.dataset.t;
+    tl.set(cur, { x: r.right + 8, y: r.top + 8 }, t + .02);
+    if (k % 2 === 0) som('fs721514', t, -24);
+  });
+  tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: .25, repeat: 7, yoyo: true, ease: 'steps(1)' }, fimLinha(i));
+  return [e, cur];
+}
+const passa = (de, para, t, dir = 1) => { // a cena nova entra deslizando por cima, sem corte seco
+  tl.fromTo(para, { clipPath: dir > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0%)', duration: .45, ease: 'power3.inOut' }, t);
+  tl.to(de, { opacity: 0, filter: 'blur(8px)', duration: .45, ease: 'power3.inOut' }, t); som('fs-702773-swipe-wav', t, -19);
+};
+K.inicia(() => {
+  const OBJ = s => `../_motor/obj/${s}`;
+  const flutua = (sc, lista, t) => lista.forEach(([src, x, y, s, r], k) => {
+    const f = el(sc, `<div class="flut deco" style="left:${x}px;top:${y}px;width:${s}px"><img src="${OBJ(src)}" style="width:100%"></div>`);
+    tl.fromTo(f, { y: 140, rotation: r - 20, opacity: 0 }, { y: -60, rotation: r, opacity: .85, duration: 3.2, ease: 'sine.out' }, t + k * .1);
+  });
+  // 1 · claro: comprar no olho sai caro
+  fundo('#c1', 'creme'); losango('#c1', 760, 1300, 360, 'lj');
+  cena('#s1', 0, L(1) + .2); camera('#c1', 0, L(1) + .2);
+  flutua('#s1', [['pao.png', 60, 300, 260, -14], ['leite.png', 760, 360, 200, 12], ['etiqueta.png', 700, 1180, 150, -18], ['croissant.png', 90, 1220, 280, 10]], .05);
+  digita('#s1', 'Comprar no <mark>olho</mark> sai caro.', 0, { y: 820, fs: 92, cls: 'c' });
+
+  // 2 · escuro: o dinheiro parado, o calendário vira 8, 15, 22, 30
+  fundo('#c2', 'tinta');
+  cena('#s2', L(1) - .3, L(2) + .2); passa('#s1', '#s2', L(1) - .3); camera('#c2', L(1) - .3, L(2) + .2);
+  digita('#s2', 'Compra demais, e o dinheiro fica <mark>parado</mark> na prateleira.', 1, { y: 330, fs: 70, cor: '#fff', cls: 'claro' });
+  const cal = el('#s2', `<div class="cal" style="left:330px;top:780px"><div class="topo">DEZ</div><div class="dia" id="dia">8</div></div>`);
+  entra(cal, L(1) + .2, { y: 300, rotation: 10 }, .5); som('kenney-interface-drop-002', L(1) + .6);
+  const t0 = w(1, 'parado') - .1;
+  ['8', '15', '22', '30'].forEach((d, k) => { tl.set('#dia', { textContent: d }, t0 + k * .45); som('fs384187', t0 + k * .45, -19); });
+  tl.set('#dia', { textContent: '8' }, 0);
+  tl.to('#s2 .topo', { backgroundColor: '#F88818', color: '#2B1408', duration: .2 }, t0 + 1.35); tl.to('#dia', { color: '#C2410C', duration: .2 }, t0 + 1.35);
+  som('fs380482', t0 + 1.4, -20);
+
+  // 3 · claro: compra de menos, a cesta esvazia
+  fundo('#c3', 'creme'); losango('#c3', -160, 1280, 380, 'lj');
+  cena('#s3', L(2) - .3, L(3) + .2); passa('#s2', '#s3', L(2) - .3, -1); camera('#c3', L(2) - .3, L(3) + .2);
+  digita('#s3', 'Compra de menos, e <mark>falta</mark> na hora da venda.', 2, { y: 330, fs: 72 });
+  const cs = el('#s3', `<div class="obj" style="left:280px;top:760px;width:520px"><img src="${OBJ('cesta.png')}"></div>`);
+  entra(cs, L(2) + .1, { y: 300 }, .5); som('kenney-interface-drop-003', L(2) + .5);
+  const vz = el('#s3', `<div class="big" style="left:120px;width:820px;top:1330px;font-size:96px;left:160px;width:760px">acabou</div>`);
+  tl.to(cs, { opacity: .25, filter: 'grayscale(1) blur(2px)', duration: .4 }, w(2, 'falta')); entra(vz, w(2, 'falta') + .1, { y: 40, scale: 1 }, .35);
+  som('kenney-interface-glitch-002', w(2, 'falta') + .05, -18);
+
+  // 4 · escuro: a sugestão de compra, em cartão 3D (tela real)
+  fundo('#c4', 'tinta'); losango('#c4', 780, 200, 380);
+  cena('#s4', L(3) - .3, L(4) + .2); passa('#s3', '#s4', L(3) - .3); camera('#c4', L(3) - .3, L(4) + .2);
+  digita('#s4', 'No ProSystem, a <b>sugestão de compra</b> compara o estoque com o <mark>mínimo e o máximo</mark>', 3, { y: 290, fs: 64, cor: '#fff', cls: 'claro' });
+  const tela = el('#s4', `<div class="cartao" style="left:120px;top:860px;width:820px;transform:perspective(1500px) rotateY(-16deg) rotateX(8deg)"><img src="${OBJ('compras-sugestao-produto.png')}"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(3, 'sugestao') - .1); som('kenney-interface-maximize-006', w(3, 'sugestao'));
+  tl.to(tela, { transform: 'perspective(1500px) rotateY(4deg) rotateX(2deg)', duration: 2.8, ease: 'sine.inOut' }, w(3, 'sugestao') + .5);
+
+  // 5 · claro: tem 1, máximo 7, sugere 6
+  fundo('#c5', 'creme'); losango('#c5', 760, 160, 360, 'lj');
+  cena('#s5', L(4) - .3, L(5) + .2); passa('#s4', '#s5', L(4) - .3, -1); camera('#c5', L(4) - .3, L(5) + .2);
+  digita('#s5', 'Tem <b>1|uma</b> e o máximo é <b>7|sete</b>? Ele sugere <mark>comprar 6|seis</mark>.', 4, { y: 300, fs: 70 });
+  const n = [['1', 'estoque', 130, 'uma'], ['7', 'máximo', 410, 'sete'], ['6', 'sugere', 690, 'seis']].map(([v, r, x, pal], k) => {
+    const b = el('#s5', `<div class="big" style="left:${x}px;width:250px;top:760px;font-size:200px;${k < 2 ? 'color:var(--tinta)' : ''}">${v}<span>${r}</span></div>`);
+    entra(b, w(4, pal) - .1, { y: 80, scale: .9 }, .4); som(k < 2 ? 'pop' : 'fs351304', w(4, pal), k < 2 ? -19 : -17); return b; });
+  const sinal = el('#s5', `<div class="big" style="left:170px;width:740px;top:1150px;font-size:72px;color:var(--tinta)">7 − 1 = <b style="color:var(--queimado)">6</b></div>`);
+  entra(sinal, w(4, 'seis') + .3, { y: 40 }, .35);
+
+  // 6 · escuro: o que cada fornecedor cobrou, anel de 12 meses em volta da etiqueta
+  fundo('#c6', 'tinta');
+  cena('#s6', L(5) - .3, L(6) + .2); passa('#s5', '#s6', L(5) - .3); camera('#c6', L(5) - .3, L(6) + .2);
+  digita('#s6', 'E mostra quanto cada <b>fornecedor</b> cobrou nos últimos <mark>12|doze meses</mark>.', 5, { y: 290, fs: 66, cor: '#fff', cls: 'claro' });
+  const et = el('#s6', `<div class="obj" style="left:450px;top:780px;width:180px;transform:rotate(12deg)"><img src="${OBJ('etiqueta.png')}"></div>`);
+  entra(et, w(5, 'fornecedor') - .1, { y: 200, rotation: -20 }, .5); som('kenney-interface-drop-001', w(5, 'fornecedor') + .3);
+  for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + k * Math.PI / 6;
+    const m = el('#s6', `<div class="mes" style="left:${540 + Math.cos(a) * 330}px;top:${950 + Math.sin(a) * 330}px">${k + 1}</div>`);
+    const t = w(5, 'ultimos') + k * .09; tl.fromTo(m, { opacity: 0 }, { opacity: 1, duration: .2 }, t); if (k % 3 === 0) som('fs-634690-lil-pip', t, -21); }
+
+  // 7 · CTA: o calendário volta e para no "?"
+  fundo('#c7', 'creme'); losango('#c7', 180, 640, 720, 'lj'); losango('#c7', -160, 1400, 300, 'lj');
+  cena('#s7', L(6) - .3); passa('#s6', '#s7', L(6) - .3); camera('#c7', L(6) - .3, K.dur());
+  cta('#s7', 6, 'Quanto do estoque da sua padaria foi comprado no <mark>olho</mark>?', { y: 370, fs: 64, claro: true, padaria: true, efeito: 'digita' });
+  const c2 = el('#s7', `<div class="cal" style="left:380px;top:700px;width:320px;height:440px"><div class="topo" style="background:#F88818;color:#2B1408">DEZ</div><div class="dia" id="dia2" style="font-size:200px;color:#C2410C">30</div></div>`);
+  entra(c2, L(6) + .3, { y: 300, rotation: -10 }, .5); som('kenney-interface-drop-002', L(6) + .7);
+  const qq = el(c2, `<div class="dia abs" style="left:0;right:0;top:120px;font-size:200px;opacity:0">?</div>`);
+  tl.to('#dia2', { opacity: 0, y: -40, duration: .16 }, w(6, 'olho')).fromTo(qq, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .25, immediateRender: false }, w(6, 'olho') + .1); som('pop', w(6, 'olho') + .1);
+  tl.to(c2, { rotation: 4, duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut' }, w(6, 'olho') + .4);
+});
+</script></body></html>
