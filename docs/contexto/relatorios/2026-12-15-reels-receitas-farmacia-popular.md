@@ -37,3 +37,9 @@ Veja a decisão da Jessica no Orbit e leve para a agenda ou ajuste. Skills: `mot
 - **Verificado:** `checar_margens` OK; áudio −14,3 LUFS; MP4 com 1080×1920, 30 fps, AAC 48 kHz estéreo e 34,3 s; 6 quadros do MP4 conferidos.
 - **Orbit:** a mesma peça (`reels-farmacia-popular-receitas`) volta para "Para aprovar" com o vídeo novo. O Reels 13 fica na pasta só como histórico.
 - **Pendente:** a aprovação da Jessica no Orbit.
+
+## Correção de pronúncia (mesmo dia)
+- A Jessica apontou que "A fiscalização volta" (≈22 s) saiu em outra língua. Pelo Whisper local (modelo small), a voz Thalita (multilíngue) tinha dito algo como "A física lhe saca o volta".
+- A frase virou "Meses depois, a fiscalização volta.". Depois de gerar a narração de novo, as 8 frases foram transcritas uma a uma: todas em português, e "fiscalização" correto nas três vezes.
+- Novo render: 35,3 s; margens OK; −14,4 LUFS. No Orbit, a mesma peça foi atualizada com `instagram/midia/reels-farmacia-popular-receitas-cidade-v2.*`.
+- Cuidado para a próxima vez: a voz multilíngue pode trocar de idioma numa frase curta. Confira a narração com o Whisper (`whisper` com o modelo small já está instalado) antes do render.
