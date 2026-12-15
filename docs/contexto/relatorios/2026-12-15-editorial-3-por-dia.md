@@ -26,3 +26,7 @@ A Jessica pediu 3 postagens por dia (1 estático, 1 carrossel e 1 Reels), a part
 
 ## Próximo passo
 A aprovação da Jessica para o carrossel e o Reels de hoje (dia de Padaria). Depois, encaixar o estoque aprovado e produzir o que falta, semana a semana.
+
+## Complemento: fila "Para aprovar" do Orbit
+Os 15 Reels da fila (`para-aprovar.json`, `para-aprovar-12-estilos.json`, `para-aprovar-reels-13.json`) passaram para a vaga de Reels livre mais próxima do seu ramo, às 19h30, e foram reenviados ao Orbit. As 15 peças foram atualizadas, nenhuma duplicada.
+No Orbit (Criação) também existe o carrossel "Perdas não identificadas e furtos" (Farmácia), aprovado lá, mas fora da agenda do publicar.mjs.
