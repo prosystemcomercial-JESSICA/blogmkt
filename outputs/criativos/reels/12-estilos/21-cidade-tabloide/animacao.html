@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Intenção: a farmácia do bairro enche toda quarta por causa de um tabloide ("quarta da fralda", o exemplo da videoaula
-     de Precificação da Universidade ProSystem). Dia 1 cria a lista com vigência, dia 2 inclui produtos e preço do tabloide
-     (custo, desconto e markup), dia 3 o caixa aplica o preço sozinho e a fila anda.
+     de Precificação da Universidade ProSystem). Segunda cria o tabloide com início e fim, terça põe as fraldas e o preço de oferta
+     (custo, desconto e markup), na quarta o caixa aplica o preço sozinho e a fila anda.
      Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), em Three.js, sobre a cidade do Reels 14.
      Tela real no notebook: cadastro do tabloide, com produto e fabricante desfocados. Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a quarta da fralda</title>
@@ -196,9 +196,9 @@ const cam = { px: 26, py: 55, pz: 60, tx: 0, ty: 0, tz: 4 };
 const voa = (t, d, p, a, ease = 'power2.inOut') => tl.to(cam, { px: p[0], py: p[1], pz: p[2], tx: a[0], ty: a[1], tz: a[2], duration: d, ease }, t);
 
 // ---------- HUD ----------
-const ABAS = ['OFERTA', 'LISTA', 'PRODUTOS', 'CAIXA', 'FILA'];
+const ABAS = ['SEGUNDA', 'TERÇA', 'QUARTA'];
 const tabs = document.getElementById('tabs'); ABAS.forEach(() => tabs.append(document.createElement('div')));
-const INI = () => [0, L(2), L(3), L(5), L(6)];
+const INI = () => [L(2), L(3), L(5)];
 const notas = [];
 function nota(txt, ancora, t0, t1, o = {}) {
   const box = el('#notas', `<div class="nota ${o.cls || ''}">${txt}</div>`), fio = el('#notas', `<div class="fio deco"></div>`), pt = el('#notas', `<div class="ponto deco"></div>`);
@@ -237,7 +237,7 @@ function quadro() {
   let fv = Math.round(CONT.n).toLocaleString('pt-BR'), fr = 'clientes na quarta';
   FASES.forEach(([a, v, r]) => { if (t >= a) { fv = v; fr = r; } });
   document.getElementById('cv').textContent = fv; document.getElementById('cr').textContent = fr;
-  const ini = INI(); let k = 0; ini.forEach((a, i) => { if (t >= a - .05) k = i; });
+  const ini = INI(); let k = -1; ini.forEach((a, i) => { if (t >= a - .05) k = i; });
   [...tabs.children].forEach((d, i) => { d.className = 'tab' + (i < k ? ' feito' : i === k ? ' ativo' : ''); d.textContent = i === k ? ABAS[i] : String(i + 1); });
   notas.forEach(n => { const [ax, ay] = tela2d(n.ancora); const bw = n.box.offsetWidth;
     const bx = Math.max(150, Math.min(910 - bw, ax + n.dx - bw / 2)), by = Math.max(470, Math.min(1170, ay + n.dy));
@@ -253,9 +253,9 @@ K.inicia(() => {
   const cont = { n: 0 }; CONT = cont;
   tl.to(cont, { n: 38, duration: 2.4, ease: 'power1.out' }, .3); [.4, .9, 1.4, 1.9, 2.4].forEach(d => som('fs384187', d, -21));
   const troca = (t, v, r) => { tl.to('#cont', { opacity: .3, duration: .12 }, t).to('#cont', { opacity: 1, duration: .2 }, t + .12); som('fs721514', t + .1); FASES.push([t + .12, v, r]); };
-  troca(L(2) + .05, 'dia 1', 'lista criada');
-  troca(L(3) + .05, 'dia 2', 'produtos na lista');
-  troca(L(5) + .05, 'dia 3', 'é quarta');
+  troca(L(2) + .05, 'segunda', 'cria o tabloide');
+  troca(L(3) + .05, 'terça', 'fraldas e preço');
+  troca(L(5) + .05, 'quarta', 'dia da oferta');
   troca(w(6, 'fila') - .1, '38', 'clientes na quarta');
   tl.to('#hud .tabs, #cont, #hud .ilus', { opacity: 0, duration: .3 }, L(7) - .3);
   ABAS.forEach((nome, i) => { const a = INI()[i];

@@ -1,9 +1,9 @@
 Toda quarta, a farmácia do bairro enchia de gente.
 O segredo? Um tabloide: a quarta da fralda.
-Dia um: no ProSystem, crie a lista com início e fim da oferta.
-Dia dois: inclua os produtos e o preço do tabloide.
-O sistema mostra custo, desconto e markup de cada item.
-Dia três: no caixa, o preço da oferta entra sozinho.
+Na segunda, no ProSystem, crie o tabloide com o início e o fim da oferta.
+Na terça, coloque as fraldas na lista, com o preço de oferta.
+Na mesma tela, você vê o custo, o desconto e o markup de cada fralda.
+Na quarta, no caixa, o preço da oferta entra sozinho.
 Ninguém precisa decorar preço. A fila anda.
 Qual vai ser o dia de oferta da sua farmácia?
 Fale com um especialista. O link está na bio.
