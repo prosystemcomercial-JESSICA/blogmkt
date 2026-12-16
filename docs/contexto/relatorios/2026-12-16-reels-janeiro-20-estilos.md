@@ -54,6 +54,9 @@ Pastas 29 a 48 em `outputs/criativos/reels/12-estilos/`. A tabela com o estilo, 
   - 38 (venda perdida) fica perto do "reels-farmacia-falta-de-produto" de 08/01.
   - O estilo e o gancho são outros; vale a Jessica olhar na aprovação.
 
+## No Orbit
+Os 20 foram criados na fila "Para aprovar" da conta ProSystem Sistemas, sem erro; os ids estão em `instagram/orbit-ids.json`.
+
 ## Pendente
 - A Jessica aprova ou pede ajuste no Orbit. Aprovado, entra na agenda com `python instagram/importar-orbit.py --trazer-aprovados`.
 - Para refazer um Cidade em Miniatura:
