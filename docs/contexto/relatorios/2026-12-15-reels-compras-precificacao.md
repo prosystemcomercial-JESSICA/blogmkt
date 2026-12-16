@@ -60,3 +60,9 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
 
 ## Próxima sessão
 Ler este relatório e o `LEIA.md` dos 12 estilos. Ao receber os estilos dos 4 Reels restantes, seguir o mesmo caminho: roteiro, depois `narrar.py`, `animacao.html`, `montar.js` com `--render`, a fila e o `importar-orbit.py --para-aprovar … --enviar`. Os temas que ainda não foram usados nas playlists são entrada de nota pelo XML (já aparece em parte no 20) e conferência em bloco. Skills: `motion-prosystem`, `watch-video` para as referências e `relatorio-final`.
+
+## Atualização 16/12: fala do Reels 20 (nota em etapas)
+- **Pedido:** a Jessica autorizou ("sim") trocar também no Reels 20 a fala com "check".
+- **Feito:** linha 4 do `20-etapas-recebimento/roteiro.txt` virou "Contou certo, fica azul. Contou errado, vira divergência."; marcas da animação em `w(3,'azul')` e `w(3,'contou',2)`; narração (Thalita, voz.txt) refeita e vídeo renderizado (33,7 s). Nas legendas dos Reels 20 e 26 em `instagram/para-aprovar-compras.json`, "Bateu... check azul" virou "Contou certo, fica azul". O alt continua com "check azul" porque descreve o ícone.
+- **Verificado:** margens OK; −14,2 LUFS; o Whisper transcreveu "Contou certo, fica azul, contou errado, vira divergência."; reenvio ao Orbit com 0 erro.
+- **Observação:** o computador estava muito lento (dezenas de processos node de outras sessões abertos desde as 11h): a mixagem levou 12 min.

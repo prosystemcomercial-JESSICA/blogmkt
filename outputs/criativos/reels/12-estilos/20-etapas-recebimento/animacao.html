@@ -87,14 +87,14 @@ K.inicia(() => {
   frase(2, 'na conferência <mark>cega</mark>, o conferente conta sem ver a nota');
   sai(cego, L(3) - .15);
 
-  // 3 · bateu = check azul; não bateu = divergência (laranja pontual)
+  // 3 · contou certo = azul; contou errado = divergência (laranja pontual)
   const ck = el(S, `<div class="check" style="left:460px;top:820px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
-  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .4, ease: 'back.out(2.2)' }, w(3, 'check') - .1);
-  som('fs362624', w(3, 'check'), -16);
+  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .4, ease: 'back.out(2.2)' }, w(3, 'azul') - .1);
+  som('fs362624', w(3, 'azul'), -16);
   const dv = chip('<i style="background:#F88818"></i>divergência', 490, 860, w(3, 'divergencia'));
-  tl.to(ck, { x: -280, scale: .8, duration: .4, ease: 'power3.inOut' }, w(3, 'nao') - .1);
+  tl.to(ck, { x: -280, scale: .8, duration: .4, ease: 'power3.inOut' }, w(3, 'contou', 2) - .1);
   som('kenney-interface-glitch-002', w(3, 'divergencia') + .05, -19);
-  frase(3, 'Bateu, aparece o <mark>check azul</mark>. Não bateu, vira divergência.');
+  frase(3, 'Contou certo, <mark>fica azul</mark>. Contou errado, vira divergência.');
   sai([ck, dv], L(4) - .2); tl.to(conf, { opacity: 0, y: -200, duration: .35, ease: 'power3.in' }, L(4) - .25);
 
   // 4 · LANÇA: vermelho = controlado, amarelo = validade curta (tela real dos itens do XML)

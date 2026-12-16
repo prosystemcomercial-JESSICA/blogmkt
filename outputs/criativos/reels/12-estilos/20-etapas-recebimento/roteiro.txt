@@ -1,7 +1,7 @@
 A nota chegou. E se faltar caixa no pedido?
 Recebe: a nota vem pelo XML, sem digitar item por item.
 Confere: na conferência cega, o conferente conta sem ver a nota.
-Bateu, aparece o check azul. Não bateu, vira divergência.
+Contou certo, fica azul. Contou errado, vira divergência.
 Lança: controlado aparece em vermelho, validade curta em amarelo.
 Precifica: o custo novo já vem ao lado da venda nova.
 E o estoque atualiza na hora da entrada.
