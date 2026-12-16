@@ -41,6 +41,33 @@ Compras e Precificação (15/12, playlists da Universidade ProSystem; fila `inst
 | 27 | Mesa de Papel | fardo de 12 que entra como 1: quantidade por embalagem (padaria) | 24/12 |
 | 28 | Névoa de Cor | o preço cobre o custo de operar a padaria? (precificação) | 02/01 |
 
+Editorial de janeiro, os 20 Reels que faltavam (16/12, fila `instagram/para-aprovar-reels-jan.json`, montada por `instagram/fila_reels_jan.py`):
+
+| Pasta | Estilo (Inspirações) | Tema | Data sugerida |
+|---|---|---|---|
+| 29 | Cascata 3D | 26 funções num sistema só (geral) | 03/01 |
+| 30 | Conta na Tela | a conta do desconto: 10%, 20%, 30% (farmácia) | 18/01 |
+| 31 | Conta na Tela | markup não é margem: o bolo de R$ 10 (padaria) | 12/01 |
+| 32 | Linha do Tempo Viva | a nota fiscal até 2033: IBS e CBS (geral) | 17/01 |
+| 33 | Linha do Tempo Viva | farmácia dentro do mercado, Lei 15.357 (farmácia) | 19/01 |
+| 34 | Cascata 3D | sete tarefas do dia num sistema só (farmácia) | 20/01 |
+| 35 | Cidade em Miniatura | o troco das entregas (farmácia) | 22/01 |
+| 36 | Cidade em Miniatura | curva ABC (padaria) | 14/01 |
+| 37 | Cidade em Miniatura | contas a pagar no WhatsApp (padaria) | 16/01 |
+| 38 | Cidade em Miniatura | a venda perdida no balcão (farmácia) | 25/01 |
+| 39 | Cidade em Miniatura | o desconto que ninguém viu (padaria) | 21/01 |
+| 40 | Cidade em Miniatura | o domingo de folga do dono (geral) | 24/01 |
+| 41 | Cidade em Miniatura | sangria programada (farmácia) | 27/01 |
+| 42 | Cidade em Miniatura | o caixa que não bate (padaria) | 23/01 |
+| 43 | Cidade em Miniatura | produto sem giro (farmácia) | 29/01 |
+| 44 | Cidade em Miniatura | a entrega do pão da tarde (padaria) | 26/01 |
+| 45 | Cidade em Miniatura | ticket médio (geral) | 31/01 |
+| 46 | Cidade em Miniatura | o remédio que venceu na prateleira: aviso no WhatsApp (farmácia) | 01/02 |
+| 47 | Cidade em Miniatura | acabou o leite: ruptura (padaria) | 28/01 |
+| 48 | Cidade em Miniatura | relatórios no WhatsApp (padaria) | 30/01 |
+
+Cidade em Miniatura: motor em `_motor/cidade.js` e `_motor/cidade.css`; o roteiro-padrão de 7 linhas é gerado por `_motor/lote_cidade.py` (com `_motor/gera_cidade.py`). Telas reais para o notebook: `python _motor/tela.py <origem> <nome> --borra x0,y0,x1,y1 --js`.
+
 ## Como refazer um vídeo
 - `python _motor/narrar.py <pasta>`: narração e tempos de cada palavra, a partir do `roteiro.txt`.
 - Efeito sonoro: `som('<código>', t)` aceita qualquer código do banco do Orbit (`orbit_listar_sons`, arquivos em `squads/squad-editor/sfx`).

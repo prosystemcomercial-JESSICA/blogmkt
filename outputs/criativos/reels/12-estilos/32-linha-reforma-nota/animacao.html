@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de loja (farmácia ou padaria) vê a nota fiscal mudar em quatro etapas da reforma tributária (LC 214/2025):
+     2026 IBS e CBS em teste na nota; 2027 CBS de vez, fim de PIS e Cofins; 2029 a 2032 ICMS e ISS caem e o IBS cresce;
+     2033 só IBS e CBS. O ProSystem já está preparado para IBS e CBS (fala já usada nas peças aprovadas de 04/01 e 14/01).
+     Estilo: Linha do Tempo Viva (ref. @automatizasistemas, DgubW7bh0Zo): técnica sim, composição não. Post geral (domingo). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a nota muda quatro vezes até 2033</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.foto{position:absolute;inset:-60px;background:url(../_motor/obj/prateleiras-desfocadas.jpg) center/cover;filter:blur(2px)}
+.regua{position:absolute;left:120px;top:250px;width:820px;height:110px}
+.regua .linha{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:2px;background:rgba(46,109,180,.22)}
+.regua .anda{position:absolute;left:0;top:40px;height:4px;border-radius:2px;background:var(--prof);transform-origin:left}
+.regua .m{position:absolute;top:66px;width:180px;margin-left:-90px;text-align:center;font-size:47px;font-weight:700;color:#55647D}
+.regua .p{position:absolute;top:30px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid var(--prof)}
+.ano{position:absolute;left:120px;top:410px;width:820px;font-size:118px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--prof)}
+.doc{position:absolute;left:150px;top:640px;width:780px;height:660px;border-radius:34px;background:#fff;box-shadow:0 40px 90px rgba(8,19,48,.22);transform-origin:50% 0}
+.doc .cab{position:absolute;left:0;right:0;top:0;height:120px;border-radius:34px 34px 0 0;background:var(--grad);color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center;padding-left:48px}
+.doc .ln{position:absolute;left:48px;height:18px;border-radius:9px;background:#e3eaf3}
+.row{position:absolute;left:48px;right:48px;height:96px;display:flex;align-items:center;justify-content:space-between;font-size:52px;font-weight:700;color:var(--noite);border-bottom:3px solid #eef3f8}
+.row small{font-size:46px;font-weight:300;color:#55647D}
+.row .corte{position:absolute;left:-8px;right:-8px;top:46px;height:8px;border-radius:4px;background:var(--alerta);transform-origin:left}
+.tag{display:inline-block;padding:6px 22px;border-radius:99px;background:var(--ciano);color:var(--noite);font-size:45px;font-weight:700}
+.bar{position:absolute;left:48px;height:110px}
+.bar b{display:block;font-size:50px;font-weight:800;color:var(--noite);margin-bottom:10px}
+.bar .tr{position:absolute;left:330px;top:14px;width:350px;height:40px;border-radius:20px;background:#eef3f8}
+.bar .ch{position:absolute;left:0;top:0;height:40px;border-radius:20px;transform-origin:left}
+.selo{position:absolute;right:44px;top:150px;width:230px;height:230px;border-radius:50%;border:8px solid var(--prof);color:var(--prof);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:50px;line-height:1.05;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.9)}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"><div class="foto deco"></div><div class="abs deco" style="inset:0;background:linear-gradient(180deg,rgba(8,19,48,.3),rgba(8,19,48,.66) 45%,#0c2350 100%)"></div></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+K.inicia(() => {
+  // 1 · foto real da loja, título palavra a palavra
+  cena('#s1', 0, 4.6); camera('#c1', 0, 4.5, 1.08, 1.2);
+  const a = texto('#s1', 'A <b>nota fiscal</b> da sua loja', { y: 560, fs: 80, cor: '#fff', lh: 1.08 }); fala(a, 0, { efeito: 'lado' }); som('whoosh', 0);
+  const b = texto('#s1', 'muda <mark>4 vezes</mark>', { y: 760, fs: 80, cor: '#fff', cls: 'claro' }); fala(b, 0, { marcaCor: 'var(--noite)' });
+  const d = el('#s1', `<div class="abs" style="left:120px;top:940px;color:#fff;font-weight:800;font-size:170px;line-height:1;letter-spacing:-.04em"><span style="font-weight:300;font-size:110px">até </span>2033</div>`);
+  entra(d, w(0, 'ate') - .05, { y: 60, scale: 1 }, .4); som('impact', w(0, '2033'));
+  // a câmera atravessa a foto e cai na cena clara
+  tl.to('#c1', { scale: 2.4, opacity: 0, filter: 'blur(20px)', duration: .55, ease: 'power3.in' }, 3.95); sai([a, b, d], 3.85, { y: -60 }); som('whoosh', 3.9);
+
+  // 2 · régua de anos e a nota que evolui
+  fundo('#c2', 'claro'); el('#c2', `<div class="abs deco" style="left:-200px;right:-200px;bottom:-300px;height:900px;background:radial-gradient(closest-side,rgba(56,200,248,.38),transparent)"></div>`);
+  cena('#s2', 4.2, L(6) + .2); camera('#c2', 4.2, L(6), 1, 1.05);
+  tl.fromTo('#s2', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power3.out' }, 4.15);
+  const reg = el('#s2', `<div class="regua"><div class="linha"></div><div class="anda"></div></div>`);
+  const ANOS = ['2026', '2027', '2029', '2033'], X = [0, 270, 540, 810];
+  ANOS.forEach((m, i) => { el(reg, `<div class="p" style="left:${X[i]}px"></div>`); el(reg, `<div class="m" style="left:${Math.min(Math.max(X[i], 90), 730)}px">${m}</div>`); });
+  entra(reg, 4.3, { y: -40, scale: 1 }, .4, 'power3.out'); tl.set(reg.querySelector('.anda'), { width: 0 }, 0);
+  const anos = ['2026', '2027', '2029 a 2032', '2033'].map(t => el('#s2', `<div class="ano">${t}</div>`));
+  tl.set(anos.slice(1), { opacity: 0 }, 0);
+  const passo = (k, t) => {
+    tl.to(reg.querySelector('.anda'), { width: X[k], duration: .6, ease: 'power3.inOut' }, t);
+    tl.to(reg.querySelectorAll('.p')[k], { backgroundColor: '#2E6DB4', scale: 1.4, duration: .3 }, t + .4);
+    if (k) { tl.to(anos[k - 1], { opacity: 0, y: -50, filter: 'blur(14px)', duration: .22 }, t); tl.fromTo(anos[k], { opacity: 0, y: 50, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .32, immediateRender: false }, t + .18); }
+    som('click', t + .4);
+  };
+  entra(anos[0], w(1, 'em') - .1, { y: 40, scale: 1 }, .4, 'power3.out'); passo(0, w(1, 'em'));
+  const doc = el('#s2', `<div class="doc"><div class="cab">Nota fiscal</div>
+    <div class="ln deco" style="top:160px;width:420px"></div><div class="ln deco" style="top:202px;width:330px"></div></div>`);
+  tl.fromTo(doc, { y: 900, rotation: 8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: .6, ease: 'power3.out' }, 4.4); som('drop', 4.9);
+  tl.to(doc, { rotation: 2, duration: 5, ease: 'sine.inOut' }, 5);
+  const linha = (html, top) => el(doc, `<div class="row" style="top:${top}px">${html}</div>`);
+  const mostra = (e, t, s = 'tick') => { tl.fromTo(e, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, t); som(s, t); };
+  // 2026 · IBS e CBS em teste
+  const rIbs = linha('<span>IBS <small>0,1%</small></span><span class="tag">teste</span>', 260);
+  const rCbs = linha('<span>CBS <small>0,9%</small></span><span class="tag">teste</span>', 370);
+  mostra(rIbs, w(1, 'ibs') - .05); mostra(rCbs, w(1, 'cbs') - .05);
+  tl.fromTo([rIbs, rCbs].map(r => r.querySelector('.tag')), { opacity: 0, scale: .95 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)', stagger: .1 }, w(1, 'teste') - .1); som('pop', w(1, 'teste'));
+  // 2027 · CBS de vez, PIS e Cofins acabam
+  passo(1, L(2) + .05);
+  tl.to(rIbs, { opacity: 0, x: -80, duration: .25 }, w(2, 'cbs') - .2);
+  tl.to(rCbs, { top: 260, duration: .35, ease: 'power3.inOut' }, w(2, 'cbs') - .2);
+  tl.to([rCbs.querySelector('.tag'), rCbs.querySelector('small')], { opacity: 0, duration: .15 }, w(2, 'cbs') - .2);
+  const vig = el(rCbs, `<span class="tag" style="position:absolute;right:0;background:var(--prof);color:#fff">em vigor</span>`);
+  tl.fromTo(vig, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2)' }, w(2, 'vez') - .05); som('impact', w(2, 'vez'));
+  const rPis = linha('<span>PIS</span><i class="corte deco"></i>', 370), rCof = linha('<span>Cofins</span><i class="corte deco"></i>', 480);
+  mostra(rPis, w(2, 'pis') - .1); mostra(rCof, w(2, 'cofins') - .1);
+  tl.fromTo([rPis, rCof].map(r => r.querySelector('.corte')), { scaleX: 0 }, { scaleX: 1, duration: .3, ease: 'power3.out', stagger: .12 }, w(2, 'acabam')); som('click', w(2, 'acabam') + .1);
+  tl.to([rPis, rCof], { opacity: 0, y: 40, duration: .3, stagger: .06 }, L(3) - .1);
+  // 2029 a 2032 · ICMS e ISS caem, IBS cresce
+  passo(2, w(3, '2029') - .05);
+  const bar = (nome, top, cor) => el(doc, `<div class="bar" style="top:${top}px"><b>${nome}</b><div class="tr"><i class="ch deco" style="width:350px;background:${cor}"></i></div></div>`);
+  const bIc = bar('ICMS e ISS', 400, '#9fb3c8'), bIb = bar('IBS', 540, 'var(--ciano)');
+  gsap.set([bIc, bIb], { width: 690 });
+  tl.fromTo([bIc, bIb], { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, stagger: (k) => 0 }, w(3, 'icms') - .1); som('tick', w(3, 'icms')); tl.set(bIb, { opacity: 0 }, w(3, 'icms') - .1); tl.to(bIb, { opacity: 1, duration: .3 }, w(3, 'ibs') - .3); som('tick', w(3, 'ibs') - .3);
+  tl.set(bIb.querySelector('.ch'), { scaleX: .1 }, 0);
+  tl.fromTo(bIc.querySelector('.ch'), { scaleX: 1 }, { scaleX: .6, duration: 1.8, ease: 'steps(4)' }, w(3, 'diminuem')); som('tick', w(3, 'diminuem') + .45); som('tick', w(3, 'diminuem') + .9);
+  tl.to(bIb.querySelector('.ch'), { scaleX: .4, duration: 1.4, ease: 'steps(3)' }, w(3, 'cresce') - .5); som('pop', w(3, 'cresce'));
+  // 2033 · só IBS e CBS
+  passo(3, L(4) + .05);
+  tl.to(bIc, { opacity: 0, x: -120, duration: .3 }, w(4, 'sobram') - .1);
+  tl.to(bIb, { top: 370, duration: .35, ease: 'power3.inOut' }, w(4, 'sobram') - .1);
+  tl.to(bIb.querySelector('.ch'), { scaleX: 1, duration: .5, ease: 'power2.out' }, w(4, 'ibs')); som('ding', w(4, 'ibs') + .1);
+  const selo = el(doc, `<div class="selo">IBS<br>+ CBS</div>`);
+  tl.fromTo(selo, { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)' }, w(4, 'cbs')); som('impact', w(4, 'cbs') + .15);
+  // o ProSystem já está preparado: a nota ganha o selo da marca
+  tl.to([anos[3], reg], { opacity: 0, y: -40, duration: .3 }, L(5) - .2);
+  const p = texto('#s2', 'O <b>ProSystem</b> já está <mark>preparado</mark> para o IBS e a CBS', { y: 300, fs: 66 });
+  fala(p, 5, { marcaCor: 'var(--noite)' });
+  tl.to(doc, { y: 30, rotation: -2, duration: .5, ease: 'power3.inOut' }, L(5));
+  const lg = el(doc, `<img src="../_motor/logo-dark.png" style="position:absolute;left:48px;top:520px;width:420px;opacity:0">`);
+  tl.fromTo(lg, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35 }, w(5, 'preparado')); som('ding', w(5, 'preparado') + .1);
+  const ct = el('#s2', `<div class="pilula" style="left:220px;top:1290px;width:640px;height:100px;background:var(--noite);color:#fff">confira com o contador</div>`);
+  entra(ct, w(5, 'confira') - .05, { y: 40, scale: 1 }, .35); som('pop', w(5, 'confira'));
+
+  // 3 · CTA: a nota volta com a pergunta
+  fundo('#c3', 'azul'); losango('#c3', 820, 1260, 380); losango('#c3', -180, 120, 420);
+  cena('#s3', L(6) - .25); camera('#c3', L(6) - .25, K.dur());
+  tl.fromTo('#s3', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: .45, ease: 'power3.inOut' }, L(6) - .3); som('whoosh', L(6) - .3);
+  cta('#s3', 6, 'O cadastro da sua loja já está <mark>pronto para a CBS</mark>?', { y: 380, fs: 68 });
+  const dc = el('#s3', `<div class="doc" style="left:290px;top:770px;width:500px;height:390px"><div class="cab" style="font-size:54px">Nota fiscal</div><div class="row" style="top:150px"><span>CBS</span><span class="tag">?</span></div><div class="row" style="top:256px;border:0"><span>IBS</span><span class="tag">?</span></div></div>`);
+  entra(dc, L(6) + .4, { y: 300, rotation: 10 }, .5); som('drop', L(6) + .8);
+  tl.to(dc, { rotation: -4, y: -10, duration: 1.4, yoyo: true, repeat: 2, ease: 'sine.inOut' }, L(6) + 1);
+});
+</script></body></html>

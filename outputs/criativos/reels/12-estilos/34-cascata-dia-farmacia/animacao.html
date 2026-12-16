@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia vê as tarefas do dia (Farmácia Popular, entrega, conferência de nota, lote e validade,
+     uso contínuo, sangria e fechamento de caixa) caindo em cascata, cada uma com a tela real do ProSystem, e convergindo
+     para um sistema só; suporte das 7h às 22h pelo WhatsApp. Telas reais com nomes, CPF e marcas desfocados.
+     Estilo: Cascata 3D (ref. @gustaf.design, De7T4QCKwv5), em azul e ciano; laranja só na pílula. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: o dia da farmácia em cascata</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.palco{position:absolute;inset:0;perspective:1800px}
+.mini{position:absolute;width:300px;height:190px;border-radius:22px;background:#fff;padding:10px;box-shadow:0 24px 44px rgba(8,19,48,.25);overflow:hidden}
+.mini img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:14px}
+.cc{position:absolute;width:660px;height:176px;border-radius:34px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.4);box-shadow:0 30px 60px rgba(0,0,0,.25);display:flex;align-items:center;padding:14px;gap:30px;font-size:50px;font-weight:700;color:#fff;white-space:nowrap}
+.cc .th{width:230px;height:146px;flex:none;border-radius:22px;background:#fff;padding:6px;overflow:hidden}
+.cc .th img{width:100%;height:100%;object-fit:cover;object-position:left top;border-radius:16px}
+.big{position:absolute;left:170px;top:640px;width:740px;height:460px;border-radius:40px;background:var(--grad);box-shadow:0 50px 100px rgba(0,0,0,.4);color:#fff;padding:36px 56px}
+.big b{display:block;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.05em}.big span{font-size:62px;font-weight:300;line-height:1.1;display:block}
+.anel{position:absolute;left:290px;top:700px;width:500px;height:500px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div><div class="cam" id="c1b" style="opacity:0"></div><div class="palco" id="p1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div><div class="palco" id="p2"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+const T = ['receitas-scanner', 'entregas-lista', 'compras-conferencia-item', 'lote-venda', 'uso-continuo-alerta', 'sangria-aviso', 'fechamento-caixa'];
+const NOME = ['Farmácia Popular', 'Entrega', 'Conferência', 'Lote e validade', 'Uso contínuo', 'Sangria', 'Fechamento'];
+function cai(pai, k, x, y, t) {
+  const c = el(pai, `<div class="cc"><div class="th deco"><img src="../_motor/obj/${T[k]}.png"></div>${NOME[k]}</div>`);
+  gsap.set(c, { left: x, top: y });
+  tl.fromTo(c, { opacity: 0, x: -60, y: -200, rotationX: 55, rotationY: -35, rotationZ: -18, filter: 'blur(12px)' },
+    { opacity: 1, x: 0, y: 0, rotationX: 14, rotationY: -16, rotationZ: -6, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
+  som(k % 2 ? 'tick' : 'drop', t + .38); return c;
+}
+K.inicia(() => {
+  // 1 · claro: a pergunta e as telas que chovem numa pilha
+  fundo('#c1', 'claro'); losango('#c1', 760, 1300, 360, 'az');
+  fundo('#c1b', 'noite');
+  cena('#s1', 0, L(5) + .2); camera('#c1', 0, 4); camera('#c1b', 2.6, L(5) + .2, 1, 1.06);
+  const a = texto('#s1', 'Quantas <mark>telas</mark> a sua farmácia abre até fechar o caixa?', { y: 290, fs: 78, lh: 1.08 });
+  fala(a, 0, { efeito: 'lado', marcaCor: 'var(--noite)' }); som('whoosh', 0);
+  const pilha = T.map((f, k) => {
+    const m = el('#p1', `<div class="mini deco"><img src="../_motor/obj/${f}.png"></div>`);
+    const x = [180, 560, 240, 520, 300, 600, 380][k], y = [760, 800, 960, 1000, 1140, 1120, 900][k];
+    gsap.set(m, { left: x, top: y });
+    tl.fromTo(m, { opacity: 0, y: -900, rotationZ: (k % 2 ? 40 : -40), rotationX: 50 }, { opacity: 1, y: 0, rotationZ: [-8, 6, 10, -5, 4, -10, 2][k], rotationX: 20, duration: .45, ease: 'power3.out' }, .35 + k * .3);
+    som(k % 3 ? 'tick' : 'drop', .7 + k * .3); return m;
+  });
+  // passa do claro para o escuro com brilho; a pilha se desfaz
+  tl.to('#c1b', { opacity: 1, duration: .6, ease: 'power2.inOut' }, L(1) - .35);
+  tl.to(a, { color: '#fff', duration: .4 }, L(1) - .35); sai(a, L(1) - .05, { y: -80 });
+  tl.to(pilha, { x: () => -700, y: () => -300, rotationY: -60, opacity: 0, filter: 'blur(14px)', duration: .45, stagger: .04, ease: 'power3.in' }, L(1) - .35); som('whoosh', L(1) - .35);
+  const glow = el('#c1b', `<div class="abs deco" style="left:90px;top:520px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,200,248,.35),transparent)"></div>`);
+  tl.fromTo(glow, { scale: .4, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 2.5, ease: 'sine.out' }, L(1));
+  // as tarefas em cascata, cada uma com a sua tela real
+  const PAL = [['farmacia', 1], ['entrega', 1], ['conferencia', 1], ['lote', 1]];
+  const c1 = PAL.map(([p], k) => cai('#p1', k, 120 + k * 25, 400 + k * 190, w(1, p) - .25));
+  tl.to(c1, { opacity: 0, duration: .15, stagger: .05 }, L(2) - .35);
+  tl.to(c1, { x: -900, rotationY: -60, opacity: 0, filter: 'blur(14px)', duration: .4, stagger: .05, ease: 'power3.in' }, L(2) - .3); som('whoosh', L(2) - .3);
+  const c2 = [['uso', 4], ['sangria', 5], ['fechamento', 6]].map(([p, k], j) => cai('#p1', k, 120 + j * 30, 440 + j * 220, w(2, p) - .25));
+  // as sete convergem para o logo
+  const anel = el('#s1', `<div class="anel deco"></div>`);
+  const logo = el('#s1', `<img src="../_motor/logo-light.png" data-check style="position:absolute;left:340px;top:900px;width:400px;opacity:0">`);
+  tl.fromTo(anel, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, L(3) - .5);
+  tl.to(c2, { opacity: 0, duration: .2, stagger: .04 }, L(3) - .35);
+  tl.to(c2, { x: j => 390 - (120 + j * 30), y: j => 920 - (440 + j * 220), rotationZ: j => (j % 2 ? 90 : -90), scale: .2, duration: .45, ease: 'power3.in', stagger: .04 }, L(3) - .4);
+  som('riser', w(3, 'sete'));
+  tl.to(logo, { opacity: 1, scale: 1.12, duration: .35, ease: 'back.out(2)' }, L(3) + .1); som('ding', L(3) + .15);
+  tl.to(anel, { scale: 1.7, opacity: 0, duration: .6 }, L(3) + .2);
+  // número enorme em primeiro plano
+  tl.to(logo, { y: -620, scale: .85, duration: .45, ease: 'power3.inOut' }, w(3, 'sete') - .4);
+  const big = el('#p1', `<div class="big"><b>7</b><span>tarefas num<br>sistema só</span></div>`);
+  tl.fromTo(big, { opacity: 0, z: 700, rotationY: -40, rotationX: 20, filter: 'blur(16px)' }, { opacity: 1, z: 0, rotationY: -12, rotationX: 8, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, w(3, 'sete') - .2);
+  som('impact', w(3, 'sete') + .05);
+  tl.to(big, { rotationY: 6, duration: 2.4, ease: 'sine.inOut' }, w(3, 'tarefas') + .3);
+  // suporte e a tela do produto inclinada no fim
+  const sup = texto('#s1', 'Suporte das <mark>7h às 22h</mark>, pelo WhatsApp', { y: 300, fs: 70, cor: '#fff', cls: 'claro' }); fala(sup, 4, { marcaCor: 'var(--noite)' });
+  tl.to(logo, { opacity: 0, duration: .25 }, L(4) - .2);
+  tl.to(big, { opacity: 0, duration: .15 }, L(4) - .15);
+  tl.to(big, { x: -900, rotationY: -50, opacity: 0, filter: 'blur(14px)', duration: .45, ease: 'power3.in' }, L(4) - .1);
+  const tela = el('#p1', `<div class="cartao" style="left:120px;top:620px;width:840px;padding:14px"><img src="../_motor/obj/fechamento-caixa.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: -300, rotationX: 50, rotationY: 30, rotationZ: 8, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationX: 18, rotationY: -14, rotationZ: -3, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, w(4, 'suporte') - .1);
+  som('whoosh', w(4, 'suporte') - .1); som('drop', w(4, 'suporte') + .45);
+  tl.to(tela, { rotationY: 4, rotationX: 10, duration: 2.6, ease: 'sine.inOut' }, w(4, 'suporte') + .6);
+
+  // 2 · CTA: as tarefas voltam em cascata em volta da pergunta
+  fundo('#c2', 'azul'); losango('#c2', 160, 640, 760); losango('#c2', 820, -60, 380);
+  cena('#s2', L(5) - .25); camera('#c2', L(5) - .25, K.dur());
+  tl.fromTo('#s2', { clipPath: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }, { clipPath: 'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)', duration: .55, ease: 'power3.in' }, L(5) - .3); som('whoosh', L(5) - .3);
+  cta('#s2', 5, 'Quantas dessas tarefas a sua farmácia ainda faz no <mark>papel</mark>?', { y: 360, fs: 66 });
+  [1, 4, 6].forEach((k, j) => { const c = cai('#p2', k, 130 + j * 40, 720 + j * 140, L(5) + .35 + j * .22); c.style.fontSize = '56px'; });
+});
+</script></body></html>

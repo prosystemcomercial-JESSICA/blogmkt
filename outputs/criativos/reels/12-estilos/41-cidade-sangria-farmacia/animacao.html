@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: dinheiro demais na gaveta à noite: num valor o caixa avisa da sangria, noutro bloqueia a baixa de vendas até a sangria.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: sangria-aviso, sangria-bloqueio, sangria-registro. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a sangria programada</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/sangria-aviso.js"></script><script src="../_motor/obj/sangria-bloqueio.js"></script><script src="../_motor/obj/sangria-registro.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["VALORES", "AVISO", "BLOQUEIO"], ini: () => [L(2), L(3), L(4)],
+  cont: "na gaveta (R$)", ultima: 4, multidao: 36, semente: 17,
+  telas: [[0, 'sangria-registro'], [L(3), 'sangria-aviso'], [L(4), 'sangria-bloqueio']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: ["sangria-registro", "sangria-aviso", "sangria-bloqueio"], cta: "Quanto dinheiro <mark>dorme na gaveta</mark> da sua farmácia?",
+    notas: [[0, "gaveta", "dinheiro na gaveta", "alerta"], [2, "dois", "dois valores", "ok"], [3, "primeiro", "1º valor: aviso", ""], [4, "segundo", "2º valor: bloqueio", "alerta"], [4, "sair", "sangria feita", "ok"]],
+    cont: () => { Z.sobe(0, 2000, w(0, 'dois') - .1, .9, 4); Z.troca(L(4) + .05, "bloqueado", "até a sangria"); } });
+  Z.quadro();
+});
+</script></body></html>

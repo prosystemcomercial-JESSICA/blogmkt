@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia vê, numa conta que se monta na tela, quanto do lucro some com 10, 20 e 30% de desconto
+     (produto de R$ 50 com custo de R$ 35, exemplo) e onde o ProSystem projeta isso: a análise de descontos por subgrupo,
+     com desconto médio, desconto pretendido e rentabilidade projetada (tela real).
+     Estilo: Conta na Tela (ref. @automatizasistemas, Df63H_JR3kg): técnica sim, composição não; sem pessoa, só a tabela. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: dez por cento de desconto</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.tab{position:absolute;left:120px;top:660px;width:820px;height:640px;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(8,19,48,.18);overflow:hidden}
+.tab .cab{position:absolute;left:0;right:0;top:0;height:96px;background:var(--grad);display:flex;align-items:center;color:#fff;font-size:46px;font-weight:700}
+.tab .cab span,.lin span{position:absolute}
+.lin{position:absolute;left:0;right:0;height:136px;border-top:3px solid #e6edf5;display:flex;align-items:center;font-size:54px;color:var(--noite)}
+.lin .d{left:44px;font-weight:700}.lin .p{left:290px;font-weight:300;font-size:48px}.lin .s{right:44px;font-weight:800;font-size:60px}
+.lin .bar{position:absolute;left:560px;top:96px;height:14px;border-radius:7px;background:var(--ciano);transform-origin:left}
+.lin.pior{background:rgba(200,32,44,.07)}
+.risco{position:absolute;left:0;bottom:-6px;height:10px;border-radius:5px;background:var(--ciano);transform-origin:left}
+.etq{position:absolute;left:680px;top:400px;width:240px;height:240px;transform-origin:50% 0}
+.etq .corpo{position:absolute;left:20px;top:40px;width:200px;height:190px;border-radius:28px;background:var(--noite);color:#fff;font-size:88px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 40px rgba(8,19,48,.3)}
+.etq .fio{position:absolute;left:116px;top:0;width:8px;height:56px;border-radius:4px;background:#9fb3c8}
+.chip{position:absolute;height:96px;padding:0 40px;border-radius:99px;background:var(--noite);color:#fff;font-size:50px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.marca{position:absolute;border:6px solid var(--ciano);border-radius:20px;box-shadow:0 0 0 9999px rgba(8,19,48,.18)}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+K.inicia(() => {
+  // 1 · a pergunta com o sublinhado desenhado, e a conta que vai se montar
+  fundo('#c1', 'claro'); losango('#c1', 780, 1380, 320, 'az');
+  cena('#s1', 0, L(5) + .3); camera('#c1', 0, L(5) + .3, 1, 1.04);
+  const a = texto('#s1', '<b>10%</b> de desconto parece <span id="pc" style="position:relative;display:inline-block"><b>pouco</b><i class="risco deco"></i></span>.', { y: 250, fs: 76, lh: 1.1 });
+  fala(a, 0, { efeito: 'lado' }); som('whoosh', 0);
+  tl.fromTo('#pc .risco', { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power2.out' }, w(0, 'pouco') + .2); som('tick', w(0, 'pouco') + .2);
+  const nao = el('#s1', `<div class="abs" style="left:120px;top:460px;font-size:96px;font-weight:800;color:var(--alerta)">Não é.</div>`);
+  entra(nao, w(0, 'nao') - .05, { y: 0, scale: 1.5 }, .35); som('impact', w(0, 'nao') + .05);
+  // etiqueta de % balançando no canto
+  const etq = el('#s1', `<div class="etq"><i class="fio deco"></i><div class="corpo">%</div></div>`);
+  tl.fromTo(etq, { opacity: 0, rotation: -40, y: -260 }, { opacity: 1, rotation: 10, y: 0, duration: .5, ease: 'back.out(2)' }, .3); som('drop', .6);
+  tl.to(etq, { rotation: -8, duration: .55, yoyo: true, repeat: 23, ease: 'sine.inOut' }, .8);
+  // a tabela ganha linha a linha
+  sai(nao, L(1) - .2);
+  const cab = texto('#s1', 'custo <b>R$ 35</b> · preço <b>R$ 50</b>', { y: 1330, fs: 56, cls: 'c' });
+  fala(cab, 1, { efeito: 'lado' });
+  const tab = el('#s1', `<div class="tab"><div class="cab"><span style="left:44px">Desconto</span><span style="left:310px">Preço</span><span style="right:44px">Sobra</span></div></div>`);
+  entra(tab, w(1, 'exemplo') - .1, { y: 400, scale: 1 }, .5, 'power3.out'); som('drop', w(1, 'exemplo') + .3);
+  const LIN = [['Sem', 50, 15, w(2, 'sem'), w(2, 'quinze')], ['10%', 45, 10, w(3, 'dez'), w(3, 'dez', 2)], ['20%', 40, 5, w(3, 'vinte'), w(3, 'cinco')], ['30%', 35, 0, w(4, 'trinta'), w(4, 'nada')]];
+  LIN.forEach(([d, p, s, t1, t2], k) => {
+    const l = el(tab, `<div class="lin${k === 3 ? ' pior' : ''}" style="top:${96 + k * 136}px"><span class="d">${d}</span><span class="p">R$ 0,00</span><span class="s">R$ 0,00</span><i class="bar deco" style="width:${s / 15 * 216 || 4}px"></i></div>`);
+    tl.fromTo(l, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'power3.out' }, t1 - .05); som('tick', t1);
+    conta(l.querySelector('.p'), 0, p, t1 + .05, .45, brl);
+    conta(l.querySelector('.s'), k ? LIN[k - 1][2] : 0, s, t2 - .05, .55, brl);
+    tl.fromTo(l.querySelector('.bar'), { scaleX: k ? LIN[k - 1][2] / Math.max(s, .3) : 0 }, { scaleX: 1, duration: .55, ease: 'power2.out', immediateRender: false }, t2 - .05);
+    if (k === 3) { tl.to(l.querySelector('.s'), { color: '#C8202C', scale: 1.15, duration: .2 }, t2); som('impact', t2 + .1); }
+    else som('click', t2);
+  });
+  sai(cab, w(4, 'venda') - .3);
+  const g = texto('#s1', 'a venda saiu <b>de graça</b>', { y: 1330, fs: 56, cls: 'c' }); fala(g, 4, { efeito: 'sobe' });
+  tl.to(etq, { scale: 1.15, duration: .2, yoyo: true, repeat: 1 }, w(4, 'graca'));
+
+  // 2 · a tela real: análise de descontos com rentabilidade projetada
+  fundo('#c2', 'azul'); losango('#c2', -160, 1240, 420); losango('#c2', 780, 160, 360);
+  cena('#s2', L(5) - .3, L(6) + .2); camera('#c2', L(5) - .3, L(6) + .2);
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 820px 370px)' }, { clipPath: 'circle(1700px at 820px 370px)', duration: .5, ease: 'power3.inOut' }, L(5) - .35); som('whoosh', L(5) - .35);
+  const p = texto('#s2', 'No <b>ProSystem</b>, a <mark>análise de descontos</mark> projeta a rentabilidade antes de você decidir', { y: 290, fs: 62, cor: '#fff', cls: 'claro' });
+  fala(p, 5, { marcaCor: 'var(--noite)' });
+  const tela = el('#s2', `<div class="cartao" style="left:120px;top:800px;width:820px;padding:14px;transform:perspective(1500px) rotateX(16deg) rotateY(-10deg) rotateZ(-2deg)"><img src="../_motor/obj/descontos-subgrupo.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(5, 'analise') - .1); som('drop', w(5, 'analise') + .4);
+  tl.to(tela, { transform: 'perspective(1500px) rotateX(4deg) rotateY(0deg) rotateZ(0deg)', duration: 3, ease: 'sine.inOut' }, w(5, 'analise') + .6);
+  const m1 = el(tela, `<div class="marca deco" style="left:${14 + 820 * .676}px;top:${14 + 380 * .135}px;width:${792 * .068}px;height:${380 * .56}px;opacity:0"></div>`);
+  const m2 = el(tela, `<div class="marca deco" style="left:${14 + 792 * .806}px;top:${14 + 380 * .135}px;width:${792 * .17}px;height:${380 * .56}px;opacity:0"></div>`);
+  tl.to(m1, { opacity: 1, duration: .25 }, w(5, 'medio')); som('tick', w(5, 'medio'));
+  tl.to(m1, { opacity: 0, duration: .2 }, w(5, 'projeta') - .1);
+  tl.to(m2, { opacity: 1, duration: .25 }, w(5, 'projeta')); som('ding', w(5, 'projeta') + .1);
+  const ch = el('#s2', `<div class="chip" style="left:150px;top:1290px">rentabilidade projetada</div>`);
+  entra(ch, w(5, 'rentabilidade'), { y: 40 }, .35); som('pop', w(5, 'rentabilidade') + .05);
+
+  // 3 · CTA: a etiqueta de % volta e a sobra vira pergunta
+  fundo('#c3', 'claro'); losango('#c3', 140, 620, 800, 'az');
+  cena('#s3', L(6) - .25); camera('#c3', L(6) - .25, K.dur());
+  tl.fromTo('#s3', { y: 1920 }, { y: 0, duration: .5, ease: 'power3.out' }, L(6) - .3); som('whoosh', L(6) - .35);
+  cta('#s3', 6, 'Quanto de <mark>desconto</mark> a sua farmácia deu este mês?', { y: 370, claro: true, fs: 68 });
+  const e2 = el('#s3', `<div class="etq" style="left:230px;top:700px"><i class="fio deco"></i><div class="corpo">%</div></div>`);
+  tl.fromTo(e2, { opacity: 0, rotation: -40, y: -300 }, { opacity: 1, rotation: 8, y: 0, duration: .5, ease: 'back.out(2)' }, L(6) + .3); som('drop', L(6) + .6);
+  tl.to(e2, { rotation: -8, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut' }, L(6) + .8);
+  const c3 = el('#s3', `<div class="abs" style="left:540px;top:760px;width:330px;height:300px;border-radius:30px;background:#fff;box-shadow:0 30px 60px rgba(8,19,48,.18);text-align:center;padding-top:40px">
+    <div style="font-size:50px;font-weight:300;color:var(--noite)">sobra</div><div style="font-size:130px;font-weight:800;color:var(--prof);line-height:1.2">?</div></div>`);
+  entra(c3, L(6) + .5, { x: 200, y: 0, rotation: 10 }, .45); som('pop', L(6) + .6);
+});
+</script></body></html>

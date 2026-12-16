@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: acaba o leite às 7h e o cliente vai embora: o painel de estoque mostra ruptura e excedente, e a compra sai na medida.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: painel-estoque. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, acabou o leite</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/painel-estoque.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["RUPTURA", "EXCEDENTE", "COMPRA"], ini: () => [L(2), L(3), L(4)],
+  cont: "litros de leite", ultima: 4, multidao: 36, semente: 97, cartaz: ["HOJE", "CAFÉ COM", "LEITE"],
+  telas: [[0, 'painel-estoque']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 7, zoom: ["painel-estoque"], cta: "O que <mark>faltou</mark> na sua padaria esta semana?",
+    notas: [[0, "leite", "acabou o leite", "alerta"], [1, "outro", "foi embora", "alerta"], [2, "ruptura", "ruptura", "alerta"], [3, "excedente", "excedente", ""], [4, "medida", "compra na medida", "ok"]],
+    cont: () => { Z.troca(L(0) + .05, "0", "litros de leite"); Z.troca(L(2) + .05, "ruptura", "no painel"); Z.troca(L(4) + .05, "na medida", "próxima compra"); } });
+  Z.quadro();
+});
+</script></body></html>

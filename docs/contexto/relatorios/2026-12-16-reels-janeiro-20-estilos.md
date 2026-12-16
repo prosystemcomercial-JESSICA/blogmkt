@@ -1,0 +1,63 @@
+# Reels de janeiro: 20 vídeos em 4 estilos na fila Para aprovar (16/12/2026)
+
+## Pedido
+A Jessica pediu os Reels que faltavam até 31/01: 8 de farmácia, 8 de padaria e 4 de domingo. A divisão de estilos:
+- 2 em Cascata 3D;
+- 2 em Conta na Tela;
+- 2 em Linha do Tempo Viva;
+- o resto em Cidade em Miniatura.
+
+Os temas deviam vir do dia a dia de farmácia e padaria, cruzados com o sistema, com gancho forte nos primeiros 6 segundos. Ela também pediu para seguir o motor de Reels do projeto e subir tudo para a aprovação do Orbit.
+
+## Feito
+Pastas 29 a 48 em `outputs/criativos/reels/12-estilos/`. A tabela com o estilo, o tema e a data sugerida de cada uma está no `LEIA.md` da pasta.
+- **Cascata 3D:** 29 (26 funções, geral) e 34 (sete tarefas da farmácia).
+- **Conta na Tela:** 30 (a conta do desconto, farmácia) e 31 (markup não é margem, padaria).
+- **Linha do Tempo Viva:**
+  - 32: a nota fiscal até 2033, com IBS e CBS (geral);
+  - 33: farmácia dentro do mercado, Lei 15.357.
+- **Cidade em Miniatura** (35 a 48):
+  - farmácia: entregas, venda perdida, sangria, sem giro e vencimento;
+  - padaria: curva ABC, contas a pagar, desconto, fechamento de caixa, delivery, ruptura e relatórios;
+  - geral: folga do dono e ticket médio.
+- **Vozes:** rodízio Antonio, Thalita e Francisca, sem repetir em seguida na numeração.
+- **Duração:** de 20 a 37 s.
+- **Motor novo da Cidade em Miniatura** (`_motor/cidade.js` e `_motor/cidade.css`):
+  - tirado dos Reels 14 e 21, com paleta de padaria (laranja, sem azul);
+  - roteiro-padrão de 7 linhas (`Z.padrao`);
+  - cartão que amplia a tela real quando ela é larga e baixa;
+  - geração em lote com `_motor/lote_cidade.py` e `_motor/gera_cidade.py`.
+- **Telas reais para o notebook 3D:** `_motor/tela.py`. Ela recorta, desfoca e encaixa a tela na proporção do notebook, sem esticar.
+  - O "DROGARIA MODELO" foi desfocado nos painéis.
+  - Nomes, endereços e cartões foram desfocados nas entregas.
+- **Fila de aprovação:**
+  - `instagram/para-aprovar-reels-jan.json`, montada por `instagram/fila_reels_jan.py`, com legenda, comentário, alt e capa;
+  - vídeos e capas copiados para `instagram/midia/reels-<ramo>-<slug>.*`.
+- `quadro.js` agora aceita um quadro só.
+
+## Verificado
+- `checar_margens` deu OK em todos: nada fora da zona segura e nenhum texto abaixo de 45 px.
+- Áudio entre −14,0 e −14,6 LUFS.
+- Pranchas conferidas em todos.
+- Quadros dos vídeos finais conferidos por amostra: 35, 36, 41, 43 e 44.
+
+## Decisões e porquês
+- **Mapa de funções** (`docs/conteudo-prosystem/mapa-funcoes.csv`):
+  - painel e avisos no WhatsApp são só dos planos Plus, e a legenda diz isso;
+  - a sangria avisa num valor e bloqueia em outro, e não por horário; o roteiro do 41 foi corrigido;
+  - o fechamento de caixa vem de um artigo de 2020, então convém confirmar se a tela é a atual.
+- **46:** saiu "receitas do Farmácia Popular", que repetia o Reel 13, já na fila para 21/01. Entrou "o remédio que venceu na prateleira", com o aviso de produtos a vencer da tela real de configuração do WhatsApp.
+- **Telas:** a Reforma Tributária (32) não tem tela de IBS/CBS no banco, então a nota leva um selo do logo em vez de tela inventada. Telas Fidelimax (marca de terceiro) ficaram de fora.
+- **Contadores da cidade:** são ilustrativos, com a etiqueta "ilustrativo" fixa no canto.
+- **Temas próximos de peças que já existem:**
+  - 37 e 48 (WhatsApp) ficam perto do "reels-avisos-whatsapp" de 10/01;
+  - 38 (venda perdida) fica perto do "reels-farmacia-falta-de-produto" de 08/01.
+  - O estilo e o gancho são outros; vale a Jessica olhar na aprovação.
+
+## Pendente
+- A Jessica aprova ou pede ajuste no Orbit. Aprovado, entra na agenda com `python instagram/importar-orbit.py --trazer-aprovados`.
+- Para refazer um Cidade em Miniatura:
+  1. edite `_motor/lote_cidade.py`;
+  2. rode `python _motor/lote_cidade.py`;
+  3. rode `node _motor/montar.js <pasta> --render`;
+  4. rode `python instagram/fila_reels_jan.py` e reenvie com `--para-aprovar para-aprovar-reels-jan.json --enviar`.

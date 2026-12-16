@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: dono que só fecha o caixa presente: o fechamento chega no WhatsApp e o painel mostra as vendas de onde ele estiver.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: painel-vendas-b, whats-fechamento. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o domingo de folga do dono</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/painel-vendas-b.js"></script><script src="../_motor/obj/whats-fechamento.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'geral', placa: 'SUA LOJA', abas: ["CAIXA", "RESUMO", "PAINEL"], ini: () => [L(2), L(3), L(4)],
+  cont: "domingos de folga", ultima: 4, multidao: 36, semente: 31,
+  telas: [[0, 'whats-fechamento'], [L(4), 'painel-vendas-b']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "Qual vai ser o seu próximo <mark>domingo de folga</mark>?",
+    notas: [[0, "domingo", "domingo de folga?", "alerta"], [1, "fecha", "só se estiver lá", "alerta"], [2, "whatsapp", "fechamento no WhatsApp", "ok"], [3, "bruta", "venda bruta", ""], [3, "sangrias", "sangrias", ""], [3, "pagamento", "formas de pagamento", ""], [4, "painel", "painel de vendas", "ok"]],
+    cont: () => { Z.troca(L(2) + .05, "WhatsApp", "fechamento de caixa"); Z.troca(L(4) + .05, "de longe", "vendas do dia"); } });
+  Z.quadro();
+});
+</script></body></html>

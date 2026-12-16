@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de farmácia entende a linha do tempo da Lei 15.357/2026 (farmácia dentro do supermercado: março de 2026,
+     regras; julho, a primeira de uma grande rede) e onde a farmácia do bairro ganha em 2027: conhecer o cliente e lembrar
+     da reposição, com o alerta de uso contínuo do ProSystem (telas reais). Fatos do artigo do blog (a17, Planalto e Exame).
+     Estilo: Linha do Tempo Viva (ref. @automatizasistemas, DgubW7bh0Zo): técnica sim, composição não. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: a farmácia chegou ao mercado</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.foto{position:absolute;inset:-60px;background:url(../_motor/obj/farmacia-corredor.jpg) center/cover;filter:blur(3px)}
+.regua{position:absolute;left:120px;top:250px;width:820px;height:110px}
+.regua .linha{position:absolute;left:0;right:0;top:40px;height:4px;border-radius:2px;background:rgba(46,109,180,.22)}
+.regua .anda{position:absolute;left:0;top:40px;height:4px;border-radius:2px;background:var(--prof);transform-origin:left}
+.regua .m{position:absolute;top:66px;width:180px;margin-left:-90px;text-align:center;font-size:47px;font-weight:700;color:#55647D}
+.regua .p{position:absolute;top:30px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:4px solid var(--prof)}
+.ano{position:absolute;left:120px;top:410px;width:820px;font-size:104px;font-weight:800;line-height:1;letter-spacing:-.04em;color:var(--prof)}
+.cupom{position:absolute;left:140px;top:600px;width:800px;height:700px;background:#fff;border-radius:30px 30px 0 0;box-shadow:0 40px 90px rgba(8,19,48,.2);transform-origin:50% 0}
+.cupom::after{content:"";position:absolute;left:0;right:0;bottom:-26px;height:26px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/52px 52px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/52px 52px}
+.cupom .cab{position:absolute;left:48px;right:48px;top:36px;font-size:50px;font-weight:800;color:var(--noite);border-bottom:4px dashed #d9e3ee;padding-bottom:20px}
+.item{position:absolute;left:48px;right:48px;height:84px;display:flex;align-items:center;justify-content:space-between;font-size:50px;font-weight:300;color:var(--noite)}
+.item b{font-weight:800}
+.row{position:absolute;left:48px;right:48px;height:92px;display:flex;align-items:center;gap:22px;font-size:47px;font-weight:700;color:var(--noite)}
+.ok{width:58px;height:58px;flex:none;border-radius:50%;background:var(--ciano);position:relative}
+.ok::after{content:"";position:absolute;left:19px;top:10px;width:14px;height:28px;border:solid var(--noite);border-width:0 7px 7px 0;transform:rotate(45deg)}
+.selo{position:absolute;right:36px;top:150px;width:220px;height:220px;border-radius:50%;border:8px solid var(--prof);color:var(--prof);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:48px;line-height:1.05;text-align:center;transform:rotate(-12deg);background:rgba(255,255,255,.92)}
+.ficha{position:absolute;left:170px;top:620px;width:740px;height:600px;border-radius:34px;background:#fff;box-shadow:0 40px 90px rgba(8,19,48,.22);overflow:hidden}
+.ficha .cab{position:absolute;left:0;right:0;top:0;height:120px;background:var(--grad);color:#fff;font-size:50px;font-weight:800;display:flex;align-items:center;padding-left:48px}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"><div class="foto deco"></div><div class="abs deco" style="inset:0;background:linear-gradient(180deg,rgba(8,19,48,.25),rgba(8,19,48,.62) 45%,#0c2350 100%)"></div></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<section class="cena" id="s4"><div class="cam" id="c4"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+K.inicia(() => {
+  // 1 · foto real da farmácia, título palavra a palavra; a cesta do mercado entra
+  cena('#s1', 0, 4.4); camera('#c1', 0, 4.3, 1.08, 1.2);
+  const a = texto('#s1', 'O cliente da sua farmácia agora pode comprar', { y: 520, fs: 74, cor: '#fff', lh: 1.1 }); fala(a, 0, { efeito: 'lado' }); som('whoosh', 0);
+  const b = texto('#s1', '<mark>remédio no mercado|supermercado</mark>', { y: 800, fs: 80, cor: '#fff', cls: 'claro' });
+  fala(b, 0, { marcaCor: 'var(--noite)' });
+  const ces = el('#s1', `<div class="abs" style="left:300px;top:980px;width:480px;height:330px;background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(0,0,0,.3);padding:30px 36px;font-size:46px;color:var(--noite)"><b style="font-weight:800">Supermercado</b><div style="font-weight:300;margin-top:18px">arroz<br>café<br><b style="font-weight:800">remédio</b></div></div>`);
+  entra(ces, w(0, 'supermercado') - .2, { y: -400, rotation: -12, scale: 1 }, .5); som('drop', w(0, 'supermercado') + .25);
+  tl.to('#c1', { scale: 2.4, opacity: 0, filter: 'blur(20px)', duration: .55, ease: 'power3.in' }, 3.75); sai([a, b, ces], 3.65, { y: -60 }); som('whoosh', 3.7);
+
+  // 2 · régua e um cupom que evolui
+  fundo('#c2', 'claro'); el('#c2', `<div class="abs deco" style="left:-200px;right:-200px;bottom:-300px;height:900px;background:radial-gradient(closest-side,rgba(56,200,248,.38),transparent)"></div>`);
+  cena('#s2', 4.0, L(5) + .2); camera('#c2', 4.0, L(5) + .2, 1, 1.05);
+  tl.fromTo('#s2', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power3.out' }, 3.95);
+  const reg = el('#s2', `<div class="regua"><div class="linha"></div><div class="anda"></div></div>`);
+  const X = [0, 405, 810];
+  ['MAR', 'JUL', '2027'].forEach((m, i) => { el(reg, `<div class="p" style="left:${X[i]}px"></div>`); el(reg, `<div class="m" style="left:${Math.min(Math.max(X[i], 90), 730)}px">${m}</div>`); });
+  entra(reg, 4.1, { y: -40, scale: 1 }, .4, 'power3.out'); tl.set(reg.querySelector('.anda'), { width: 0 }, 0);
+  const anos = ['Março de 2026', 'Julho de 2026', '2027'].map(t => el('#s2', `<div class="ano">${t}</div>`));
+  tl.set(anos.slice(1), { opacity: 0 }, 0);
+  const passo = (k, t) => {
+    tl.to(reg.querySelector('.anda'), { width: X[k], duration: .6, ease: 'power3.inOut' }, t);
+    tl.to(reg.querySelectorAll('.p')[k], { backgroundColor: '#2E6DB4', scale: 1.4, duration: .3 }, t + .4);
+    if (k) { tl.to(anos[k - 1], { opacity: 0, y: -50, filter: 'blur(14px)', duration: .22 }, t); tl.fromTo(anos[k], { opacity: 0, y: 50, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .32, immediateRender: false }, t + .18); }
+    som('click', t + .4);
+  };
+  entra(anos[0], w(1, 'marco') - .1, { y: 40, scale: 1 }, .4, 'power3.out'); passo(0, w(1, 'marco'));
+  const cup = el('#s2', `<div class="cupom"><div class="cab">Supermercado</div></div>`);
+  tl.fromTo(cup, { y: 900, rotation: 8, opacity: 0 }, { y: 0, rotation: -3, opacity: 1, duration: .6, ease: 'power3.out' }, 4.2); som('drop', 4.7);
+  tl.to(cup, { rotation: 2, duration: 5, ease: 'sine.inOut' }, 4.8);
+  const itens = ['arroz', 'café'].map((n, k) => el(cup, `<div class="item" style="top:${150 + k * 84}px"><span>${n}</span></div>`));
+  tl.fromTo(itens, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: .25, stagger: .25 }, 4.6); som('tick', 4.7); som('tick', 4.95);
+  const rem = el(cup, `<div class="item" style="top:318px"><b>remédio</b></div>`);
+  tl.fromTo(rem, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, w(1, 'farmacia') - .1); som('pop', w(1, 'farmacia'));
+  const selo = el(cup, `<div class="selo">Lei<br>15.357</div>`);
+  tl.fromTo(selo, { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)' }, w(1, 'lei')); som('impact', w(1, 'lei') + .15);
+  // as regras entram como linhas conferidas
+  [['espaço próprio', 'espaco'], ['farmacêutico sempre', 'farmaceutico'], ['controlado: paga antes', 'controlado']].forEach(([t, p], k) => {
+    const r = el(cup, `<div class="row" style="top:${410 + k * 88}px"><i class="ok deco"></i><span>${t}</span></div>`);
+    tl.fromTo(r, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, w(2, p) - .1); som('tick', w(2, p));
+  });
+  // julho · a primeira de uma grande rede
+  passo(1, L(3) + .05);
+  const rede = el('#s2', `<div class="pilula" style="left:190px;top:1300px;width:700px;height:104px;background:var(--noite);color:#fff">a 1ª de uma grande rede</div>`);
+  entra(rede, w(3, 'primeira') - .1, { y: 60 }, .4); som('pop', w(3, 'primeira'));
+  // 2027 · o cupom vira a ficha do cliente
+  passo(2, L(4) + .05); sai(rede, L(4));
+  tl.to(cup, { rotationY: 90, opacity: 0, duration: .35, ease: 'power2.in' }, w(4, 'farmacia') - .2); som('whoosh', w(4, 'farmacia') - .2);
+  const fi = el('#s2', `<div class="ficha"><div class="cab">Ficha do cliente</div></div>`);
+  tl.fromTo(fi, { rotationY: -90, opacity: 0 }, { rotationY: 0, opacity: 1, duration: .4, ease: 'power2.out' }, w(4, 'farmacia') + .15);
+  [['conhece o cliente', 'conhecendo'], ['lembra da reposição', 'lembrando']].forEach(([t, p], k) => {
+    const r = el(fi, `<div class="row" style="top:${170 + k * 110}px"><i class="ok deco"></i><span>${t}</span></div>`);
+    tl.fromTo(r, { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, w(4, p) - .1); som('ding', w(4, p) + .05);
+  });
+  const prox = el(fi, `<div class="abs" style="left:48px;top:420px;font-size:50px;font-weight:300;color:var(--noite)">próxima compra em <b style="font-weight:800;color:var(--prof)">8 dias</b></div>`);
+  entra(prox, w(4, 'reposicao'), { y: 30 }, .35); som('pop', w(4, 'reposicao') + .1);
+
+  // 3 · a tela real: o alerta de uso contínuo no balcão
+  fundo('#c3', 'azul'); losango('#c3', -160, 1240, 420); losango('#c3', 780, 160, 360);
+  cena('#s3', L(5) - .3, L(6) + .2); camera('#c3', L(5) - .3, L(6) + .2);
+  tl.fromTo('#s3', { clipPath: 'circle(0px at 540px 900px)' }, { clipPath: 'circle(1700px at 540px 900px)', duration: .5, ease: 'power3.inOut' }, L(5) - .35); som('whoosh', L(5) - .35);
+  const p = texto('#s3', 'No <b>ProSystem</b>, o balcão vê quando o <mark>uso contínuo</mark> está para acabar', { y: 300, fs: 64, cor: '#fff', cls: 'claro' });
+  fala(p, 5, { marcaCor: 'var(--noite)' });
+  const t1 = el('#s3', `<div class="cartao" style="left:120px;top:800px;width:820px;padding:14px;transform:perspective(1500px) rotateX(14deg) rotateZ(-3deg)"><img src="../_motor/obj/uso-continuo-alerta.png"></div>`);
+  tl.fromTo(t1, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(5, 'balcao') - .1); som('drop', w(5, 'balcao') + .4);
+  const t2 = el('#s3', `<div class="cartao" style="left:240px;top:1080px;width:700px;padding:14px;transform:perspective(1500px) rotateX(10deg) rotateZ(2deg)"><img src="../_motor/obj/uso-continuo-proxima-compra.png"></div>`);
+  tl.fromTo(t2, { opacity: 0, x: 400, filter: 'blur(14px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, w(5, 'continuo') - .1); som('pop', w(5, 'continuo'));
+  tl.to([t1, t2], { transform: 'perspective(1500px) rotateX(3deg) rotateZ(0deg)', duration: 2.4, ease: 'sine.inOut', stagger: .3 }, w(5, 'continuo') + .4);
+
+  // 4 · CTA: a cesta do mercado e a ficha do cliente, lado a lado
+  fundo('#c4', 'claro'); losango('#c4', 140, 600, 800, 'az');
+  cena('#s4', L(6) - .25); camera('#c4', L(6) - .25, K.dur());
+  tl.fromTo('#s4', { y: 1920 }, { y: 0, duration: .5, ease: 'power3.out' }, L(6) - .3); som('whoosh', L(6) - .35);
+  cta('#s4', 6, 'A sua farmácia lembra do cliente <mark>antes do mercado</mark>?', { y: 370, claro: true, fs: 66 });
+  const c2 = el('#s4', `<div class="abs" style="left:140px;top:780px;width:360px;height:330px;background:#fff;border-radius:26px;box-shadow:0 30px 60px rgba(8,19,48,.18);padding:30px 32px;font-size:46px;color:var(--noite)"><b style="font-weight:800">Mercado</b><div style="font-weight:300;margin-top:18px">arroz<br>café<br><b style="font-weight:800">remédio</b></div></div>`);
+  entra(c2, L(6) + .2, { y: -400, rotation: -12, scale: 1 }, .5); som('drop', L(6) + .6);
+  const f2 = el('#s4', `<div class="abs" style="left:540px;top:780px;width:370px;height:330px;border-radius:30px;background:#fff;box-shadow:0 30px 60px rgba(8,19,48,.18);text-align:center;padding-top:40px">
+    <div style="font-size:47px;font-weight:300;color:var(--noite)">próxima compra</div><div style="font-size:130px;font-weight:800;color:var(--prof);line-height:1.2">?</div></div>`);
+  entra(f2, L(6) + .5, { x: 200, y: 0, rotation: 10 }, .45); som('pop', L(6) + .6);
+});
+</script></body></html>

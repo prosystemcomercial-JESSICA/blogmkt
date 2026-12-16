@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: boleto vencido com juros: as contas a pagar chegam no WhatsApp do dono (hoje, amanhã, 5 dias, atraso).
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: whats-config, whats-contas. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, as contas da padaria no WhatsApp</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/whats-config.js"></script><script src="../_motor/obj/whats-contas.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["AVISO", "VENCIMENTOS", "ESCOLHA"], ini: () => [L(2), L(3), L(4)],
+  cont: "boletos na gaveta", ultima: 4, multidao: 36, semente: 11, cartaz: ["HOJE", "BOLO", "CASEIRO"],
+  telas: [[0, 'whats-contas'], [L(4), 'whats-config']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "Quando a sua padaria pagou <mark>conta com juros</mark> pela última vez?",
+    notas: [[0, "juros", "juros", "alerta"], [1, "gaveta", "na gaveta", "alerta"], [2, "whatsapp", "contas a pagar", "ok"], [3, "hoje", "hoje", ""], [3, "cinco", "próximos 5 dias", ""], [3, "atraso", "em atraso", "alerta"], [4, "escolhe", "você escolhe", "ok"]],
+    cont: () => { Z.sobe(0, 12, w(1, 'boletos') - .1, .9, 4); Z.troca(L(2) + .05, "WhatsApp", "contas a pagar"); Z.troca(L(4) + .05, "todo dia", "no seu celular"); } });
+  Z.quadro();
+});
+</script></body></html>

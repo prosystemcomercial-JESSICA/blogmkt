@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Intenção: o dono de loja (farmácia ou padaria) que abre vários programas por dia vê as funções do ProSystem caindo
+     em cascata e convergindo para um sistema só: 26 funções (as 26 pastas de telas reais) e suporte das 7h às 22h.
+     Estilo: Cascata 3D (ref. @gustaf.design, De7T4QCKwv5), trazido para azul e ciano; laranja só na pílula. Post geral (domingo). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: 26 funções num sistema só</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.palco{position:absolute;inset:0;perspective:1800px}
+.jan{position:absolute;width:600px;height:300px;border-radius:34px;background:rgba(255,255,255,.94);box-shadow:0 30px 60px rgba(8,19,48,.22);overflow:hidden}
+.jan .barra{height:64px;background:var(--grad);display:flex;align-items:center;gap:14px;padding-left:28px}
+.jan .barra i{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.75)}
+.jan .nome{position:absolute;left:40px;top:110px;font-size:62px;font-weight:800;color:var(--noite);white-space:nowrap}
+.jan .ln{position:absolute;left:40px;height:16px;border-radius:8px;background:#e3eaf3}
+.cc{position:absolute;width:560px;height:128px;border-radius:34px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.4);box-shadow:0 30px 60px rgba(0,0,0,.22);display:flex;align-items:center;padding-left:40px;font-size:56px;font-weight:700;color:#fff;white-space:nowrap}
+.cc i{width:18px;height:18px;border-radius:50%;background:var(--ciano);margin-right:26px;flex:none}
+.big{position:absolute;left:170px;top:640px;width:740px;height:460px;border-radius:40px;background:var(--grad);box-shadow:0 50px 100px rgba(0,0,0,.4);color:#fff;padding:36px 56px}
+.big b{display:block;font-size:250px;line-height:1;font-weight:800;letter-spacing:-.05em}.big span{font-size:62px;font-weight:300;line-height:1.1;display:block}
+.anel{position:absolute;left:290px;top:700px;width:500px;height:500px;border-radius:50%;border:3px solid rgba(255,255,255,.25)}
+.hora{position:absolute;left:170px;top:1130px;height:120px;padding:0 44px;border-radius:99px;background:#fff;color:var(--noite);font-size:56px;font-weight:800;display:flex;align-items:center;box-shadow:0 24px 50px rgba(0,0,0,.3);white-space:nowrap}
+.hora i{width:22px;height:22px;border-radius:50%;background:var(--ciano);margin-right:24px}
+</style></head><body>
+<section class="cena" id="s1"><div class="cam" id="c1"></div><div class="cam" id="c1b" style="opacity:0"></div><div class="palco" id="p1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div><div class="palco" id="p2"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, cta } = K;
+// janela de programa que cai em cascata, inclinada em 3D
+function janela(pai, nome, x, y, t) {
+  const j = el(pai, `<div class="jan"><div class="barra deco"><i></i><i></i><i></i></div><div class="nome">${nome}</div><div class="ln deco" style="top:210px;width:380px"></div><div class="ln deco" style="top:246px;width:260px"></div></div>`);
+  gsap.set(j, { left: x, top: y });
+  tl.fromTo(j, { opacity: 0, x: pai === '#p2' ? -60 : -300, y: -460, rotationX: 55, rotationY: -35, rotationZ: -18, filter: 'blur(12px)' },
+    { opacity: 1, x: 0, y: 0, rotationX: 14, rotationY: -18, rotationZ: -6, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, t);
+  som('drop', t + .4); return j;
+}
+function cai(pai, txt, x, y, t) {
+  const c = el(pai, `<div class="cc"><i class="deco"></i>${txt}</div>`);
+  gsap.set(c, { left: x, top: y });
+  tl.fromTo(c, { opacity: 0, x: -60, y: -420, rotationX: 55, rotationY: -35, rotationZ: -18, filter: 'blur(12px)' },
+    { opacity: 1, x: 0, y: 0, rotationX: 14, rotationY: -16, rotationZ: -6, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, t);
+  som('tick', t + .35); return c;
+}
+K.inicia(() => {
+  // 1 · claro: a pergunta e as janelas que caem uma atrás da outra
+  fundo('#c1', 'claro'); losango('#c1', 760, 1300, 360, 'az');
+  fundo('#c1b', 'noite');
+  cena('#s1', 0, 19.4); camera('#c1', 0, 7); camera('#c1b', 5, 19.3, 1, 1.06);
+  const a = texto('#s1', 'Quantos <mark>programas</mark> a sua loja abre por dia?', { y: 300, fs: 82, lh: 1.08 });
+  fala(a, 0, { efeito: 'lado', marcaCor: 'var(--noite)' }); som('whoosh', 0);
+  const j = [['Caixa', 130, 700, .5], ['Estoque', 220, 900, w(1, 'estoque') - .3], ['Planilha', 310, 1100, w(1, 'planilha') - .3]]
+    .map(([n, x, y, t], k) => { const e = janela('#p1', n, x, y, t); tl.set(e.querySelector('.nome'), { opacity: 0 }, 0); return e; });
+  // os nomes aparecem quando são ditos
+  [['caixa', 0], ['estoque', 1], ['planilha', 2]].forEach(([p, k]) => tl.to(j[k].querySelector('.nome'), { opacity: 1, duration: .2 }, w(1, p) - .05));
+  tl.to(j, { y: '+=14', duration: .9, yoyo: true, repeat: 3, ease: 'sine.inOut', stagger: .2 }, 1.2);
+  // passa do claro para o escuro com brilho, sem corte; as janelas saem
+  tl.to('#c1b', { opacity: 1, duration: .7, ease: 'power2.inOut' }, L(2) - .3);
+  tl.to(a, { color: '#fff', duration: .4 }, L(2) - .3); sai(a, L(2) + .05, { y: -80 });
+  tl.to(j.map(e => e.querySelector('.nome')), { opacity: 0, duration: .12 }, L(2) - .3);
+  tl.to(j, { x: -900, rotationY: -60, opacity: 0, filter: 'blur(14px)', duration: .45, stagger: .07, ease: 'power3.in' }, L(2) - .25); som('whoosh', L(2) - .25);
+  const glow = el('#c1b', `<div class="abs deco" style="left:90px;top:520px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(56,200,248,.35),transparent)"></div>`);
+  tl.fromTo(glow, { scale: .4, opacity: 0 }, { scale: 1.2, opacity: 1, duration: 2.5, ease: 'sine.out' }, L(2));
+  // as funções em cascata, uma por palavra
+  const t2 = texto('#s1', 'No <b>ProSystem</b>, fica tudo no <mark>mesmo lugar</mark>', { y: 290, fs: 70, cor: '#fff', cls: 'claro' }); fala(t2, 2, { marcaCor: 'var(--noite)' });
+  const base = el('#p1', `<div class="vidro deco" style="left:90px;top:520px;width:880px;height:920px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)"></div>`);
+  tl.fromTo(base, { opacity: 0, rotationX: 40, y: 200, scale: .8 }, { opacity: 1, rotationX: 12, y: 0, scale: 1, duration: .6, ease: 'power3.out' }, w(2, 'mesmo') - .3); som('pop', w(2, 'mesmo') - .2);
+  tl.to(base, { opacity: 0, scale: .3, duration: .4, ease: 'power3.in' }, L(3) - .4);
+  const FUN = [['Caixa', 'caixa'], ['Estoque', 'estoque'], ['Compras', 'compras'], ['Financeiro', 'financeiro'], ['Entregas', 'entregas'], ['Notas fiscais', 'notas']];
+  const cs = FUN.map(([n, p], k) => cai('#p1', n, 120 + k * 28, 560 + k * 140, w(2, p) - .22));
+  // convergem para o logo no centro
+  const anel = el('#s1', `<div class="anel deco"></div>`);
+  const logo = el('#s1', `<img src="../_motor/logo-light.png" data-check style="position:absolute;left:340px;top:900px;width:400px;opacity:0">`);
+  tl.fromTo(anel, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .5 }, L(3) - .5);
+  tl.to(cs, { opacity: 0, duration: .22, stagger: .04 }, L(3) - .3);
+  tl.to(cs, { x: k => 390 - (120 + k * 28), y: k => 920 - (560 + k * 140), rotationX: 0, rotationY: 0, rotationZ: k => (k % 2 ? 90 : -90), scale: .2, duration: .5, ease: 'power3.in', stagger: .04 }, L(3) - .45);
+  som('riser', L(3) + .05);
+  tl.to(logo, { opacity: 1, scale: 1.12, duration: .35, ease: 'back.out(2)' }, L(3) - .05); som('ding', L(3));
+  tl.to(anel, { scale: 1.7, opacity: 0, duration: .6 }, L(3) + .1);
+  sai(t2, L(3) - .3);
+  // número enorme em primeiro plano
+  tl.to(logo, { y: -620, scale: .85, duration: .45, ease: 'power3.inOut' }, w(3, 'vinte') - .35);
+  const big = el('#p1', `<div class="big"><b>26</b><span>funções num<br>sistema só</span></div>`);
+  tl.fromTo(big, { opacity: 0, z: 700, rotationY: -40, rotationX: 20, filter: 'blur(16px)' }, { opacity: 1, z: 0, rotationY: -12, rotationX: 8, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, w(3, 'vinte') - .2);
+  som('impact', w(3, 'seis') + .05);
+  tl.to(big, { rotationY: 6, duration: 2.4, ease: 'sine.inOut' }, w(3, 'funcoes') + .3);
+  // suporte e, no fim, a tela do produto inclinada
+  const sup = texto('#s1', 'Suporte das <mark>7h às 22h</mark>', { y: 300, fs: 72, cor: '#fff', cls: 'claro c' }); fala(sup, 4, { marcaCor: 'var(--noite)' });
+  tl.to(logo, { opacity: 0, duration: .25 }, L(4) - .2);
+  tl.to(big, { x: -900, rotationY: -50, opacity: 0, filter: 'blur(14px)', duration: .45, ease: 'power3.in' }, L(4) - .1);
+  const tela = el('#p1', `<div class="cartao" style="left:120px;top:560px;width:840px;padding:14px"><img src="../_motor/obj/painel-vendas-b.png"></div>`);
+  tl.fromTo(tela, { opacity: 0, y: -300, rotationX: 50, rotationY: 30, rotationZ: 8, filter: 'blur(14px)' }, { opacity: 1, y: 0, rotationX: 18, rotationY: -14, rotationZ: -3, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, w(4, 'suporte') - .1);
+  som('whoosh', w(4, 'suporte') - .1); som('drop', w(4, 'suporte') + .45);
+  tl.to(tela, { rotationY: 4, rotationX: 10, duration: 2.6, ease: 'sine.inOut' }, w(4, 'suporte') + .6);
+  tl.set(big, { zIndex: 3 }, 0);
+
+  // 2 · CTA: as janelas da abertura voltam e se fecham uma dentro da outra
+  fundo('#c2', 'azul'); losango('#c2', 160, 640, 760); losango('#c2', 820, -60, 380);
+  cena('#s2', L(5) - .25); camera('#c2', L(5) - .25, K.dur());
+  tl.fromTo('#s2', { clipPath: 'polygon(50% 50%,50% 50%,50% 50%,50% 50%)' }, { clipPath: 'polygon(50% -60%,160% 50%,50% 160%,-60% 50%)', duration: .55, ease: 'power3.in' }, L(5) - .3); som('whoosh', L(5) - .3);
+  cta('#s2', 5, 'Quantas <mark>janelas</mark> a sua loja pode fechar este ano?', { y: 370, fs: 68 });
+  const jj = [['Caixa', 200, 760], ['Estoque', 270, 860], ['Planilha', 340, 960]].map(([n, x, y], k) => {
+    const e = janela('#p2', n, x, y, L(5) + .35 + k * .2); gsap.set(e, { scale: .78 }); e.querySelector('.nome').style.fontSize = '76px'; return e; });
+  tl.to(jj, { x: (k) => 270 - [200, 270, 340][k], y: (k) => 860 - [760, 860, 960][k], duration: .5, ease: 'power3.inOut', stagger: .08 }, w(5, 'fechar') - .1);
+  tl.to(jj.slice(0, 2), { opacity: 0, duration: .3 }, w(5, 'fechar') + .45); som('drop', w(5, 'fechar') + .4);
+  tl.to(jj[2].querySelector('.nome'), { opacity: 0, duration: .15 }, w(5, 'fechar') + .45);
+  const lg = el(jj[2], `<img src="../_motor/logo-dark.png" style="position:absolute;left:100px;top:110px;width:400px;opacity:0">`);
+  tl.to(lg, { opacity: 1, duration: .3 }, w(5, 'fechar') + .55);
+});
+</script></body></html>

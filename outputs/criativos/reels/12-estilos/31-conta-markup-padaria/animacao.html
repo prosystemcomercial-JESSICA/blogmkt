@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Intenção: dono de padaria descobre que somar 30% no custo (markup) não dá 30% de margem: bolo de R$ 10 vendido a R$ 13
+     deixa 23%; para sobrar 30% de verdade, R$ 14,29. No ProSystem, a precificação mostra a fórmula do preço e o custo
+     operacional (telas reais). Estilo: Conta na Tela (ref. @automatizasistemas, Df63H_JR3kg), sem pessoa; padaria em laranja. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: markup não é margem</title>
+<link rel="stylesheet" href="../_motor/kit.css">
+<style>
+.tab{position:absolute;left:120px;top:680px;width:820px;height:520px;border-radius:34px;background:#fff;box-shadow:0 40px 80px rgba(43,20,8,.18);overflow:hidden}
+.tab .cab{position:absolute;left:0;right:0;top:0;height:96px;background:var(--gradL);color:#fff;font-size:52px;font-weight:700}
+.tab .cab span,.lin span{position:absolute}
+.tab .cab span{top:24px}
+.lin{position:absolute;left:0;right:0;height:150px;border-top:3px solid #f3e2d4;display:flex;align-items:center;font-size:56px;color:var(--tinta)}
+.lin .d{left:44px;font-weight:700}.lin .p{left:300px;font-weight:300}.lin .s{right:44px;font-weight:800;font-size:66px}
+.lin .bar{position:absolute;left:560px;top:116px;height:14px;border-radius:7px;background:var(--forte);transform-origin:left}
+.lin.pior{background:rgba(200,32,44,.06)}
+.risco{position:absolute;left:0;bottom:-6px;height:10px;border-radius:5px;background:var(--atencao);transform-origin:left}
+.etq{position:absolute;left:600px;top:600px;width:300px;height:260px;transform-origin:50% 0}
+.etq .corpo{position:absolute;left:10px;top:44px;width:280px;height:170px;border-radius:28px;background:var(--tinta);color:#fff;font-size:84px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 40px rgba(43,20,8,.3)}
+.etq .fio{position:absolute;left:146px;top:0;width:8px;height:56px;border-radius:4px;background:#c9ab93}
+.def{position:absolute;left:150px;width:780px;height:150px;border-radius:34px;background:#fff;box-shadow:0 30px 60px rgba(43,20,8,.16);display:flex;align-items:center;padding:0 40px;font-size:47px;color:var(--tinta);white-space:nowrap}
+.def b{font-weight:800;color:var(--queimado);margin-right:20px}
+</style></head><body class="pad">
+<section class="cena" id="s1"><div class="cam" id="c1"></div></section>
+<section class="cena" id="s2"><div class="cam" id="c2"></div></section>
+<section class="cena" id="s3"><div class="cam" id="c3"></div></section>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>
+const { $, w, linha: L, texto, fala, sai, entra, cena, camera, el, fundo, losango, som, conta, brl, cta } = K;
+const pct = n => Math.round(n) + '%';
+K.inicia(() => {
+  // 1 · a pergunta com o sublinhado desenhado e o bolo com a etiqueta de +30%
+  fundo('#c1', 'creme'); losango('#c1', 780, 1380, 320, 'lj');
+  cena('#s1', 0, L(5) + .3); camera('#c1', 0, L(5) + .3, 1, 1.04);
+  const a = texto('#s1', 'Você soma <b>30%</b> no custo e acha que <span id="gn" style="position:relative;display:inline-block"><b>ganha 30</b><i class="risco deco"></i></span>?', { y: 250, fs: 76, lh: 1.1, cor: 'var(--tinta)' });
+  fala(a, 0, { efeito: 'lado' }); som('whoosh', 0);
+  tl.fromTo('#gn .risco', { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power2.out' }, w(0, 'ganha') + .15); som('tick', w(0, 'ganha') + .15);
+  const bolo = el('#s1', `<div class="obj" style="left:150px;top:640px;width:460px"><img src="../_motor/obj/doce.png"></div>`);
+  entra(bolo, .5, { y: -300, rotation: -30 }, .5); som('drop', .9);
+  const etq = el('#s1', `<div class="etq"><i class="fio deco"></i><div class="corpo">+30%</div></div>`);
+  tl.fromTo(etq, { opacity: 0, rotation: -40, y: -260 }, { opacity: 1, rotation: 10, y: 0, duration: .5, ease: 'back.out(2)' }, w(0, 'soma')); som('pop', w(0, 'soma') + .1);
+  tl.to(etq, { rotation: -8, duration: .55, yoyo: true, repeat: 21, ease: 'sine.inOut' }, w(0, 'soma') + .5);
+  // o bolo e a etiqueta sobem para o canto; a tabela se monta
+  tl.to(bolo, { left: 120, top: 330, width: 230, duration: .5, ease: 'power3.inOut' }, L(1) - .1);
+  tl.to(etq, { left: 620, top: 380, scale: .8, duration: .5, ease: 'power3.inOut' }, L(1) - .1);
+  sai(a, L(1) - .2, { y: -60 });
+  const ex = texto('#s1', 'bolo: custo <b>R$ 10</b>', { y: 570, fs: 52, cor: 'var(--tinta)' }); fala(ex, 1, { efeito: 'lado' });
+  const tab = el('#s1', `<div class="tab"><div class="cab"><span style="left:44px">Somou</span><span style="left:300px">Preço</span><span style="right:44px">Sobra</span></div></div>`);
+  entra(tab, w(1, 'com') - .1, { y: 400 }, .5, 'power3.out'); som('drop', w(1, 'com') + .3);
+  const LIN = [['+30%', 13, 23.08, w(1, 'mais'), w(2, 'vinte')], ['+43%', 14.29, 30, w(3, 'sair'), w(3, 'nove')]];
+  LIN.forEach(([d, p, s, t1, t2], k) => {
+    const l = el(tab, `<div class="lin${k ? '' : ' pior'}" style="top:${96 + k * 150}px"><span class="d">${d}</span><span class="p">R$ 0,00</span><span class="s">0%</span><i class="bar deco" style="width:${s / 30 * 220}px"></i></div>`);
+    tl.fromTo(l, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: .3, ease: 'power3.out' }, t1 - .05); som('tick', t1);
+    conta(l.querySelector('.p'), 10, p, k ? w(3, 'catorze') - .1 : w(1, 'treze') - .1, .5, brl);
+    conta(l.querySelector('.s'), 0, s, t2 - .1, .6, pct);
+    tl.fromTo(l.querySelector('.bar'), { scaleX: 0 }, { scaleX: 1, duration: .6, ease: 'power2.out', immediateRender: false }, t2 - .1);
+    if (!k) { tl.to(l.querySelector('.s'), { color: '#C8202C', scale: 1.15, duration: .2 }, t2 + .3); som('impact', t2 + .2); }
+    else som('ding', t2 + .2);
+  });
+  const so = el(tab, `<div class="abs" style="left:44px;top:420px;font-size:50px;font-weight:300;color:var(--tinta)">dos R$ 13, sobram <b style="font-weight:800">R$ 3</b></div>`);
+  entra(so, w(2, 'sobram') - .1, { y: 30 }, .35); som('pop', w(2, 'sobram'));
+  tl.to(so, { opacity: 0, duration: .2 }, L(3) + .2);
+  const nt = el(tab, `<div class="abs" style="left:44px;top:420px;font-size:50px;font-weight:300;color:var(--tinta)">sobra de <b style="font-weight:800">30% de verdade</b></div>`);
+  entra(nt, w(3, 'verdade') - .1, { y: 30 }, .35);
+  // markup e margem: os dois cartões caem no lugar da tabela
+  tl.to(tab, { y: 900, rotation: 6, opacity: 0, duration: .45, ease: 'power3.in' }, L(4) - .25); som('whoosh', L(4) - .25);
+  sai(ex, L(4) - .25);
+  const d1 = el('#s1', `<div class="def" style="top:720px"><b>Markup</b> o que soma no custo</div>`);
+  const d2 = el('#s1', `<div class="def" style="top:920px"><b>Margem</b> o que sobra do preço</div>`);
+  entra(d1, w(4, 'markup') - .1, { y: -300, scale: 1, rotation: -8 }, .45); som('drop', w(4, 'markup') + .3);
+  entra(d2, w(4, 'margem') - .1, { y: -300, scale: 1, rotation: 8 }, .45); som('drop', w(4, 'margem') + .3);
+  tl.to(etq.querySelector('.corpo'), { scale: 1.1, duration: .2, yoyo: true, repeat: 1 }, w(4, 'markup'));
+
+  // 2 · a tela real da precificação, com a fórmula e o custo operacional
+  fundo('#c2', 'laranja'); losango('#c2', -160, 1240, 420); losango('#c2', 780, 160, 360);
+  cena('#s2', L(5) - .3, L(6) + .2); camera('#c2', L(5) - .3, L(6) + .2);
+  tl.fromTo('#s2', { clipPath: 'circle(0px at 300px 450px)' }, { clipPath: 'circle(1700px at 300px 450px)', duration: .5, ease: 'power3.inOut' }, L(5) - .35); som('whoosh', L(5) - .35);
+  const p = texto('#s2', 'No <b>ProSystem</b>, a <mark>fórmula do preço</mark> já inclui o custo de operar a loja', { y: 300, fs: 64, cor: '#fff' });
+  fala(p, 5, { marcaCor: 'var(--tinta)' });
+  const t1 = el('#s2', `<div class="cartao" style="left:120px;top:820px;width:820px;padding:14px;transform:perspective(1500px) rotateX(14deg) rotateZ(-3deg)"><img src="../_motor/obj/precificacao.png"></div>`);
+  tl.fromTo(t1, { opacity: 0, y: 500, filter: 'blur(14px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: .55, ease: 'power3.out' }, w(5, 'formula') - .1); som('drop', w(5, 'formula') + .4);
+  const t2 = el('#s2', `<div class="cartao" style="left:200px;top:1120px;width:720px;padding:14px;transform:perspective(1500px) rotateX(10deg) rotateZ(2deg)"><img src="../_motor/obj/preco-operacional.png"></div>`);
+  tl.fromTo(t2, { opacity: 0, x: 400, filter: 'blur(14px)' }, { opacity: 1, x: 0, filter: 'blur(0px)', duration: .5, ease: 'power3.out' }, w(5, 'operar') - .1); som('pop', w(5, 'operar'));
+  tl.to([t1, t2], { transform: 'perspective(1500px) rotateX(3deg) rotateZ(0deg)', duration: 2.4, ease: 'sine.inOut', stagger: .3 }, w(5, 'operar') + .4);
+
+  // 3 · CTA: o bolo volta, com a etiqueta virada em pergunta
+  fundo('#c3', 'creme'); losango('#c3', 140, 600, 800, 'lj');
+  cena('#s3', L(6) - .25); camera('#c3', L(6) - .25, K.dur());
+  tl.fromTo('#s3', { y: 1920 }, { y: 0, duration: .5, ease: 'power3.out' }, L(6) - .3); som('whoosh', L(6) - .35);
+  cta('#s3', 6, 'O preço da sua padaria foi feito pelo <mark>markup</mark> ou pela <mark>margem</mark>?', { y: 350, claro: true, padaria: true, fs: 64 });
+  const b2 = el('#s3', `<div class="obj" style="left:170px;top:760px;width:380px"><img src="../_motor/obj/doce.png"></div>`);
+  entra(b2, L(6) + .2, { y: -400, rotation: -30 }, .5); som('drop', L(6) + .6);
+  const e2 = el('#s3', `<div class="etq" style="left:600px;top:760px"><i class="fio deco"></i><div class="corpo">+30%?</div></div>`);
+  tl.fromTo(e2, { opacity: 0, rotation: -40, y: -300 }, { opacity: 1, rotation: 8, y: 0, duration: .5, ease: 'back.out(2)' }, L(6) + .5); som('pop', L(6) + .7);
+  tl.to(e2, { rotation: -8, duration: .5, yoyo: true, repeat: 5, ease: 'sine.inOut' }, L(6) + 1);
+});
+</script></body></html>

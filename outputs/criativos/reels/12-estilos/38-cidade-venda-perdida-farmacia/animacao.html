@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: o cliente pede, não tem, vai embora: o balconista registra a venda perdida e o motivo, e o painel mostra quantas e por quê.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: perda-vendas-lista, perda-vendas-motivo, perda-vendas-painel. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a venda perdida no balcão</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/perda-vendas-lista.js"></script><script src="../_motor/obj/perda-vendas-motivo.js"></script><script src="../_motor/obj/perda-vendas-painel.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["REGISTRO", "MOTIVO", "PAINEL"], ini: () => [L(2), L(3), L(4)],
+  cont: "vendas perdidas", ultima: 4, multidao: 36, semente: 11,
+  telas: [[0, 'perda-vendas-lista'], [L(3), 'perda-vendas-motivo'], [L(4), 'perda-vendas-painel']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: ["perda-vendas-lista", "perda-vendas-motivo"], cta: "Quantas <mark>vendas</mark> a sua farmácia perdeu esta semana?",
+    notas: [[0, "ninguem", "ninguém anotou", "alerta"], [2, "registra", "venda perdida", "ok"], [3, "falta", "falta do produto", ""], [3, "preco", "consulta de preço", ""], [3, "concorrencia", "concorrência", ""], [4, "quantas", "quantas e por quê", "ok"]],
+    cont: () => { Z.sobe(0, 15, w(1, 'todo') - .1, .9, 4); Z.troca(L(4) + .05, "15", "registradas"); } });
+  Z.quadro();
+});
+</script></body></html>

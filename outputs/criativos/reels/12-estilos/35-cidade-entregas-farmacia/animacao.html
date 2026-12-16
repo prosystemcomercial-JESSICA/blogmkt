@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Intenção: sexta à noite, o motoboy volta e ninguém sabe de quem é o troco. No ProSystem a venda sai com o entregador
+     e o troco, na volta você baixa cartão e dinheiro, e o caixa não fecha com entrega pendente.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js.
+     Telas reais no notebook: entrega a domicílio, baixa de entregas e o aviso de entrega pendente (nomes e endereços desfocados).
+     Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o troco das entregas</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/entregas-domicilio.js"></script><script src="../_motor/obj/entregas-lista.js"></script><script src="../_motor/obj/entregas-pendente.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L, som, cta } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['SAÍDA', 'VOLTA', 'CAIXA'], ini: () => [L(2), L(3), L(4)],
+  cont: 'entregas na sexta', ultima: 4, multidao: 36,
+  telas: [[0, 'entregas-domicilio'], [L(3), 'entregas-lista'], [L(4), 'entregas-pendente']] });
+const { voa, nota, troca, sobe, est } = Z;
+// a moto: chega pela rua, para na frente da farmácia, sai e volta
+const moto = Z.moto('#2E6DB4'); const mo = { x: -34, z: 8.2, r: Math.PI / 2 };
+Z.extras.push(() => { moto.position.set(mo.x, 0, mo.z); moto.rotation.y = mo.r; });
+const PARA = [4.6, 3.2];
+
+K.inicia(() => {
+  Z.liga();
+  // 0 · gancho: a moto chega e o troco não fecha
+  voa(0, 2.6, [12, 11, 16], [3.6, .6, 3.4], 'power3.inOut'); som('whoosh', .1);
+  tl.to(mo, { x: PARA[0], duration: 1.7, ease: 'power2.out' }, 0).to(mo, { r: Math.PI, duration: .3 }, 1.6).to(mo, { z: PARA[1], duration: .6, ease: 'power1.out' }, 1.7);
+  som('fs202530', .3, -22);
+  nota('troco?', [PARA[0], 2.4, PARA[1]], w(0, 'troco') - .15, L(1) - .1, { cls: 'alerta', dy: -230, som: 'kenney-interface-bong-001' });
+  // 1 · nove entregas e um caderno
+  voa(L(1) - .2, 1.6, [4, 10, 17], [0, 1.4, -.5]);
+  sobe(0, 9, w(1, 'nove') - .1, .9, 4);
+  nota('caderno', [-1.6, 1.3, -1.6], w(1, 'caderno') - .15, L(2) - .25, { cls: 'alerta', dy: -260 });
+  // 2 · SAÍDA: a venda sai com o entregador e o troco (tela real)
+  Z.abre(L(2)); voa(L(2) - .02, 1.1, [-1.3, 4.4, 5.8], [-1.6, 1.55, -1.8]); Z.mostraNote(L(2) + .3);
+  troca(L(2) + .05, '9', 'saem com troco');
+  nota('entregador', [-2.0, 1.9, -2.0], w(2, 'entregador') - .1, L(3) - .2, { dx: -120, dy: -260 });
+  nota('troco para levar', [-1.4, 1.8, -2.0], w(2, 'troco') - .1, L(3) - .2, { cls: 'ok', dx: 120, dy: -140, som: 'kenney-interface-select-003' });
+  tl.to(mo, { z: 8.2, duration: .5 }, w(2, 'levar')).to(mo, { r: -Math.PI / 2, duration: .3 }, w(2, 'levar') + .4).to(mo, { x: 40, duration: 1.5, ease: 'power1.in' }, w(2, 'levar') + .5);
+  // 3 · VOLTA: a moto volta e você baixa cartão e dinheiro
+  tl.set(mo, { x: 40, z: 8.2, r: -Math.PI / 2 }, L(3) - .5);
+  tl.fromTo('#flash', { opacity: 0 }, { opacity: .95, duration: .15 }, L(3) - .35).to('#flash', { opacity: 0, duration: .4 }, L(3) - .15);
+  tl.set(est, { opFachada: 1 }, L(3) - .2); tl.set(Z.cam, { px: 12, py: 11, pz: 16, tx: 3.6, ty: .6, tz: 3.4 }, L(3) - .2); som('whoosh', L(3) - .3);
+  tl.to(mo, { x: PARA[0], duration: 1.0, ease: 'power2.out' }, L(3) - .2).to(mo, { r: 0, duration: .3 }, L(3) + .7).to(mo, { z: PARA[1], duration: .4 }, L(3) + .8);
+  troca(L(3) + .05, '9', 'voltaram');
+  Z.abre(w(3, 'baixa') - .05); voa(w(3, 'baixa') - .05, .9, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9], 'sine.inOut');
+  nota('cartão', [-2.0, 1.75, -2.0], w(3, 'cartao') - .1, L(4) - .2, { dx: -140, dy: -330, som: 'kenney-interface-select-001' });
+  nota('dinheiro', [-1.4, 1.75, -2.0], w(3, 'dinheiro') - .1, L(4) - .2, { dx: 140, dy: -220, som: 'kenney-interface-select-001' });
+  nota('quem pagou e quanto', [-1.7, 1.6, -2.0], w(3, 'quanto') - .2, L(4) - .2, { cls: 'ok', dy: -110, som: 'fs209578' });
+  // 4 · CAIXA: não fecha com entrega pendente
+  troca(L(4) + .05, '9 de 9', 'entregas baixadas');
+  voa(L(4) - .1, 1.6, [-1.5, 3.0, 3.0], [-1.65, 1.55, -1.9], 'sine.inOut');
+  nota('entrega pendente', [-1.7, 1.75, -2.0], w(4, 'pendente') - .15, L(5) - .15, { cls: 'alerta', dy: -260, som: 'kenney-interface-bong-001' });
+  // 5 · CTA: a cidade de novo, com a moto parada na porta
+  voa(L(5) - .3, 1.8, [9, 17, 24], [1, 1.6, -1]); som('whoosh', L(5) - .3);
+  voa(L(5) + 1.5, K.dur() - L(5) - 1.5, [8, 16, 22], [1, 1.6, -1], 'sine.inOut');
+  cta('#cta', 5, 'Quem acerta o <mark>troco das entregas</mark> na sua farmácia?', { claro: true, y: 370, fs: 66 });
+  Z.quadro();
+});
+</script></body></html>

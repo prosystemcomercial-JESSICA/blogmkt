@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: mais gente e o faturamento parado: o painel mostra atendimentos, ticket médio da venda e do lucro e a evolução mês a mês.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: painel-delivery. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o ticket médio</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/painel-delivery.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'geral', placa: 'SUA LOJA', abas: ["ATENDIMENTOS", "TICKET", "EVOLUÇÃO"], ini: () => [L(2), L(3), L(4)],
+  cont: "clientes por dia", ultima: 4, multidao: 36, semente: 71,
+  telas: [[0, 'painel-delivery']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 8, zoom: [], cta: "Você sabe o <mark>ticket médio</mark> da sua loja?",
+    notas: [[0, "faturamento", "faturamento parado", "alerta"], [1, "ticket", "ticket médio", "ok"], [2, "atendimentos", "atendimentos", ""], [3, "venda", "da venda", ""], [3, "lucro", "do lucro", "ok"], [4, "evolucao", "evolução", "ok"]],
+    cont: () => { Z.sobe(0, 140, w(0, 'gente') - .1, .9, 4); Z.troca(L(3) + .05, "ticket", "médio"); Z.troca(L(4) + .05, "mês a mês", "evolução"); } });
+  Z.quadro();
+});
+</script></body></html>

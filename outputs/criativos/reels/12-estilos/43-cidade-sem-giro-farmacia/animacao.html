@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: produto parado há meses: lista por dias sem giro e grupo, e o painel com estoque excedente e ruptura.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: dias-sem-giro, painel-estoque. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o remédio parado na prateleira</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/dias-sem-giro.js"></script><script src="../_motor/obj/painel-estoque.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["SEM GIRO", "FILTRO", "PAINEL"], ini: () => [L(2), L(3), L(4)],
+  cont: "dias sem venda", ultima: 4, multidao: 36, semente: 53,
+  telas: [[0, 'dias-sem-giro'], [L(4), 'painel-estoque']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: ["dias-sem-giro", "painel-estoque"], cta: "Quanto dinheiro está <mark>parado na prateleira</mark> da sua farmácia?",
+    notas: [[0, "seis", "6 meses parado", "alerta"], [1, "vencer", "perto de vencer", "alerta"], [2, "dias", "dias sem venda", "ok"], [3, "grupo", "grupo", ""], [3, "dias", "dias", ""], [3, "pronta", "lista pronta", "ok"], [4, "excedente", "estoque excedente", ""], [4, "ruptura", "ruptura", "alerta"]],
+    cont: () => { Z.sobe(0, 180, w(0, 'seis') - .1, .9, 4); Z.troca(L(4) + .05, "excedente", "e ruptura"); } });
+  Z.quadro();
+});
+</script></body></html>

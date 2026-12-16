@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: caixa com R$ 50 a menos: o fechamento mostra fundo, vendas, sangrias e cada forma de pagamento, informado contra vendido.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: fechamento-caixa, whats-fechamento. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o caixa que não bate</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/fechamento-caixa.js"></script><script src="../_motor/obj/whats-fechamento.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["FECHAMENTO", "PAGAMENTOS", "CONFERÊNCIA"], ini: () => [L(2), L(3), L(4)],
+  cont: "diferença no caixa", ultima: 4, multidao: 36, semente: 41, cartaz: ["HOJE", "PÃO DE", "QUEIJO"],
+  telas: [[0, 'fechamento-caixa'], [L(3), 'whats-fechamento'], [L(4), 'fechamento-caixa']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "O caixa da sua padaria <mark>bate todo dia</mark>?",
+    notas: [[1, "troco", "troco?", "alerta"], [1, "sangria", "sangria?", "alerta"], [1, "erro", "erro?", "alerta"], [2, "fundo", "fundo", ""], [2, "vendas", "vendas", ""], [2, "sangrias", "sangrias", ""], [3, "dinheiro", "dinheiro", ""], [3, "cartao", "cartão", ""], [3, "pix", "PIX", ""], [4, "informado", "informado", ""], [4, "vendeu", "vendido", "ok"]],
+    cont: () => { Z.troca(L(0) + .05, "- R$ 50", "diferença no caixa"); Z.troca(L(4) + .05, "informado", "x vendido"); } });
+  Z.quadro();
+});
+</script></body></html>

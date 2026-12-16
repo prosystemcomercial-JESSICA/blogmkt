@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: produto vencido sem ninguém ver: o aviso de produtos a vencer chega no WhatsApp, com a antecedência escolhida (planos Plus).
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: whats-config. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o remédio que venceu na prateleira</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/whats-config.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["AVISO", "ANTECEDÊNCIA", "MAIS AVISOS"], ini: () => [L(2), L(3), L(4)],
+  cont: "dias para vencer", ultima: 4, multidao: 36, semente: 83,
+  telas: [[0, 'whats-config']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: ["whats-config"], cta: "Quantos produtos <mark>vencem</mark> na sua farmácia este mês?",
+    notas: [[0, "venceu", "venceu", "alerta"], [1, "olho", "no olho", "alerta"], [2, "vencer", "produtos a vencer", "ok"], [3, "trinta", "30 dias antes", "ok"], [4, "compras", "compras", ""], [4, "inventario", "inventário", ""], [4, "alteracoes", "alterações", ""]],
+    cont: () => { Z.troca(L(0) + .05, "0", "dias para vencer"); Z.troca(L(3) + .05, "30", "dias de antecedência"); } });
+  Z.quadro();
+});
+</script></body></html>

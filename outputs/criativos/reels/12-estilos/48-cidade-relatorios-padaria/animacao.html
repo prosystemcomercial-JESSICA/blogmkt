@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: dono que liga para saber quanto vendeu: escolhe os relatórios que chegam no WhatsApp, todo dia ou a cada fechamento.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: whats-config, whats-fechamento. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, os relatórios no WhatsApp</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/whats-config.js"></script><script src="../_motor/obj/whats-fechamento.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["ESCOLHA", "RELATÓRIOS", "QUANDO"], ini: () => [L(2), L(3), L(4)],
+  cont: "ligações por dia", ultima: 4, multidao: 36, semente: 101, cartaz: ["HOJE", "PÃO", "FRANCÊS"],
+  telas: [[0, 'whats-config'], [L(4), 'whats-fechamento']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "Qual relatório você quer receber <mark>da sua padaria</mark> amanhã?",
+    notas: [[0, "vendeu", "quanto vendeu?", "alerta"], [1, "telefone", "ao telefone", "alerta"], [2, "relatorios", "relatórios", "ok"], [3, "resumo", "resumo de vendas", ""], [3, "grupo", "vendas por grupo", ""], [3, "fechamento", "fechamento", ""], [4, "todo", "todo dia", "ok"]],
+    cont: () => { Z.sobe(0, 8, w(1, 'telefone') - .1, .9, 4); Z.troca(L(2) + .05, "0", "ligações por dia"); } });
+  Z.quadro();
+});
+</script></body></html>

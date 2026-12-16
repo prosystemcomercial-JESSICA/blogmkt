@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: ninguém media a entrega: pedido sai com entregador e troco, baixa na volta e painel com tempo médio e ticket médio.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: entregas-domicilio, entregas-lista, painel-delivery. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a entrega do pão da tarde</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/entregas-domicilio.js"></script><script src="../_motor/obj/entregas-lista.js"></script><script src="../_motor/obj/painel-delivery.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["SAÍDA", "VOLTA", "PAINEL"], ini: () => [L(2), L(3), L(4)],
+  cont: "minutos de espera", ultima: 4, multidao: 36, semente: 61, cartaz: ["PEÇA", "PÃO DA", "TARDE"],
+  telas: [[0, 'entregas-domicilio'], [L(3), 'entregas-lista'], [L(4), 'painel-delivery']] });
+const moto = Z.moto('#C2410C'); moto.position.set(4.6, 0, 3.2);
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "Quanto tempo leva a <mark>entrega</mark> da sua padaria?",
+    notas: [[0, "espera", "quanto tempo?", "alerta"], [1, "media", "sem medir", "alerta"], [2, "entregador", "entregador", ""], [2, "troco", "troco", "ok"], [3, "baixa", "baixa do pagamento", "ok"], [4, "tempo", "tempo médio", ""], [4, "ticket", "ticket médio", "ok"]],
+    cont: () => { Z.sobe(0, 50, w(0, 'espera') - .1, .9, 4); Z.troca(L(4) + .05, "tempo médio", "de entrega"); } });
+  Z.quadro();
+});
+</script></body></html>

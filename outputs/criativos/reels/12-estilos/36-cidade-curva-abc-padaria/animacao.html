@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- Intenção: sobrava bolo e faltava pão: a curva ABC mostra o que paga as contas e ajusta mínimo e máximo.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
+     Telas reais no notebook: curva-abc. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a curva ABC da padaria</title>
+<link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
+</head><body>
+<script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
+<script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
+<script src="../_motor/obj/curva-abc.js"></script>
+<script src="../_motor/cidade.js"></script>
+<script>
+const { w, linha: L } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["CURVA ABC", "CURVA A", "ESTOQUE"], ini: () => [L(2), L(3), L(4)],
+  cont: "itens na vitrine", ultima: 4, multidao: 36, semente: 11, cartaz: ["HOJE", "PÃO", "QUENTINHO"],
+  telas: [[0, 'curva-abc']] });
+
+K.inicia(() => {
+  Z.padrao({ clientes: 6, zoom: [], cta: "Qual é o produto <mark>curva A</mark> da sua padaria?",
+    notas: [[1, "bolo", "sobrou bolo", "alerta"], [1, "faltava", "faltou pão", "alerta"], [2, "curva", "curva ABC", ""], [3, "oitenta", "A = 80%", "ok"], [4, "minimo", "mínimo e máximo", "ok"]],
+    cont: () => { Z.sobe(0, 120, w(1, 'bolo') - .1, .9, 4); Z.troca(L(3) + .05, "80%", "do faturamento"); Z.troca(L(4) + .05, "mín. e máx.", "por curva"); } });
+  Z.quadro();
+});
+</script></body></html>

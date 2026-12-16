@@ -10,5 +10,5 @@ const [pasta, saida, ...ts] = process.argv.slice(2);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'q')), arqs = [];
   for (const t of ts) { await p.evaluate(t => { tl.time(+t); }, t); const f = path.join(tmp, t + '.png'); await p.screenshot({ path: f }); arqs.push(f); }
   await b.close();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', ...arqs.flatMap(f => ['-i', f]), '-filter_complex', arqs.map((_, i) => `[${i}]scale=540:-1[v${i}]`).join(';') + ';' + arqs.map((_, i) => `[v${i}]`).join('') + `hstack=${arqs.length}`, saida]);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...arqs.flatMap(f => ['-i', f]), '-filter_complex', arqs.map((_, i) => `[${i}]scale=540:-1[v${i}]`).join(';') + ';' + arqs.map((_, i) => `[v${i}]`).join('') + (arqs.length > 1 ? `hstack=${arqs.length}` : 'null'), saida]);
 })();
