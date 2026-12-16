@@ -1,0 +1,927 @@
+[
+  {
+    "origem_id": "carrossel-geral-suporte-domingo",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Suporte de sistema no fim de semana",
+    "data": "2026-12-20",
+    "hora": "18:00",
+    "legenda": "Suporte de sistema no fim de semana: a loja abre no sábado e no domingo, e o fim de ano traz horário estendido e fila no caixa. Se o sistema para nesse momento, a pergunta é uma só: quem atende?\n\nO suporte da ProSystem é humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo. Sem robô, com gente que conhece o sistema.\n\nSão mais de 600 clientes e mais de 16 anos de experiência. Se você está revendo o sistema da sua loja para 2027, pergunte primeiro quem atende no domingo.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #suporte",
+    "primeiro_comentario": "O suporte do sistema da sua loja atende no domingo?",
+    "alt": "Carrossel azul em seis páginas sobre suporte no fim de semana: loja aberta precisa de suporte aberto, sem robô, das 7h às 22h, inclusive sábado e domingo.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-suporte-domingo-1.jpg",
+      "instagram/midia/carrossel-geral-suporte-domingo-2.jpg",
+      "instagram/midia/carrossel-geral-suporte-domingo-3.jpg",
+      "instagram/midia/carrossel-geral-suporte-domingo-4.jpg",
+      "instagram/midia/carrossel-geral-suporte-domingo-5.jpg",
+      "instagram/midia/carrossel-geral-suporte-domingo-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação 981542b9"
+  },
+  {
+    "origem_id": "carrossel-padaria-fechamento-caixa",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Fechamento de caixa na padaria",
+    "data": "2026-12-24",
+    "hora": "18:00",
+    "legenda": "Fechamento de caixa na padaria: no fim de um dia cheio, faltou dinheiro e ninguém sabe explicar. Na maioria das vezes, a diferença está escondida em três lugares: formas de pagamento somadas juntas, caixas misturados e caixa de ontem que ficou pendente.\n\nConferir separado por Pix, cartão e dinheiro, caixa por caixa, encurta a procura e mostra onde a diferença nasceu.\n\nNo ProSystem, o fechamento confere cada forma de pagamento, aceita caixas simultâneos e avisa quando há caixa pendente. Em 2027, o fim do dia termina com a conta batendo.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #caixa",
+    "primeiro_comentario": "Na sua padaria, quanto tempo leva para fechar o caixa no fim do dia?",
+    "alt": "Carrossel laranja em seis páginas sobre fechamento de caixa na padaria: formas de pagamento somadas, caixas misturados, caixa pendente e o fechamento do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-fechamento-caixa-1.jpg",
+      "instagram/midia/carrossel-padaria-fechamento-caixa-2.jpg",
+      "instagram/midia/carrossel-padaria-fechamento-caixa-3.jpg",
+      "instagram/midia/carrossel-padaria-fechamento-caixa-4.jpg",
+      "instagram/midia/carrossel-padaria-fechamento-caixa-5.jpg",
+      "instagram/midia/carrossel-padaria-fechamento-caixa-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 7f157460"
+  },
+  {
+    "origem_id": "carrossel-farmacia-encomendas",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Registro de encomendas na farmácia",
+    "data": "2026-12-25",
+    "hora": "18:00",
+    "legenda": "Registro de encomendas na farmácia: \"não tenho, mas chega\" é uma promessa. Quando ela fica num papel no balcão, a encomenda se perde entre um turno e outro, o pedido ao distribuidor sai sem o item e o cliente acaba comprando em outro lugar.\n\nNo ProSystem, a encomenda é registrada no próprio caixa. Na hora de montar a compra, dá para filtrar o que foi encomendado, e o sistema avisa quando o produto tem estoque. Assim, alguém liga para o cliente antes que ele desista.\n\nEm 2027, cada venda que não se perde conta no fim do mês.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #encomendas",
+    "primeiro_comentario": "Quantas encomendas a sua farmácia anotou no papel este mês?",
+    "alt": "Carrossel azul em seis páginas sobre encomendas na farmácia: o papel que some, a compra que esquece o item, o cliente que não fica sabendo, e o registro de encomendas no caixa do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-encomendas-1.jpg",
+      "instagram/midia/carrossel-farmacia-encomendas-2.jpg",
+      "instagram/midia/carrossel-farmacia-encomendas-3.jpg",
+      "instagram/midia/carrossel-farmacia-encomendas-4.jpg",
+      "instagram/midia/carrossel-farmacia-encomendas-5.jpg",
+      "instagram/midia/carrossel-farmacia-encomendas-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 11732d3f"
+  },
+  {
+    "origem_id": "carrossel-padaria-perda-de-vendas",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Perda de vendas na padaria",
+    "data": "2026-12-26",
+    "hora": "18:00",
+    "legenda": "Perda de vendas na padaria: o cliente pede o pão das 7h, ouve \"acabou\" e leva o café, o leite e o pão para outro lugar. Essa venda nunca aparece no caixa, por isso parece que não existiu.\n\nDá para medir. Quando o item sai da venda, o atendente registra o motivo: acabou, preço, desistência. O relatório mostra o que mais falta e em que horário, e ajuda a acertar a fornada e a compra.\n\nNo ProSystem, o indicador de perda de vendas guarda o motivo de cada exclusão e mostra relatório e gráfico por motivo. Em 2027, a venda perdida vira informação para produzir melhor.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #perdadevendas",
+    "primeiro_comentario": "Qual produto mais acaba antes da hora na sua padaria?",
+    "alt": "Carrossel laranja em seis páginas com fotos de padaria: o pão que acabou, o motivo que ninguém anota, a fornada pelo costume e o indicador de perda de vendas do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-perda-de-vendas-1.jpg",
+      "instagram/midia/carrossel-padaria-perda-de-vendas-2.jpg",
+      "instagram/midia/carrossel-padaria-perda-de-vendas-3.jpg",
+      "instagram/midia/carrossel-padaria-perda-de-vendas-4.jpg",
+      "instagram/midia/carrossel-padaria-perda-de-vendas-5.jpg",
+      "instagram/midia/carrossel-padaria-perda-de-vendas-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 40c71236"
+  },
+  {
+    "origem_id": "carrossel-geral-fechar-o-ano",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Três conferências para fechar o ano da loja",
+    "data": "2026-12-27",
+    "hora": "18:00",
+    "legenda": "Fechar o ano da loja não precisa ser complicado. Três conferências já deixam 2027 começar mais leve: as notas emitidas contra o seu CNPJ, o estoque que ficou parado em 2026 e o caixa sem pendência.\n\nNota sem entrada no sistema confunde estoque e fiscal. Produto parado é dinheiro que não volta. E caixa pendente acumula diferença que ninguém consegue explicar em fevereiro.\n\nNo ProSystem, o Gerencial lista as notas da SEFAZ, a tela de produtos mostra os dias sem giro e o fechamento avisa quando há caixa pendente.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #fimdeano",
+    "primeiro_comentario": "Qual dessas três conferências você ainda não fez este ano?",
+    "alt": "Carrossel azul de instrução em seis páginas: as desculpas para não arrumar a loja no fim do ano e três conferências (notas, estoque parado e caixa) para começar 2027.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-fechar-o-ano-1.jpg",
+      "instagram/midia/carrossel-geral-fechar-o-ano-2.jpg",
+      "instagram/midia/carrossel-geral-fechar-o-ano-3.jpg",
+      "instagram/midia/carrossel-geral-fechar-o-ano-4.jpg",
+      "instagram/midia/carrossel-geral-fechar-o-ano-5.jpg",
+      "instagram/midia/carrossel-geral-fechar-o-ano-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação b595de9c"
+  },
+  {
+    "origem_id": "carrossel-farmacia-sem-giro",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Produtos sem giro e estoque em excesso na farmácia",
+    "data": "2026-12-28",
+    "hora": "18:00",
+    "legenda": "Produtos sem giro na farmácia: o estoque parado não aparece no caixa, mas aparece na conta do fornecedor. É dinheiro que já saiu e não volta enquanto o produto estiver na prateleira.\n\nFechar 2026 olhando para esses itens ajuda a começar 2027 com a compra mais leve. O caminho tem três passos: listar o que está sem giro, separar o que está em excesso e decidir o destino de cada item antes do próximo pedido.\n\nNo ProSystem, a tela mostra os dias sem giro de cada produto, e os relatórios apontam os itens parados e em excesso.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #estoqueparado",
+    "primeiro_comentario": "Qual produto está há mais tempo parado na prateleira da sua farmácia?",
+    "alt": "Carrossel azul de instrução em seis páginas: as desculpas para não olhar o estoque parado e três passos para resolver, com o relatório de dias sem giro do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-sem-giro-1.jpg",
+      "instagram/midia/carrossel-farmacia-sem-giro-2.jpg",
+      "instagram/midia/carrossel-farmacia-sem-giro-3.jpg",
+      "instagram/midia/carrossel-farmacia-sem-giro-4.jpg",
+      "instagram/midia/carrossel-farmacia-sem-giro-5.jpg",
+      "instagram/midia/carrossel-farmacia-sem-giro-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 91185a58"
+  },
+  {
+    "origem_id": "carrossel-padaria-sem-giro",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Produtos de revenda sem giro na padaria",
+    "data": "2026-12-29",
+    "hora": "18:00",
+    "legenda": "Produtos sem giro na padaria: a revenda (bebidas, biscoitos, mercearia) costuma ser comprada por oferta ou por prazo do vendedor, e parte dela fica parada na prateleira por meses.\n\nEm janeiro, com o caixa mais apertado depois das festas, esse estoque faz falta. O caminho é listar o que está sem giro, comparar com a média de venda e cortar do pedido o que não sai.\n\nNo ProSystem, a tela mostra os dias sem giro de cada produto, e os relatórios apontam itens parados e em excesso. Em 2027, a compra da padaria segue o que o cliente leva.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #estoqueparado",
+    "primeiro_comentario": "Qual item da mercearia está há mais tempo parado na sua padaria?",
+    "alt": "Carrossel laranja de instrução em seis páginas: as desculpas para comprar revenda demais e três passos para cortar o estoque parado, com o relatório de dias sem giro do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-sem-giro-1.jpg",
+      "instagram/midia/carrossel-padaria-sem-giro-2.jpg",
+      "instagram/midia/carrossel-padaria-sem-giro-3.jpg",
+      "instagram/midia/carrossel-padaria-sem-giro-4.jpg",
+      "instagram/midia/carrossel-padaria-sem-giro-5.jpg",
+      "instagram/midia/carrossel-padaria-sem-giro-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 743d34e1"
+  },
+  {
+    "origem_id": "carrossel-farmacia-painel-2026",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Painel de indicadores da farmácia",
+    "data": "2026-12-30",
+    "hora": "18:00",
+    "legenda": "Painel de indicadores na farmácia: no fim do ano, todo dono quer saber se a loja cresceu. A resposta costuma estar espalhada em relatórios de vendas, estoque e financeiro que ninguém tem tempo de abrir.\n\nTrês perguntas ajudam a fechar 2026: as vendas cresceram? O estoque cresceu mais rápido que elas? E, no financeiro, quanto sobrou de verdade?\n\nNo ProSystem, o painel de indicadores junta vendas, estoque, financeiro, compras e delivery, com filtro por período. O painel faz parte dos planos Plus. É o jeito mais rápido de entrar em 2027 sabendo de onde você parte.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #indicadores",
+    "primeiro_comentario": "Se alguém perguntar hoje quanto sua farmácia vendeu em 2026, você responde em quanto tempo?",
+    "alt": "Carrossel azul em seis páginas com fotos de farmácia: vendas, estoque e financeiro para provar o crescimento de 2026, e o painel de indicadores do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-painel-2026-1.jpg",
+      "instagram/midia/carrossel-farmacia-painel-2026-2.jpg",
+      "instagram/midia/carrossel-farmacia-painel-2026-3.jpg",
+      "instagram/midia/carrossel-farmacia-painel-2026-4.jpg",
+      "instagram/midia/carrossel-farmacia-painel-2026-5.jpg",
+      "instagram/midia/carrossel-farmacia-painel-2026-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 08a95633"
+  },
+  {
+    "origem_id": "carrossel-padaria-recebimento",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Recebimento de mercadorias com conferência na padaria",
+    "data": "2026-12-31",
+    "hora": "18:00",
+    "legenda": "Recebimento de mercadorias na padaria: o fornecedor chega no meio da manhã, o balcão está cheio e a nota é assinada sem contar. Se faltou mercadoria, o estoque do sistema fica maior que o real, e ninguém percebe até faltar na produção.\n\nA conferência às cegas resolve: quem recebe conta o que chegou, sem olhar a nota, e o sistema compara.\n\nNo ProSystem, o recebimento com conferência aponta as divergências e não confirma a entrada no estoque até a diferença ser resolvida. Em 2027, cada fardo que falta é cobrado na hora.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #recebimento",
+    "primeiro_comentario": "Na sua padaria, quem recebe a mercadoria conta antes de assinar a nota?",
+    "alt": "Carrossel laranja em seis páginas sobre recebimento na padaria: a nota assinada sem contar, o estoque fantasma e a conferência com trava de entrada do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-recebimento-1.jpg",
+      "instagram/midia/carrossel-padaria-recebimento-2.jpg",
+      "instagram/midia/carrossel-padaria-recebimento-3.jpg",
+      "instagram/midia/carrossel-padaria-recebimento-4.jpg",
+      "instagram/midia/carrossel-padaria-recebimento-5.jpg",
+      "instagram/midia/carrossel-padaria-recebimento-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 3e4d21d6"
+  },
+  {
+    "origem_id": "carrossel-farmacia-curva-abc",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Curva ABC na farmácia",
+    "data": "2027-01-01",
+    "hora": "18:00",
+    "legenda": "Curva ABC na farmácia: nem todo produto pesa igual no seu caixa. Poucos itens respondem pela maior parte do faturamento, e são eles que não podem faltar. Do outro lado, muitos itens vendem pouco e ocupam espaço, tempo de conferência e dinheiro de compra.\n\nComeçar 2027 sabendo quem é quem muda o jeito de comprar e de conferir: a curva A primeiro, com estoque mínimo respeitado; o resto com mais calma.\n\nNo ProSystem, a curva ABC e XYZ classifica os itens por valor, quantidade e criticidade, para você saber onde está o dinheiro da farmácia.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #curvaabc",
+    "primeiro_comentario": "Você sabe quais são os 10 produtos que mais pesam no faturamento da sua farmácia?",
+    "alt": "Carrossel azul em seis páginas sobre a curva ABC na farmácia: poucos itens sustentam o faturamento, muitos quase não vendem, e a compra de 2027 começa pela curva A.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-curva-abc-1.jpg",
+      "instagram/midia/carrossel-farmacia-curva-abc-2.jpg",
+      "instagram/midia/carrossel-farmacia-curva-abc-3.jpg",
+      "instagram/midia/carrossel-farmacia-curva-abc-4.jpg",
+      "instagram/midia/carrossel-farmacia-curva-abc-5.jpg",
+      "instagram/midia/carrossel-farmacia-curva-abc-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 32eb218f"
+  },
+  {
+    "origem_id": "carrossel-geral-depoimento-paulo",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Depoimento de cliente: o programa que resolveu",
+    "data": "2027-01-03",
+    "hora": "18:00",
+    "legenda": "Sistema de loja se mede no dia a dia da equipe. O Paulo contou no Google que já teve outros programas, e que o único de que os funcionários não reclamam é o da ProSystem. Obrigado, Paulo.\n\nEle destacou o suporte na hora que precisa e o telefone direto com o técnico responsável. Nosso suporte é humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo.\n\nSão mais de 600 clientes e mais de 16 anos de experiência. Se você está revendo o sistema da sua loja para 2027, comece perguntando o que a sua equipe acha do atual.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #depoimento",
+    "primeiro_comentario": "O que a sua equipe mais reclama no sistema que vocês usam hoje?",
+    "alt": "Carrossel azul em seis páginas com o depoimento do Paulo Siqueira no Google: já teve outros sistemas, a ProSystem foi o que resolveu na loja, com suporte e telefone direto com o técnico.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-depoimento-paulo-1.jpg",
+      "instagram/midia/carrossel-geral-depoimento-paulo-2.jpg",
+      "instagram/midia/carrossel-geral-depoimento-paulo-3.jpg",
+      "instagram/midia/carrossel-geral-depoimento-paulo-4.jpg",
+      "instagram/midia/carrossel-geral-depoimento-paulo-5.jpg",
+      "instagram/midia/carrossel-geral-depoimento-paulo-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação 04874cff"
+  },
+  {
+    "origem_id": "carrossel-farmacia-whatsapp",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Avisos do sistema no WhatsApp para o dono da farmácia",
+    "data": "2027-01-04",
+    "hora": "18:00",
+    "legenda": "Avisos no WhatsApp para o dono da farmácia: quem tem loja conhece a ligação do fim do dia. \"Como foi o caixa?\", \"Pagou o boleto?\", \"Batemos a meta?\". Com férias de janeiro na equipe, essa ligação fica ainda mais frequente.\n\nCom os avisos do ProSystem, o resumo chega no WhatsApp: fechamento de caixa, vendas, contas, metas, compras, inventário e logins, para os usuários que você escolher. A função faz parte da versão Plus.\n\nEm 2027, dá para acompanhar a farmácia sem estar dentro dela o tempo todo.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #whatsapp",
+    "primeiro_comentario": "Quantas vezes por dia você liga para a farmácia para saber como estão as coisas?",
+    "alt": "Carrossel azul de instrução em seis páginas: o dono que liga para a loja no fim do dia e três passos para configurar os avisos no WhatsApp do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-whatsapp-1.jpg",
+      "instagram/midia/carrossel-farmacia-whatsapp-2.jpg",
+      "instagram/midia/carrossel-farmacia-whatsapp-3.jpg",
+      "instagram/midia/carrossel-farmacia-whatsapp-4.jpg",
+      "instagram/midia/carrossel-farmacia-whatsapp-5.jpg",
+      "instagram/midia/carrossel-farmacia-whatsapp-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 8424ade4"
+  },
+  {
+    "origem_id": "carrossel-padaria-curva-abc",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Curva ABC na padaria",
+    "data": "2027-01-05",
+    "hora": "18:00",
+    "legenda": "Curva ABC na padaria: poucos produtos respondem pela maior parte do faturamento. Em muitas padarias, é o pão francês, o café e os frios. Se um deles falta, o dia inteiro sente.\n\nAo mesmo tempo, muitos itens vendem pouco e ocupam espaço na vitrine e dinheiro na compra. Saber quem é quem ajuda a planejar a produção e o pedido de janeiro, com a curva A sempre protegida.\n\nNo ProSystem, a curva ABC e XYZ classifica os itens por valor, quantidade e criticidade. Em 2027, a atenção vai primeiro para o que sustenta a padaria.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #curvaabc",
+    "primeiro_comentario": "Se você tivesse que escolher 3 produtos que não podem faltar na sua padaria, quais seriam?",
+    "alt": "Carrossel laranja em seis páginas com fotos de padaria sobre a curva ABC: os itens que sustentam o caixa, os que vendem pouco e o planejamento de janeiro.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-curva-abc-1.jpg",
+      "instagram/midia/carrossel-padaria-curva-abc-2.jpg",
+      "instagram/midia/carrossel-padaria-curva-abc-3.jpg",
+      "instagram/midia/carrossel-padaria-curva-abc-4.jpg",
+      "instagram/midia/carrossel-padaria-curva-abc-5.jpg",
+      "instagram/midia/carrossel-padaria-curva-abc-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 2aa8a26e"
+  },
+  {
+    "origem_id": "carrossel-padaria-auditoria",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Auditoria de preço e acessos na padaria",
+    "data": "2027-01-06",
+    "hora": "18:00",
+    "legenda": "Auditoria na padaria: o preço do pão aparece diferente no caixa e ninguém sabe quem alterou. Quando a equipe toda usa o mesmo login, essa pergunta não tem resposta.\n\nO caminho começa simples: um login para cada pessoa, funções sensíveis (preço, estorno, cancelamento) protegidas e o registro de alterações conferido antes de qualquer conversa com a equipe.\n\nNo ProSystem, a auditoria registra quem acessou ou alterou as funções protegidas. Em 2027, com gente de férias e equipe nova no balcão, isso protege a padaria e quem trabalha certo.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #auditoria",
+    "primeiro_comentario": "Na sua padaria, cada pessoa tem o seu login ou todo mundo usa o mesmo?",
+    "alt": "Carrossel laranja de instrução em seis páginas: o preço que muda sem responsável e três passos para ter login individual e registro de alterações no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-auditoria-1.jpg",
+      "instagram/midia/carrossel-padaria-auditoria-2.jpg",
+      "instagram/midia/carrossel-padaria-auditoria-3.jpg",
+      "instagram/midia/carrossel-padaria-auditoria-4.jpg",
+      "instagram/midia/carrossel-padaria-auditoria-5.jpg",
+      "instagram/midia/carrossel-padaria-auditoria-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 3343cd43"
+  },
+  {
+    "origem_id": "carrossel-padaria-combos",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Combos e kits na padaria",
+    "data": "2027-01-07",
+    "hora": "18:00",
+    "legenda": "Combos na padaria: café com pão na chapa, kit de lanche, leve 3, pague 2. Quando o combo é anunciado na lousa e calculado de cabeça, cada atendente cobra de um jeito e o estoque não baixa os itens certos.\n\nCadastrar o combo no sistema antes de anunciar resolve as duas coisas: o preço sai igual em todos os caixas e cada item vendido sai do estoque.\n\nNo ProSystem, dá para cadastrar leve e pague, desconto progressivo, kits, bônus e produtos vinculados. Em 2027, a promoção do café da manhã vende mais sem comer a margem.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #promocao",
+    "primeiro_comentario": "Qual é o combo mais pedido no café da manhã da sua padaria?",
+    "alt": "Carrossel laranja em seis páginas sobre combos na padaria: o combo calculado de cabeça, o estoque que não baixa e o cadastro de kits do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-combos-1.jpg",
+      "instagram/midia/carrossel-padaria-combos-2.jpg",
+      "instagram/midia/carrossel-padaria-combos-3.jpg",
+      "instagram/midia/carrossel-padaria-combos-4.jpg",
+      "instagram/midia/carrossel-padaria-combos-5.jpg",
+      "instagram/midia/carrossel-padaria-combos-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação d2309d62"
+  },
+  {
+    "origem_id": "carrossel-farmacia-recebimento",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Recebimento de mercadorias com conferência na farmácia",
+    "data": "2027-01-08",
+    "hora": "18:00",
+    "legenda": "Recebimento de mercadorias na farmácia: quando a nota é lançada sem contar a caixa, qualquer falta do distribuidor vira estoque fantasma. O sistema diz que tem, a prateleira diz que não, e a diferença só aparece no balanço.\n\nA conferência às cegas resolve isso: quem recebe conta o que chegou sem olhar a nota, e o sistema compara.\n\nNo ProSystem, a conferência no recebimento aponta as divergências entre a nota e o que foi contado e não confirma a entrada no estoque até que a diferença seja resolvida. Em 2027, cada falta é cobrada na hora certa.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #recebimento",
+    "primeiro_comentario": "Na sua farmácia, quem confere a mercadoria olha a nota antes de contar?",
+    "alt": "Carrossel azul em seis páginas com fotos de farmácia: a nota que diz 10 quando chegaram 8, a conferência às cegas e a trava de entrada no estoque do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-recebimento-1.jpg",
+      "instagram/midia/carrossel-farmacia-recebimento-2.jpg",
+      "instagram/midia/carrossel-farmacia-recebimento-3.jpg",
+      "instagram/midia/carrossel-farmacia-recebimento-4.jpg",
+      "instagram/midia/carrossel-farmacia-recebimento-5.jpg",
+      "instagram/midia/carrossel-farmacia-recebimento-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 621c117c"
+  },
+  {
+    "origem_id": "carrossel-padaria-tabloide",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Tabloide de ofertas na padaria",
+    "data": "2027-01-09",
+    "hora": "18:00",
+    "legenda": "Tabloide de ofertas na padaria: oferta boa traz cliente, mas oferta desorganizada traz prejuízo. Quando os produtos e a data de fim ficam combinados no grupo do WhatsApp, o caixa cobra um preço, a placa mostra outro e a oferta dura mais do que devia.\n\nOrganizar cada tabloide com os produtos participantes e o período da oferta deixa todo mundo olhando para a mesma informação.\n\nNo ProSystem, os tabloides de preços guardam os produtos e o período de cada oferta. Em 2027, a promoção da padaria começa e termina no dia certo.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #ofertas",
+    "primeiro_comentario": "Sua padaria faz tabloide de ofertas? Com que frequência?",
+    "alt": "Carrossel laranja em seis páginas com fotos de padaria sobre ofertas: produtos combinados no grupo, data de fim esquecida, placa diferente do caixa e os tabloides do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-tabloide-1.jpg",
+      "instagram/midia/carrossel-padaria-tabloide-2.jpg",
+      "instagram/midia/carrossel-padaria-tabloide-3.jpg",
+      "instagram/midia/carrossel-padaria-tabloide-4.jpg",
+      "instagram/midia/carrossel-padaria-tabloide-5.jpg",
+      "instagram/midia/carrossel-padaria-tabloide-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação a89713b8"
+  },
+  {
+    "origem_id": "carrossel-geral-precificacao",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Precificação: o preço cobre o custo de operar a loja",
+    "data": "2027-01-10",
+    "hora": "18:00",
+    "legenda": "Precificação na loja: o preço de venda precisa cobrir mais do que o custo do produto. Aluguel, energia, equipe, taxas e o próprio sistema fazem parte do custo de operar, e ficam de fora quando o preço é copiado do vizinho.\n\nJaneiro é um bom mês para rever a tabela: os custos de 2027 já mudaram, e o preço de 2026 pode não acompanhar.\n\nNo ProSystem, a precificação tem composição de custo e fórmulas de cálculo do preço de venda. A própria base de conhecimento recomenda: na dúvida, conte com orientação do seu contador.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #precificacao",
+    "primeiro_comentario": "Quando foi a última vez que você revisou a tabela de preços da sua loja?",
+    "alt": "Carrossel azul em seis páginas sobre precificação: o preço que cobre o produto mas não a operação, o preço copiado do vizinho e a composição de custo do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-precificacao-1.jpg",
+      "instagram/midia/carrossel-geral-precificacao-2.jpg",
+      "instagram/midia/carrossel-geral-precificacao-3.jpg",
+      "instagram/midia/carrossel-geral-precificacao-4.jpg",
+      "instagram/midia/carrossel-geral-precificacao-5.jpg",
+      "instagram/midia/carrossel-geral-precificacao-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação 263f6b45"
+  },
+  {
+    "origem_id": "carrossel-farmacia-auditoria",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Auditoria de alterações no sistema da farmácia",
+    "data": "2027-01-11",
+    "hora": "18:00",
+    "legenda": "Auditoria no sistema da farmácia: preço alterado, estorno feito, desconto liberado. Quando algo assim acontece sem registro, sobra a pergunta \"quem fez isso?\", e a resposta vira suposição.\n\nDesconfiar sem prova desgasta a equipe e não resolve o problema. Com registro, a conversa é outra: você sabe quem fez, quando fez e em qual função.\n\nNo ProSystem, a auditoria registra quem acessou ou alterou as funções protegidas do sistema. Em 2027, com equipe nova e gente de férias, esse histórico protege a farmácia e protege quem trabalha certo.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #auditoria",
+    "primeiro_comentario": "Já aconteceu de um preço mudar na sua farmácia sem ninguém saber quem mudou?",
+    "alt": "Carrossel azul em seis páginas sobre auditoria na farmácia: o preço que muda sem responsável, o estorno que passa batido e o registro de acessos do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-auditoria-1.jpg",
+      "instagram/midia/carrossel-farmacia-auditoria-2.jpg",
+      "instagram/midia/carrossel-farmacia-auditoria-3.jpg",
+      "instagram/midia/carrossel-farmacia-auditoria-4.jpg",
+      "instagram/midia/carrossel-farmacia-auditoria-5.jpg",
+      "instagram/midia/carrossel-farmacia-auditoria-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 88baf910"
+  },
+  {
+    "origem_id": "carrossel-padaria-fluxo-de-caixa",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: DRE e fluxo de caixa na padaria",
+    "data": "2027-01-12",
+    "hora": "18:00",
+    "legenda": "Fluxo de caixa na padaria: tem mês em que o movimento é bom e, mesmo assim, falta dinheiro para pagar o fornecedor. Venda no cartão que cai depois, despesa anotada fora de hora e tudo numa conta só escondem para onde o dinheiro vai.\n\nSeparar por plano de contas e centro de custos (produção, balcão, delivery) e olhar o mês por competência e por caixa mostra o resultado e o dinheiro disponível.\n\nNo ProSystem, o financeiro tem DRE e fluxo de caixa com essas visões. Em 2027, confira os números com o seu contador.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #fluxodecaixa",
+    "primeiro_comentario": "Na sua padaria, o dinheiro do cartão de hoje paga as contas de quando?",
+    "alt": "Carrossel laranja de instrução em seis páginas: por que falta dinheiro numa padaria que vende bem e três passos para organizar o financeiro com DRE e fluxo de caixa no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-1.jpg",
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-2.jpg",
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-3.jpg",
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-4.jpg",
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-5.jpg",
+      "instagram/midia/carrossel-padaria-fluxo-de-caixa-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 2cf8a8df"
+  },
+  {
+    "origem_id": "carrossel-farmacia-combos",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Combos, kits e leve e pague na farmácia",
+    "data": "2027-01-13",
+    "hora": "18:00",
+    "legenda": "Combos e kits na farmácia: promoção feita de cabeça no caixa vira erro. Um atendente arredonda, outro esquece o desconto, e o kit sai sem baixar os itens do estoque.\n\nO caminho é cadastrar a regra antes da oferta começar: leve 3, pague 2; desconto progressivo; kit com produtos vinculados. Depois, conferir o resultado no fim da ação, olhando venda e margem.\n\nNo ProSystem, o cadastro de combos aceita leve e pague, desconto progressivo, kits, bônus e produtos vinculados. Em 2027, a promoção sai igual em todos os caixas.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #promocao",
+    "primeiro_comentario": "Na sua farmácia, a promoção é calculada pelo sistema ou pelo atendente?",
+    "alt": "Carrossel azul de instrução em seis páginas: as falhas da promoção feita de cabeça e três passos para cadastrar leve e pague e kits no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-combos-1.jpg",
+      "instagram/midia/carrossel-farmacia-combos-2.jpg",
+      "instagram/midia/carrossel-farmacia-combos-3.jpg",
+      "instagram/midia/carrossel-farmacia-combos-4.jpg",
+      "instagram/midia/carrossel-farmacia-combos-5.jpg",
+      "instagram/midia/carrossel-farmacia-combos-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 83bb5a01"
+  },
+  {
+    "origem_id": "carrossel-padaria-whatsapp",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Avisos do sistema no WhatsApp para o dono da padaria",
+    "data": "2027-01-14",
+    "hora": "18:00",
+    "legenda": "Avisos no WhatsApp para o dono da padaria: a padaria abre cedo e fecha tarde, e o dono acaba ligando para saber o fechamento, as vendas e as contas do dia, mesmo na folga.\n\nCom os avisos do ProSystem, o resumo chega no WhatsApp: fechamento de caixa, vendas, contas, metas, compras, inventário e logins, para os usuários que você configurar. A função faz parte da versão Plus.\n\nEm 2027, você acompanha a padaria de onde estiver, e o gerente fica no balcão em vez de no telefone.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #whatsapp",
+    "primeiro_comentario": "Quantas vezes por dia você liga para a padaria para saber como estão as vendas?",
+    "alt": "Carrossel laranja em seis páginas sobre o dono que liga para a padaria à noite e os avisos de fechamento e vendas no WhatsApp do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-whatsapp-1.jpg",
+      "instagram/midia/carrossel-padaria-whatsapp-2.jpg",
+      "instagram/midia/carrossel-padaria-whatsapp-3.jpg",
+      "instagram/midia/carrossel-padaria-whatsapp-4.jpg",
+      "instagram/midia/carrossel-padaria-whatsapp-5.jpg",
+      "instagram/midia/carrossel-padaria-whatsapp-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 3e34a19b"
+  },
+  {
+    "origem_id": "estatico-padaria-mito-lucro",
+    "tipo": "estatico",
+    "titulo": "Estático: Mito: caixa fechado é padaria lucrando",
+    "data": "2027-01-14",
+    "hora": "12:30",
+    "legenda": "Lucro na padaria: o caixa fechou certinho, o movimento foi bom, então a padaria está lucrando? Não necessariamente. O caixa mostra o que entrou. O lucro é o que sobra depois da farinha, da energia, da folha, do aluguel e das taxas.\n\nPara saber o que sobrou, é preciso olhar o mês inteiro, com cada despesa no seu lugar.\n\nNo ProSystem, o financeiro tem DRE e fluxo de caixa, com plano de contas e centro de custos. Em 2027, confira esses números todo mês com o seu contador.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #lucro",
+    "primeiro_comentario": "Você sabe qual foi o lucro da sua padaria em dezembro?",
+    "alt": "Arte branca com a tarja MITO e a frase: se o caixa fecha, a padaria está lucrando. Na faixa laranja, a verdade: o caixa mostra o que entrou, só o DRE mostra o que sobrou depois das contas.",
+    "imagens": [
+      "instagram/midia/estatico-padaria-mito-lucro.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 622160d8"
+  },
+  {
+    "origem_id": "carrossel-farmacia-fluxo-de-caixa",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: DRE e fluxo de caixa na farmácia",
+    "data": "2027-01-15",
+    "hora": "18:00",
+    "legenda": "Fluxo de caixa na farmácia: a loja pode dar lucro no mês e, mesmo assim, faltar dinheiro na conta. Venda no cartão que só cai depois, estoque comprado à vista, boleto antecipado: tudo isso separa o lucro do dinheiro disponível.\n\nPara enxergar a diferença, ajuda separar os lançamentos por plano de contas e centro de custos e olhar o mês de dois jeitos: pela competência, que mostra o resultado, e pelo caixa, que mostra o que entrou e saiu.\n\nNo ProSystem, o financeiro tem DRE e fluxo de caixa com essas duas visões. Em 2027, confira os números com o seu contador.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #fluxodecaixa",
+    "primeiro_comentario": "No mês passado, sua farmácia teve mais lucro ou mais dinheiro em conta?",
+    "alt": "Carrossel azul em seis páginas sobre lucro e dinheiro na farmácia: por que o lucro do papel some da conta e como o DRE e o fluxo de caixa do ProSystem mostram a diferença.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-1.jpg",
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-2.jpg",
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-3.jpg",
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-4.jpg",
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-5.jpg",
+      "instagram/midia/carrossel-farmacia-fluxo-de-caixa-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 2254e57c"
+  },
+  {
+    "origem_id": "carrossel-padaria-cartao-fidelidade",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Cartão fidelidade na padaria",
+    "data": "2027-01-16",
+    "hora": "18:00",
+    "legenda": "Cartão fidelidade na padaria: dar desconto para todo mundo parece generoso, mas não cria relacionamento. O cliente que vem uma vez por ano paga o mesmo que o cliente que toma café no balcão todos os dias.\n\nCom um cartão fidelidade, a vantagem vai para quem volta, e você escolhe em quais grupos de produtos ela vale, sem abrir mão da margem em tudo.\n\nNo ProSystem, o cartão fidelidade cria um grupo de clientes com política de desconto por grupo ou subgrupo de produtos. Em 2027, o cliente de todo dia tem um motivo para continuar.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #fidelidade",
+    "primeiro_comentario": "Quantos clientes compram na sua padaria todos os dias?",
+    "alt": "Carrossel laranja em seis páginas sobre fidelidade na padaria: o desconto geral que não cria vínculo e o cartão fidelidade por grupo de produtos do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-1.jpg",
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-2.jpg",
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-3.jpg",
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-4.jpg",
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-5.jpg",
+      "instagram/midia/carrossel-padaria-cartao-fidelidade-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 458c437f"
+  },
+  {
+    "origem_id": "estatico-padaria-checklist-caixa",
+    "tipo": "estatico",
+    "titulo": "Estático: Checklist antes de fechar o caixa da padaria",
+    "data": "2027-01-16",
+    "hora": "12:30",
+    "legenda": "Fechamento de caixa na padaria: quatro conferências antes de fechar evitam a diferença sem explicação no fim do dia.\n\n1. Pix, cartão e dinheiro conferidos separados.\n2. Sangrias feitas no dia, com valor anotado.\n3. Entregas com baixa e dinheiro acertado.\n4. Cancelamentos do dia e quem liberou cada um.\n\nNo ProSystem, o fechamento confere cada forma de pagamento, aceita caixas simultâneos, avisa o caixa pendente e liga as entregas ao fechamento. Salve este post e use no fechamento de hoje. Em 2027, o caixa fecha batendo.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #caixa",
+    "primeiro_comentario": "Qual desses quatro itens mais dá diferença no caixa da sua padaria?",
+    "alt": "Arte branca com lista numerada para conferir antes de fechar o caixa da padaria: Pix, cartão e dinheiro separados, sangrias, entregas acertadas e cancelamentos.",
+    "imagens": [
+      "instagram/midia/estatico-padaria-checklist-caixa.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 6f8fed42"
+  },
+  {
+    "origem_id": "carrossel-geral-troca-de-sistema",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: O que perguntar antes de trocar o sistema da loja",
+    "data": "2027-01-17",
+    "hora": "18:00",
+    "legenda": "Trocar o sistema da loja dá receio, e é normal. Antes de escolher, três perguntas ajudam: quem atende quando o caixa para no sábado? O atendimento é com gente ou com robô? Tem cliente com eles há muitos anos?\n\nNa ProSystem, as respostas são: suporte humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo; mais de 600 clientes; mais de 16 anos de experiência, com clientes que estão com a gente há mais de uma década.\n\nSe 2027 é o ano de trocar, comece pelas perguntas certas.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #trocadesistema",
+    "primeiro_comentario": "Qual é o seu maior medo na hora de trocar o sistema da loja?",
+    "alt": "Carrossel azul em seis páginas com três perguntas antes de trocar o sistema da loja: suporte no sábado, atendimento com gente e tempo de casa dos clientes.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-troca-de-sistema-1.jpg",
+      "instagram/midia/carrossel-geral-troca-de-sistema-2.jpg",
+      "instagram/midia/carrossel-geral-troca-de-sistema-3.jpg",
+      "instagram/midia/carrossel-geral-troca-de-sistema-4.jpg",
+      "instagram/midia/carrossel-geral-troca-de-sistema-5.jpg",
+      "instagram/midia/carrossel-geral-troca-de-sistema-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação bbb185f3"
+  },
+  {
+    "origem_id": "carrossel-farmacia-sugestao-compras",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Sugestão de compras na farmácia",
+    "data": "2027-01-18",
+    "hora": "18:00",
+    "legenda": "Sugestão de compras na farmácia: montar o pedido de memória num mix de milhares de itens toma tempo e gera dois erros conhecidos, a falta do que vende e o excesso do que não sai.\n\nO primeiro passo é ter o estoque certo no sistema: a sugestão de compras depende disso. Depois, comprar pela média de venda e incluir as encomendas dos clientes.\n\nNo ProSystem, a sugestão de compras considera estoque mínimo e máximo, média de venda, curva, dias sem giro e encomendas, tudo na mesma tela. Em 2027, o pedido sai mais rápido e mais certo.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #compras",
+    "primeiro_comentario": "Quanto tempo sua farmácia leva para montar o pedido da semana?",
+    "alt": "Carrossel azul de instrução em seis páginas: o pedido montado de memória e três passos para comprar pela média de venda, com a sugestão de compras do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-sugestao-compras-1.jpg",
+      "instagram/midia/carrossel-farmacia-sugestao-compras-2.jpg",
+      "instagram/midia/carrossel-farmacia-sugestao-compras-3.jpg",
+      "instagram/midia/carrossel-farmacia-sugestao-compras-4.jpg",
+      "instagram/midia/carrossel-farmacia-sugestao-compras-5.jpg",
+      "instagram/midia/carrossel-farmacia-sugestao-compras-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação c4efe640"
+  },
+  {
+    "origem_id": "estatico-farmacia-mito-desconto",
+    "tipo": "estatico",
+    "titulo": "Estático: Mito: desconto pequeno não pesa",
+    "data": "2027-01-19",
+    "hora": "12:30",
+    "legenda": "Desconto na farmácia: cinco reais aqui, um arredondamento ali. No balcão, parece pouco. No fim do mês, somado, é margem que saiu sem ninguém decidir.\n\nO problema não é dar desconto: é dar sem medir. Quando você sabe quanto cada grupo de produtos recebeu de desconto e o que isso fez com a rentabilidade, dá para decidir o que manter.\n\nNo ProSystem, a análise de descontos mostra a participação, o desconto médio e a rentabilidade, e ainda projeta a venda com outro desconto. Em 2027, o desconto vira estratégia.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #desconto",
+    "primeiro_comentario": "Você sabe quanto a sua farmácia deu de desconto no mês passado?",
+    "alt": "Arte branca com a tarja MITO e a frase: Desconto pequeno não pesa no fim do mês. Na faixa azul, a verdade: somado no mês, ele sai da margem, e a análise de descontos mostra quanto custou.",
+    "imagens": [
+      "instagram/midia/estatico-farmacia-mito-desconto.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 53db26d2"
+  },
+  {
+    "origem_id": "carrossel-farmacia-biometria",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Biometria para liberar operações na farmácia",
+    "data": "2027-01-20",
+    "hora": "18:00",
+    "legenda": "Biometria no sistema da farmácia: quando a senha do gerente circula pelo balcão, qualquer pessoa libera desconto ou cancelamento, e o registro mostra só o nome de quem é dono da senha.\n\nTrocar a senha toda semana ajuda pouco: ela volta a circular. Com a impressão digital, a liberação fica com quem estava de fato no caixa.\n\nNo ProSystem, o login e a autorização de operações sensíveis podem ser feitos com biometria. Em 2027, cada desconto liberado tem um responsável de verdade.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #biometria",
+    "primeiro_comentario": "Na sua farmácia, quantas pessoas sabem a senha que libera desconto?",
+    "alt": "Carrossel azul em seis páginas sobre a senha que circula no balcão da farmácia e a liberação de desconto e cancelamento pela digital no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-biometria-1.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-2.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-3.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-4.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-5.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação c11ae310"
+  },
+  {
+    "origem_id": "carrossel-padaria-pontos-cashback",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Programa de pontos e cashback na padaria",
+    "data": "2027-01-21",
+    "hora": "18:00",
+    "legenda": "Programa de fidelidade na padaria: muito cliente volta por hábito, e o hábito muda quando abre uma padaria nova no bairro. Dar um motivo para voltar protege esse cliente.\n\nO programa não precisa ser complicado: um benefício simples, como pontos ou cashback, o cliente cadastrado no caixa, e indicação e pesquisa para trazer gente nova e ouvir quem já vem.\n\nO ProSystem tem integração com o Fidelimax para pontos, cashback, indicação, pesquisa e sorteio. Em 2027, o cliente de sempre tem mais um motivo para escolher a sua padaria.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #fidelidade",
+    "primeiro_comentario": "Sua padaria já teve cartão de pontos de papel? Funcionou?",
+    "alt": "Carrossel laranja de instrução em seis páginas: as desculpas para não ter programa de fidelidade e três passos para criar pontos ou cashback com a integração Fidelimax do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-pontos-cashback-1.jpg",
+      "instagram/midia/carrossel-padaria-pontos-cashback-2.jpg",
+      "instagram/midia/carrossel-padaria-pontos-cashback-3.jpg",
+      "instagram/midia/carrossel-padaria-pontos-cashback-4.jpg",
+      "instagram/midia/carrossel-padaria-pontos-cashback-5.jpg",
+      "instagram/midia/carrossel-padaria-pontos-cashback-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação d35bbf64"
+  },
+  {
+    "origem_id": "estatico-padaria-combo-cabeca",
+    "tipo": "estatico",
+    "titulo": "Estático: Comparativo: combo de cabeça x combo cadastrado",
+    "data": "2027-01-21",
+    "hora": "12:30",
+    "legenda": "Combo na padaria: café com pão na chapa por um preço especial. Quando ele é calculado de cabeça, cada atendente cobra de um jeito, e o estoque não baixa os itens certos.\n\nCom o combo cadastrado no sistema, o preço sai igual em todos os caixas e cada item vendido sai do estoque. A promoção atrai cliente sem comer a margem.\n\nNo ProSystem, dá para cadastrar leve e pague, desconto progressivo, kits, bônus e produtos vinculados. Em 2027, o combo da sua padaria tem preço e controle.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #promocao",
+    "primeiro_comentario": "Sua padaria tem combo de café da manhã? Ele está cadastrado no sistema?",
+    "alt": "Arte em duas metades: no alto, foto em preto e branco com a tarja SEM CONTROLE e o texto: o combo do café da manhã é calculado de cabeça. Embaixo, em laranja, COM O PROSYSTEM: o combo fica cadastrado no sistema e sai igual em todo caixa.",
+    "imagens": [
+      "instagram/midia/estatico-padaria-combo-cabeca.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 53c829a3"
+  },
+  {
+    "origem_id": "carrossel-farmacia-entregas",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Gestão de entregas na farmácia",
+    "data": "2027-01-22",
+    "hora": "18:00",
+    "legenda": "Gestão de entregas na farmácia: delivery vende, mas também abre três perguntas. Com quem está o pedido agora? O dinheiro da entrega voltou certo? Quantas entregas cada entregador fez no mês?\n\nSem controle, as respostas dependem de anotação e de memória, e a diferença aparece no fechamento.\n\nNo ProSystem, cada entrega tem saída e baixa registradas, ligadas ao fechamento do caixa, com relatórios por período e por entregador. Em 2027, o delivery cresce sem virar bagunça.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #delivery",
+    "primeiro_comentario": "Na sua farmácia, o acerto com o entregador é feito pelo sistema ou pelo caderno?",
+    "alt": "Carrossel azul em seis páginas sobre entregas na farmácia: o pedido que ninguém sabe onde está, o dinheiro que não fecha e o controle de entregas do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-entregas-1.jpg",
+      "instagram/midia/carrossel-farmacia-entregas-2.jpg",
+      "instagram/midia/carrossel-farmacia-entregas-3.jpg",
+      "instagram/midia/carrossel-farmacia-entregas-4.jpg",
+      "instagram/midia/carrossel-farmacia-entregas-5.jpg",
+      "instagram/midia/carrossel-farmacia-entregas-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação ca73bd44"
+  },
+  {
+    "origem_id": "estatico-farmacia-checklist-pedido",
+    "tipo": "estatico",
+    "titulo": "Estático: Checklist antes do pedido da semana na farmácia",
+    "data": "2027-01-22",
+    "hora": "12:30",
+    "legenda": "Pedido de compras na farmácia: antes de fechar o pedido da semana, quatro conferências evitam os erros mais caros, a falta do que vende e o excesso do que não sai.\n\n1. Itens da curva A abaixo do estoque mínimo.\n2. Produtos sem giro que não devem voltar ao pedido.\n3. Encomendas de clientes ainda em aberto.\n4. Lotes com validade próxima, para não comprar mais do mesmo.\n\nNo ProSystem, a sugestão de compras reúne estoque mínimo e máximo, média de venda, curva, dias sem giro e encomendas na mesma tela. Salve este post para conferir no próximo pedido de 2027.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #compras",
+    "primeiro_comentario": "Qual desses quatro itens você confere hoje antes de fechar o pedido?",
+    "alt": "Arte branca com lista numerada para a farmácia conferir antes do pedido da semana: curva A abaixo do mínimo, produtos sem giro, encomendas em aberto e lotes com validade próxima.",
+    "imagens": [
+      "instagram/midia/estatico-farmacia-checklist-pedido.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 3fb4c4f0"
+  },
+  {
+    "origem_id": "carrossel-padaria-arquivos-contador",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Arquivos fiscais para o contador da padaria",
+    "data": "2027-01-23",
+    "hora": "18:00",
+    "legenda": "Arquivos fiscais para o contador da padaria: todo mês, o mesmo pedido. XML das notas, SPED, Sintegra e relatórios. Alguém da padaria para o que está fazendo para juntar tudo e mandar, e qualquer arquivo esquecido atrasa a apuração.\n\nCom a reforma tributária em 2027, ter os arquivos completos e no prazo ficou ainda mais importante.\n\nCom o Prosystem Fiscal, XML, SPED, Sintegra e relatórios vão de uma vez para o FTP da contabilidade. Para isso, a contabilidade precisa ter FTP: vale confirmar com o seu contador.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #contador",
+    "primeiro_comentario": "Na sua padaria, quem junta os arquivos que o contador pede todo mês?",
+    "alt": "Carrossel laranja em seis páginas sobre os arquivos fiscais que o contador pede todo mês e o envio de XML, SPED e Sintegra de uma vez com o Prosystem Fiscal.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-arquivos-contador-1.jpg",
+      "instagram/midia/carrossel-padaria-arquivos-contador-2.jpg",
+      "instagram/midia/carrossel-padaria-arquivos-contador-3.jpg",
+      "instagram/midia/carrossel-padaria-arquivos-contador-4.jpg",
+      "instagram/midia/carrossel-padaria-arquivos-contador-5.jpg",
+      "instagram/midia/carrossel-padaria-arquivos-contador-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação ff78e968"
+  },
+  {
+    "origem_id": "carrossel-geral-login-individual",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Login individual e registro de acessos na loja",
+    "data": "2027-01-24",
+    "hora": "18:00",
+    "legenda": "Login individual na loja: em janeiro chega gente nova para cobrir férias, e o atalho é deixar todo mundo entrar com o mesmo usuário. Funciona até o dia em que um preço muda ou um estorno aparece sem explicação.\n\nTrês passos evitam isso: um usuário por pessoa, só o acesso que cada função precisa e o registro de acessos conferido antes de qualquer conversa com a equipe.\n\nNo ProSystem, a auditoria registra quem acessou ou alterou as funções protegidas. Em 2027, cada operação tem um responsável.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #equipe",
+    "primeiro_comentario": "Na sua loja, quem chegou para cobrir férias tem login próprio?",
+    "alt": "Carrossel azul de instrução em seis páginas: por que todo mundo entra com o mesmo usuário e três passos para ter login individual e registro de acessos no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-login-individual-1.jpg",
+      "instagram/midia/carrossel-geral-login-individual-2.jpg",
+      "instagram/midia/carrossel-geral-login-individual-3.jpg",
+      "instagram/midia/carrossel-geral-login-individual-4.jpg",
+      "instagram/midia/carrossel-geral-login-individual-5.jpg",
+      "instagram/midia/carrossel-geral-login-individual-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação 296dfdbf"
+  },
+  {
+    "origem_id": "carrossel-farmacia-perda-de-vendas",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Indicador de perda de vendas na farmácia",
+    "data": "2027-01-25",
+    "hora": "18:00",
+    "legenda": "Perda de vendas na farmácia: o caixa mostra o que vendeu, mas não mostra o que o cliente pediu e levou em outro lugar. Essa venda some sem deixar rastro.\n\nDá para medir. Quando o item é excluído da venda, o atendente registra o motivo: falta de estoque, preço, desistência. Com o tempo, o relatório mostra o padrão, e o padrão aponta o que corrigir primeiro.\n\nNo ProSystem, o indicador de perda de vendas guarda o motivo de cada exclusão e mostra relatório e gráfico por motivo. Em 2027, a venda perdida vira informação.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #perdadevendas",
+    "primeiro_comentario": "Qual você acha que é o motivo que mais faz o cliente desistir na sua farmácia?",
+    "alt": "Carrossel azul de instrução em seis páginas: as desculpas para não registrar a venda perdida e três passos para medir o motivo, com o indicador de perda de vendas do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-1.jpg",
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-2.jpg",
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-3.jpg",
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-4.jpg",
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-5.jpg",
+      "instagram/midia/carrossel-farmacia-perda-de-vendas-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 162c1523"
+  },
+  {
+    "origem_id": "estatico-farmacia-pre-vencido",
+    "tipo": "estatico",
+    "titulo": "Estático: Comparativo: pré-vencido na tela de venda",
+    "data": "2027-01-25",
+    "hora": "12:30",
+    "legenda": "Controle de validade na farmácia: sem controle por lote, o vencido só aparece quando já é prejuízo. Ele não vende, ocupa espaço e ainda dá trabalho para retirar da prateleira.\n\nQuando o sistema destaca o produto pré-vencido na própria tela de venda, o atendente sabe o que oferecer primeiro, e o lote sai antes de virar perda.\n\nNo ProSystem, o lote de cada venda fica registrado e os produtos pré-vencidos aparecem destacados na tela de venda. Em 2027, a validade é acompanhada no balcão, não só no balanço.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #validade",
+    "primeiro_comentario": "Na sua farmácia, quem fica sabendo primeiro que um lote está perto de vencer?",
+    "alt": "Arte em duas metades: no alto, foto em preto e branco com a tarja SEM CONTROLE e o texto: você descobre o vencido quando ele já venceu. Embaixo, em azul, COM O PROSYSTEM: a tela de venda destaca o produto pré-vencido.",
+    "imagens": [
+      "instagram/midia/estatico-farmacia-pre-vencido.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 94bad731"
+  },
+  {
+    "origem_id": "carrossel-padaria-notas-cnpj",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Manifesto e entrada de nota pela SEFAZ na padaria",
+    "data": "2027-01-26",
+    "hora": "18:00",
+    "legenda": "Manifesto de nota fiscal na padaria: toda nota emitida contra o seu CNPJ fica registrada na SEFAZ, inclusive a que nunca chegou à padaria. Sem olhar essa lista, uma nota estranha pode passar sem ninguém perceber.\n\nO manifesto é o jeito de confirmar o que é seu e o que não é. E, quando a nota é sua, dar entrada direto a partir dela evita digitar item a item.\n\nNo ProSystem, o Gerencial lista os documentos da SEFAZ, faz o manifesto e dá entrada no sistema. Em 2027, dúvidas fiscais específicas continuam com o seu contador.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #notafiscal",
+    "primeiro_comentario": "Você costuma conferir as notas emitidas contra o CNPJ da sua padaria?",
+    "alt": "Carrossel laranja em seis páginas sobre notas emitidas contra o CNPJ da padaria, o manifesto e a entrada de nota pela SEFAZ no ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-notas-cnpj-1.jpg",
+      "instagram/midia/carrossel-padaria-notas-cnpj-2.jpg",
+      "instagram/midia/carrossel-padaria-notas-cnpj-3.jpg",
+      "instagram/midia/carrossel-padaria-notas-cnpj-4.jpg",
+      "instagram/midia/carrossel-padaria-notas-cnpj-5.jpg",
+      "instagram/midia/carrossel-padaria-notas-cnpj-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 9f5bec9e"
+  },
+  {
+    "origem_id": "estatico-padaria-senha-gerente",
+    "tipo": "estatico",
+    "titulo": "Estático: Senha do gerente circulando no caixa da padaria",
+    "data": "2027-01-26",
+    "hora": "12:30",
+    "legenda": "Senha do gerente na padaria: na correria do balcão, a senha que libera desconto e cancelamento passa de mão em mão. Depois de um tempo, meia equipe sabe, e o registro mostra sempre o mesmo nome.\n\nO caminho é dar um login para cada pessoa e proteger as funções sensíveis, como preço, estorno e cancelamento.\n\nNo ProSystem, a auditoria registra quem acessou ou alterou as funções protegidas. Em 2027, cada desconto liberado tem um responsável de verdade.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #auditoria",
+    "primeiro_comentario": "Na sua padaria, quantas pessoas sabem a senha que libera desconto?",
+    "alt": "Arte laranja com foto de caixa de padaria ao fundo e painel central com o texto: senha do gerente circulando no caixa libera qualquer desconto.",
+    "imagens": [
+      "instagram/midia/estatico-padaria-senha-gerente.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação a6ecb36b"
+  },
+  {
+    "origem_id": "carrossel-farmacia-manipulacao-reposicao",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Uso contínuo na farmácia de manipulação",
+    "data": "2027-01-27",
+    "hora": "18:00",
+    "legenda": "Uso contínuo na farmácia de manipulação: a fórmula de uso contínuo tem data para acabar, e quem lembra o cliente antes disso fica com a próxima venda. Quando ninguém lembra, ele pede onde estiver mais perto.\n\nCom muitos clientes, a lembrança não pode depender da memória do balcão. A data da próxima compra precisa ficar registrada no momento da venda.\n\nNo ProSystem, a venda registra a próxima compra, e o relatório de reposição mostra quem está perto de acabar. Como são dados de saúde, o uso segue os cuidados da LGPD. Em 2027, o cliente fiel é o cliente lembrado.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #manipulacao",
+    "primeiro_comentario": "Na sua manipulação, quem avisa o cliente que a fórmula está acabando?",
+    "alt": "Carrossel azul em seis páginas sobre a fórmula de uso contínuo que acaba sem aviso e o registro da próxima compra na farmácia de manipulação, com o ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-1.jpg",
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-2.jpg",
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-3.jpg",
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-4.jpg",
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-5.jpg",
+      "instagram/midia/carrossel-farmacia-manipulacao-reposicao-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação f1944365"
+  },
+  {
+    "origem_id": "estatico-farmacia-entrega-sem-baixa",
+    "tipo": "estatico",
+    "titulo": "Estático: Entrega sem baixa na farmácia",
+    "data": "2027-01-27",
+    "hora": "12:30",
+    "legenda": "Entregas na farmácia: o pedido sai, o entregador volta, e a baixa fica para depois. No fechamento, o dinheiro da entrega não bate, e ninguém sabe se ficou com o entregador, no troco ou se o pedido nem foi pago.\n\nA saída de cada entrega e a baixa na volta precisam estar registradas e ligadas ao fechamento do caixa.\n\nNo ProSystem, a gestão de entregas controla a saída e a baixa, liga cada entrega ao fechamento e mostra relatórios por período e por entregador. Em 2027, o delivery da farmácia fecha com o caixa.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #delivery",
+    "primeiro_comentario": "Na sua farmácia, a baixa das entregas é feita na hora ou no fim do dia?",
+    "alt": "Arte azul com foto de entregador ao fundo e painel central com o texto: entrega sem baixa é dinheiro que ninguém sabe onde está.",
+    "imagens": [
+      "instagram/midia/estatico-farmacia-entrega-sem-baixa.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 7f0c2939"
+  },
+  {
+    "origem_id": "carrossel-padaria-entregas",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Gestão de entregas na padaria",
+    "data": "2027-01-28",
+    "hora": "18:00",
+    "legenda": "Gestão de entregas na padaria: o delivery do café da manhã e do lanche da tarde vende bem, mas abre três perguntas. Com quem está o pedido agora? O dinheiro da entrega voltou certo? Quantas entregas cada entregador fez?\n\nQuando a resposta está num caderno, a diferença só aparece no fechamento.\n\nNo ProSystem, cada entrega tem saída e baixa registradas, ligadas ao fechamento do caixa, com relatórios por período e por entregador. Em 2027, o delivery da padaria cresce com controle.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #delivery",
+    "primeiro_comentario": "Sua padaria faz entrega? Como é feito o acerto com o entregador?",
+    "alt": "Carrossel laranja em seis páginas com fotos de padaria e entrega: o pedido sem rastro, o troco que não bate e o controle de entregas do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-entregas-1.jpg",
+      "instagram/midia/carrossel-padaria-entregas-2.jpg",
+      "instagram/midia/carrossel-padaria-entregas-3.jpg",
+      "instagram/midia/carrossel-padaria-entregas-4.jpg",
+      "instagram/midia/carrossel-padaria-entregas-5.jpg",
+      "instagram/midia/carrossel-padaria-entregas-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 51bcb9f2"
+  },
+  {
+    "origem_id": "estatico-padaria-estoque-parado",
+    "tipo": "estatico",
+    "titulo": "Estático: Dinheiro parado no estoque da padaria",
+    "data": "2027-01-28",
+    "hora": "12:30",
+    "legenda": "Estoque parado na padaria: refrigerante, biscoito, enlatado e outros itens de revenda comprados por oferta ficam meses na prateleira. Cada um deles é dinheiro que já saiu do caixa e não voltou.\n\nEm janeiro, com o caixa mais apertado, vale olhar a lista de itens sem giro e tirar do próximo pedido o que não sai.\n\nNo ProSystem, a tela mostra os dias sem giro de cada produto, e os relatórios apontam itens parados e em excesso. Em 2027, a compra segue o que o cliente leva.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #estoqueparado",
+    "primeiro_comentario": "Qual produto está há mais tempo parado na prateleira da sua padaria?",
+    "alt": "Arte laranja com foto de prateleira de padaria num cartão e o título: quanto do seu dinheiro está parado no estoque?",
+    "imagens": [
+      "instagram/midia/estatico-padaria-estoque-parado.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 5972f080"
+  },
+  {
+    "origem_id": "carrossel-farmacia-ponto",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Registro de ponto no sistema da farmácia",
+    "data": "2027-01-29",
+    "hora": "18:00",
+    "legenda": "Registro de ponto na farmácia: com a nova escala e mais folgas por semana, o controle de horário da equipe ficou mais importante. Quando o ponto fica num aparelho e a venda em outro, conferir os dois vira trabalho dobrado.\n\nNo ProSystem, o ponto é registrado no próprio login do sistema. Dá para impedir que alguém venda sem ter registrado a entrada, e os relatórios mostram os horários de cada pessoa.\n\nRegras trabalhistas da sua equipe devem ser confirmadas com o seu contador ou jurídico. Em 2027, o horário da equipe fica no mesmo lugar que o caixa.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #equipe",
+    "primeiro_comentario": "Na sua farmácia, o ponto da equipe fica no sistema ou num aparelho separado?",
+    "alt": "Carrossel azul em seis páginas sobre o ponto da equipe da farmácia: ponto e venda separados, a nova escala e o registro de ponto no login do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-farmacia-ponto-1.jpg",
+      "instagram/midia/carrossel-farmacia-ponto-2.jpg",
+      "instagram/midia/carrossel-farmacia-ponto-3.jpg",
+      "instagram/midia/carrossel-farmacia-ponto-4.jpg",
+      "instagram/midia/carrossel-farmacia-ponto-5.jpg",
+      "instagram/midia/carrossel-farmacia-ponto-6.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação b0a640dd"
+  },
+  {
+    "origem_id": "estatico-farmacia-historico-atendimento",
+    "tipo": "estatico",
+    "titulo": "Estático: Atenção farmacêutica sem histórico",
+    "data": "2027-01-29",
+    "hora": "12:30",
+    "legenda": "Atenção farmacêutica na farmácia: o farmacêutico mede pressão, orienta, acompanha o paciente. Quando nada disso é registrado, o próximo atendimento começa do zero, e o cuidado depende da memória de quem estava no balcão.\n\nCom o registro, cada atendimento fica na ficha do paciente: características, procedimentos e acompanhamento. O cliente percebe a diferença, e a farmácia ganha um serviço que vai além da venda.\n\nNo ProSystem, a atenção farmacêutica tem registro de procedimentos e ficha de acompanhamento. Por serem dados de saúde, seguem os cuidados da LGPD. Em 2027, cuidado com histórico.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #atencaofarmaceutica",
+    "primeiro_comentario": "Sua farmácia registra os atendimentos do farmacêutico?",
+    "alt": "Arte azul com foto de farmacêutica em atendimento num cartão e o título: seu farmacêutico atende. Onde fica o histórico?",
+    "imagens": [
+      "instagram/midia/estatico-farmacia-historico-atendimento.jpg"
+    ],
+    "area": "Farmácia",
+    "de": "Orbit Criação 34660400"
+  },
+  {
+    "origem_id": "carrossel-padaria-ponto",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Registro de ponto no sistema da padaria",
+    "data": "2027-01-30",
+    "hora": "18:00",
+    "legenda": "Registro de ponto na padaria: com turnos que começam antes das 6h e a nova escala com mais folgas por semana, o horário de cada pessoa precisa estar registrado e fácil de conferir.\n\nNo ProSystem, o ponto fica no próprio login do sistema. Dá para impedir que alguém venda sem registrar a entrada, e os relatórios mostram os horários da equipe.\n\nAs regras trabalhistas da sua padaria devem ser confirmadas com o seu contador ou jurídico. Em 2027, horário e caixa ficam no mesmo lugar.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #equipe",
+    "primeiro_comentario": "Na sua padaria, o ponto da equipe é registrado no sistema ou em outro aparelho?",
+    "alt": "Carrossel laranja em seis páginas sobre o ponto da equipe da padaria: turnos longos, ponto separado do caixa e o registro de ponto no login do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-padaria-ponto-1.jpg",
+      "instagram/midia/carrossel-padaria-ponto-2.jpg",
+      "instagram/midia/carrossel-padaria-ponto-3.jpg",
+      "instagram/midia/carrossel-padaria-ponto-4.jpg",
+      "instagram/midia/carrossel-padaria-ponto-5.jpg",
+      "instagram/midia/carrossel-padaria-ponto-6.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 11c88535"
+  },
+  {
+    "origem_id": "estatico-padaria-suporte",
+    "tipo": "estatico",
+    "titulo": "Estático: Prova social: suporte da padaria no fim de semana",
+    "data": "2027-01-30",
+    "hora": "12:30",
+    "legenda": "Suporte de sistema para padaria: a padaria abre cedo, fecha tarde e funciona no sábado e no domingo. O suporte precisa acompanhar esse horário.\n\nNa ProSystem, o suporte é humanizado, com especialistas técnicos, das 7h às 22h, inclusive sábado e domingo. Sem robô: quem atende conhece o sistema e a rotina do balcão.\n\nSão mais de 600 clientes e mais de 16 anos de experiência. Se você está revendo o sistema da sua padaria em 2027, pergunte quem atende no domingo de manhã.\n\nQuer ver como funciona na sua padaria? Fale com um especialista pelo link da bio.\n\n#padaria #gestaodepadaria #sistemaparapadaria #panificacao #suporte",
+    "primeiro_comentario": "O suporte do sistema da sua padaria atende no domingo?",
+    "alt": "Arte laranja em degradê com o texto: suporte humanizado das 7h às 22h, inclusive no domingo. Faixa: mais de 600 clientes e mais de 16 anos de experiência.",
+    "imagens": [
+      "instagram/midia/estatico-padaria-suporte.jpg"
+    ],
+    "area": "Padaria",
+    "de": "Orbit Criação 9b157c75"
+  },
+  {
+    "origem_id": "carrossel-geral-janeiro-fechou",
+    "tipo": "carrossel",
+    "titulo": "Carrossel: Fechamento de janeiro com painel de indicadores",
+    "data": "2027-01-31",
+    "hora": "18:00",
+    "legenda": "Fechamento de janeiro: depois das festas, o primeiro mês do ano parece fraco. Mas a comparação certa não é com dezembro, é com janeiro de 2026. E vale olhar mais do que a venda: o estoque cresceu junto? As contas fecharam?\n\nCom esses três números lado a lado, dá para saber em poucos minutos se o mês foi bom ou ruim, e o que ajustar em fevereiro.\n\nNo ProSystem, o painel de indicadores junta vendas, estoque, financeiro, compras e delivery, com filtro por período. O painel faz parte dos planos Plus.\n\nQuer ver como funciona na sua loja? Fale com um especialista pelo link da bio.\n\n#gestaodeloja #varejo #sistemadegestao #prosystem #indicadores",
+    "primeiro_comentario": "Janeiro de 2027 foi melhor ou pior que janeiro de 2026 na sua loja?",
+    "alt": "Carrossel azul em seis páginas sobre o fechamento de janeiro: comparar com o ano anterior, olhar estoque e contas, e o painel de indicadores do ProSystem.",
+    "imagens": [
+      "instagram/midia/carrossel-geral-janeiro-fechou-1.jpg",
+      "instagram/midia/carrossel-geral-janeiro-fechou-2.jpg",
+      "instagram/midia/carrossel-geral-janeiro-fechou-3.jpg",
+      "instagram/midia/carrossel-geral-janeiro-fechou-4.jpg",
+      "instagram/midia/carrossel-geral-janeiro-fechou-5.jpg",
+      "instagram/midia/carrossel-geral-janeiro-fechou-6.jpg"
+    ],
+    "area": "",
+    "de": "Orbit Criação 30442f7a"
+  }
+]
