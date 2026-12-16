@@ -9,31 +9,31 @@
     "ramo": "padaria",
     "estatico": "padaria-lucro-panetone-v1",
     "carrossel": "carrossel-padaria-rentabilidade-2027",
-    "reels": "reels-padaria-relatorios-favoritos"
+    "reels": "reels-padaria-rentabilidade-produto"
   },
   "2026-12-18": {
     "ramo": "farmacia",
     "estatico": "farmacia-sangria-natal-v1",
     "carrossel": "carrossel-farmacia-descontos-2027",
-    "reels": "reels-farmacia-validade-v4"
+    "reels": "reels-farmacia-popular-receitas"
   },
   "2026-12-19": {
     "ramo": "padaria",
     "estatico": "padaria-curva-abc-v1",
     "carrossel": "carrossel-padaria-metas-2027",
-    "reels": "reels-padaria-ticket-medio"
+    "reels": "reels-padaria-comprar-no-olho"
   },
   "2026-12-20": {
     "ramo": "geral",
     "estatico": "fim-de-ano-3-numeros-v1",
-    "carrossel": null,
+    "carrossel": "carrossel-geral-suporte-domingo",
     "reels": "reels-suporte-troca-de-sistema"
   },
   "2026-12-21": {
     "ramo": "farmacia",
     "estatico": "frase-farmacia-receita-v1",
     "carrossel": "carrossel-farmacia-metas-2027",
-    "reels": "reels-farmacia-cbs-2027-v1"
+    "reels": "reels-farmacia-quarta-da-fralda"
   },
   "2026-12-22": {
     "ramo": "padaria",
@@ -45,253 +45,253 @@
     "ramo": "farmacia",
     "estatico": "estatico-farmacia-desconto-sem-controle",
     "carrossel": "carrossel-farmacia-sncr-v2",
-    "reels": "reels-farmacia-regras-desconto"
+    "reels": "reels-farmacia-sncr-marco-2027"
   },
   "2026-12-24": {
     "ramo": "padaria",
     "estatico": "estatico-padaria-relatorios-favoritos",
-    "carrossel": null,
-    "reels": "reels-padaria-rentabilidade-produto"
+    "carrossel": "carrossel-padaria-fechamento-caixa",
+    "reels": "reels-padaria-nota-produto-errado"
   },
   "2026-12-25": {
     "ramo": "farmacia",
     "estatico": "natal-v5",
-    "carrossel": null,
+    "carrossel": "carrossel-farmacia-encomendas",
     "reels": "reels-farmacia-metas-funcionarios"
   },
   "2026-12-26": {
     "ramo": "padaria",
     "estatico": "estatico-padaria-vende-muito-lucra-pouco",
-    "carrossel": null,
-    "reels": "reels-padaria-comprar-no-olho"
+    "carrossel": "carrossel-padaria-perda-de-vendas",
+    "reels": "reels-padaria-relatorios-favoritos"
   },
   "2026-12-27": {
     "ramo": "geral",
     "estatico": "notas-sefaz-cnpj-v1",
-    "carrossel": null,
+    "carrossel": "carrossel-geral-fechar-o-ano",
     "reels": "reels-3-numeros-2026"
   },
   "2026-12-28": {
     "ramo": "farmacia",
     "estatico": "farmacia-cbs-v1",
-    "carrossel": null,
-    "reels": "reels-farmacia-uso-continuo"
+    "carrossel": "carrossel-farmacia-sem-giro",
+    "reels": "reels-farmacia-validade-v4"
   },
   "2026-12-29": {
     "ramo": "padaria",
     "estatico": "frase-padaria-sobra-v1",
-    "carrossel": null,
-    "reels": "reels-padaria-sobrando-faltando"
+    "carrossel": "carrossel-padaria-sem-giro",
+    "reels": "reels-padaria-ticket-medio"
   },
   "2026-12-30": {
     "ramo": "farmacia",
     "estatico": "farmacia-mercado-2027-v1",
-    "carrossel": null,
+    "carrossel": "carrossel-farmacia-painel-2026",
     "reels": "reels-farmacia-nota-em-etapas"
   },
   "2026-12-31": {
     "ramo": "padaria",
     "estatico": "padaria-entregas-v1",
-    "carrossel": null,
-    "reels": "reels-padaria-nota-produto-errado"
+    "carrossel": "carrossel-padaria-recebimento",
+    "reels": "reels-padaria-sobrando-faltando"
   },
   "2027-01-01": {
     "ramo": "farmacia",
     "estatico": "ano-novo-v3",
-    "carrossel": null,
-    "reels": "reels-farmacia-sncr-marco-2027"
+    "carrossel": "carrossel-farmacia-curva-abc",
+    "reels": "reels-farmacia-cbs-2027-v1"
   },
   "2027-01-02": {
     "ramo": "padaria",
     "estatico": "padaria-preco-2027-v1",
     "carrossel": "carrossel-padaria-lucro-por-produto-v2",
-    "reels": "reels-padaria-fardo-entra-como-um"
+    "reels": "reels-padaria-cidade-curva-abc"
   },
   "2027-01-03": {
     "ramo": "geral",
     "estatico": "avisos-whatsapp-config-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-geral-depoimento-paulo",
+    "reels": "reels-geral-26-funcoes"
   },
   "2027-01-04": {
     "ramo": "farmacia",
     "estatico": "farmacia-perda-de-vendas-verao-v1",
-    "carrossel": null,
-    "reels": "reels-farmacia-reposicao-semana"
+    "carrossel": "carrossel-farmacia-whatsapp",
+    "reels": "reels-farmacia-conta-desconto"
   },
   "2027-01-05": {
     "ramo": "padaria",
     "estatico": "padaria-simples-nota-v2",
-    "carrossel": null,
-    "reels": "reels-padaria-preco-custo-operar"
+    "carrossel": "carrossel-padaria-curva-abc",
+    "reels": "reels-padaria-cidade-contas"
   },
   "2027-01-06": {
     "ramo": "padaria",
     "estatico": "padaria-dia-de-reis-v1",
-    "carrossel": null,
-    "reels": "reels-padaria-pix-cartao-dinheiro"
+    "carrossel": "carrossel-padaria-auditoria",
+    "reels": "reels-padaria-fardo-entra-como-um"
   },
   "2027-01-07": {
     "ramo": "padaria",
     "estatico": "frase-padaria-cadastro-v1",
-    "carrossel": null,
-    "reels": "reels-padaria-sobra-de-pao"
+    "carrossel": "carrossel-padaria-combos",
+    "reels": "reels-padaria-cidade-desconto"
   },
   "2027-01-08": {
     "ramo": "farmacia",
     "estatico": "farmacia-cbs-tela-v1",
-    "carrossel": null,
-    "reels": "reels-farmacia-falta-de-produto"
+    "carrossel": "carrossel-farmacia-recebimento",
+    "reels": "reels-farmacia-linha-farmacia-mercado"
   },
   "2027-01-09": {
     "ramo": "padaria",
     "estatico": "padaria-login-ferias-v1",
-    "carrossel": null,
-    "reels": "frase-padaria-registro-sobras-v2"
+    "carrossel": "carrossel-padaria-tabloide",
+    "reels": "reels-padaria-cidade-fechamento"
   },
   "2027-01-10": {
     "ramo": "geral",
     "estatico": "depoimento-rodrigo-v2",
-    "carrossel": null,
+    "carrossel": "carrossel-geral-precificacao",
     "reels": "reels-avisos-whatsapp"
   },
   "2027-01-11": {
     "ramo": "farmacia",
     "estatico": "frase-farmacia-biometria-v1",
-    "carrossel": null,
-    "reels": "reels-farmacia-lote-recebe-ao-vende"
+    "carrossel": "carrossel-farmacia-auditoria",
+    "reels": "reels-farmacia-regras-desconto"
   },
   "2027-01-12": {
     "ramo": "padaria",
     "estatico": "frase-padaria-contagem-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-padaria-fluxo-de-caixa",
+    "reels": "reels-padaria-preco-custo-operar"
   },
   "2027-01-13": {
     "ramo": "farmacia",
     "estatico": "frase-farmacia-uso-continuo-v1",
-    "carrossel": null,
-    "reels": "reels-farmacia-popular-receitas"
+    "carrossel": "carrossel-farmacia-combos",
+    "reels": "reels-farmacia-uso-continuo"
   },
   "2027-01-14": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
-    "reels": null
+    "estatico": "estatico-padaria-mito-lucro",
+    "carrossel": "carrossel-padaria-whatsapp",
+    "reels": "reels-padaria-pix-cartao-dinheiro"
   },
   "2027-01-15": {
     "ramo": "farmacia",
     "estatico": "farmacia-fidelimax-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-farmacia-fluxo-de-caixa",
+    "reels": "reels-farmacia-reposicao-semana"
   },
   "2027-01-16": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
-    "reels": null
+    "estatico": "estatico-padaria-checklist-caixa",
+    "carrossel": "carrossel-padaria-cartao-fidelidade",
+    "reels": "reels-padaria-sobra-de-pao"
   },
   "2027-01-17": {
     "ramo": "geral",
     "estatico": "frase-janeiro-branco-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-geral-troca-de-sistema",
+    "reels": "reels-geral-cidade-folga-dono"
   },
   "2027-01-18": {
     "ramo": "farmacia",
     "estatico": "farmacia-pre-vencidos-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-farmacia-sugestao-compras",
+    "reels": "reels-farmacia-falta-de-produto"
   },
   "2027-01-19": {
     "ramo": "farmacia",
-    "estatico": null,
+    "estatico": "estatico-farmacia-mito-desconto",
     "carrossel": "carrossel-farmacia-atencao-farmaceutica-v2",
-    "reels": null
+    "reels": "reels-farmacia-lote-recebe-ao-vende"
   },
   "2027-01-20": {
     "ramo": "farmacia",
     "estatico": "farmacia-dia-do-farmaceutico-v2",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-farmacia-entregas",
+    "reels": "reels-farmacia-palavra-conferencia"
   },
   "2027-01-21": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
-    "reels": null
+    "estatico": "estatico-padaria-combo-cabeca",
+    "carrossel": "carrossel-padaria-pontos-cashback",
+    "reels": "frase-padaria-registro-sobras-v2"
   },
   "2027-01-22": {
     "ramo": "farmacia",
-    "estatico": null,
-    "carrossel": null,
-    "reels": null
+    "estatico": "estatico-farmacia-checklist-pedido",
+    "carrossel": "carrossel-farmacia-perda-de-vendas",
+    "reels": "reels-farmacia-cascata-dia-farmacia"
   },
   "2027-01-23": {
     "ramo": "padaria",
     "estatico": "padaria-carnaval-producao-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-padaria-arquivos-contador",
+    "reels": "reels-padaria-conta-markup"
   },
   "2027-01-24": {
     "ramo": "geral",
     "estatico": "frase-contador-arquivos-v1",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-geral-login-individual",
+    "reels": "reels-geral-cidade-ticket-medio"
   },
   "2027-01-25": {
     "ramo": "farmacia",
-    "estatico": null,
-    "carrossel": null,
+    "estatico": "estatico-farmacia-pre-vencido",
+    "carrossel": "carrossel-farmacia-manipulacao-reposicao",
     "reels": null
   },
   "2027-01-26": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
+    "estatico": "estatico-padaria-senha-gerente",
+    "carrossel": "carrossel-padaria-notas-cnpj",
     "reels": null
   },
   "2027-01-27": {
     "ramo": "farmacia",
-    "estatico": null,
-    "carrossel": null,
+    "estatico": "estatico-farmacia-entrega-sem-baixa",
+    "carrossel": "carrossel-farmacia-ponto",
     "reels": null
   },
   "2027-01-28": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
+    "estatico": "estatico-padaria-estoque-parado",
+    "carrossel": "carrossel-padaria-entregas",
     "reels": null
   },
   "2027-01-29": {
     "ramo": "farmacia",
-    "estatico": null,
+    "estatico": "estatico-farmacia-historico-atendimento",
     "carrossel": null,
     "reels": null
   },
   "2027-01-30": {
     "ramo": "padaria",
-    "estatico": null,
-    "carrossel": null,
+    "estatico": "estatico-padaria-suporte",
+    "carrossel": "carrossel-padaria-ponto",
     "reels": null
   },
   "2027-01-31": {
     "ramo": "geral",
     "estatico": "frase-janeiro-roxo-v2",
-    "carrossel": null,
-    "reels": null
+    "carrossel": "carrossel-geral-janeiro-fechou",
+    "reels": "reels-geral-linha-reforma-nota"
   },
   "2027-02-01": {
     "ramo": "farmacia",
     "estatico": null,
     "carrossel": null,
-    "reels": null
+    "reels": "reels-farmacia-cidade-entregas"
   },
   "2027-02-02": {
     "ramo": "padaria",
     "estatico": null,
     "carrossel": null,
-    "reels": null
+    "reels": "reels-padaria-cidade-delivery"
   },
   "2027-02-03": {
     "ramo": "farmacia",
