@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <!-- Intenção: ninguém media a entrega: pedido sai com entregador e troco, baixa na volta e painel com tempo médio e ticket médio.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: entregas-domicilio, entregas-lista, painel-delivery. Contadores ilustrativos. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a entrega do pão da tarde</title>
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): o cliente espera na porta de casa com o
+     relógio girando e os minutos subindo; na padaria as sacolas esperam e a atendente encolhe os ombros; no ProSystem as sacolas
+     voam para a mochila do entregador e o troco vai para a mão dele; a moto volta, os comprovantes caem na mesa e ficam laranja
+     no pagamento; o painel traz o cronômetro (tempo médio) e o cupom com moedas (ticket médio).
+     Telas reais: entregas-domicilio, entregas-lista e painel-delivery. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o delivery do pão da tarde</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
 <script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
@@ -10,15 +13,102 @@
 <script src="../_motor/obj/entregas-domicilio.js"></script><script src="../_motor/obj/entregas-lista.js"></script><script src="../_motor/obj/painel-delivery.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["SAÍDA", "VOLTA", "PAINEL"], ini: () => [L(2), L(3), L(4)],
-  cont: "minutos de espera", ultima: 4, multidao: 36, semente: 61, cartaz: ["PEÇA", "PÃO DA", "TARDE"],
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ['SAÍDA', 'VOLTA', 'PAINEL'], ini: () => [L(2), L(3), L(4)],
+  cont: 'minutos de espera', ultima: 4, multidao: 30, semente: 61, cartaz: ['PEÇA', 'PÃO DA', 'TARDE'],
   telas: [[0, 'entregas-domicilio'], [L(3), 'entregas-lista'], [L(4), 'painel-delivery']] });
-const moto = Z.moto('#C2410C'); moto.position.set(4.6, 0, 3.2);
+const { S, bloco, cil, voa, nota, troca, sobe, cam, V, P, trilha, obj, pop, some, cor, mao, costas, flash, OK } = Z;
+const PI = Math.PI, A = { ombro: 0 };
+// a casa do cliente, com o relógio na parede
+const casa = new THREE.Group(); casa.position.set(-8.6, 0, 1.2); S.add(casa);
+bloco(2.4, 2.2, 1.6, '#fff4ea', 0, 0, 0, casa); bloco(2.5, .3, 1.7, '#C2410C', 0, 2.2, 0, casa); bloco(.7, 1.2, .05, '#8a5a3c', .5, 0, .81, casa);
+const rel = new THREE.Group(); rel.position.set(-.5, 1.45, .83); casa.add(rel);
+const face = cil(.32, .06, '#ffffff', 0, 0, 0, rel, 28); face.rotation.x = PI / 2; const aro = cil(.35, .05, '#C2410C', 0, 0, -.02, rel, 28); aro.rotation.x = PI / 2;
+const ponteiro = (c, l) => { const g = new THREE.Group(); g.position.z = .05; rel.add(g); bloco(.035, l, .02, c, 0, 0, 0, g); g.children[0].position.y = l / 2; return g; };
+const pMin = ponteiro('#26324a', .26), pHora = ponteiro('#C2410C', .17);
+const cliente = Z.novo(2); Z.ator(cliente, [[0, 1, [[-7.9, 2.3], [-7.9, 2.3]], 0]]);
+// moto e entregador
+const moto = Z.moto('#C2410C'); const piloto = moto.children.find(c => c.userData && c.userData.pe);
+moto.position.set(4.6, 0, 7.2); moto.rotation.y = PI / 2;
+const mb = Z.boneco('#C2410C', Z.PELES[3], Z.COR.calcas[0]);
+cil(.25, .3, '#ffffff', 0, 1.86, 0, mb); bloco(.62, .58, .4, '#fff4ea', 0, .82, -.4, mb); bloco(.64, .08, .42, OK, 0, 1.18, -.4, mb);
+Z.ator(mb, [[0, 1, Z.LONGE],
+  [L(2) - 1.7, 5.6, [[4.0, 6.6], [2.0, 1.0], [2.0, -.3], [1.0, -.62]], PI],
+  [w(2, 'troco') + .5, 3.6, [[1.0, -.62], [2.0, -.3], [2.0, 1.0], [4.0, 6.6]]],
+  [L(3) - .02, 1, Z.LONGE],
+  [w(3, 'baixa') - .03, 1, [[1.0, -.62], [1.0, -.62]], PI],
+  [L(4) - .05, 1, Z.LONGE]]);
+// sacolas, comprovantes, mesa das entregas
+bloco(1.5, .85, 1.1, '#ffffff', 3.0, 0, -2.4, Z.loja); bloco(1.56, .05, 1.16, '#F59E5B', 3.0, .85, -2.4, Z.loja);
+const GRADE = [0, 1, 2, 3].map(k => V(2.65 + (k % 2) * .6, .9, -2.65 + Math.floor(k / 2) * .5));
+const BALC = [0, 1, 2, 3].map(k => V(.2 + k * .32, 1.13, -1.4));
+const sacolas = BALC.map(() => obj.sacola());
+const comps = GRADE.map(() => obj.papel('#e7d3bf'));
+const troco = obj.dinheiro();
+// cronômetro e cupom do painel
+const crono = new THREE.Group(); crono.position.set(-.6, 1.5, -1.25); S.add(crono); crono.scale.setScalar(.001);
+const cf = cil(.26, .08, '#ffffff', 0, 0, 0, crono, 28); cf.rotation.x = PI / 2; const ca = cil(.29, .06, '#C2410C', 0, 0, -.03, crono, 28); ca.rotation.x = PI / 2;
+cil(.05, .12, '#C2410C', 0, .3, 0, crono); const pc = new THREE.Group(); pc.position.z = .05; crono.add(pc); const pm = bloco(.03, .2, .02, '#26324a', 0, 0, 0, pc); pm.position.y = .1;
+const cupom = obj.papel(OK); cupom.scale.set(1.2, 1, 1.6);
+const moedas = [0, 1, 2].map(() => obj.moeda());
+Z.extras.push(t => {
+  const u = Z.atend.userData; u.be.rotation.z = .55 * A.ombro; u.bd.rotation.z = -.55 * A.ombro; u.be.rotation.x = u.bd.rotation.x = -.5 * A.ombro;
+  if (t > w(2, 'troco') + .3 && t < L(3)) mb.userData.bd.rotation.x = -1.25;
+});
+
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: [], cta: "Quanto tempo leva a <mark>entrega</mark> da sua padaria?",
-    notas: [[0, "espera", "quanto tempo?", "alerta"], [1, "media", "sem medir", "alerta"], [2, "entregador", "entregador", ""], [2, "troco", "troco", "ok"], [3, "baixa", "baixa do pagamento", "ok"], [4, "tempo", "tempo médio", ""], [4, "ticket", "ticket médio", "ok"]],
-    cont: () => { Z.sobe(0, 50, w(0, 'espera') - .1, .9, 4); Z.troca(L(4) + .05, "tempo médio", "de entrega"); } });
+  Z.liga();
+  // 0 · o cliente espera o pão da tarde: o relógio gira e os minutos sobem
+  tl.set(cam, { px: -6.0, py: 4.4, pz: 11.0, tx: -8.2, ty: 1.4, tz: 2.2 }, 0); voa(0, 2.6, [-6.6, 3.6, 8.6], [-8.2, 1.4, 2.2], 'sine.inOut'); som('whoosh', .02);
+  tl.fromTo(pMin.rotation, { z: 0 }, { z: -PI * 2 * 5, duration: L(1) + .6, ease: 'none' }, 0); tl.fromTo(pHora.rotation, { z: -1.0 }, { z: -1.0 - PI * .8, duration: L(1) + .6, ease: 'none' }, 0);
+  [0, 1, 2, 3, 4, 5].forEach(k => som('kenney-interface-tick-001', .3 + k * .45, -22));
+  sobe(0, 50, w(0, 'espera') - .2, 1.6, 10);
+  tl.to(cliente.position, { y: .1, duration: .1, yoyo: true, repeat: 9 }, w(0, 'espera'));
+  nota('cadê o pão?', () => [cliente.position.x, 2.2, cliente.position.z], w(0, 'pao') - .1, L(1) + .2, { cls: 'alerta', dx: 150, dy: -230, som: 'kenney-interface-bong-001' });
+  // 1 · na padaria, ninguém media: as sacolas esperam e a atendente encolhe os ombros
+  voa(L(1) - .15, 1.1, [5.5, 6.0, 11.5], [1.4, 1.0, 0]);
+  Z.abre(w(1, 'ninguem') - .1); voa(w(1, 'ninguem') - .12, .6, [.4, 4.4, 3.2], [.6, 1.1, -1.6], 'power2.out');
+  sacolas.forEach((s, k) => pop(s, w(1, 'ninguem') - .1 + k * .08, 1, .25));
+  tl.to(A, { ombro: 1, duration: .25, ease: 'back.out(2)' }, w(1, 'media') - .1).to(A, { ombro: 0, duration: .3 }, L(2) - .3);
+  nota('sem medir', P([.6, 1.6, -1.4]), w(1, 'media') - .1, L(2) - .15, { cls: 'alerta', dy: -300, som: 'fs510735' });
+  // 2 · SAÍDA: cada pedido sai com o entregador e o troco
+  voa(L(2) - .1, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  nota('pedido', P([-1.7, 1.9, -2.0]), w(2, 'pedido') - .1, w(2, 'entregador') - .35, { dy: -260, som: 'kenney-interface-select-001' });
+  voa(w(2, 'entregador') - .4, .7, [3.4, 5.6, 4.6], [.9, 1.1, -1.0]);
+  sacolas.forEach((s, k) => trilha(s, [[0, .01, P(BALC[k]), P(BALC[k]), 0], [w(2, 'entregador') + k * .08, .45, P(BALC[k]), costas(mb), .9, false]], true));
+  [0, 1, 2, 3].forEach(k => som('kenney-interface-tick-001', w(2, 'entregador') + .3 + k * .08, -20));
+  nota('entregador', () => [mb.position.x, 2.2, mb.position.z], w(2, 'entregador') + .1, w(2, 'troco') + .4, { cls: 'ok', dx: -130, dy: -240, som: 'kenney-interface-select-003' });
+  trilha(troco, [[w(2, 'troco') - .05, .45, P(V(.75, 1.25, -1.7)), mao(mb), .5], [L(3) - .02, .01, P(V(0, -5, 0)), P(V(0, -5, 0)), 0, false]]);
+  som('fs202531', w(2, 'troco'), -16);
+  nota('troco', () => mao(mb)().toArray(), w(2, 'troco') + .1, L(3) - .15, { cls: 'ok', dx: 140, dy: -150, som: 'fs350876' });
+  troca(w(2, 'troco') + .4, '16h05', 'saiu para entrega');
+  // 3 · VOLTA: a moto volta; os comprovantes caem na mesa e ficam laranja no pagamento
+  flash(L(3)); tl.set(Z.est, { opFachada: 1 }, L(3) - .03);
+  tl.set(cam, { px: 10.5, py: 4.6, pz: 11.9, tx: 4.2, ty: .8, tz: 6.8 }, L(3) - .03); voa(L(3), .8, [9.3, 4.0, 11.6], [4.4, .8, 6.9], 'sine.out');
+  tl.set(moto.position, { x: 30, z: 8.2 }, L(3) - .03); tl.set(moto.rotation, { y: -PI / 2 }, L(3) - .03); tl.set(piloto, { visible: false }, 0);
+  tl.set(piloto, { visible: true }, L(3) - .03); tl.set(piloto, { visible: false }, w(3, 'baixa') - .03);
+  tl.to(moto.position, { x: 4.6, duration: .7, ease: 'power2.out' }, L(3)).to(moto.position, { z: 7.2, duration: .2 }, L(3) + .55); som('whoosh', L(3) - .05);
+  troca(L(3) + .05, '16h37', 'voltou');
+  Z.abre(w(3, 'baixa') - .03);
+  tl.set(cam, { px: 3.0, py: 6.4, pz: 2.8, tx: 2.6, ty: 1, tz: -2.2 }, w(3, 'baixa') - .05); voa(w(3, 'baixa'), 2.0, [2.8, 6.0, 2.5], [2.6, 1, -2.2], 'sine.inOut');
+  comps.forEach((c, k) => trilha(c, [[w(3, 'baixa') + .05 + k * .08, .4, costas(mb), P(GRADE[k]), .7]]));
+  som('fs353125', w(3, 'baixa') + .1, -18);
+  comps.forEach((c, k) => { cor(c.userData.faixa, OK, w(3, 'pagamento') + k * .15, .15); som('kenney-interface-tick-001', w(3, 'pagamento') + k * .15, -19); });
+  nota('pagamento baixado', () => GRADE[1].toArray(), w(3, 'pagamento') + .1, L(4) - .15, { cls: 'ok', dy: -280, som: 'fs782936' });
+  Z.zoom('entregas-lista', w(3, 'entrega') - .2, L(4) - .2);
+  // 4 · PAINEL: o cronômetro (tempo médio) e o cupom com moedas (ticket médio)
+  voa(L(4) - .1, .9, [-1.2, 3.6, 3.0], [-1.1, 1.45, -1.6]); Z.mostraNote(L(4));
+  pop(crono, w(4, 'tempo') - .15, 1, .35); tl.fromTo(pc.rotation, { z: 0 }, { z: -PI * 1.7, duration: 1.0, ease: 'power2.out', immediateRender: false }, w(4, 'tempo'));
+  troca(w(4, 'medio') - .1, '32 min', 'tempo médio de entrega');
+  nota('tempo médio', () => crono.position.toArray(), w(4, 'medio') - .05, L(5) - .2, { cls: 'ok', dx: -150, dy: -300, som: 'fs209578' });
+  trilha(cupom, [[w(4, 'ticket') - .2, .4, P(V(-1.7, 1.3, -1.55)), P(V(-.95, 1.15, -1.05)), .4]]);
+  moedas.forEach((m, k) => trilha(m, [[w(4, 'ticket') + k * .08, .35, P(V(-.95, 1.8, -1.05)), P(V(-1.05 + k * .1, 1.17 + k * .03, -1.0)), .1]]));
+  som('fs202531', w(4, 'ticket') + .2, -17);
+  troca(w(4, 'ticket') + .1, 'R$ 38', 'ticket médio');
+  nota('ticket médio', () => cupom.position.toArray(), w(4, 'ticket') + .1, L(5) - .2, { cls: 'ok', dx: 160, dy: -170, som: 'kenney-interface-select-003' });
+  Z.zoom('painel-delivery', L(4) + .3, w(4, 'tempo') - .2);
+  // 5 · CTA
+  Z.fecha('Quanto tempo leva a <mark>entrega</mark> da sua padaria?');
   Z.quadro();
 });
 </script></body></html>

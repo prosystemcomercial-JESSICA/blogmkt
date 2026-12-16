@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <!-- Intenção: acaba o leite às 7h e o cliente vai embora: o painel de estoque mostra ruptura e excedente, e a compra sai na medida.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: painel-estoque. Contadores ilustrativos. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, acabou o leite</title>
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): amanhecer com postes apagando; a última caixa
+     de leite sai da geladeira e o vazio fica vermelho; o próximo cliente leva só o pão e atravessa a rua (a câmera vai atrás)
+     até o mercado do outro lado; no ProSystem o painel aponta a ruptura, a pilha de excedente cresce no canto, e a próxima compra
+     enche a geladeira na medida. Tela real: painel-estoque. Contadores ilustrativos. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, acabou o leite na padaria</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
 <script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
@@ -10,15 +12,75 @@
 <script src="../_motor/obj/painel-estoque.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["RUPTURA", "EXCEDENTE", "COMPRA"], ini: () => [L(2), L(3), L(4)],
-  cont: "litros de leite", ultima: 4, multidao: 36, semente: 97, cartaz: ["HOJE", "CAFÉ COM", "LEITE"],
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ['RUPTURA', 'EXCEDENTE', 'COMPRA'], ini: () => [L(2), L(3), L(4)],
+  cont: 'litros de leite', ultima: 4, multidao: 30, semente: 97, cartaz: ['HOJE', 'CAFÉ COM', 'LEITE'],
   telas: [[0, 'painel-estoque']] });
+const { S, bloco, voa, nota, troca, sobe, cam, V, P, E, trilha, segue, obj, pop, some, mao, OK, VM } = Z;
+const PI = Math.PI;
+Z.postes(); Z.ceu = '#f2c7a6'; E.noite = 1;
+// geladeira do leite, do lado do cliente, perto da porta
+const gel = new THREE.Group(); gel.position.set(3.3, 0, -.95); S.add(gel);
+// geladeira aberta na frente, para ver as caixas (e o vazio)
+bloco(1.0, 1.9, .06, '#ffffff', 0, 0, -.27, gel); [-.47, .47].forEach(x => bloco(.06, 1.9, .6, '#ffffff', x, 0, 0, gel));
+bloco(1.0, .12, .6, '#ffffff', 0, 0, 0, gel); bloco(1.02, .2, .62, OK, 0, 1.75, 0, gel);
+[.45, 1.1].forEach(y => bloco(.9, .04, .5, '#f1d9c4', 0, y, .02, gel));
+const SLOT = []; [.49, 1.14].forEach(y => [-.3, 0, .3].forEach(x => SLOT.push(V(3.3 + x, y, -.82))));
+const leite = () => obj.caixinha('#EA580C', .2, .34, .16);
+const ultima = leite(); ultima.position.copy(SLOT[4]);
+const vazio = new THREE.Mesh(new THREE.BoxGeometry(.9, 1.3, .45), new THREE.MeshBasicMaterial({ color: VM, transparent: true, opacity: .4 }));
+vazio.position.set(3.3, 1.0, -.82); vazio.scale.setScalar(.001); S.add(vazio);
+// o mercado do outro lado da rua
+const merc = new THREE.Group(); merc.position.set(6.6, 0, 15.6); S.add(merc);
+bloco(3.0, 2.0, 1.8, '#fff4ea', 0, 0, 0, merc); bloco(3.05, .35, 1.85, '#C2410C', 0, 1.7, 0, merc); bloco(1.0, 1.3, .05, '#8a5a3c', 0, 0, -.92, merc);
+// clientes: A leva a última caixa; B leva só o pão e atravessa a rua
+const cA = Z.novo(3), cB = Z.novo(5);
+Z.ator(cA, [[0, 1, Z.LONGE], [.1, 2.4, [[2.0, 2.4], [2.0, -.2], [2.75, -.15]], PI], [w(0, 'leite') + .3, 2.2, [[2.75, -.15], [2.0, -.2], [2.0, 1.4], [-6, 5.4]]]]);
+Z.ator(cB, [[0, 1, Z.LONGE], [L(1) - 1.4, 3.2, [[2.0, 1.5], [2.0, -.3], [-.4, -.6]], PI], [w(1, 'pao') + .1, 3.5, [[-.4, -.6], [1.8, -.4]], PI],
+  [w(1, 'foi') - .05, 6, [[2.2, 3.0], [5.6, 11.8], [6.6, 14.2]]]]);
+const pao = obj.sacola(); const caixaB = leite();
+segue(() => { const p = cB.position; return [V(p.x - 3.5, 5.5, Math.min(p.z + 6.5, 9.5)), V(p.x, .8, p.z)]; });
 
 K.inicia(() => {
-  Z.padrao({ clientes: 7, zoom: ["painel-estoque"], cta: "O que <mark>faltou</mark> na sua padaria esta semana?",
-    notas: [[0, "leite", "acabou o leite", "alerta"], [1, "outro", "foi embora", "alerta"], [2, "ruptura", "ruptura", "alerta"], [3, "excedente", "excedente", ""], [4, "medida", "compra na medida", "ok"]],
-    cont: () => { Z.troca(L(0) + .05, "0", "litros de leite"); Z.troca(L(2) + .05, "ruptura", "no painel"); Z.troca(L(4) + .05, "na medida", "próxima compra"); } });
+  Z.liga();
+  // 0 · 7h da manhã: os postes apagam; a última caixa sai e a geladeira fica vazia
+  tl.set(cam, { px: 9.5, py: 6.4, pz: 12.5, tx: 2.4, ty: 1, tz: 0 }, 0); voa(0, 1.2, [7.0, 5.6, 9.5], [2.4, 1, 0], 'sine.out'); som('whoosh', .02);
+  tl.to(E, { noite: 0, duration: 1.4, ease: 'sine.inOut' }, .2); troca(0, '7h', 'da manhã');
+  Z.abre(w(0, 'acabou') - .15); voa(w(0, 'acabou') - .17, .7, [3.9, 4.8, 2.4], [3.3, .9, -.95], 'power2.out');
+  trilha(ultima, [[0, .01, P(SLOT[4]), P(SLOT[4]), 0], [w(0, 'acabou') - .05, .4, P(SLOT[4]), mao(cA), .4]], true);
+  som('kenney-interface-tick-001', w(0, 'acabou'), -17);
+  troca(w(0, 'acabou') + .1, '0', 'litros de leite');
+  pop(vazio, w(0, 'leite') - .1, 1, .3); tl.fromTo(vazio.material, { opacity: .2 }, { opacity: .55, duration: .2, yoyo: true, repeat: 5, immediateRender: false }, w(0, 'leite') + .2);
+  nota('acabou o leite', () => vazio.position.toArray(), w(0, 'leite') - .1, L(1) + .3, { cls: 'alerta', dx: -120, dy: -330, som: 'kenney-interface-bong-001' });
+  // 1 · o cliente leva só o pão e vai comprar o leite do outro lado da rua (a câmera vai atrás)
+  voa(L(1) - .2, 1.0, [.4, 4.6, 3.3], [.4, 1.1, -1.2]);
+  trilha(pao, [[w(1, 'pao') - .2, .4, P(V(-1.9, 1.4, -1.6)), mao(cB), .5], [w(1, 'lugar') + 1.2, .01, mao(cB), mao(cB), 0, false]]);
+  som('fs353125', w(1, 'pao') - .1, -18);
+  nota('só o pão', () => mao(cB)().toArray(), w(1, 'pao'), w(1, 'foi') + .2, { dx: 140, dy: -220, som: 'pop' });
+  tl.set(Z.est, { opFachada: 1 }, w(1, 'foi') + .3); tl.to(E, { trk: 1, duration: .5 }, w(1, 'foi') - .1); tl.to(E, { trk: 0, duration: .6 }, L(2) - .3);
+  trilha(caixaB, [[w(1, 'lugar') + .15, .01, mao(cB), mao(cB), 0], [w(1, 'lugar') + 1.2, .01, mao(cB), mao(cB), 0, false]]); pop(caixaB, w(1, 'lugar') + .15, 1, .3);
+  nota('comprou em outro lugar', () => [cB.position.x, 2.3, cB.position.z], w(1, 'lugar') - .2, L(2) - .15, { cls: 'alerta', dy: -240, som: 'kenney-interface-bong-001' });
+  // 2 · RUPTURA: o painel de estoque aponta o leite que faltou
+  Z.abre(L(2) - .02); voa(L(2) - .02, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  Z.zoom('painel-estoque', w(2, 'painel') + .1, w(2, 'ruptura') - .3);
+  voa(w(2, 'ruptura') - .35, .7, [1.6, 3.6, 2.8], [3.3, 1.0, -.9], 'power2.out');
+  tl.fromTo(vazio.scale, { x: 1, y: 1, z: 1 }, { x: 1.12, y: 1.12, z: 1.12, duration: .18, yoyo: true, repeat: 3, immediateRender: false }, w(2, 'ruptura'));
+  nota('ruptura', () => vazio.position.toArray(), w(2, 'ruptura') - .05, L(3) - .15, { cls: 'alerta', dy: -330, som: 'kenney-interface-bong-001' });
+  // 3 · EXCEDENTE: no canto, a pilha do que foi comprado demais cresce
+  voa(L(3) - .1, .9, [-1.2, 3.8, 2.6], [-3.0, 1.0, -.8]);
+  const pilha = []; for (let k = 0; k < 12; k++) { const c = obj.caixinha('#C2410C', .3, .3, .26); c.position.set(-3.4 + (k % 3) * .34, Math.floor(k / 3) * .31, -.8); pop(c, w(3, 'excedente') - .1 + k * .1, 1, .2); pilha.push(c);
+    if (k % 3 === 0) som('kenney-interface-tick-001', w(3, 'excedente') + k * .1, -20); }
+  tl.to(pilha.map(c => c.rotation), { z: .06, duration: .08, yoyo: true, repeat: 5 }, w(3, 'demais'));
+  nota('comprado demais', P([-3.1, 1.4, -.8]), w(3, 'comprado') - .1, L(4) - .15, { dx: 140, dy: -300, som: 'kenney-interface-select-001' });
+  // 4 · COMPRA: a próxima compra enche a geladeira na medida; o excedente baixa
+  voa(L(4) - .1, 1.0, [1.4, 3.6, 3.0], [2.9, 1.0, -.9]);
+  some(vazio, w(4, 'compra') - .1);
+  SLOT.forEach((s, k) => { const c = leite(); trilha(c, [[w(4, 'compra') + k * .12, .45, P(V(2.0, 1.2, .8)), P(s), .5]]); som('kenney-interface-tick-001', w(4, 'compra') + .4 + k * .12, -19); });
+  sobe(0, 12, w(4, 'compra'), .9, 6); troca(w(4, 'compra') - .05, null, 'litros de leite');
+  pilha.slice(6).forEach((c, k) => some(c, w(4, 'medida') + k * .06));
+  nota('na medida', P([3.3, 1.9, -.95]), w(4, 'medida') - .05, L(5) - .2, { cls: 'ok', dy: -300, som: 'fs209578' });
+  // 5 · CTA
+  Z.fecha('O que <mark>faltou</mark> na sua padaria esta semana?');
   Z.quadro();
 });
 </script></body></html>

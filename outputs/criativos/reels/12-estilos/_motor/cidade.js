@@ -278,6 +278,64 @@ function cidade(cfg) {
     });
     K.cta('#cta', fim, o.cta, { claro: true, y: 370, fs: 66 });
   }
+  // ---------- ação presa à fala (regra 4.1 de regras-producao-reels.md; modelo: Reels 35) ----------
+  const V = (x, y, z) => new THREE.Vector3(x, y, z), P = v => () => v;
+  const E = { noite: 0, trk: 0 };
+  // trilha(obj, [[t0, dur, de(), para(), altura, visível depois]]): o objeto voa em arco; tudo sai do tempo (render igual)
+  const trilhas = [];
+  const trilha = (o, segs, antes = false) => { trilhas.push({ o, segs, antes }); return o; };
+  let segueFn = null; const segue = f => { segueFn = f; };
+  const CEU = new THREE.Color(COR.fundo); let CEU2 = new THREE.Color(PAD ? '#f1d9c4' : '#c2d2e8');
+  const luzes = [];
+  const brilho = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(190,240,255,.55)'); r.addColorStop(1, 'rgba(190,240,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  const luz = (pai, x, y, z, s) => { const m = new THREE.SpriteMaterial({ map: brilho, color: PAD ? '#ffe9d6' : '#dff7ff', transparent: true, depthWrite: false });
+    const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.setScalar(s); pai.add(sp); luzes.push(m); return sp; };
+  const postes = () => [-12, -3.5, 8, 16].forEach(x => { cil(.07, 2.7, PAD ? '#dcc6b0' : '#c9d5e3', x, 0, 6.3);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); b.position.set(x, 2.8, 6.3); S.add(b); luz(S, x, 2.8, 6.3, 2.4); });
+  extras.push(t => {
+    S.updateMatrixWorld(true);
+    trilhas.forEach(({ o, segs, antes }) => {
+      let s = null; segs.forEach(q => { if (t >= q[0]) s = q; });
+      if (!s) { o.visible = antes; if (antes) o.position.copy(segs[0][2]().clone()); return; }
+      const [t0, d, de, para, h = .6, fica = true] = s, k = Math.min(1, (t - t0) / Math.max(d, .001)), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1;
+      o.visible = k < 1 || fica; o.position.copy(de().clone().lerp(para(), e)); o.position.y += Math.sin(Math.PI * e) * h;
+    });
+    S.background.copy(CEU).lerp(CEU2, E.noite); S.fog.color.copy(S.background); luzes.forEach(m => m.opacity = E.noite * .95);
+    if (E.trk > 0 && segueFn) { const [p, a] = segueFn(t); C.position.lerp(p, E.trk); C.lookAt(V(cam.tx, cam.ty, cam.tz).lerp(a, E.trk)); }
+  });
+  const flash = (t, f = .9) => tl.fromTo('#flash', { opacity: 0 }, { opacity: f, duration: .12 }, t - .12).to('#flash', { opacity: 0, duration: .35 }, t);
+  const mao = b => () => b.localToWorld(V(.3, .95, .34)), costas = b => () => b.localToWorld(V(0, 1.15, -.42));
+  // objetos do tema
+  const grupo = () => { const g = new THREE.Group(); S.add(g); return g; };
+  const OK = PAD ? '#EA580C' : '#38C8F8', VM = '#C8202C';
+  const obj = {
+    dinheiro: () => { const g = grupo(); for (let i = 0; i < 3; i++) { bloco(.3, .025, .15, PAD ? '#fff4ea' : '#eef9ff', 0, i * .03, 0, g); bloco(.08, .028, .15, OK, -.08, i * .03, 0, g); } return g; },
+    moeda: () => { const g = grupo(); cil(.075, .025, '#d3dbe5', 0, 0, 0, g); return g; },
+    cartao: () => { const g = grupo(); bloco(.24, .02, .15, PAD ? '#C2410C' : '#2E6DB4', 0, 0, 0, g); bloco(.24, .022, .035, '#ffffff', 0, 0, -.03, g); return g; },
+    sacola: (cor = OK) => { const g = grupo(); bloco(.26, .3, .2, PAD ? '#f6e3cf' : '#ffffff', 0, 0, 0, g); bloco(.27, .06, .21, cor, 0, .2, 0, g);
+      const a = new THREE.Mesh(new THREE.TorusGeometry(.07, .015, 6, 12, Math.PI), mat(PAD ? '#C2410C' : '#2E6DB4')); a.position.y = .3; g.add(a); return g; },
+    // papel (comprovante, relatório): devolve o grupo; g.userData.faixa é o material da faixa que muda de cor
+    papel: (cor = '#c9d5e3') => { const g = grupo(); bloco(.3, .015, .32, '#ffffff', 0, 0, 0, g); const m = new THREE.MeshLambertMaterial({ color: cor });
+      bloco(.3, .02, .08, m, 0, .005, -.1, g); bloco(.2, .02, .025, '#c9d5e3', 0, .005, .02, g); bloco(.14, .02, .025, '#c9d5e3', -.03, .005, .08, g); g.userData.faixa = m; return g; },
+    caixinha: (cor, w = .3, h = .4, d = .24) => { const g = grupo(); bloco(w, h, d, '#ffffff', 0, 0, 0, g); bloco(w + .01, h * .3, d + .01, cor, 0, h * .55, 0, g); return g; },
+    cadeado: () => { const g = grupo(); const m = new THREE.MeshLambertMaterial({ color: VM }); bloco(.32, .26, .12, m, 0, 0, 0, g);
+      const a = new THREE.Mesh(new THREE.TorusGeometry(.1, .028, 8, 20, Math.PI), m); a.position.y = .26; g.add(a); bloco(.05, .1, .13, '#ffffff', 0, .06, 0, g); g.userData.cor = m; return g; },
+  };
+  const cor = (m, c, t, d = .2) => { const k = new THREE.Color(c); tl.to(m.color, { r: k.r, g: k.g, b: k.b, duration: d }, t); };
+  const pop = (o, t, s = 1, d = .3) => { o.scale.setScalar(.001); tl.fromTo(o.scale, { x: .001, y: .001, z: .001 }, { x: s, y: s, z: s, duration: d, ease: 'back.out(2.2)', immediateRender: false }, t); };
+  const some = (o, t, d = .2) => tl.to(o.scale, { x: .001, y: .001, z: .001, duration: d, ease: 'power2.in' }, t);
+  // cartão com a tela real ampliada, embaixo do notebook (telas largas)
+  const zoom = (n, ini, fim2) => { const c = el('body', `<div class="abs zoomtela"><img src="../_motor/obj/${n}.png"></div>`);
+    tl.fromTo(c, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }, ini).to(c, { opacity: 0, duration: .2 }, fim2); som('kenney-interface-maximize-005', ini + .05, -20); };
+  // CTA de volta à cidade (seção 3.1)
+  const fecha = (html, alvo = [1.5, 1.6, 0]) => { const f = cfg.ultima + 1;
+    flash(L(f) - .2); tl.set(cam, { px: 12, py: 21, pz: 30, tx: alvo[0], ty: alvo[1], tz: alvo[2] }, L(f) - .25);
+    voa(L(f) - .2, 1.7, [9, 17, 24], alvo); som('whoosh', L(f) - .3);
+    voa(L(f) + 1.5, K.dur() - L(f) - 1.5, [8, 16, 22], alvo, 'sine.inOut');
+    K.cta('#cta', f, html, { claro: true, y: 370, fs: 66 }); };
   return { THREE, S, C, R, COR, PAD, bloco, cil, mat, rnd, boneco, novo, ator, LONGE, atend, loja, fachada, note, scan, est, cam, voa, nota, tela2d,
-    troca, sobe, FASES, CONT, set fmt(f) { fmt = f; }, extras, quadro, liga, abre, mostraNote, moto, PELES, padrao };
+    troca, sobe, FASES, CONT, set fmt(f) { fmt = f; }, extras, quadro, liga, abre, mostraNote, moto, PELES, padrao,
+    V, P, E, trilha, segue, luz, postes, set ceu(c) { CEU2 = new THREE.Color(c); }, flash, mao, costas, obj, cor, pop, some, zoom, fecha, OK, VM };
 }

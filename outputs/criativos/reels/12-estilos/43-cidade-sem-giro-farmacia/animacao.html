@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!-- Intenção: produto parado há meses: lista por dias sem giro e grupo, e o painel com estoque excedente e ruptura.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: dias-sem-giro, painel-estoque. Contadores ilustrativos. -->
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): a caixa parada junta poeira enquanto as
+     vizinhas saem; notas de dinheiro empilham em cima dela e a faixa fica vermelha (perto de vencer); no ProSystem as caixas sem
+     giro ganham etiqueta, voam para a lista e a lista sai pronta; o painel mostra a pilha de excedente e o buraco da ruptura.
+     Telas reais: dias-sem-giro e painel-estoque. Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o remédio parado na prateleira</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
@@ -10,15 +12,67 @@
 <script src="../_motor/obj/dias-sem-giro.js"></script><script src="../_motor/obj/painel-estoque.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["SEM GIRO", "FILTRO", "PAINEL"], ini: () => [L(2), L(3), L(4)],
-  cont: "dias sem venda", ultima: 4, multidao: 36, semente: 53,
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['SEM GIRO', 'FILTRO', 'PAINEL'], ini: () => [L(2), L(3), L(4)],
+  cont: 'dias sem venda', ultima: 4, multidao: 30, semente: 53,
   telas: [[0, 'dias-sem-giro'], [L(4), 'painel-estoque']] });
+const { S, bloco, voa, nota, troca, sobe, cam, V, P, trilha, obj, pop, some, cor, OK, VM } = Z;
+// caixa de remédio com faixa própria (a cor muda sem mexer nas outras)
+const caixa = (c, x, y, z, s = 1) => { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); S.add(g);
+  const m = new THREE.MeshLambertMaterial({ color: c }); bloco(.36, .46, .28, '#ffffff', 0, 0, 0, g); bloco(.37, .14, .29, m, 0, .26, 0, g); g.userData.m = m; return g; };
+const parada = caixa('#2E6DB4', -1.0, 1.83, -4.25);
+const outras = [caixa('#38C8F8', -1.0, .93, -4.25), caixa('#417ABC', .6, 2.73, -4.25)];
+const vizinhas = [caixa('#38C8F8', -1.5, 1.83, -4.25), caixa('#38C8F8', -.5, 1.83, -4.25), caixa('#417ABC', -1.5, .93, -4.25)];
+// poeira em volta da caixa parada
+const po = []; for (let k = 0; k < 9; k++) { const p = bloco(.035, .035, .035, '#9aa7b8', -1.0 + Math.cos(k * 2.1) * .22, 2.0 + (k % 3) * .14, -4.25 + Math.sin(k * 2.1) * .17); p.scale.setScalar(.001); po.push(p); }
+const vazio = new THREE.Mesh(new THREE.BoxGeometry(.4, .46, .3), new THREE.MeshBasicMaterial({ color: VM, transparent: true, opacity: .5 }));
+vazio.position.set(-2.1, 1.06, -4.25); vazio.scale.setScalar(.001); S.add(vazio);
+const nb = P(V(-1.7, 1.2, -1.55)), balcao = k => P(V(.1 + k * .22, 1.14, -1.35));
 
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: ["dias-sem-giro", "painel-estoque"], cta: "Quanto dinheiro está <mark>parado na prateleira</mark> da sua farmácia?",
-    notas: [[0, "seis", "6 meses parado", "alerta"], [1, "vencer", "perto de vencer", "alerta"], [2, "dias", "dias sem venda", "ok"], [3, "grupo", "grupo", ""], [3, "dias", "dias", ""], [3, "pronta", "lista pronta", "ok"], [4, "excedente", "estoque excedente", ""], [4, "ruptura", "ruptura", "alerta"]],
-    cont: () => { Z.sobe(0, 180, w(0, 'seis') - .1, .9, 4); Z.troca(L(4) + .05, "excedente", "e ruptura"); } });
+  Z.liga(); tl.set(Z.est, { opFachada: 0 }, 0);
+  // 0 · a caixa parada: as vizinhas saem, ela fica e junta poeira; 180 dias
+  tl.set(cam, { px: -1.0, py: 2.7, pz: .4, tx: -1.0, ty: 2.0, tz: -4.3 }, 0); voa(.05, 2.0, [-.9, 2.5, -1.1], [-1.0, 2.05, -4.3], 'sine.out'); som('whoosh', .02);
+  vizinhas.forEach((c, k) => trilha(c, [[0, .01, P(c.position.clone()), P(c.position.clone()), 0], [.35 + k * .45, .55, P(c.position.clone()), balcao(k), .5], [L(1) + .3, .01, balcao(k), P(V(0, -5, 0)), 0, false]], true));
+  [0, 1, 2].forEach(k => som('kenney-interface-tick-001', .7 + k * .45, -19));
+  nota('esse vende', () => vizinhas[0].position.toArray(), .5, w(0, 'prateleira') + .4, { cls: 'ok', dx: -160, dy: -200, som: 'pop' });
+  po.forEach((p, k) => pop(p, w(0, 'nao') + k * .07, 1, .25)); tl.to(parada.rotation, { z: .05, duration: .08, yoyo: true, repeat: 3 }, w(0, 'vende'));
+  sobe(0, 180, w(0, 'seis') - .2, .9, 6);
+  nota('6 meses parado', () => parada.position.toArray(), w(0, 'seis') - .05, L(1) - .1, { cls: 'alerta', dy: -260, som: 'kenney-interface-bong-001' });
+  // 1 · dinheiro parado em cima da caixa; a faixa fica vermelha: perto de vencer
+  voa(L(1) - .1, 1.1, [.4, 3.4, -.6], [-1.0, 2.1, -4.3]);
+  [0, 1, 2].forEach(k => { const n = obj.dinheiro(); trilha(n, [[w(1, 'dinheiro') - .1 + k * .12, .45, P(V(-1.0, 3.4, -3.2)), P(V(-1.0, 2.33 + k * .09, -4.25)), .2], [L(2) - .1, .01, P(V(0, -5, 0)), P(V(0, -5, 0)), 0, false]]);
+    som('fs178097', w(1, 'dinheiro') + k * .12, -18); });
+  nota('dinheiro parado', P([-1.0, 2.5, -4.25]), w(1, 'parado') - .1, w(1, 'vencer') - .1, { dx: 160, dy: -200, som: 'kenney-interface-select-001' });
+  cor(parada.userData.m, VM, w(1, 'vencer') - .1); tl.fromTo(parada.scale, { x: 1, y: 1, z: 1 }, { x: 1.12, y: 1.12, z: 1.12, duration: .18, yoyo: true, repeat: 3, immediateRender: false }, w(1, 'vencer'));
+  nota('perto de vencer', () => parada.position.toArray(), w(1, 'vencer') - .05, L(2) - .15, { cls: 'alerta', dx: -150, dy: -100, som: 'kenney-interface-bong-001' });
+  // 2 · SEM GIRO: o ProSystem lista pelos dias sem venda; as caixas paradas ganham etiqueta
+  voa(L(2) - .1, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  voa(w(2, 'lista') - .25, .8, [-1.7, 3.6, 1.4], [-.4, 1.8, -4.3]);
+  const tags = [parada, ...outras].map((c, k) => { const t = bloco(.3, .13, .03, OK, c.position.x, c.position.y + .55, -4.08); pop(t, w(2, 'lista') + k * .2, 1, .3);
+    som('kenney-interface-select-001', w(2, 'lista') + k * .2, -19); return t; });
+  nota('sem venda', P([-.3, 2.9, -4.2]), w(2, 'dias') - .1, L(3) - .15, { cls: 'ok', dy: -320, som: 'fs209578' });
+  Z.zoom('dias-sem-giro', w(2, 'dias') + .2, L(3) - .25);
+  // 3 · FILTRO: grupo e dias; cada caixa vira uma linha que voa para o notebook; a lista sai pronta
+  voa(L(3) - .15, .9, [-2.2, 3.8, 2.2], [-1.3, 1.5, -2.8]);
+  nota('grupo: medicamentos', P([-1.7, 1.9, -1.6]), L(3) + 1.6, w(3, 'lista') - .1, { dx: -60, dy: -330, som: 'kenney-interface-select-003' });
+  troca(w(3, 'dias') - .1, '90', 'dias sem venda');
+  tags.forEach((t, k) => { const p = obj.papel(OK); trilha(p, [[w(3, 'lista') - .2 + k * .12, .5, P(t.position.clone()), nb, 1.0, false]]); some(t, w(3, 'lista') + k * .12); });
+  const lista = obj.papel(OK); lista.scale.set(1.6, 1, 2.2);
+  trilha(lista, [[w(3, 'pronta') - .15, .45, nb, P(V(-.75, 1.15, -1.2)), .3]]);
+  som('fs353125', w(3, 'pronta') - .1); voa(w(3, 'pronta') - .25, .5, [-1.3, 3.9, 1.7], [-1.0, 1.2, -1.4], 'power2.out');
+  nota('lista pronta', () => lista.position.toArray(), w(3, 'pronta') + .1, L(4) - .15, { cls: 'ok', dy: -280, som: 'fs782936' });
+  tl.set(Z.atend, { visible: false }, L(4) - .1); tl.set(Z.atend, { visible: true }, L(5) - .3); // a atendente sai do quadro do painel
+  // 4 · PAINEL: excedente vira pilha no balcão; a ruptura é o buraco vermelho na prateleira
+  voa(L(4) - .1, 1.0, [-1.3, 4.8, 3.2], [-.1, 1.3, -2.8]);
+  const pilha = []; for (let k = 0; k < 8; k++) { const c = caixa('#38C8F8', 1.0 + (k % 3) * .4, 1.14 + Math.floor(k / 3) * .47, -1.35, .9); pop(c, w(4, 'excedente') - .1 + k * .06, .9, .25); pilha.push(c); }
+  som('fs-511418-data-reveal-sound', w(4, 'excedente') - .1, -18);
+  nota('excedente', P([1.4, 2.4, -1.35]), w(4, 'excedente'), L(5) - .2, { dx: 120, dy: -330, som: 'kenney-interface-select-001' });
+  pop(vazio, w(4, 'ruptura') - .05, 1, .25); tl.fromTo(vazio.material, { opacity: .25 }, { opacity: .7, duration: .2, yoyo: true, repeat: 5, immediateRender: false }, w(4, 'ruptura') + .2);
+  nota('ruptura', P(vazio.position.toArray()), w(4, 'ruptura'), L(5) - .2, { cls: 'alerta', dx: -40, dy: -160, som: 'kenney-interface-bong-001' });
+  Z.zoom('painel-estoque', L(4) + .4, w(4, 'excedente') - .15);
+  // 5 · CTA
+  Z.fecha('Quanto dinheiro está <mark>parado na prateleira</mark> da sua farmácia?');
   Z.quadro();
 });
 </script></body></html>

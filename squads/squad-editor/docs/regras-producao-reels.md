@@ -99,6 +99,28 @@ Exemplos: `outputs/criativos/reels/cbs-xampu-antibiotico/` (aprovado em 14/12/20
    atravessa). Corte seco com fundo novo a cada frase é proibido.
 8. **Um objeto que evolui** prende mais que um ícone novo por frase.
 
+### 4.1 Cidade em Miniatura: ação presa à fala (regra da Jessica, 16/12/2026)
+
+Modelo aprovado: `outputs/criativos/reels/12-estilos/35-cidade-entregas-farmacia/` ("o troco das entregas"). Todo Reels
+neste estilo é produzido assim. A versão só com câmera, notas e a tela no notebook (roteiro-padrão `Z.padrao`) não vale mais
+sozinha.
+
+1. **Cada frase tem uma ação 3D na cena, na palavra dita.** Ex.: "nove entregas" faz 9 sacolas surgirem uma a uma no
+   tique do contador; "caderno" faz o caderno rabiscado cair no balcão; "troco" faz as moedas caírem.
+2. **Objetos do tema, construídos em 3D:** sacola, moeda, nota, cartão, comprovante, caderno, cadeado, moto, gaveta,
+   produto. Eles **viajam** entre os personagens e os lugares (da mesa para a mochila, do caixa para a mão), em arco.
+3. **Personagens agem:** entram pela porta, vão ao balcão e saem; a atendente encolhe os ombros na dúvida; o motoboy
+   segura o troco. Clientes não ficam parados na frente da câmera.
+4. **Estado que muda de cor:** pendente em vermelho alerta, resolvido em ciano. O contador do topo acompanha
+   (hora, quantidade, "baixadas", "pendente").
+5. **Câmera com plano para cada ação:** segue o objeto que anda (a moto), corta com clarão entre rua e loja, fica alta
+   o bastante para nenhuma cabeça tapar o balcão. Abertura na rua com movimento, nunca parada.
+6. **Ambiente que conta a história:** noite com postes acesos se a fala diz "à noite"; cidade cheia se diz "movimento".
+7. A tela real do sistema continua no notebook, com notas apontando o que a fala cita, e a CTA volta para a cidade com o
+   objeto do vídeo (seção 3.1).
+8. Todo movimento sai do tempo da timeline (render quadro a quadro igual): use `trilha()` do motor, nunca animação solta.
+
+
 ## 5. Cor e elementos da marca no vídeo
 
 Cores sempre do caderno (`tokens.json`). **Não usar** `#0A1628`, `#00D4FF`, grade quadriculada, neon nem partículas

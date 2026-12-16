@@ -1,7 +1,10 @@
 <!DOCTYPE html>
-<!-- Intenção: o cliente pede, não tem, vai embora: o balconista registra a venda perdida e o motivo, e o painel mostra quantas e por quê.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: perda-vendas-lista, perda-vendas-motivo, perda-vendas-painel. Contadores ilustrativos. -->
+<!-- Intenção: o cliente pede, não tem, vai embora e ninguém anota. No ProSystem o balconista registra a venda perdida e o motivo,
+     e o painel mostra quantas e por quê.
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): o cliente entra e pede; a atendente vira
+     para a prateleira e acha o vazio (vermelho); o cliente sai e uma nota voa porta afora; mais clientes, mais notas indo
+     embora; no ProSystem, cada registro voa do notebook para a pilha do seu motivo e as pilhas viram barras do painel.
+     Telas reais: lista de produtos não vendidos, motivo da exclusão e o painel por motivo. Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a venda perdida no balcão</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
@@ -10,15 +13,71 @@
 <script src="../_motor/obj/perda-vendas-lista.js"></script><script src="../_motor/obj/perda-vendas-motivo.js"></script><script src="../_motor/obj/perda-vendas-painel.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["REGISTRO", "MOTIVO", "PAINEL"], ini: () => [L(2), L(3), L(4)],
-  cont: "vendas perdidas", ultima: 4, multidao: 36, semente: 11,
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['REGISTRO', 'MOTIVO', 'PAINEL'], ini: () => [L(2), L(3), L(4)],
+  cont: 'vendas perdidas', ultima: 4, multidao: 30, semente: 29,
   telas: [[0, 'perda-vendas-lista'], [L(3), 'perda-vendas-motivo'], [L(4), 'perda-vendas-painel']] });
+const { S, bloco, voa, nota, troca, sobe, cam, V, P, trilha, obj, pop, cor } = Z;
+const PI = Math.PI, A = { giro: 0 };
+// o vazio na prateleira (o produto que não tinha)
+const vazio = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .42), new THREE.MeshBasicMaterial({ color: '#C8202C', transparent: true, opacity: .45 }));
+vazio.position.set(.4, 2.08, -4.5); S.add(vazio);
+const porta = P(V(2.0, 1.4, 1.6)), rua = P(V(2.4, 2.4, 7.5));
+// clientes: entram, pedem e saem; a cada saída, uma nota vai embora pela porta
+const cliente = (k, tIn, tOut, x = .9) => { const b = Z.novo(k);
+  Z.ator(b, [[0, 1, Z.LONGE], [tIn, 5, [[2.0, 3.0], [2.0, -.3], [x, -.6]], PI], [tOut, 5, [[x, -.6], [2.0, -.3], [2.0, 1.2], [2.0, 5.4], [-24, 5.4]]]]); return b; };
+const perde = t => { const n = obj.dinheiro(); n.children.forEach(c => c.material = c.material.clone()); trilha(n, [[t, .7, P(V(.9, 1.3, -1.2)), rua, 1.0, false]]); som('fs-816262-broomstick-whoosh-3-quiet-okm1', t, -18); };
+// as três pilhas de motivos e as barras do painel
+const MOT = [[1.05, 'falta do produto'], [1.45, 'consulta de preço'], [1.85, 'concorrência']];
+const pilhas = MOT.map(([x]) => { const g = new THREE.Group(); g.position.set(x, 1.13, -1.45); S.add(g); return g; });
+const barras = MOT.map(([x], k) => { const g = new THREE.Group(); g.position.set(x, 1.13, -1.85); S.add(g); const m = new THREE.MeshLambertMaterial({ color: ['#2E6DB4', '#38C8F8', '#417ABC'][k] });
+  bloco(.28, 1, .28, m, 0, 0, 0, g); g.scale.set(1, .001, 1); return g; });
+const nb = P(V(-1.7, 1.75, -1.6));
+Z.extras.push(() => { Z.atend.rotation.y = A.giro; });
 
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: ["perda-vendas-lista", "perda-vendas-motivo"], cta: "Quantas <mark>vendas</mark> a sua farmácia perdeu esta semana?",
-    notas: [[0, "ninguem", "ninguém anotou", "alerta"], [2, "registra", "venda perdida", "ok"], [3, "falta", "falta do produto", ""], [3, "preco", "consulta de preço", ""], [3, "concorrencia", "concorrência", ""], [4, "quantas", "quantas e por quê", "ok"]],
-    cont: () => { Z.sobe(0, 15, w(1, 'todo') - .1, .9, 4); Z.troca(L(4) + .05, "15", "registradas"); } });
+  Z.liga();
+  // 0 · o cliente entra e pede; não tinha; foi embora; ninguém anotou
+  tl.set(cam, { px: 5.5, py: 6.4, pz: 11, tx: 2, ty: 1, tz: .5 }, 0); som('whoosh', .02);
+  const c0 = cliente(3, 0, w(0, 'foi') - .05); Z.abre(w(0, 'pediu') - .1);
+  voa(w(0, 'pediu') - .12, .6, [-.6, 5.0, 4.2], [.6, 1.4, -1.8], 'power2.out');
+  nota('tem esse remédio?', () => [c0.position.x, 2.2, c0.position.z], w(0, 'pediu'), w(0, 'nao') + .4, { dx: 120, dy: -230, som: 'pop' });
+  tl.to(A, { giro: PI, duration: .35, ease: 'power2.inOut' }, w(0, 'nao') - .2).to(A, { giro: 0, duration: .3 }, w(0, 'embora'));
+  voa(w(0, 'nao') - .2, .5, [.2, 4.0, 1.6], [.4, 1.9, -4.2], 'power2.inOut');
+  pop(vazio, w(0, 'nao') - .05, 1, .25); tl.fromTo(vazio.material, { opacity: .2 }, { opacity: .6, duration: .2, yoyo: true, repeat: 5, immediateRender: false }, w(0, 'tinha'));
+  nota('em falta', () => vazio.position.toArray(), w(0, 'tinha') - .05, w(0, 'foi') + .2, { cls: 'alerta', dy: -200, som: 'kenney-interface-bong-001' });
+  voa(w(0, 'foi') - .05, .7, [4.2, 5.4, 6.2], [1.8, 1.0, 0], 'power2.inOut');
+  perde(w(0, 'embora'));
+  const bloco0 = obj.papel('#ffffff'); bloco0.position.set(.2, 1.15, -1.3);
+  nota('ninguém anotou', () => bloco0.position.toArray(), w(0, 'ninguem') - .1, L(1) - .1, { cls: 'alerta', dy: -260 });
+  voa(w(0, 'ninguem') - .1, .6, [.8, 4.4, 2.6], [.3, 1.2, -1.4], 'power2.out');
+  // 1 · todo dia no balcão: mais clientes, mais notas indo embora
+  voa(L(1) - .1, 1.2, [-.6, 7.4, 7.6], [1.0, 1.0, -1.4]);
+  [[1, L(1) - .9, L(1) + .6], [5, L(1) - .1, w(1, 'acontecia')], [2, L(1) + .6, w(1, 'dia')], [4, w(1, 'isso'), w(1, 'balcao') + .1]].forEach(([k, a, b], i) => { cliente(k, a, b, [.9, 1.2, .7, 1.0][i]); perde(b + .2); });
+  troca(L(1) + .05, null, 'vendas perdidas'); sobe(0, 15, w(1, 'isso'), 1.6, 8);
+  nota('sem registro', P([.9, 1.4, -1.2]), w(1, 'todo') - .1, L(2) - .15, { cls: 'alerta', dy: -330 });
+  // 2 · REGISTRO: o balconista registra a venda perdida e o motivo
+  voa(L(2) - .1, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  cliente(0, L(2) - 1.2, L(3) + .2, .2);
+  nota('venda perdida', nb, w(2, 'registra') - .05, L(3) - .2, { cls: 'ok', dx: -60, dy: -300, som: 'fs782936' });
+  nota('motivo', nb, w(2, 'motivo') - .05, L(3) - .2, { dx: 120, dy: -180, som: 'kenney-interface-select-001' });
+  Z.zoom('perda-vendas-lista', w(2, 'registra') + .1, L(3) - .25);
+  // 3 · MOTIVO: cada registro voa do notebook para a pilha do seu motivo
+  voa(L(3) - .15, .9, [.1, 6.4, 6.0], [.1, 1.2, -1.6]);
+  const MW = [['falta', 0], ['produto', 0], ['consulta', 1], ['preco', 1], ['oferta', 2], ['concorrencia', 2]];
+  MW.forEach(([pal, k], i) => { const p = obj.papel(Z.OK); const alt = pilhas[k].children.length;
+    pilhas[k].add(new THREE.Object3D()); trilha(p, [[w(3, pal) - .05, .45, nb, P(V(MOT[k][0], 1.15 + alt * .025, -1.45)), .7]]);
+    som('kenney-interface-tick-001', w(3, pal) + .35, -19); });
+  MOT.forEach(([x, txt], k) => nota(txt, P([x, 1.2, -1.45]), w(3, MW[k * 2][0]) + .1, L(4) - .2, { dy: -330 + k * 100, dx: [-140, 0, 140][k], som: 'pop' }));
+  Z.zoom('perda-vendas-motivo', L(3) + .4, L(4) - .25);
+  // 4 · PAINEL: as pilhas viram barras: quantas vendas e por quê
+  voa(L(4) - .1, 1.0, [1.6, 4.6, 3.6], [1.45, 1.5, -1.7]);
+  [.95, .45, .95].forEach((h, k) => tl.to(barras[k].scale, { y: h, duration: .6, ease: 'back.out(1.4)' }, w(4, 'quantas') + k * .15));
+  som('fs-511418-data-reveal-sound', w(4, 'quantas'), -18);
+  troca(w(4, 'quantas') - .05, '15', 'vendas perdidas no mês');
+  nota('quantas e por quê', () => barras[0].localToWorld(V(0, 1, 0)).toArray(), w(4, 'por') - .2, L(5) - .2, { cls: 'ok', dx: 120, dy: -230, som: 'fs209578' });
+  // 5 · CTA
+  Z.fecha('Quantas <mark>vendas</mark> a sua farmácia perdeu esta semana?');
   Z.quadro();
 });
 </script></body></html>

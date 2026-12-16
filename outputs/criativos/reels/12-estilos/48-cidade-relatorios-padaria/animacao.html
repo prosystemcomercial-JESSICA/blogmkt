@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <!-- Intenção: dono que liga para saber quanto vendeu: escolhe os relatórios que chegam no WhatsApp, todo dia ou a cada fechamento.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: whats-config, whats-fechamento. Contadores ilustrativos. -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, os relatórios no WhatsApp</title>
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): o dono na calçada com o fone no ouvido e o
+     telefone do balcão pulando a cada toque; o dia passa e as ligações sobem; no ProSystem ele marca os relatórios, e eles saem
+     voando da padaria até a mão do dono, um a cada palavra (resumo, grupo, fechamento); no fim a gaveta fecha e o relatório do
+     fechamento sai sozinho. Telas reais: whats-config e whats-fechamento. Contadores ilustrativos. Sem celular mostrando sistema. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, os relatórios da padaria no WhatsApp</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
 <script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
@@ -10,15 +12,74 @@
 <script src="../_motor/obj/whats-config.js"></script><script src="../_motor/obj/whats-fechamento.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ["ESCOLHA", "RELATÓRIOS", "QUANDO"], ini: () => [L(2), L(3), L(4)],
-  cont: "ligações por dia", ultima: 4, multidao: 36, semente: 101, cartaz: ["HOJE", "PÃO", "FRANCÊS"],
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'padaria', placa: 'PADARIA', abas: ['ESCOLHA', 'RELATÓRIOS', 'QUANDO'], ini: () => [L(2), L(3), L(4)],
+  cont: 'ligações por dia', ultima: 4, multidao: 30, semente: 101, cartaz: ['HOJE', 'PÃO', 'FRANCÊS'],
   telas: [[0, 'whats-config'], [L(4), 'whats-fechamento']] });
+const { S, bloco, voa, nota, troca, sobe, cam, V, P, E, trilha, obj, pop, some, mao, flash, OK } = Z;
+const PI = Math.PI, A = { giro: 0 };
+Z.postes(); Z.ceu = '#e9c2a6';
+// o dono na calçada, com o fone no ouvido
+const dono = Z.boneco('#C2410C', Z.PELES[1], Z.COR.calcas[0]);
+Z.ator(dono, [[0, 1, [[-1.2, 3.0], [-1.2, 3.0]], 0]]);
+const fone = bloco(.07, .24, .1, '#26324a', .24, 1.55, .02, dono);
+// telefone do balcão
+const tel = new THREE.Group(); tel.position.set(-.35, 1.13, -1.42); S.add(tel);
+bloco(.36, .12, .28, '#C2410C', 0, 0, 0, tel); const gancho = bloco(.42, .08, .1, '#fff4ea', 0, .13, 0, tel);
+const toca = t => { tl.to(tel.position, { y: 1.22, duration: .06, yoyo: true, repeat: 5, ease: 'none' }, t); tl.to(tel.rotation, { z: .12, duration: .06, yoyo: true, repeat: 5 }, t);
+  som('kenney-interface-bong-001', t, -18); som('kenney-interface-bong-001', t + .18, -20); };
+// caixa registradora com gaveta
+const reg = new THREE.Group(); reg.position.set(.75, 1.13, -1.75); S.add(reg);
+bloco(.6, .32, .5, '#fff4ea', 0, 0, 0, reg); bloco(.62, .06, .52, OK, 0, .32, 0, reg);
+const gav = bloco(.5, .1, .45, '#f1d9c4', 0, -.08, .2, reg); const G = { gav: 1 };
+Z.extras.push(() => { gav.position.z = .2 + G.gav * .3; Z.atend.rotation.y = A.giro; });
+// os relatórios
+const papeis = [0, 1, 2].map(() => obj.papel(OK));
+[.07, .14, .1].forEach((h, k) => bloco(.05, h, .05, '#C2410C', -.08 + k * .08, .01, .06, papeis[1]));
+const pilhaDono = k => () => mao(dono)().add(V(0, .05 + k * .04, .1));
+const nb = P(V(-1.7, 1.2, -1.55)), porta = P(V(2.0, 1.4, .4));
 
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: [], cta: "Qual relatório você quer receber <mark>da sua padaria</mark> amanhã?",
-    notas: [[0, "vendeu", "quanto vendeu?", "alerta"], [1, "telefone", "ao telefone", "alerta"], [2, "relatorios", "relatórios", "ok"], [3, "resumo", "resumo de vendas", ""], [3, "grupo", "vendas por grupo", ""], [3, "fechamento", "fechamento", ""], [4, "todo", "todo dia", "ok"]],
-    cont: () => { Z.sobe(0, 8, w(1, 'telefone') - .1, .9, 4); Z.troca(L(2) + .05, "0", "ligações por dia"); } });
+  Z.liga();
+  // 0 · o dono liga; dentro, o telefone pula; "quanto vendeu?"
+  tl.set(cam, { px: 2.4, py: 4.2, pz: 10.6, tx: -.6, ty: 1.4, tz: 2.6 }, 0); voa(0, 1.3, [1.6, 3.6, 9.0], [-.8, 1.4, 2.8], 'sine.out'); som('whoosh', .02);
+  nota('alô?', () => [dono.position.x, 2.1, dono.position.z], w(0, 'liga') - .15, w(0, 'padaria') - .05, { dx: 160, dy: -200, som: 'pop' });
+  Z.abre(w(0, 'padaria')); voa(w(0, 'padaria') - .02, .5, [-1.0, 3.4, 1.8], [-.2, 1.2, -1.6], 'power2.out');
+  toca(w(0, 'padaria') + .05); toca(w(0, 'vendeu') - .3);
+  tl.to(A, { giro: -.9, duration: .3 }, w(0, 'quanto')); tl.to(gancho.position, { y: .5, x: .35, duration: .25 }, w(0, 'quanto') + .1);
+  nota('quanto vendeu?', () => tel.localToWorld(V(0, .3, 0)).toArray(), w(0, 'vendeu') - .2, L(1) - .05, { cls: 'alerta', dx: -120, dy: -260, som: 'kenney-interface-bong-001' });
+  // 1 · o dia inteiro ao telefone: a tarde vira noite e as ligações sobem
+  flash(L(1)); tl.set(Z.est, { opFachada: 1 }, L(1) - .03); tl.set(gancho.position, { y: .13, x: 0 }, L(1)); tl.set(A, { giro: 0 }, L(1));
+  tl.set(cam, { px: 4.6, py: 6.8, pz: 12.4, tx: -.2, ty: 1.4, tz: 1.2 }, L(1) - .03); voa(L(1), L(2) - L(1), [3.4, 6.0, 12.0], [-.4, 1.4, 1.6], 'sine.inOut');
+  tl.to(E, { noite: .85, duration: L(2) - L(1) - .3, ease: 'sine.inOut' }, L(1));
+  troca(L(1) + .05, null, 'ligações por dia'); sobe(0, 8, L(1) + .2, L(2) - L(1) - .6, 8);
+  [.2, .9, 1.6, 2.3].forEach((d, k) => { som('kenney-interface-bong-001', L(1) + d, -20);
+    nota('trim', P([-.6 + (k % 2) * 1.6, 2.9, 0]), L(1) + d, L(1) + d + .55, { cls: 'alerta', dy: -260 - (k % 2) * 80 }); });
+  nota('o dia ao telefone', () => [dono.position.x, 2.1, dono.position.z], w(1, 'telefone') - .2, L(2) - .1, { cls: 'alerta', dx: 140, dy: -160, som: 'fs510735' });
+  // 2 · ESCOLHA: no ProSystem ele marca os relatórios que chegam no WhatsApp
+  Z.abre(L(2)); tl.set(E, { noite: 0 }, L(2) - .02); tl.set(fone, { visible: false }, L(2));
+  voa(L(2) - .02, .9, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  voa(w(2, 'escolhe') - .2, .7, [-1.3, 3.6, 2.2], [-1.2, 1.3, -1.5]);
+  papeis.forEach((p, k) => { const s = P(V(-1.55 + k * .38, 1.14, -1.15)); trilha(p, [[w(2, 'escolhe') + k * .15, .35, nb, s, .4]]);
+    const v = bloco(.09, .03, .09, OK, -1.55 + k * .38 + .1, 1.2, -1.05); pop(v, w(2, 'relatorios') + k * .15, 1, .25); some(v, L(3) - .1);
+    som('kenney-interface-select-001', w(2, 'relatorios') + k * .15, -19); });
+  nota('relatórios', P([-1.2, 1.3, -1.15]), w(2, 'relatorios') - .1, L(3) - .15, { cls: 'ok', dy: -300, som: 'fs209578' });
+  Z.zoom('whats-config', w(2, 'whatsapp') - .2, L(3) - .2);
+  // 3 · RELATÓRIOS: cada um voa da padaria até a mão do dono, na palavra
+  flash(L(3)); tl.set(Z.est, { opFachada: 1 }, L(3) - .03);
+  tl.set(cam, { px: 1.6, py: 5.4, pz: 12.4, tx: -.6, ty: 1.2, tz: 2.2 }, L(3) - .03); voa(L(3), 2.4, [1.0, 5.0, 12.0], [-.8, 1.2, 2.4], 'sine.inOut');
+  [['resumo', 'resumo de vendas'], ['grupo', 'vendas por grupo'], ['fechamento', 'fechamento de caixa']].forEach(([pal, txt], k) => {
+    trilha(papeis[k], [[w(3, pal) - .25, .5, porta, pilhaDono(k), 1.0]]); som('fs-816262-broomstick-whoosh-3-quiet-okm1', w(3, pal) - .25, -19); som('fs782936', w(3, pal) + .2, -18);
+    nota(txt, pilhaDono(k), w(3, pal), L(4) - .15, { cls: k === 2 ? 'ok' : '', dx: 230, dy: -60 - k * 95 }); });
+  // 4 · QUANDO: todo dia (as ligações zeram) ou a cada fechamento (a gaveta fecha e o relatório sai sozinho)
+  troca(w(4, 'todo') - .1, '0', 'ligações por dia');
+  nota('todo dia', () => [dono.position.x, 2.4, dono.position.z], w(4, 'todo'), w(4, 'fechamento') - .3, { cls: 'ok', dx: 150, dy: -260, som: 'fs209578' });
+  Z.abre(w(4, 'fechamento') - .4); voa(w(4, 'fechamento') - .42, .6, [.6, 3.8, 2.4], [.2, 1.2, -1.6], 'power2.out');
+  tl.set(G, { gav: 1 }, 0); tl.to(G, { gav: 0, duration: .25, ease: 'power3.in' }, w(4, 'fechamento')); som('fs202531', w(4, 'fechamento') + .2, -16);
+  const ult = obj.papel(OK); trilha(ult, [[w(4, 'fechamento') + .35, .7, P(V(.75, 1.5, -1.7)), porta, 1.0, false]]); som('fs-816262-broomstick-whoosh-3-quiet-okm1', w(4, 'fechamento') + .4, -18);
+  nota('a cada fechamento', P([.75, 1.6, -1.75]), w(4, 'fechamento') + .1, L(5) - .2, { cls: 'ok', dy: -300, som: 'kenney-interface-select-003' });
+  // 5 · CTA
+  Z.fecha('Qual relatório você quer receber <mark>da sua padaria</mark> amanhã?');
   Z.quadro();
 });
 </script></body></html>

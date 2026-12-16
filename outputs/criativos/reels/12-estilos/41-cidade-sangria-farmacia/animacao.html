@@ -1,24 +1,104 @@
 <!DOCTYPE html>
-<!-- Intenção: dinheiro demais na gaveta à noite: num valor o caixa avisa da sangria, noutro bloqueia a baixa de vendas até a sangria.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: sangria-aviso, sangria-bloqueio, sangria-registro. Contadores ilustrativos. -->
+<!-- Intenção: sexta, dez da noite, dois mil reais na gaveta. No ProSystem você define dois valores: no primeiro o caixa avisa
+     da sangria, no segundo bloqueia a baixa de vendas até a sangria sair.
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): rua à noite, a gaveta do caixa abre e as
+     pilhas de notas crescem; clientes pagam e as notas voam para a gaveta; uma régua ao lado mostra o nível com as duas
+     marcas (aviso e bloqueio); o cadeado trava o caixa e as pilhas voam para o cofre na sangria.
+     Telas reais: registro de sangria, aviso e bloqueio. Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, a sangria programada</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
 <script src="tempos.js"></script><script src="../_motor/gsap.min.js"></script><script src="../_motor/kit.js"></script>
 <script>var exports = {};</script><script src="../_motor/three.cjs.js"></script>
-<script src="../_motor/obj/sangria-aviso.js"></script><script src="../_motor/obj/sangria-bloqueio.js"></script><script src="../_motor/obj/sangria-registro.js"></script>
+<script src="../_motor/obj/sangria-registro.js"></script><script src="../_motor/obj/sangria-aviso.js"></script><script src="../_motor/obj/sangria-bloqueio.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["VALORES", "AVISO", "BLOQUEIO"], ini: () => [L(2), L(3), L(4)],
-  cont: "na gaveta (R$)", ultima: 4, multidao: 36, semente: 17,
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['VALORES', 'AVISO', 'BLOQUEIO'], ini: () => [L(2), L(3), L(4)],
+  cont: '', ultima: 4, multidao: 30, semente: 17,
   telas: [[0, 'sangria-registro'], [L(3), 'sangria-aviso'], [L(4), 'sangria-bloqueio']] });
+const { S, bloco, cil, voa, nota, troca, sobe, cam, V, P, E, trilha, obj, pop, some, cor } = Z;
+const PI = Math.PI, G = { din: 0, gav: 0 };
+Z.postes(); Z.scan.visible = false;
+
+// caixa registradora com gaveta e pilhas de notas (crescem com o dinheiro)
+const reg = new THREE.Group(); reg.position.set(.45, 1.13, -1.75); S.add(reg);
+bloco(.8, .3, .5, '#e8eef5', 0, 0, 0, reg); bloco(.8, .05, .5, '#2E6DB4', 0, .3, 0, reg); bloco(.34, .2, .04, '#26324a', 0, .35, -.12, reg);
+const gav = new THREE.Group(); reg.add(gav); bloco(.72, .12, .46, '#ffffff', 0, .02, 0, gav); bloco(.74, .15, .03, '#c9d5e3', 0, .01, .24, gav);
+const pilhas = []; for (let i = 0; i < 6; i++) { const p = obj.dinheiro(); gav.add(p); p.position.set(-.22 + (i % 3) * .22, .13, i < 3 ? -.1 : .1); pilhas.push(p); }
+// régua do nível de dinheiro, com as duas marcas
+const regua = new THREE.Group(); regua.position.set(1.45, 1.13, -1.6); S.add(regua);
+cil(.14, 1.5, new THREE.MeshLambertMaterial({ color: '#bfe9fb', transparent: true, opacity: .35 }), 0, 0, 0, regua);
+const nivel = new THREE.Group(); regua.add(nivel); const mNivel = new THREE.MeshLambertMaterial({ color: '#38C8F8' }); cil(.11, 1.5, mNivel, 0, 0, 0, nivel);
+const anel = (h, c) => { const a = new THREE.Mesh(new THREE.TorusGeometry(.17, .03, 8, 24), new THREE.MeshLambertMaterial({ color: c })); a.rotation.x = PI / 2; a.position.y = h * 1.5; regua.add(a); return a; };
+const a1 = anel(.55, '#2E6DB4'), a2 = anel(.85, '#C8202C');
+// cofre no fundo e cadeado do caixa
+const cofre = new THREE.Group(); cofre.position.set(3.0, 0, -2.6); S.add(cofre);
+bloco(.9, 1.0, .8, '#33415c', 0, 0, 0, cofre); cil(.13, .06, '#c9d5e3', 0, .55, .41, cofre).rotation.x = PI / 2;
+const cad = obj.cadeado(); cad.position.set(.45, 1.75, -1.75);
+// as pilhas que voam para o cofre na sangria
+const voo = [0, 1, 2, 3].map(() => obj.dinheiro());
+Z.extras.push(t => {
+  gav.position.z = G.gav * .42;
+  pilhas.forEach((p, i) => { const h = Math.max(0, Math.min(1, G.din * 6 - i * .55)); p.visible = h > .02; p.scale.set(.7, .3 + h * 3.2, .7); });
+  nivel.scale.y = Math.max(.001, G.din); nivel.position.y = 0; reg.updateMatrixWorld(true);
+});
+// clientes que pagam: entram, a nota voa para a gaveta, saem
+const gaveta = () => gav.localToWorld(V(0, .3, 0));
+const paga = (k, tIn, tPay, tOut, x = .95) => { const b = Z.novo(k);
+  Z.ator(b, [[0, 1, Z.LONGE], [tIn, 5, [[2.0, 5.4], [2.0, 1.0], [2.0, -.3], [x, -.6]], PI], [tOut, 5, [[x, -.6], [2.0, -.3], [2.0, 1.0], [2.0, 5.4], [-24, 5.4]]]]);
+  const n = obj.dinheiro(); trilha(n, [[tPay, .4, Z.mao(b), gaveta, .5, false]]); som('fs350876', tPay + .35, -18); };
 
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: ["sangria-registro", "sangria-aviso", "sangria-bloqueio"], cta: "Quanto dinheiro <mark>dorme na gaveta</mark> da sua farmácia?",
-    notas: [[0, "gaveta", "dinheiro na gaveta", "alerta"], [2, "dois", "dois valores", "ok"], [3, "primeiro", "1º valor: aviso", ""], [4, "segundo", "2º valor: bloqueio", "alerta"], [4, "sair", "sangria feita", "ok"]],
-    cont: () => { Z.sobe(0, 2000, w(0, 'dois') - .1, .9, 4); Z.troca(L(4) + .05, "bloqueado", "até a sangria"); } });
+  Z.liga();
+  // 0 · sexta, 22h: a rua à noite e a gaveta cheia
+  Z.FASES.push([0, '22h', 'sexta à noite']); tl.set(E, { noite: 1 }, 0);
+  tl.set(cam, { px: -14, py: 7, pz: 16, tx: -6, ty: 1, tz: 4 }, 0); voa(0, 1.7, [5, 5.6, 12.5], [1, 1.5, -.5], 'power2.inOut'); som('whoosh', .05);
+  Z.abre(w(0, 'dois') - .05); tl.set(E, { noite: 0 }, w(0, 'dois') - .07);
+  tl.set(cam, { px: 1.2, py: 4.4, pz: 3.4, tx: .8, ty: 1.25, tz: -1.6 }, w(0, 'dois') - .07); voa(w(0, 'dois'), 2.2, [1.0, 4.0, 3.0], [.8, 1.25, -1.6], 'sine.out');
+  tl.to(G, { gav: 1, duration: .35, ease: 'back.out(1.6)' }, w(0, 'dois')); som('fs202531', w(0, 'dois'), -15);
+  tl.fromTo(G, { din: 0 }, { din: .97, duration: 1.1, ease: 'power1.out', immediateRender: false }, w(0, 'dois') + .1);
+  troca(w(0, 'dois') - .05, null, 'reais na gaveta'); sobe(0, 2000, w(0, 'dois') + .1, 1.1, 6);
+  nota('R$ 2.000 na gaveta', gaveta, w(0, 'gaveta') - .1, L(1) - .1, { cls: 'alerta', dy: -300, som: 'kenney-interface-bong-001' });
+  // 1 · o dinheiro só saía no fim do dia: clientes pagam, as pilhas crescem
+  voa(L(1) - .1, 1.0, [-.4, 8.2, 3.6], [.9, 1.1, -1.6]);
+  paga(2, L(1) - 1.2, L(1) + .6, L(1) + 1.0); paga(4, L(1) - .4, L(1) + 1.7, L(1) + 2.1, 1.15); paga(6, L(1) + .6, w(1, 'fim') - .2, w(1, 'fim') + .2, .8);
+  troca(w(1, 'fim') - .05, '23h', 'e o dinheiro ali');
+  nota('só no fim do dia', gaveta, w(1, 'so') - .1, L(2) - .15, { cls: 'alerta', dy: -320 });
+  // 2 · VALORES: no ProSystem, dois valores para a gaveta (a régua ganha as marcas)
+  voa(L(2) - .1, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  tl.to(G, { din: .18, duration: .01 }, L(2) - .05); troca(L(2) + .05, 'R$ 300', 'na gaveta');
+  voa(w(2, 'define') - .25, .7, [1.6, 4.6, 4.0], [1.0, 1.45, -1.65]);
+  pop(regua, w(2, 'define') - .1, 1, .35); som('kenney-interface-maximize-005', w(2, 'define'));
+  pop(a1, w(2, 'dois') - .05, 1); pop(a2, w(2, 'valores') - .05, 1); som('pop', w(2, 'dois')); som('pop', w(2, 'valores'));
+  nota('1º valor: aviso', () => regua.localToWorld(V(0, .83, 0)).toArray(), w(2, 'dois') + .05, L(3) - .15, { dx: -230, dy: -120 });
+  nota('2º valor: bloqueio', () => regua.localToWorld(V(0, 1.28, 0)).toArray(), w(2, 'valores') + .05, L(3) - .15, { cls: 'alerta', dx: -230, dy: -250 });
+  // 3 · AVISO: as vendas enchem a gaveta até a 1ª marca e o caixa avisa
+  paga(1, L(3) - 1.4, L(3) + .2, L(3) + .6); paga(3, L(3) - .5, w(3, 'primeiro') + .2, w(3, 'primeiro') + .6, 1.2);
+  tl.to(G, { din: .56, duration: 1.0, ease: 'power1.inOut' }, L(3) + .2);
+  tl.fromTo(a1.scale, { x: 1, y: 1, z: 1 }, { x: 1.35, y: 1.35, z: 1.35, duration: .15, yoyo: true, repeat: 3, immediateRender: false }, w(3, 'avisa') - .1);
+  som('fs-571513-soft-notifications-bell-ding-d', w(3, 'avisa') - .05);
+  troca(w(3, 'avisa') - .05, 'R$ 1.000', '1º valor: aviso');
+  nota('aviso de sangria', gaveta, w(3, 'avisa'), L(4) - .2, { dy: -330, som: 'pop' });
+  Z.zoom('sangria-aviso', w(3, 'favor') - .1, L(4) - .25);
+  // 4 · BLOQUEIO: passa da 2ª marca, o cadeado trava; a sangria leva as pilhas ao cofre
+  paga(5, L(4) - 1.3, L(4) + .1, L(4) + .5, 1.1);
+  tl.to(G, { din: .86, duration: .7, ease: 'power1.inOut' }, L(4) + .1);
+  cor(mNivel, '#C8202C', w(4, 'bloqueia') - .2);
+  pop(cad, w(4, 'bloqueia') - .1, 1, .3); som('impact', w(4, 'bloqueia') - .05, -15);
+  tl.fromTo(cad.rotation, { z: 0 }, { z: .2, duration: .06, yoyo: true, repeat: 5, immediateRender: false }, w(4, 'bloqueia') + .25);
+  troca(w(4, 'bloqueia') - .05, 'bloqueado', 'até a sangria');
+  nota('caixa bloqueado', () => cad.position.toArray(), w(4, 'bloqueia'), w(4, 'sangria') - .1, { cls: 'alerta', dy: -260 });
+  voa(w(4, 'sangria') - .5, .6, [2.6, 6.2, 5.0], [1.8, 1.0, -2.0]);
+  voo.forEach((n, k) => trilha(n, [[w(4, 'sangria') + k * .1, .5, gaveta, P(V(3.0, 1.05 + k * .08, -2.6)), .8, false]]));
+  [0, 1, 2, 3].forEach(k => som('fs178097', w(4, 'sangria') + k * .1, -20));
+  tl.to(G, { din: .15, duration: .5, ease: 'power2.inOut' }, w(4, 'sangria') + .1); cor(mNivel, '#38C8F8', w(4, 'sair') - .2);
+  some(cad, w(4, 'sair') - .05); som('fs209578', w(4, 'sair'));
+  troca(w(4, 'sair') - .05, 'R$ 300', 'depois da sangria');
+  nota('sangria feita', () => cofre.localToWorld(V(0, 1.1, 0)).toArray(), w(4, 'sair'), L(5) - .2, { cls: 'ok', dy: -260 });
+  // 5 · CTA
+  tl.set(G, { gav: 0 }, L(5) - .3);
+  Z.fecha('Quanto dinheiro <mark>dorme na gaveta</mark> da sua farmácia?');
   Z.quadro();
 });
 </script></body></html>

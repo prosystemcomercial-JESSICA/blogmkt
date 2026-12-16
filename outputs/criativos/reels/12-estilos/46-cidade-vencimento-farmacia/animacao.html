@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <!-- Intenção: produto vencido sem ninguém ver: o aviso de produtos a vencer chega no WhatsApp, com a antecedência escolhida (planos Plus).
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, roteiro-padrão (Z.padrao).
-     Telas reais no notebook: whats-config. Contadores ilustrativos. -->
+     Estilo: Cidade em Miniatura com ação presa à fala (regra 4.1, modelo Reels 35): a caixa vence na prateleira (faixa vermelha,
+     etiqueta VENCIDO) e o cliente passa sem ver; a atendente confere no olho com a lupa até a fila chegar; no ProSystem, os avisos
+     voam das caixas para o notebook, o calendário marca 30 dias e as caixas a vencer ficam ciano a tempo; depois chegam os
+     avisos de compras, inventário e alterações. Tela real: whats-config. Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o remédio que venceu na prateleira</title>
 <link rel="stylesheet" href="../_motor/kit.css"><link rel="stylesheet" href="../_motor/cidade.css">
 </head><body>
@@ -10,15 +12,78 @@
 <script src="../_motor/obj/whats-config.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L } = K;
-const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ["AVISO", "ANTECEDÊNCIA", "MAIS AVISOS"], ini: () => [L(2), L(3), L(4)],
-  cont: "dias para vencer", ultima: 4, multidao: 36, semente: 83,
+const { w, linha: L, som } = K;
+const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['AVISO', 'ANTECEDÊNCIA', 'MAIS AVISOS'], ini: () => [L(2), L(3), L(4)],
+  cont: 'dias para vencer', ultima: 4, multidao: 30, semente: 83,
   telas: [[0, 'whats-config']] });
+const { S, bloco, cil, voa, nota, troca, sobe, cam, V, P, trilha, obj, pop, some, cor, OK, VM } = Z;
+const PI = Math.PI, A = { giro: 0 };
+const caixa = (c, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); S.add(g);
+  const m = new THREE.MeshLambertMaterial({ color: c }); bloco(.36, .46, .28, '#ffffff', 0, 0, 0, g); bloco(.37, .14, .29, m, 0, .26, 0, g); g.userData.m = m; return g; };
+const linha1 = [-1.6, -1.0, -.4, .2].map((x, k) => caixa(['#38C8F8', '#2E6DB4', '#417ABC', '#38C8F8'][k], x, 1.83, -4.25));
+const venc = linha1[1];
+const linha2 = [-1.3, -.1].map(x => caixa('#417ABC', x, .93, -4.25));
+// etiqueta "VENCIDO" e calendário de papel (textura desenhada)
+const placa = (txt, fundo, frente, w2 = .5, h2 = .2) => { const c = document.createElement('canvas'); c.width = 256; c.height = Math.round(256 * h2 / w2); const g = c.getContext('2d');
+  g.fillStyle = fundo; g.fillRect(0, 0, c.width, c.height); g.fillStyle = frente; g.font = `800 ${Math.round(c.height * .55)}px Montserrat, Arial`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(txt, c.width / 2, c.height / 2 + 2); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w2, h2), new THREE.MeshBasicMaterial({ map: t })); S.add(m); return m; };
+const vencido = placa('VENCIDO', VM, '#ffffff', .5, .17); vencido.position.set(-1.0, 2.15, -4.09); vencido.scale.setScalar(.001);
+const cal = new THREE.Group(); cal.position.set(-.9, 1.14, -1.3); S.add(cal); cal.scale.setScalar(.001);
+bloco(.6, .62, .06, '#ffffff', 0, 0, 0, cal); bloco(.6, .14, .065, '#2E6DB4', 0, .5, 0, cal);
+const c30 = placa('30', '#ffffff', '#2E6DB4', .5, .4); S.remove(c30); c30.position.set(0, .26, .035); cal.add(c30);
+// lupa da conferência no olho
+const lupa = new THREE.Group(); S.add(lupa); lupa.scale.setScalar(.001);
+const aro = new THREE.Mesh(new THREE.TorusGeometry(.16, .03, 8, 24), Z.mat('#26324a')); lupa.add(aro);
+const vidro = new THREE.Mesh(new THREE.CircleGeometry(.15, 24), new THREE.MeshBasicMaterial({ color: '#dff7ff', transparent: true, opacity: .45 })); lupa.add(vidro);
+const cabo = cil(.03, .26, '#26324a', 0, 0, 0, lupa); cabo.position.set(.15, -.25, 0); cabo.rotation.z = .6;
+// balão de aviso (WhatsApp) que voa até o notebook
+const balao = () => { const g = new THREE.Group(); S.add(g); bloco(.36, .22, .04, OK, 0, 0, 0, g); bloco(.24, .03, .045, '#ffffff', -.02, .12, 0, g); bloco(.16, .03, .045, '#ffffff', -.06, .06, 0, g); return g; };
+const nb = P(V(-1.7, 1.75, -1.6));
+Z.extras.push(() => { Z.atend.rotation.y = A.giro; });
 
 K.inicia(() => {
-  Z.padrao({ clientes: 6, zoom: ["whats-config"], cta: "Quantos produtos <mark>vencem</mark> na sua farmácia este mês?",
-    notas: [[0, "venceu", "venceu", "alerta"], [1, "olho", "no olho", "alerta"], [2, "vencer", "produtos a vencer", "ok"], [3, "trinta", "30 dias antes", "ok"], [4, "compras", "compras", ""], [4, "inventario", "inventário", ""], [4, "alteracoes", "alterações", ""]],
-    cont: () => { Z.troca(L(0) + .05, "0", "dias para vencer"); Z.troca(L(3) + .05, "30", "dias de antecedência"); } });
+  Z.liga(); tl.set(Z.est, { opFachada: 0 }, 0);
+  // 0 · venceu na prateleira e ninguém viu: o cliente passa sem olhar
+  tl.set(cam, { px: -.7, py: 2.7, pz: .2, tx: -.8, ty: 2.0, tz: -4.3 }, 0); voa(.05, 2.4, [-.8, 2.5, -1.2], [-.9, 2.0, -4.3], 'sine.out'); som('whoosh', .02);
+  troca(0, '3', 'dias para vencer'); troca(w(0, 'venceu') - .1, '0', 'dias para vencer');
+  cor(venc.userData.m, VM, w(0, 'venceu') - .1); pop(vencido, w(0, 'venceu') - .05, 1, .3); som('kenney-interface-bong-001', w(0, 'venceu'), -15);
+  tl.fromTo(venc.scale, { x: 1, y: 1, z: 1 }, { x: 1.12, y: 1.12, z: 1.12, duration: .18, yoyo: true, repeat: 3, immediateRender: false }, w(0, 'venceu') + .1);
+  Z.ator(Z.novo(4), [[0, 1, Z.LONGE], [w(0, 'prateleira') - .3, 2.4, [[-3.6, -3.3], [-.2, -3.4], [1.4, -3.3]], PI / 2]]);
+  nota('ninguém viu', () => venc.position.toArray(), w(0, 'ninguem') - .1, L(1) - .1, { cls: 'alerta', dx: 170, dy: -120, som: 'fs510735' });
+  // 1 · validade conferida no olho: a atendente vira, a lupa passa; a fila chega e a conferência para
+  voa(L(1) - .1, 1.0, [-2.3, 3.5, .7], [-.6, 1.6, -4.0]);
+  tl.to(A, { giro: PI, duration: .35, ease: 'power2.inOut' }, w(1, 'validade') - .3);
+  pop(lupa, w(1, 'validade') - .1, 1, .3);
+  tl.set(lupa.position, { x: .4, y: 1.0, z: -3.95 }, 0);
+  tl.to(lupa.position, { keyframes: [{ x: .2, y: 1.15, duration: .4 }, { x: -1.3, y: 1.15, duration: .9 }, { x: -1.6, y: 2.05, duration: .4 }, { x: -.4, y: 2.05, duration: .9 }], ease: 'sine.inOut' }, w(1, 'validade'));
+  linha2.concat(linha1).forEach((c, k) => tl.to(c.position, { y: '+=.12', duration: .12, yoyo: true, repeat: 1 }, w(1, 'validade') + .25 + k * .3));
+  nota('no olho', () => lupa.position.toArray(), w(1, 'olho') - .1, w(1, 'tempo') - .1, { cls: 'alerta', dx: -140, dy: -220, som: 'kenney-interface-select-001' });
+  [0, 1, 2].forEach(k => Z.ator(Z.novo(k + 1), [[0, 1, Z.LONGE], [w(1, 'quando') - .8 + k * .25, 3.5, [[2.0, 2.0], [2.0, -.3], [.9 - k * .6, -.6 - (k % 2) * .3]], PI], [L(2) - .1, 1, Z.LONGE]]));
+  tl.to(A, { giro: 0, duration: .3 }, w(1, 'tempo') - .2); some(lupa, w(1, 'tempo') - .2);
+  voa(w(1, 'quando') - .3, .9, [1.2, 5.2, 4.6], [.3, 1.1, -1.6]);
+  nota('quando dava tempo', P([.9, 2.2, -.6]), w(1, 'tempo') - .05, L(2) - .15, { cls: 'alerta', dy: -300, som: 'kenney-interface-bong-001' });
+  // 2 · AVISO: os produtos a vencer viram balões que voam para o notebook (WhatsApp)
+  voa(L(2) - .1, .8, [-1.0, 3.9, 2.4], [-1.2, 1.6, -3.0]); Z.mostraNote(L(2) + .1);
+  [linha1[0], linha1[2], linha2[1]].forEach((c, k) => { const b = balao(); trilha(b, [[w(2, 'aviso') + k * .2, .7, P(c.position.clone().add(V(0, .6, .2))), nb, .9, false]]);
+    som('fs782936', w(2, 'aviso') + .6 + k * .2, -18); });
+  nota('produtos a vencer', nb, w(2, 'vencer') - .1, L(3) - .15, { cls: 'ok', dx: 60, dy: -320, som: 'fs209578' });
+  Z.zoom('whats-config', w(2, 'whatsapp') - .1, L(3) - .2);
+  // 3 · ANTECEDÊNCIA: o calendário marca 30 dias; as caixas que vencem nesse prazo ficam ciano a tempo
+  voa(L(3) - .15, .9, [-.6, 4.4, 2.6], [-.8, 1.3, -2.2]);
+  pop(cal, w(3, 'antecedencia') - .15, 1, .35); som('fs353125', w(3, 'antecedencia') - .1);
+  troca(w(3, 'trinta') - .2, null, 'dias de antecedência'); sobe(0, 30, w(3, 'trinta') - .2, .8, 6);
+  [linha1[0], linha1[2], linha2[1]].forEach((c, k) => { cor(c.userData.m, OK, w(3, 'trinta') + .3 + k * .2); const e = placa('30 DIAS', OK, '#ffffff', .44, .15); e.position.set(c.position.x, c.position.y + .32, -4.09); pop(e, w(3, 'trinta') + .3 + k * .2);
+    som('kenney-interface-tick-001', w(3, 'trinta') + .3 + k * .2, -19); });
+  nota('30 dias antes', () => cal.position.toArray(), w(3, 'trinta') + .1, L(4) - .15, { cls: 'ok', dx: 150, dy: -260, som: 'fs209578' });
+  // 4 · MAIS AVISOS: compras, inventário e alterações chegam no mesmo canal
+  voa(L(4) - .1, .9, [-1.5, 3.4, 3.4], [-1.65, 1.55, -1.9]);
+  [['compras', () => obj.sacola()], ['inventario', () => obj.caixinha(OK, .26, .3, .2)], ['alteracoes', () => obj.papel(OK)]].forEach(([pal, f], k) => {
+    const o = f(), b = balao(), x = [-2.3, -1.7, -1.1][k];
+    trilha(b, [[w(4, pal) - .15, .5, P(V(x - 1.6, 3.2, .6)), P(V(x, 2.15, -1.6)), .4]]); trilha(o, [[w(4, pal) - .1, .45, P(V(x - 1.6, 3.2, .6)), P(V(x, 1.15, -1.3)), .6]]);
+    nota(['compras', 'inventário', 'alterações'][k], () => b.position.toArray(), w(4, pal) + .15, L(5) - .2, { dy: -300 + k * 90, dx: [-150, 0, 150][k], som: 'kenney-interface-select-001' }); });
+  // 5 · CTA
+  Z.fecha('Quantos produtos <mark>vencem</mark> na sua farmácia este mês?');
   Z.quadro();
 });
 </script></body></html>

@@ -78,3 +78,24 @@ A Jessica pediu mais detalhes e movimentos, com a ação seguindo a fala, primei
 - **"Entrega pendente":** o último comprovante fica vermelho e pulsa.
 
 Para isso, o contador do motor aceita valor vazio (volta a contar com outro rótulo). Conferi a prancha e 6 quadros do vídeo final. O vídeo foi reenviado ao Orbit pela fila `instagram/para-aprovar-reels-35.json`.
+
+## Regra nova e os outros 7 Cidade em Miniatura refeitos (mesmo dia)
+A Jessica aprovou o 35 e pediu o mesmo nos que estavam em aprovação, e que esse virasse o jeito de produzir o estilo.
+- **Regra:** seção 4.1 de `squads/squad-editor/docs/regras-producao-reels.md` (ação 3D presa a cada frase, objetos do tema que viajam, personagens que agem, cor de estado + contador, um plano de câmera por ação, telas reais, `trilha()` determinística). Também está na memória do Claude.
+- **Motor:** `_motor/cidade.js` ganhou os ajudantes da regra (`trilha`, `segue`, `postes`, `ceu`, `flash`, `mao`, `costas`, `obj.*`, `cor`, `pop`, `some`, `zoom`, `fecha`). `Z.padrao` (roteiro antigo) continua no motor, mas não serve mais para Reels novo deste estilo.
+- **Refeitos à mão, cada um com a sua ação:**
+  - 38, venda perdida: o vazio vermelho na prateleira, as notas que saem pela porta e os registros que voam para a pilha do motivo e viram barras;
+  - 41, sangria: a gaveta enche, a régua com as marcas de aviso e bloqueio, o cadeado e as pilhas que voam para o cofre;
+  - 43, remédio parado: a poeira, o dinheiro empilhado na caixa, as etiquetas, a lista que sai pronta, a pilha de excedente e o buraco da ruptura;
+  - 44, delivery: o relógio na casa do cliente, as sacolas para a mochila, o troco na mão, a moto que volta, os comprovantes e o cronômetro com o cupom;
+  - 46, vencimento: a etiqueta VENCIDO, a lupa, a fila, os avisos que voam, o calendário de 30 dias e os outros avisos;
+  - 47, falta de leite: o amanhecer, a geladeira que esvazia, o cliente que atravessa a rua até o mercado, o excedente e a compra na medida;
+  - 48, relatórios: o telefone que pula, o dia que vira noite, os relatórios que voam até a mão do dono e a gaveta que fecha.
+- **Mantido:** o roteiro, a voz e as legendas são os mesmos. Mudaram só a animação e o texto alternativo (`ALT` em `instagram/fila_reels_jan.py`).
+- **Cuidados aprendidos:**
+  - no `Z.ator`, o segundo número é a **velocidade**, não a duração;
+  - câmera dentro da loja longe da linha da atendente (x .55, z -2.6), ou esconda a atendente no plano;
+  - geladeira e prateleira precisam de frente aberta.
+- **Verificado:** quadros de cada um conferidos (ajustei câmeras em 38, 41, 43, 44, 46, 47 e 48), margens OK e áudio a -14 LUFS em todos. Os 7 voltaram ao Orbit pela fila `instagram/para-aprovar-reels-cidade-acao.json` (mesmas peças, atualizadas).
+- **Não conferido:** os vídeos inteiros e o celular.
+- **Lentidão:** a renderização ficou lenta com o OBS e o EMEET Studio abertos. Rode um render de cada vez: dois em paralelo disputam o navegador do puppeteer.
