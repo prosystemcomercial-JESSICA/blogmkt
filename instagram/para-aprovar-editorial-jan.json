@@ -572,17 +572,17 @@
     "hora": "18:00",
     "legenda": "Biometria no sistema da farmácia: quando a senha do gerente circula pelo balcão, qualquer pessoa libera desconto ou cancelamento, e o registro mostra só o nome de quem é dono da senha.\n\nTrocar a senha toda semana ajuda pouco: ela volta a circular. Com a impressão digital, a liberação fica com quem estava de fato no caixa.\n\nNo ProSystem, o login e a autorização de operações sensíveis podem ser feitos com biometria. Em 2027, cada desconto liberado tem um responsável de verdade.\n\nQuer ver como funciona na sua farmácia? Fale com um especialista pelo link da bio.\n\n#farmacia #drogaria #gestaodefarmacia #sistemaparafarmacia #biometria",
     "primeiro_comentario": "Na sua farmácia, quantas pessoas sabem a senha que libera desconto?",
-    "alt": "Carrossel azul em seis páginas sobre a senha que circula no balcão da farmácia e a liberação de desconto e cancelamento pela digital no ProSystem.",
+    "alt": "Carrossel azul em seis páginas. Na capa, um leitor biométrico no balcão, ao lado do computador de mesa. Depois, a senha que circula no balcão da farmácia e a liberação de desconto e cancelamento pela digital no ProSystem.",
     "imagens": [
-      "instagram/midia/carrossel-farmacia-biometria-1.jpg",
-      "instagram/midia/carrossel-farmacia-biometria-2.jpg",
-      "instagram/midia/carrossel-farmacia-biometria-3.jpg",
-      "instagram/midia/carrossel-farmacia-biometria-4.jpg",
-      "instagram/midia/carrossel-farmacia-biometria-5.jpg",
-      "instagram/midia/carrossel-farmacia-biometria-6.jpg"
+      "instagram/midia/carrossel-farmacia-biometria-v2-1.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-v2-2.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-v2-3.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-v2-4.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-v2-5.jpg",
+      "instagram/midia/carrossel-farmacia-biometria-v2-6.jpg"
     ],
     "area": "Farmácia",
-    "de": "Orbit Criação c11ae310"
+    "de": "Orbit Criação c11ae310 (refeito em 16/12/2026: leitor biométrico na capa, sem tablet)"
   },
   {
     "origem_id": "carrossel-padaria-pontos-cashback",

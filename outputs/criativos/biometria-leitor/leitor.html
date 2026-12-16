@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Foto da capa do carrossel "Biometria na farmácia" (16/12/2026): leitor biométrico USB no balcão, com computador de
+     mesa e teclado atrás. Pedido da Jessica: nada de tablet ou celular (o ProSystem roda só em desktop) e um leitor
+     biométrico na capa. Nenhum banco livre tinha foto boa de leitor de mesa, por isso a cena é 3D (Three.js do motor). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Leitor biométrico no balcão</title>
+<style>html,body{margin:0;background:#dfe7f1}canvas{display:block}</style></head><body>
+<script>var exports = {};</script><script src="../reels/12-estilos/_motor/three.cjs.js"></script>
+<script>
+const T = exports, W = 1600, H = 1200;
+const R = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+document.body.appendChild(R.domElement);
+const S = new T.Scene();
+const cam = new T.PerspectiveCamera(30, W / H, 0.1, 500);
+cam.position.set(1, 21, 52); cam.lookAt(-0.5, 5, -4);
+
+// luz: janela suave à esquerda, preenchimento azulado
+S.add(new T.HemisphereLight(0xf4f8ff, 0x8a7a68, 1.1));
+const sol = new T.DirectionalLight(0xfff4e6, 2.4); sol.position.set(-14, 26, 16); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30 });
+sol.shadow.radius = 6; sol.shadow.bias = -0.0004; S.add(sol);
+const contra = new T.DirectionalLight(0x9cc8ff, 0.9); contra.position.set(16, 10, -12); S.add(contra);
+
+function tex(w, h, pinta) { const c = document.createElement('canvas'); c.width = w; c.height = h; pinta(c.getContext('2d'), w, h);
+  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
+
+// balcão claro com veio leve de madeira
+const madeira = tex(1024, 1024, (g, w, h) => { g.fillStyle = '#d9c3a5'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { g.strokeStyle = `rgba(${120 + Math.random() * 40},${90 + Math.random() * 30},60,${0.05 + Math.random() * 0.07})`;
+    g.lineWidth = 1 + Math.random() * 3; g.beginPath(); const y = Math.random() * h; g.moveTo(0, y);
+    for (let x = 0; x <= w; x += 64) g.lineTo(x, y + Math.sin(x / 140 + i) * 6); g.stroke(); } });
+madeira.wrapS = madeira.wrapT = T.RepeatWrapping; madeira.repeat.set(1, 1);
+const balcao = new T.Mesh(new T.PlaneGeometry(140, 80), new T.MeshStandardMaterial({ map: madeira, roughness: 0.55 }));
+balcao.rotation.x = -Math.PI / 2; balcao.receiveShadow = true; S.add(balcao);
+
+// parede ao fundo, azul bem claro com prateleiras desfocadas (só cor, sem marca)
+const parede = tex(1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#c9d9ec'); gr.addColorStop(1, '#e9eff6');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h); g.filter = 'blur(14px)';
+  const cores = ['#f2f2f2', '#9fc3e6', '#f5d7a8', '#d8e8d0', '#ffffff', '#c7d3e3', '#f4c4b5'];
+  for (let f = 0; f < 3; f++) { const y = 70 + f * 140; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(0, y + 90, w, 10);
+    for (let x = 10; x < w; x += 34 + Math.random() * 20) { g.fillStyle = cores[(Math.random() * cores.length) | 0];
+      const a = 40 + Math.random() * 45; g.fillRect(x, y + 90 - a, 24 + Math.random() * 10, a); } } g.filter = 'none'; });
+const fundo = new T.Mesh(new T.PlaneGeometry(150, 75), new T.MeshBasicMaterial({ map: parede }));
+fundo.position.set(0, 30, -40); S.add(fundo);
+
+const preto = new T.MeshStandardMaterial({ color: 0x15181d, roughness: 0.35, metalness: 0.2 });
+const grafite = new T.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.5, metalness: 0.3 });
+const branco = new T.MeshStandardMaterial({ color: 0xf3f5f8, roughness: 0.45 });
+
+function arredondado(w, d, r) { const s = new T.Shape(), x = -w / 2, y = -d / 2;
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + d - r);
+  s.quadraticCurveTo(x + w, y + d, x + w - r, y + d); s.lineTo(x + r, y + d); s.quadraticCurveTo(x, y + d, x, y + d - r);
+  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; }
+function bloco(w, d, alt, r, mat, bevel = 0.35) {
+  const g = new T.ExtrudeGeometry(arredondado(w, d, r), { depth: alt, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 6, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2); const m = new T.Mesh(g, mat); m.castShadow = m.receiveShadow = true; return m; }
+
+// monitor de mesa (tela apagada em azul, sem interface inventada)
+const tela = tex(1024, 600, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#0d2a5c'); gr.addColorStop(0.6, '#1d4f96'); gr.addColorStop(1, '#2f7cc4');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h); const brilho = g.createLinearGradient(0, 0, w * 0.6, h); brilho.addColorStop(0, 'rgba(255,255,255,.18)'); brilho.addColorStop(0.5, 'rgba(255,255,255,0)');
+  g.fillStyle = brilho; g.fillRect(0, 0, w, h); });
+const monitor = new T.Group();
+const moldura = new T.Mesh(new T.BoxGeometry(26, 15.5, 0.8), preto); moldura.castShadow = true; monitor.add(moldura);
+const vidro = new T.Mesh(new T.PlaneGeometry(25, 14.4), new T.MeshStandardMaterial({ map: tela, emissive: 0xffffff, emissiveMap: tela, emissiveIntensity: 0.55, roughness: 0.15 }));
+vidro.position.set(0, 0.3, 0.41); monitor.add(vidro);
+const pescoco = new T.Mesh(new T.BoxGeometry(2.4, 7, 0.9), grafite); pescoco.position.set(0, -9.5, -0.9); pescoco.castShadow = true; monitor.add(pescoco);
+const pe = bloco(9, 6, 0.35, 1.2, grafite, 0.15); pe.position.set(0, -13.3, -1.2); monitor.add(pe);
+monitor.position.set(-10, 13.4, -19); monitor.rotation.y = 0.25; S.add(monitor);
+
+// teclado branco
+const teclado = new T.Group();
+const baseT = bloco(19, 6.6, 0.45, 0.6, branco, 0.12); teclado.add(baseT);
+const tecla = new T.BoxGeometry(1.05, 0.35, 1.05), matTecla = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+const nT = new T.InstancedMesh(tecla, matTecla, 5 * 15); let k = 0; const mx = new T.Matrix4();
+for (let l = 0; l < 5; l++) for (let c = 0; c < 15; c++) { mx.makeTranslation(-8.4 + c * 1.2, 0.75, -2.45 + l * 1.22); nT.setMatrixAt(k++, mx); }
+nT.castShadow = true; teclado.add(nT);
+teclado.position.set(9, 0, -7); teclado.rotation.y = -0.2; S.add(teclado);
+
+// leitor biométrico USB: corpo preto, janela de vidro com luz ciano da marca
+const leitor = new T.Group();
+const corpo = bloco(6.2, 8.8, 1.5, 2.9, preto, 0.55); leitor.add(corpo);
+const topo = bloco(4.6, 6.4, 0.25, 1.8, grafite, 0.2); topo.position.y = 2.05; leitor.add(topo);
+const janelaGeo = new T.ShapeGeometry(arredondado(2.7, 3.6, 1.1), 24); { const uv = janelaGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 2.7 + 0.5, uv.getY(i) / 3.6 + 0.5); }
+janelaGeo.rotateX(-Math.PI / 2);
+const digital = tex(512, 512, (g, w, h) => { g.fillStyle = '#0b5f86'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#7fe3ff'; g.lineWidth = 7; g.lineCap = 'round';
+  let n = 0; for (let r = 14; r < 300; r += 22, n++) { const v = n % 3 * 0.18; g.beginPath();
+    g.ellipse(w / 2, h * 0.5, r * 0.72, r, 0, Math.PI * (0.62 + v), Math.PI * (2.38 - v * 0.5)); g.stroke(); } });
+digital.center.set(0.5, 0.5);
+const janela = new T.Mesh(janelaGeo, new T.MeshStandardMaterial({ color: 0xffffff, map: digital, emissive: 0xffffff, emissiveMap: digital, emissiveIntensity: 1.0, roughness: 0.1 }));
+janela.position.set(0, 2.53, 0.6); leitor.add(janela);
+const brilhoLeitor = new T.PointLight(0x38c8f8, 8, 7, 2); brilhoLeitor.position.set(0, 3.6, 0.6); leitor.add(brilhoLeitor);
+const led = new T.Mesh(new T.CircleGeometry(0.22, 20), new T.MeshBasicMaterial({ color: 0x5cf08a })); led.rotation.x = -Math.PI / 2; led.position.set(0, 2.31, -2.7); leitor.add(led);
+const fio = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(0, 0.5, -4.4), new T.Vector3(-0.6, 0.22, -7.5), new T.Vector3(-4.5, 0.22, -10), new T.Vector3(-9, 0.22, -13), new T.Vector3(-11, 0.22, -20)]), 80, 0.2, 12), preto);
+fio.castShadow = true; leitor.add(fio);
+leitor.position.set(0, 0, 8); leitor.rotation.y = -0.32; leitor.scale.setScalar(1.35); S.add(leitor);
+
+R.render(S, cam); window.PRONTO = true;
+</script></body></html>
