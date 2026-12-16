@@ -147,17 +147,17 @@ K.inicia(() => {
   // 5 · "CHECK azul" / "não bateu: DIVERGÊNCIA" (laranja pontual)
   const ck = el('#ca', `<div class="check" style="left:410px;top:560px"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`);
   tl.set(ck, { opacity: 0 }, 0);
-  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: 'back.out(2.2)' }, w(5, 'check') - .05);
-  tl.set(ck, { opacity: 0 }, w(5, 'nao') - .05);
-  pal('#ca', 'bateu', w(5, 'bateu'), w(5, 'check') - .04, { cls: 'pq', y: 360 });
-  pal('#ca', 'check', w(5, 'check'), w(5, 'nao') - .05, { cls: 'cx', som: 'kenney-interface-confirmation-002', pico: -17 });
-  pal('#ca', 'não bateu', w(5, 'nao'), w(5, 'divergencia') - .05, { cls: 'pq', y: 360 });
+  tl.fromTo(ck, { opacity: 0, scale: .9, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: .3, ease: 'back.out(2.2)' }, w(5, 'azul') - .05);
+  tl.set(ck, { opacity: 0 }, w(5, 'contou', 2) - .05);
+  pal('#ca', 'certo', w(5, 'certo'), w(5, 'azul') - .04, { cls: 'pq', y: 360 });
+  pal('#ca', 'azul', w(5, 'azul'), w(5, 'contou', 2) - .05, { cls: 'cx', som: 'kenney-interface-confirmation-002', pico: -17 });
+  pal('#ca', 'errado', w(5, 'errado'), w(5, 'divergencia') - .05, { cls: 'pq', y: 360 });
   const dv = pal('#ca', 'divergência', w(5, 'divergencia'), t6, { som: 'kenney-interface-glitch-002', pico: -18 });
   const g5 = grupo(t5, t6);
   const fila = [140, 340, 540, 740].map(x => caixa(g5, x, 1300));
   tl.fromTo(fila, { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: .3, ease: 'back.out(1.6)', stagger: .06 }, t5 + .05);
   const v5 = el(g5, `<div class="vaga" style="left:740px;top:1300px"></div>`); tl.set(v5, { opacity: 0 }, 0);
-  tl.to(fila[3], { opacity: 0, y: -200, duration: .3, ease: 'power3.in' }, w(5, 'nao')); tl.to(v5, { opacity: 1, duration: .2 }, w(5, 'nao') + .2);
+  tl.to(fila[3], { opacity: 0, y: -200, duration: .3, ease: 'power3.in' }, w(5, 'contou', 2)); tl.to(v5, { opacity: 1, duration: .2 }, w(5, 'contou', 2) + .2);
     dv.style.fontSize = '100px'; dv.querySelector('span').style.cssText = 'background:var(--atencao);color:var(--noite);padding:6px 30px 14px;border-radius:22px';
 
   // 6 · a entrada para até liberar com SENHA (tela real inclinada)

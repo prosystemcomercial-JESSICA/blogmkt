@@ -3,7 +3,7 @@ Quem percebe? Na correria, ninguém.
 No ProSystem, a conferência é cega.
 O conferente conta sem ver a nota.
 Bipa o código e digita a quantidade.
-Bateu, check azul. Não bateu, divergência.
+Contou certo, fica azul. Contou errado, vira divergência.
 E a entrada para até alguém liberar com senha.
 Quantas caixas faltaram na sua última nota?
 Fale com um especialista. O link está na bio.

@@ -29,6 +29,8 @@ A Jessica pediu mais 10 Reels, produzidos em blocos de 3 e enviados ao Orbit. A 
 
 - **Ajuste do 26 (pedido da Jessica: "não uma pessoa de fato", com produto ou equipamento)**: a farmacêutica foi trocada por objetos do recebimento. São 10 caixas de entrega em pirâmide; 2 saem voando e o lugar fica tracejado em laranja. Entram também a nota virada com o olho riscado, o leitor de código de barras bipando a etiqueta (Pexels 34708254, marca desfocada) e uma fila de caixas com uma vaga na divergência. A peça foi reenviada ao Orbit com o mesmo id (c8851b29).
 
+- **Ajuste da fala do 26 (16/12)**: a Thalita pronunciava "Bateu, check azul" como "batiu checa azul". A linha passou a ser "Contou certo, fica azul. Contou errado, vira divergência.", e as palavras na tela agora são certo, azul, errado e divergência. A nova fala foi conferida com o Whisper. Narração refeita, vídeo renderizado de novo e peça reenviada ao Orbit (c8851b29).
+
 ## Verificado
 - Os 6 vídeos passaram no `checar_margens` sem nenhum problema. O áudio ficou entre −14,2 e −14,7 LUFS. Os quadros de cada vídeo foram conferidos por imagem antes do render.
 - Envio ao Orbit (conta ProSystem Sistemas): 6 peças "criadas", com 0 erros. Ids:
