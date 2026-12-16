@@ -64,3 +64,17 @@ Os 20 foram criados na fila "Para aprovar" da conta ProSystem Sistemas, sem erro
   2. rode `python _motor/lote_cidade.py`;
   3. rode `node _motor/montar.js <pasta> --render`;
   4. rode `python instagram/fila_reels_jan.py` e reenvie com `--para-aprovar para-aprovar-reels-jan.json --enviar`.
+
+## Revisão do Reels 35 (mesmo dia): mais ação na Cidade em Miniatura
+A Jessica pediu mais detalhes e movimentos, com a ação seguindo a fala, primeiro no "troco das entregas". Para cada frase:
+- **"Sexta à noite":** a cidade à noite com postes acesos e a câmera seguindo a moto até a porta.
+- **"Ninguém sabe de quem é o troco":** o motoboy entra, as moedas e notas caem no balcão e a atendente encolhe os ombros. As notas "de quem?" e "troco?" aparecem.
+- **"Nove entregas":** 9 sacolas surgem na mesa, uma por tique do contador.
+- **"Um caderno":** um caderno rabiscado cai no balcão.
+- **"Entregador":** a tela real aparece no notebook e as sacolas voam para a mochila do motoboy.
+- **"O troco para levar":** o troco sai do caixa para a mão dele.
+- **"Na volta":** a moto chega às 22h40. Dentro da loja, os comprovantes saem da mochila para a mesa e ficam azuis com o cartão e com o dinheiro, cada um com o valor.
+- **"O caixa só fecha":** um cadeado vermelho trava o caixa.
+- **"Entrega pendente":** o último comprovante fica vermelho e pulsa.
+
+Para isso, o contador do motor aceita valor vazio (volta a contar com outro rótulo). Conferi a prancha e 6 quadros do vídeo final. O vídeo foi reenviado ao Orbit pela fila `instagram/para-aprovar-reels-35.json`.

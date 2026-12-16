@@ -35,7 +35,7 @@ R = [
 ("35-cidade-entregas-farmacia", "farmacia", "cidade-entregas", "2027-01-22", "Reels: o troco das entregas",
  "Entrega na farmácia: sexta à noite, o motoboy volta e ninguém sabe de quem é o troco. Nove entregas e um caderno não fecham a conta.\n\nNo ProSystem, a venda sai com o entregador e o troco para levar. Na volta, você baixa cartão e dinheiro de cada entrega. E o caixa só fecha quando não sobra entrega pendente.\n\nPara 2027, entrega com conta fechada.",
  "Quem acerta o troco das entregas na sua farmácia?",
- "Vídeo animado em 3D: uma cidade de brinquedo com a farmácia do bairro, a moto de entrega chega e sai, e dentro da loja o notebook mostra as telas reais de entregas do ProSystem, com abas Saída, Volta e Caixa no topo."),
+ "Vídeo animado em 3D numa cidade de brinquedo à noite: a moto chega com a câmera atrás, o motoboy entra na farmácia e as moedas do troco caem no balcão; aparecem 9 sacolas e um caderno rabiscado; no notebook, a tela real de entregas do ProSystem; as sacolas voam para a mochila do motoboy com o troco na mão; na volta, os comprovantes na mesa ficam azuis com cartão e dinheiro, um cadeado trava o caixa e o último comprovante fica vermelho: entrega pendente."),
 ("36-cidade-curva-abc-padaria", "padaria", "cidade-curva-abc", "2027-01-14", "Reels: a curva ABC da padaria",
  "Curva ABC na padaria: sobrava bolo e faltava pão francês. O problema não era vender pouco, era não saber o que paga as contas.\n\nNo ProSystem, a curva ABC separa o que mais vende em valor. A curva A traz 80% do faturamento. E o estoque mínimo e máximo é recalculado pela curva de cada produto.\n\nComece 2027 sabendo qual produto não pode faltar.",
  "Qual é o produto curva A da sua padaria?",

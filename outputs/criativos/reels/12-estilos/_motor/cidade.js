@@ -209,7 +209,7 @@ function cidade(cfg) {
     extras.forEach(f => f(t));
     R.render(S, C);
     let fv = fmt(CONT.n), fr = cfg.cont || '';
-    FASES.forEach(([a, v, r]) => { if (t >= a) { fv = v; fr = r; } });
+    FASES.forEach(([a, v, r]) => { if (t >= a) { fv = v ?? fmt(CONT.n); fr = r; } }); // v null: volta a mostrar a contagem, com outro rótulo
     document.getElementById('cv').textContent = fv; document.getElementById('cr').textContent = fr;
     const ini = cfg.ini(); let k = -1; ini.forEach((a, i) => { if (t >= a - .05) k = i; });
     [...tabs.children].forEach((d, i) => { d.className = 'tab' + (i < k ? ' feito' : i === k ? ' ativo' : ''); d.textContent = i === k ? cfg.abas[i] : String(i + 1); });

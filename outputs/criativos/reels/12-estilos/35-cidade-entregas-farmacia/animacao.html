@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <!-- Intenção: sexta à noite, o motoboy volta e ninguém sabe de quem é o troco. No ProSystem a venda sai com o entregador
      e o troco, na volta você baixa cartão e dinheiro, e o caixa não fecha com entrega pendente.
-     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js.
+     Estilo: Cidade em Miniatura (ref. @lucassena, DedXqrUxsBU), motor _motor/cidade.js, com ação 3D presa à fala:
+     a moto chega à noite (câmera seguindo), o motoboy entra e as moedas caem no balcão; 9 sacolas e o caderno;
+     as sacolas voam para a mochila e o troco vai para a mão; na volta, comprovantes na mesa ficam azuis com cartão e dinheiro;
+     o cadeado trava o caixa e o último comprovante fica vermelho (pendente).
      Telas reais no notebook: entrega a domicílio, baixa de entregas e o aviso de entrega pendente (nomes e endereços desfocados).
      Contadores ilustrativos. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Reels: cidade em miniatura, o troco das entregas</title>
@@ -12,50 +15,178 @@
 <script src="../_motor/obj/entregas-domicilio.js"></script><script src="../_motor/obj/entregas-lista.js"></script><script src="../_motor/obj/entregas-pendente.js"></script>
 <script src="../_motor/cidade.js"></script>
 <script>
-const { w, linha: L, som, cta } = K;
+const { w, linha: L, fimLinha, som, cta, el } = K;
 const Z = cidade({ ramo: 'farmacia', placa: 'FARMÁCIA', abas: ['SAÍDA', 'VOLTA', 'CAIXA'], ini: () => [L(2), L(3), L(4)],
-  cont: 'entregas na sexta', ultima: 4, multidao: 36,
+  cont: '', ultima: 4, multidao: 30,
   telas: [[0, 'entregas-domicilio'], [L(3), 'entregas-lista'], [L(4), 'entregas-pendente']] });
-const { voa, nota, troca, sobe, est } = Z;
-// a moto: chega pela rua, para na frente da farmácia, sai e volta
-const moto = Z.moto('#2E6DB4'); const mo = { x: -34, z: 8.2, r: Math.PI / 2 };
-Z.extras.push(() => { moto.position.set(mo.x, 0, mo.z); moto.rotation.y = mo.r; });
-const PARA = [4.6, 3.2];
+const { S, C, bloco, cil, mat, voa, nota, troca, sobe, cam } = Z;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const PI = Math.PI, E = { noite: 1, trk: 1, ombro: 0, pulso: 1 };
+
+// ---------- noite de sexta: céu mais fundo e postes acesos (só na rua) ----------
+const CEU = new THREE.Color(Z.COR.fundo), CEU_NOITE = new THREE.Color('#c2d2e8');
+const brilho = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(190,240,255,.55)'); r.addColorStop(1, 'rgba(190,240,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t; })();
+const luzes = [];
+const luz = (pai, x, y, z, s) => { const m = new THREE.SpriteMaterial({ map: brilho, color: '#dff7ff', transparent: true, depthWrite: false });
+  const sp = new THREE.Sprite(m); sp.position.set(x, y, z); sp.scale.setScalar(s); pai.add(sp); luzes.push(m); return sp; };
+[-12, -3.5, 8, 16].forEach(x => { cil(.07, 2.7, '#c9d5e3', x, 0, 6.3); const b = new THREE.Mesh(new THREE.SphereGeometry(.17, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+  b.position.set(x, 2.8, 6.3); S.add(b); luz(S, x, 2.8, 6.3, 2.4); });
+
+// ---------- a moto e o motoboy (desce, entra, sai e volta) ----------
+const moto = Z.moto('#2E6DB4'); const piloto = moto.children.find(c => c.userData && c.userData.pe);
+luz(moto, 0, .62, .85, 1.3); const mo = { x: -30, z: 8.2, r: PI / 2 };
+const mb = Z.boneco('#2E6DB4', Z.PELES[3], Z.COR.calcas[0]);
+cil(.25, .3, '#ffffff', 0, 1.86, 0, mb); bloco(.62, .58, .4, '#ffffff', 0, .82, -.4, mb); bloco(.64, .08, .42, '#38C8F8', 0, 1.18, -.4, mb);
+Z.ator(mb, [[0, 1, Z.LONGE],
+  [1.55, 5.6, [[4.0, 6.6], [2.0, 1.0], [2.0, -.3], [1.0, -.62]], PI],
+  [w(2, 'levar'), 3.6, [[1.0, -.62], [2.0, -.3], [2.0, 1.0], [4.0, 6.6]]],
+  [L(3) - .02, 1, Z.LONGE],
+  [w(3, 'baixa') - .03, 1, [[1.0, -.62], [1.0, -.62]], PI],
+  [L(5) - .35, 1, [[3.6, 6.5], [3.6, 6.5]], .9]]);
+// dois clientes no balcão na sexta cheia
+[[-2.6, -.62], [-1.9, -.7]].forEach(([x, z], k) => Z.ator(Z.novo(k + 2), [[0, 1, [[x, z], [x, z]], PI], [w(1, 'caderno') + k * .2, 4, [[x, z], [2.0, -.3], [2.0, 1.2], [2.0, 5.4], [-22, 5.4]]]]));
+const mao = () => mb.localToWorld(V(.3, .95, .34)), mochila = () => mb.localToWorld(V(0, 1.15, -.42));
+
+// ---------- objetos de cena ----------
+const BR = '#38C8F8', AZ = '#2E6DB4', VM = '#C8202C';
+bloco(1.5, .85, 1.1, '#ffffff', 3.0, 0, -2.4, Z.loja); bloco(1.56, .05, 1.16, '#3898D8', 3.0, .85, -2.4, Z.loja); // mesa das entregas
+const GRADE = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) GRADE.push(V(2.58 + c * .42, .9, -2.78 + r * .38));
+const sacola = () => { const g = new THREE.Group(); S.add(g); bloco(.26, .3, .2, '#ffffff', 0, 0, 0, g); bloco(.27, .06, .21, BR, 0, .2, 0, g);
+  const a = new THREE.Mesh(new THREE.TorusGeometry(.07, .015, 6, 12, PI), mat(AZ)); a.position.y = .3; g.add(a); return g; };
+const sacolas = GRADE.map(() => sacola());
+const faixas = [], comps = GRADE.map(() => { const g = new THREE.Group(); S.add(g); bloco(.3, .015, .32, '#ffffff', 0, 0, 0, g);
+  const m = new THREE.MeshLambertMaterial({ color: '#c9d5e3' }); faixas.push(m); bloco(.3, .02, .08, m, 0, .005, -.1, g);
+  bloco(.2, .02, .025, '#c9d5e3', 0, .005, .02, g); bloco(.14, .02, .025, '#c9d5e3', -.03, .005, .08, g); return g; });
+const nota_ = () => { const g = new THREE.Group(); S.add(g); for (let i = 0; i < 3; i++) { bloco(.3, .025, .15, '#eef9ff', 0, i * .03, 0, g); bloco(.08, .028, .15, BR, -.08, i * .03, 0, g); } return g; };
+const moedas = [0, 1, 2, 3, 4, 5].map(() => { const g = new THREE.Group(); S.add(g); cil(.075, .025, '#d3dbe5', 0, 0, 0, g); return g; });
+const notasTroco = [nota_(), nota_()];
+const troco = nota_(), cartao = (() => { const g = new THREE.Group(); S.add(g); bloco(.24, .02, .15, AZ, 0, 0, 0, g); bloco(.24, .022, .035, '#ffffff', 0, 0, -.03, g); return g; })();
+// caderno de papel com as anotações rabiscadas
+const cvC = document.createElement('canvas'); cvC.width = 512; cvC.height = 384; const gC = cvC.getContext('2d');
+const texC = new THREE.CanvasTexture(cvC); texC.colorSpace = THREE.SRGBColorSpace;
+const caderno = new THREE.Group(); S.add(caderno); bloco(.7, .03, .52, '#2E6DB4', 0, 0, 0, caderno);
+const folha = new THREE.Mesh(new THREE.PlaneGeometry(.66, .48), new THREE.MeshBasicMaterial({ map: texC })); folha.rotation.x = -PI / 2; folha.position.y = .035; caderno.add(folha);
+const desenhaCaderno = () => { gC.fillStyle = '#fbfdff'; gC.fillRect(0, 0, 512, 384); gC.strokeStyle = '#9fc3e6'; gC.lineWidth = 2;
+  for (let y = 44; y < 384; y += 36) { gC.beginPath(); gC.moveTo(0, y); gC.lineTo(512, y); gC.stroke(); }
+  gC.strokeStyle = '#e39aa0'; gC.beginPath(); gC.moveTo(56, 0); gC.lineTo(56, 384); gC.stroke();
+  gC.fillStyle = '#26324a'; gC.font = 'italic 600 30px Georgia';
+  ['entrega 1  R$ 32,90', 'entrega 2  troco 50?', 'entrega 3  cartão', 'entrega 4  ???', 'entrega 5  R$ 18 ou 81', 'entrega 6  pagou?', 'entrega 7  ...']
+    .forEach((s, i) => gC.fillText(s, 70, 70 + i * 36));
+  gC.strokeStyle = VM; gC.lineWidth = 5; [[180, 100, 330, 108], [70, 170, 300, 182], [200, 240, 420, 250]].forEach(([a, b, c, d]) => { gC.beginPath(); gC.moveTo(a, b); gC.lineTo(c, d); gC.stroke(); });
+  texC.needsUpdate = true; };
+// cadeado do caixa
+const mCad = new THREE.MeshLambertMaterial({ color: VM }); const cad = new THREE.Group(); cad.position.set(.55, 1.62, -1.45); S.add(cad);
+bloco(.32, .26, .12, mCad, 0, 0, 0, cad); const arco = new THREE.Mesh(new THREE.TorusGeometry(.1, .028, 8, 20, PI), mCad); arco.position.y = .26; cad.add(arco);
+bloco(.05, .1, .13, '#ffffff', 0, .06, 0, cad); cad.scale.setScalar(.001);
+
+// ---------- trajetos presos ao tempo (cada quadro sai igual no render) ----------
+// trilha(obj, [[t0, dur, de(), para(), altura, visivel depois]]): o objeto voa num arco de de() até para()
+const trilhas = [];
+const trilha = (o, segs, antes = false) => trilhas.push({ o, segs, antes });
+const P = v => () => v; // ponto fixo
+Z.extras.push(t => {
+  mb.updateMatrixWorld(true);
+  trilhas.forEach(({ o, segs, antes }) => {
+    let s = null; segs.forEach(q => { if (t >= q[0]) s = q; });
+    if (!s) { o.visible = antes; if (antes) o.position.copy(segs[0][2]().clone()); return; }
+    const [t0, d, de, para, h = .6, fica = true] = s, k = Math.min(1, (t - t0) / Math.max(d, .001)), e = k < 1 ? 1 - Math.pow(1 - k, 3) : 1;
+    o.visible = k < 1 || fica; const a = de().clone(), b = para(); o.position.copy(a.lerp(b, e)); // clone: de() pode ser um ponto guardado o.position.y += Math.sin(PI * e) * h;
+  });
+  // moto, piloto e luzes da noite
+  moto.position.set(mo.x, 0, mo.z); moto.rotation.y = mo.r;
+  piloto.visible = t < 1.55 || (t >= L(3) - .02 && t < w(3, 'baixa') - .03);
+  S.background.copy(CEU).lerp(CEU_NOITE, E.noite); S.fog.color.copy(S.background); luzes.forEach(m => m.opacity = E.noite * .95);
+  // atendente encolhe os ombros ("ninguém sabe"); motoboy segura o troco
+  const u = Z.atend.userData; u.be.rotation.z = .55 * E.ombro; u.bd.rotation.z = -.55 * E.ombro; u.be.rotation.x = u.bd.rotation.x = -.5 * E.ombro;
+  const segura = (t > w(2, 'troco') + .3 && t < L(3)) || (t > w(3, 'baixa') && t < w(3, 'dinheiro') + .2);
+  if (segura) mb.userData.bd.rotation.x = -1.25;
+  comps[8].scale.setScalar(E.pulso);
+  // câmera seguindo a moto na abertura
+  if (E.trk > 0) { const p = V(mo.x - 5.2, 4.4, mo.z + 4.0), a = V(mo.x + 1.6, .5, mo.z - .4);
+    C.position.lerp(p, E.trk); C.lookAt(V(cam.tx, cam.ty, cam.tz).lerp(a, E.trk)); }
+});
 
 K.inicia(() => {
-  Z.liga();
-  // 0 · gancho: a moto chega e o troco não fecha
-  voa(0, 2.6, [12, 11, 16], [3.6, .6, 3.4], 'power3.inOut'); som('whoosh', .1);
-  tl.to(mo, { x: PARA[0], duration: 1.7, ease: 'power2.out' }, 0).to(mo, { r: Math.PI, duration: .3 }, 1.6).to(mo, { z: PARA[1], duration: .6, ease: 'power1.out' }, 1.7);
-  som('fs202530', .3, -22);
-  nota('troco?', [PARA[0], 2.4, PARA[1]], w(0, 'troco') - .15, L(1) - .1, { cls: 'alerta', dy: -230, som: 'kenney-interface-bong-001' });
+  Z.liga(); desenhaCaderno();
+  const flash = (t, f = .9) => tl.fromTo('#flash', { opacity: 0 }, { opacity: f, duration: .12 }, t - .12).to('#flash', { opacity: 0, duration: .35 }, t);
+  Z.FASES.push([0, '21h', 'sexta à noite']);
+
+  // 0 · gancho: a moto chega com a câmera atrás, o motoboy entra, ninguém sabe de quem é o troco
+  tl.set(cam, { px: 8, py: 6.2, pz: 12.2, tx: 3, ty: 1, tz: 3 }, 0);
+  tl.to(mo, { x: 4.6, duration: 1.45, ease: 'power2.out' }, 0).to(mo, { z: 7.2, duration: .35 }, 1.1);
+  som('whoosh', .05); som('whoosh', .9, -20);
+  tl.to(E, { trk: 0, duration: .9, ease: 'sine.inOut' }, 1.35);
+  nota('motoboy voltou', () => [mo.x, 2.3, mo.z], w(0, 'motoboy') - .1, w(0, 'ninguem') + .2, { dy: -220, som: 'pop' });
+  Z.abre(w(0, 'sabe') + .05); tl.set(E, { noite: 0 }, w(0, 'sabe') + .03);
+  voa(w(0, 'sabe') + .03, .5, [-.9, 5.3, 4.0], [.8, 1.1, -1.5], 'power2.out');
+  tl.to(E, { ombro: 1, duration: .25, ease: 'back.out(2)' }, w(0, 'quem') - .1).to(E, { ombro: 0, duration: .3 }, L(1) + .2);
+  nota('de quem?', [.55, 2.15, -2.6], w(0, 'quem') - .12, L(1) - .1, { cls: 'alerta', dx: -170, dy: -250, som: 'kenney-interface-bong-001' });
+  nota('troco?', () => mb.position.toArray().map((v, i) => i === 1 ? 2.2 : v), w(0, 'troco') - .12, L(1) - .1, { cls: 'alerta', dx: 170, dy: -150, som: 'fs510735' });
+  const MESA = [V(.75, 1.14, -1.35), V(.95, 1.14, -1.5), V(1.2, 1.14, -1.3), V(.6, 1.14, -1.55), V(1.35, 1.14, -1.55), V(.85, 1.14, -1.25)];
+  moedas.forEach((m, k) => trilha(m, [[w(0, 'troco') + k * .05, .5, mao, P(MESA[k]), .7], [L(2) - .1, .01, P(MESA[k]), P(MESA[k]), 0, false]]));
+  notasTroco.forEach((n, k) => trilha(n, [[w(0, 'troco') + .1 + k * .08, .55, mao, P(V(.9 + k * .35, 1.14, -1.42)), .8], [L(2) - .1, .01, P(V(0, -5, 0)), P(V(0, -5, 0)), 0, false]]));
+
   // 1 · nove entregas e um caderno
-  voa(L(1) - .2, 1.6, [4, 10, 17], [0, 1.4, -.5]);
-  sobe(0, 9, w(1, 'nove') - .1, .9, 4);
-  nota('caderno', [-1.6, 1.3, -1.6], w(1, 'caderno') - .15, L(2) - .25, { cls: 'alerta', dy: -260 });
-  // 2 · SAÍDA: a venda sai com o entregador e o troco (tela real)
-  Z.abre(L(2)); voa(L(2) - .02, 1.1, [-1.3, 4.4, 5.8], [-1.6, 1.55, -1.8]); Z.mostraNote(L(2) + .3);
-  troca(L(2) + .05, '9', 'saem com troco');
-  nota('entregador', [-2.0, 1.9, -2.0], w(2, 'entregador') - .1, L(3) - .2, { dx: -120, dy: -260 });
-  nota('troco para levar', [-1.4, 1.8, -2.0], w(2, 'troco') - .1, L(3) - .2, { cls: 'ok', dx: 120, dy: -140, som: 'kenney-interface-select-003' });
-  tl.to(mo, { z: 8.2, duration: .5 }, w(2, 'levar')).to(mo, { r: -Math.PI / 2, duration: .3 }, w(2, 'levar') + .4).to(mo, { x: 40, duration: 1.5, ease: 'power1.in' }, w(2, 'levar') + .5);
-  // 3 · VOLTA: a moto volta e você baixa cartão e dinheiro
-  tl.set(mo, { x: 40, z: 8.2, r: -Math.PI / 2 }, L(3) - .5);
-  tl.fromTo('#flash', { opacity: 0 }, { opacity: .95, duration: .15 }, L(3) - .35).to('#flash', { opacity: 0, duration: .4 }, L(3) - .15);
-  tl.set(est, { opFachada: 1 }, L(3) - .2); tl.set(Z.cam, { px: 12, py: 11, pz: 16, tx: 3.6, ty: .6, tz: 3.4 }, L(3) - .2); som('whoosh', L(3) - .3);
-  tl.to(mo, { x: PARA[0], duration: 1.0, ease: 'power2.out' }, L(3) - .2).to(mo, { r: 0, duration: .3 }, L(3) + .7).to(mo, { z: PARA[1], duration: .4 }, L(3) + .8);
-  troca(L(3) + .05, '9', 'voltaram');
-  Z.abre(w(3, 'baixa') - .05); voa(w(3, 'baixa') - .05, .9, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9], 'sine.inOut');
-  nota('cartão', [-2.0, 1.75, -2.0], w(3, 'cartao') - .1, L(4) - .2, { dx: -140, dy: -330, som: 'kenney-interface-select-001' });
-  nota('dinheiro', [-1.4, 1.75, -2.0], w(3, 'dinheiro') - .1, L(4) - .2, { dx: 140, dy: -220, som: 'kenney-interface-select-001' });
-  nota('quem pagou e quanto', [-1.7, 1.6, -2.0], w(3, 'quanto') - .2, L(4) - .2, { cls: 'ok', dy: -110, som: 'fs209578' });
-  // 4 · CAIXA: não fecha com entrega pendente
-  troca(L(4) + .05, '9 de 9', 'entregas baixadas');
-  voa(L(4) - .1, 1.6, [-1.5, 3.0, 3.0], [-1.65, 1.55, -1.9], 'sine.inOut');
-  nota('entrega pendente', [-1.7, 1.75, -2.0], w(4, 'pendente') - .15, L(5) - .15, { cls: 'alerta', dy: -260, som: 'kenney-interface-bong-001' });
-  // 5 · CTA: a cidade de novo, com a moto parada na porta
-  voa(L(5) - .3, 1.8, [9, 17, 24], [1, 1.6, -1]); som('whoosh', L(5) - .3);
-  voa(L(5) + 1.5, K.dur() - L(5) - 1.5, [8, 16, 22], [1, 1.6, -1], 'sine.inOut');
+  voa(L(1) - .15, 1.2, [1.5, 7.6, 7.4], [1.6, 1.0, -2.0]);
+  troca(L(1) + .05, null, 'entregas na sexta'); sobe(0, 9, w(1, 'nove') - .05, .9, 9);
+  sacolas.forEach((s, k) => { const t = w(1, 'nove') - .05 + k * .1;
+    tl.fromTo(s.scale, { x: .001, y: .001, z: .001 }, { x: 1, y: 1, z: 1, duration: .25, ease: 'back.out(2.2)' }, t);
+    trilha(s, [[0, .01, P(GRADE[k]), P(GRADE[k]), 0], [w(2, 'entregador') + k * .07, .45, P(GRADE[k]), mochila, .9, false]], true); });
+  trilha(caderno, [[w(1, 'caderno') - .2, .35, P(V(-.45, 2.6, -1.5)), P(V(-.45, 1.14, -1.5)), 0], [L(2) - .05, .4, P(V(-.45, 1.14, -1.5)), P(V(-.6, 3.2, 1.5)), .2, false]]);
+  tl.fromTo(caderno.rotation, { y: -1.2 }, { y: .15, duration: .35, ease: 'power2.out' }, w(1, 'caderno') - .2); som('fs353125', w(1, 'caderno') - .1);
+  voa(w(1, 'caderno') - .2, .55, [-.45, 3.7, .5], [-.45, 1.14, -1.5], 'power2.out');
+  nota('caderno', [-.45, 1.2, -1.5], w(1, 'caderno') + .05, L(2) - .15, { cls: 'alerta', dy: -300 });
+
+  // 2 · SAÍDA: a venda sai com o entregador e o troco (tela real no notebook)
+  voa(L(2) - .1, .8, [-1.5, 3.4, 3.6], [-1.65, 1.55, -1.9]); Z.mostraNote(L(2) + .1);
+  nota('venda com entregador', [-1.7, 1.9, -2.0], w(2, 'venda') - .1, w(2, 'entregador') - .35, { dy: -260, som: 'kenney-interface-select-001' });
+  voa(w(2, 'entregador') - .35, .7, [3.3, 5.6, 3.6], [2.0, 1.0, -1.6]);
+  som('fs-702773-swipe-wav', w(2, 'entregador')); [0, 1, 2, 3, 4].forEach(k => som('fs384187', w(2, 'entregador') + .1 + k * .12, -21));
+  nota('entregador', () => [mb.position.x, 2.2, mb.position.z], w(2, 'entregador') + .1, w(2, 'levar') + .3, { cls: 'ok', dx: -120, dy: -240, som: 'kenney-interface-select-003' });
+  trilha(troco, [[w(2, 'troco') - .05, .45, P(V(.55, 1.2, -1.45)), mao, .5], [L(3) - .02, .01, P(V(0, -5, 0)), P(V(0, -5, 0)), 0, false],
+    [w(3, 'baixa'), .01, mao, mao, 0], [w(3, 'dinheiro') - .05, .45, mao, P(V(1.72, 1.14, -1.55)), .4]]);
+  som('fs202531', w(2, 'troco') - .05, -16);
+  nota('troco para levar', () => mao().toArray(), w(2, 'troco') + .1, L(3) - .15, { cls: 'ok', dx: 140, dy: -150, som: 'fs350876' });
+  voa(w(2, 'levar'), .6, [3.2, 4.8, 4.6], [2.0, .8, -.3]);
+  troca(w(2, 'levar'), '9', 'na rua');
+
+  // 3 · VOLTA: a moto volta pela rua (22h40); dentro, os comprovantes ficam azuis com cartão e dinheiro
+  flash(L(3)); tl.set(Z.est, { opFachada: 1 }, L(3) - .03); tl.set(E, { noite: 1 }, L(3) - .03);
+  tl.set(cam, { px: 10.5, py: 4.6, pz: 11.9, tx: 4.2, ty: .8, tz: 6.8 }, L(3) - .03); voa(L(3), .9, [9.3, 4.0, 11.6], [4.4, .8, 6.9], 'sine.out');
+  tl.set(mo, { x: 30, z: 8.2, r: -PI / 2 }, L(3) - .03); tl.to(mo, { x: 4.6, duration: .8, ease: 'power2.out' }, L(3)).to(mo, { z: 7.2, duration: .25 }, L(3) + .6);
+  som('whoosh', L(3) - .05);
+  troca(L(3) + .05, '22h40', 'a volta');
+  Z.abre(w(3, 'baixa') - .03); tl.set(E, { noite: 0 }, w(3, 'baixa') - .05);
+  tl.set(cam, { px: 3.0, py: 6.6, pz: 3.0, tx: 2.35, ty: 1, tz: -1.95 }, w(3, 'baixa') - .05); voa(w(3, 'baixa'), 3.5, [2.8, 6.2, 2.6], [2.35, 1, -1.95], 'sine.inOut');
+  comps.forEach((c, k) => trilha(c, [[w(3, 'baixa') + .05 + k * .06, .4, mochila, P(GRADE[k]), .7]]));
+  som('fs353125', w(3, 'baixa') + .1, -18);
+  troca(w(3, 'cartao') - .1, null, 'entregas baixadas'); sobe(0, 8, w(3, 'cartao'), 1.2, 8);
+  trilha(cartao, [[w(3, 'cartao') - .1, .4, mao, P(V(1.5, 1.14, -1.3)), .4]]);
+  const azul = new THREE.Color(BR), verm = new THREE.Color(VM);
+  for (let k = 0; k < 8; k++) { const t = (k < 4 ? w(3, 'cartao') : w(3, 'dinheiro')) + (k % 4) * .13;
+    tl.to(faixas[k].color, { r: azul.r, g: azul.g, b: azul.b, duration: .15 }, t); som('kenney-interface-tick-001', t, -19); }
+  nota('cartão', () => cartao.position.toArray(), w(3, 'cartao') + .05, w(3, 'quem') - .1, { cls: 'ok', dx: -150, dy: -230, som: 'fs782936' });
+  nota('dinheiro', () => troco.position.toArray(), w(3, 'dinheiro') + .05, w(3, 'quem') - .1, { cls: 'ok', dx: 150, dy: -150, som: 'fs178097' });
+  nota('R$ 32,90 · cartão', () => GRADE[0].toArray(), w(3, 'quem') - .05, L(4) - .15, { dx: -60, dy: -280 });
+  nota('R$ 50 · troco R$ 17,10', () => GRADE[4].toArray(), w(3, 'quanto') - .1, L(4) - .15, { dy: -160 });
+
+  // 4 · CAIXA: o cadeado trava; o último comprovante fica vermelho (pendente)
+  voa(L(4) - .1, .9, [-.3, 4.9, 3.9], [-.45, 1.3, -1.6]);
+  tl.to(cad.scale, { x: 1, y: 1, z: 1, duration: .35, ease: 'back.out(2.2)' }, w(4, 'fecha') - .1); som('impact', w(4, 'fecha') - .05, -15);
+  tl.fromTo(cad.rotation, { z: 0 }, { z: .18, duration: .06, yoyo: true, repeat: 5, immediateRender: false }, w(4, 'fecha') + .3);
+  nota('caixa travado', [.55, 1.95, -1.45], w(4, 'fecha'), w(4, 'entrega') - .3, { cls: 'alerta', dy: -260, som: 'kenney-interface-bong-001' });
+  tl.to(faixas[8].color, { r: verm.r, g: verm.g, b: verm.b, duration: .2 }, L(4) + .2);
+  voa(w(4, 'entrega') - .3, .6, [3.3, 4.2, .7], [3.0, .9, -2.35], 'power2.out');
+  tl.fromTo(E, { pulso: 1 }, { pulso: 1.5, duration: .18, yoyo: true, repeat: 3, immediateRender: false }, w(4, 'pendente') - .1);
+  nota('entrega pendente', () => GRADE[8].toArray(), w(4, 'pendente') - .1, L(5) - .2, { cls: 'alerta', dy: -280, som: 'kenney-interface-bong-001' });
+  troca(w(4, 'pendente') - .05, '1', 'entrega pendente');
+
+  // 5 · CTA: a cidade de novo, com a moto e o motoboy na porta
+  flash(L(5) - .2); tl.set(cam, { px: 12, py: 21, pz: 30, tx: 1.5, ty: 1.6, tz: 0 }, L(5) - .25);
+  voa(L(5) - .2, 1.7, [9, 17, 24], [1.5, 1.6, 0]); som('whoosh', L(5) - .3);
+  voa(L(5) + 1.5, K.dur() - L(5) - 1.5, [8, 16, 22], [1.5, 1.6, 0], 'sine.inOut');
   cta('#cta', 5, 'Quem acerta o <mark>troco das entregas</mark> na sua farmácia?', { claro: true, y: 370, fs: 66 });
   Z.quadro();
 });
