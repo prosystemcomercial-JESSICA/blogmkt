@@ -1373,11 +1373,18 @@
     "id": "story-google-fechamento-caixa-whatsapp",
     "quando": "2026-12-17T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Qui 17/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-17-fechamento-caixa-whatsapp.jpg"
-    ]
+    ],
+    "ids": [
+      "18655625839006341"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-17T20:02:04.882Z",
+    "media_id": "18655625839006341",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "padaria-curva-abc-v1",
