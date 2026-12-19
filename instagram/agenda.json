@@ -1420,11 +1420,18 @@
     "id": "story-google-escala-fim-de-ano-farmacia",
     "quando": "2026-12-19T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Sáb 19/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-19-escala-fim-de-ano-farmacia.jpg"
-    ]
+    ],
+    "ids": [
+      "18031944596938169"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-19T20:01:58.776Z",
+    "media_id": "18031944596938169",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "padaria-horario-festas-v1",
