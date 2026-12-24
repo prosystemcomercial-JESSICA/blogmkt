@@ -2910,7 +2910,10 @@
     ],
     "capa": "instagram/midia/reels-padaria-nota-produto-errado.jpg",
     "legenda": "Entrada de nota na padaria: a nota do leite integral entrou como desnatado. O problema não está na nota; está escondido no cadastro. O código de barras que veio do fornecedor ficou ligado ao produto errado.\n\nNo ProSystem, a correção é feita no cadastro do produto que está sendo puxado errado:\n1. Na aba Identificação, exclua o código de barras que veio da nota e a referência do fornecedor.\n2. Na aba Dicionário, Lote, Grade, exclua a linha desse fornecedor.\n\nSem esses vínculos, na próxima nota o sistema pergunta qual é o produto certo, e você vincula de novo do jeito certo. Assim o estoque de 2027 começa batendo com a prateleira.\n\nQuer ajuda para revisar os seus cadastros? Fale com um especialista pelo link da bio.\n\n#padaria #notafiscal #estoque #prosystem #padaria2027",
-    "status": "agendado"
+    "status": "publicado",
+    "publicado_em": "2026-12-24T22:33:15.226Z",
+    "media_id": "18502627531111895",
+    "link": "https://www.instagram.com/reel/DhWSKcet-Sx/"
   },
   {
     "id": "reels-farmacia-sncr-marco-2027",
