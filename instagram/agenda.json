@@ -1548,11 +1548,18 @@
     "id": "story-google-feliz-natal-prosystem",
     "quando": "2026-12-25T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Sex 25/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-25-feliz-natal-prosystem.jpg"
-    ]
+    ],
+    "ids": [
+      "18357443410281959"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-25T20:02:01.264Z",
+    "media_id": "18357443410281959",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "destaque-ferramentas-v1-12",
