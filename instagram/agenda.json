@@ -1599,11 +1599,18 @@
     "id": "story-google-feliz-2027-prosystem",
     "quando": "2026-12-31T17:00:00-03:00",
     "tipo": "stories",
-    "status": "agendado",
+    "status": "publicado",
     "nota": "Story no visual do Google, mesmo tema da postagem do Google de Qui 31/12.",
     "midias": [
       "instagram/midia/stories-google/story-2026-12-31-feliz-2027-prosystem.jpg"
-    ]
+    ],
+    "ids": [
+      "18091659755566266"
+    ],
+    "feitos": 1,
+    "publicado_em": "2026-12-31T20:01:36.014Z",
+    "media_id": "18091659755566266",
+    "link": "https://www.instagram.com/stories/prosystemoficial/"
   },
   {
     "id": "ano-novo-v3",
